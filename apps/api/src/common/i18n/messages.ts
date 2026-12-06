@@ -759,6 +759,9 @@ const ENTRIES: Triple[] = [
   ['Height must be 120 inches or fewer', 'උස අඟල් 120ක් හෝ ඊට අඩු විය යුතුය', 'உயரம் 120 அங்குலங்களுக்கு மிகாமல் இருக்க வேண்டும்'],
   ['Weight must be a whole number of kilograms', 'බර සම්පූර්ණ කිලෝග්‍රෑම් ගණනක් විය යුතුය', 'எடை முழு கிலோகிராம் எண்ணாக இருக்க வேண்டும்'],
   ['District id must be a valid district', 'දිස්ත්‍රික්ක හැඳුනුම වලංගු දිස්ත්‍රික්කයක් විය යුතුය', 'மாவட்ட அடையாளம் சரியான மாவட்டமாக இருக்க வேண்டும்'],
+  // The staff schedule board (bookings/booking-schedule.service.ts).
+  ['from must be a date (YYYY-MM-DD)', 'from දිනයක් විය යුතුය (YYYY-MM-DD)', 'from ஒரு தேதியாக இருக்க வேண்டும் (YYYY-MM-DD)'],
+  ['days must be 1 to {n}', 'days 1 සිට {n} දක්වා විය යුතුය', 'days 1 முதல் {n} வரை இருக்க வேண்டும்'],
   ['City id must be a valid city', 'නගර හැඳුනුම වලංගු නගරයක් විය යුතුය', 'நகர அடையாளம் சரியான நகரமாக இருக்க வேண்டும்'],
   ['Phone number is too long', 'දුරකථන අංකය ඉතා දිගයි', 'தொலைபேசி எண் மிக நீளமாக உள்ளது'],
   ['Gender must be MALE, FEMALE or OTHER', 'ස්ත්‍රී පුරුෂ භාවය MALE, FEMALE හෝ OTHER විය යුතුය', 'பாலினம் MALE, FEMALE அல்லது OTHER ஆக இருக்க வேண்டும்'],
