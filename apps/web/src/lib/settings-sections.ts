@@ -21,6 +21,7 @@ export interface SettingsGroup {
 
 const ADMIN = ['ADMIN'] as const;
 const ALL_STAFF = ['ADMIN', 'STAFF', 'VERIFIER'] as const;
+const OFFICE = ['ADMIN', 'STAFF'] as const;
 
 export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
   {
@@ -50,6 +51,11 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
       { href: '/settings/notifications', key: 'settings.notifications', roles: ADMIN },
       { href: '/settings/ads', key: 'settings.adsAnalytics', roles: ADMIN },
     ],
+  },
+  {
+    // The routines staff apply to bookings. Staff create and edit them; only admins archive.
+    key: 'settings.groups.care',
+    sections: [{ href: '/settings/care-plans', key: 'carePlans.templates.title', roles: OFFICE }],
   },
   {
     key: 'settings.groups.referenceData',

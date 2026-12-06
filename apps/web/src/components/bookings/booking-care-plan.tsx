@@ -73,7 +73,7 @@ export function BookingCarePlan({ bookingId, editable }: { bookingId: string; ed
             {data.plan.sourceTemplate && (
               <p className="text-xs text-ink/50">
                 {t('carePlans.plan.fromTemplate')}{' '}
-                <Link href={`/care-plans/${data.plan.sourceTemplate.id}`} className="text-brand-dark hover:underline">
+                <Link href={`/settings/care-plans/${data.plan.sourceTemplate.id}`} className="text-brand-dark hover:underline">
                   {data.plan.sourceTemplate.name}
                 </Link>
               </p>
@@ -192,7 +192,7 @@ function StartPlan({
       {templates && templates.length === 0 && (
         <p className="text-xs text-ink/50">
           {t('carePlans.plan.noTemplates')}{' '}
-          <Link href="/care-plans/new" className="text-brand-dark hover:underline">
+          <Link href="/settings/care-plans/new" className="text-brand-dark hover:underline">
             {t('carePlans.templates.new')}
           </Link>
         </p>
@@ -286,7 +286,7 @@ function SaveAsTemplate({ bookingId }: { bookingId: string }) {
 
   if (done) {
     return (
-      <Link href={`/care-plans/${done.id}`} className="self-center text-xs text-brand-dark hover:underline">
+      <Link href={`/settings/care-plans/${done.id}`} className="self-center text-xs text-brand-dark hover:underline">
         {t('carePlans.plan.savedAsTemplate', { name: done.name })}
       </Link>
     );

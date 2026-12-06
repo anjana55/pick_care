@@ -1,6 +1,6 @@
 'use client';
 
-import type { BillingTiming } from '@care-platform/shared';
+import type { BillingTiming, BookingSchedule } from '@care-platform/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api/client';
 import type {
@@ -185,5 +185,16 @@ export function useCloseIssueReport(bookingId: string) {
       queryClient.invalidateQueries({ queryKey: ['bookings', 'list'] });
       queryClient.invalidateQueries({ queryKey: ['bookings', 'summary'] });
     },
+  });
+}
+
+/** The schedule board: every booking's shifts over `days` days from `from` (Colombo dates). */
+export function useBookingSchedule(from: string, days: number, enabled = true) {
+  return useQuery({
+    queryKey: ['bookings', 'schedule', from, days],
+    queryFn: () => api.get<BookingSchedule>(`/bookings/schedule${qs({ from, days })}`),
+    enabled,
+    refetchInterval: 60_000,
+    placeholderData: (prev) => prev,
   });
 }

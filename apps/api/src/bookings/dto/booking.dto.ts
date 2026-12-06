@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { BILLING_TIMINGS, type BillingTiming } from '@care-platform/shared';
+import { BILLING_TIMINGS, SCHEDULE_MAX_DAYS, type BillingTiming } from '@care-platform/shared';
 import { Transform, Type } from 'class-transformer';
 import {
   ArrayMinSize,
@@ -380,4 +380,20 @@ export class RequestBookingChangesDto {
   @MinLength(3, { message: 'Tell us what you would like changed' })
   @MaxLength(500, { message: 'Please keep it to 500 characters or fewer' })
   note: string;
+}
+
+/** GET /bookings/schedule: the first Colombo day shown and how many days. */
+export class BookingScheduleQueryDto {
+  @ApiPropertyOptional({ example: '2026-12-07', description: 'First day shown (Colombo date). Default: today.' })
+  @IsOptional()
+  @Matches(/^\d{4}-\d{2}-\d{2}$/)
+  from?: string;
+
+  @ApiPropertyOptional({ minimum: 1, maximum: SCHEDULE_MAX_DAYS, default: 7 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(SCHEDULE_MAX_DAYS)
+  days?: number;
 }

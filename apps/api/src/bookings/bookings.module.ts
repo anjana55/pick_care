@@ -4,6 +4,7 @@ import { EmailModule } from '../email/email.module';
 import { WhatsappModule } from '../whatsapp/whatsapp.module';
 import { CarePlansModule } from '../care-plans/care-plans.module';
 import { BookingsService } from './bookings.service';
+import { BookingScheduleService } from './booking-schedule.service';
 import { BookingNotifier } from './booking-notifier.service';
 import { BookingAgentService } from './booking-agent.service';
 import { BookingsController, MyBookingsController } from './bookings.controller';
@@ -29,7 +30,16 @@ import { CheckInSettingsController, MyCheckInController, VisitsController } from
     LocationPointsController,
     MyBookingLiveController,
   ],
-  providers: [BookingsService, BookingNotifier, BookingAgentService, CheckInService, LiveCareAgentService, LocationSharesService, PresenceAgentService],
+  providers: [
+    BookingsService,
+    BookingScheduleService,
+    BookingNotifier,
+    BookingAgentService,
+    CheckInService,
+    LiveCareAgentService,
+    LocationSharesService,
+    PresenceAgentService,
+  ],
   // The assistant runs approved booking changes through BookingsService; corrections also tell people through BookingNotifier.
   exports: [BookingsService, BookingNotifier, BookingAgentService, CheckInService, LiveCareAgentService],
 })

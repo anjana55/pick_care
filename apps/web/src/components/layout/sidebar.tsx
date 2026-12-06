@@ -10,6 +10,7 @@ import {
   HeartHandshake,
   Inbox,
   CalendarDays,
+  ChartGantt,
   Settings,
   ReceiptText,
   Wallet,
@@ -38,6 +39,8 @@ interface NavItem {
   icon: LucideIcon;
   /** Pages that have no menu item of their own and are reached from this one: it stays lit on them. */
   also?: readonly string[];
+  /** Pages under this one's address that have their own item: it stays dark on them. */
+  except?: readonly string[];
   /** What is waiting on staff here, and how a screen reader says it. */
   badge?: number;
   badgeLabel?: string;
@@ -58,9 +61,9 @@ const SETTINGS: NavItem = { href: '/settings', key: 'nav.settings', icon: Settin
 /**
  * The menu, in groups, so it reads as a few topics rather than one long list.
  *
- * Three pages have no item of their own and open from the page they belong to:
- * care plan templates from Bookings, account deletions from Clients, and staff
- * users from Settings. The assistant has its floating button on every page.
+ * Two pages have no item of their own and open from the page they belong to:
+ * account deletions from Clients, and staff users from Settings. Care plan
+ * templates are a Settings section (and linked from Bookings). The assistant has its floating button on every page.
  *
  * Everything but Dashboard, Caregivers and Settings is ADMIN + STAFF only, as
  * the API has it; a VERIFIER gets those three with no headings.
@@ -96,7 +99,9 @@ function useNavGroups(): NavGroup[] {
       items: [
         // Requests lead: they are the day's worklist.
         { href: '/requests', key: 'nav.requests', icon: Inbox, badge: requestsNew, badgeLabel: t('requests.newCount', { count: requestsNew }) },
-        { href: '/bookings', key: 'nav.bookings', icon: CalendarDays, also: ['/care-plans'] },
+        { href: '/bookings', key: 'nav.bookings', icon: CalendarDays, except: ['/bookings/schedule'] },
+        // Every booking's shifts side by side over a day, week or month.
+        { href: '/bookings/schedule', key: 'nav.schedule', icon: ChartGantt },
         {
           href: '/people-waiting',
           key: 'nav.peopleWaiting',
@@ -164,7 +169,8 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
           )}
           <div className="space-y-0.5">
             {group.items.map((item) => {
-              const active = [item.href, ...(item.also ?? [])].some((href) => pathname?.startsWith(href));
+              const active =
+                [item.href, ...(item.also ?? [])].some((href) => pathname?.startsWith(href)) && !(item.except ?? []).some((href) => pathname?.startsWith(href));
               const Icon = item.icon;
               return (
                 <Link

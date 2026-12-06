@@ -23,6 +23,7 @@ export * from './types/search-origin';
 export * from './types/whatsapp';
 export * from './types/care-requests';
 export * from './types/bookings';
+export * from './types/booking-schedule';
 export * from './types/care-plans';
 export * from './types/reviews';
 export * from './types/notifications';
