@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { CalendarPlus, ClipboardList, MapPinCheck, MessageSquareWarning, Search } from 'lucide-react';
+import { CalendarPlus, ChartGantt, ClipboardList, MapPinCheck, MessageSquareWarning, Search } from 'lucide-react';
 import { useRecordTrail } from '@/lib/record-trail';
 import { useTranslation } from '@/lib/i18n/provider';
 import { useAuth } from '@/lib/api/auth-context';
@@ -62,7 +62,14 @@ export default function BookingsPage() {
           <HelpHint topic="create-booking" />
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {/* The template library has no menu item of its own: it is opened from the bookings it is applied to. */}
+          {/* The template library lives in Settings; it is linked here too, beside the bookings it is applied to. */}
+          <Link
+            href="/bookings/schedule"
+            className="inline-flex h-9 items-center gap-2 rounded border border-border bg-white px-4 text-sm font-medium text-ink hover:bg-paper"
+          >
+            <ChartGantt size={16} aria-hidden />
+            {t('nav.schedule')}
+          </Link>
           <Link
             href="/bookings/today"
             className="inline-flex h-9 items-center gap-2 rounded border border-border bg-white px-4 text-sm font-medium text-ink hover:bg-paper"
@@ -71,7 +78,7 @@ export default function BookingsPage() {
             {t('bookings.todayVisits')}
           </Link>
           <Link
-            href="/care-plans"
+            href="/settings/care-plans"
             className="inline-flex h-9 items-center gap-2 rounded border border-border bg-white px-4 text-sm font-medium text-ink hover:bg-paper"
           >
             <ClipboardList size={16} aria-hidden />

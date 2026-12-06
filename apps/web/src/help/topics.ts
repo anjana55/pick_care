@@ -74,6 +74,12 @@ export const HELP_TOPICS: HelpTopicDef[] = [
         },
         {
           kind: 'card',
+          title: { ui: 'requests.detail.pickUp.title' },
+          highlight: true,
+          children: [{ kind: 'button', text: { ui: 'requests.detail.move.PICK_UP' }, variant: 'primary', callout: 4 }],
+        },
+        {
+          kind: 'card',
           title: { ui: 'requests.detail.handledBy' },
           children: [{ kind: 'button', text: { ui: 'requests.detail.assignToMe' }, variant: 'secondary', callout: 2 }],
         },
@@ -89,11 +95,7 @@ export const HELP_TOPICS: HelpTopicDef[] = [
           children: [
             {
               kind: 'buttons',
-              items: [
-                { text: { ui: 'requests.detail.move.PICK_UP' }, variant: 'primary', callout: 4 },
-                { text: { ui: 'requests.detail.move.INTRODUCED' }, callout: 5 },
-                { text: { ui: 'requests.detail.move.CLOSED' } },
-              ],
+              items: [{ text: { ui: 'requests.detail.move.INTRODUCED' }, variant: 'primary', callout: 5 }, { text: { ui: 'requests.detail.move.CLOSED' } }],
             },
           ],
         },
@@ -280,6 +282,30 @@ export const HELP_TOPICS: HelpTopicDef[] = [
     },
   },
   {
+    id: 'schedule-board',
+    area: 'care',
+    audiences: OFFICE,
+    contexts: ['/bookings/schedule'],
+    steps: 4,
+    tips: 2,
+    related: ['todays-visits', 'manage-booking'],
+    diagram: {
+      frame: 'staff',
+      nav: 'nav.schedule',
+      heading: { ui: 'schedule.title' },
+      blocks: [
+        {
+          kind: 'tabs',
+          items: [{ ui: 'schedule.views.day' }, { ui: 'schedule.views.week' }, { ui: 'schedule.views.fortnight' }, { ui: 'schedule.views.month' }],
+          callout: 1,
+        },
+        { kind: 'field', text: { ui: 'schedule.groupBy' }, select: true, callout: 2 },
+        { kind: 'list', rows: 3, badge: { ui: 'schedule.legend.cantMake' }, callout: 3 },
+        { kind: 'button', text: { ui: 'schedule.today' }, variant: 'secondary', callout: 4 },
+      ],
+    },
+  },
+  {
     id: 'todays-visits',
     area: 'care',
     audiences: OFFICE,
@@ -317,7 +343,7 @@ export const HELP_TOPICS: HelpTopicDef[] = [
     id: 'care-plan',
     area: 'care',
     audiences: OFFICE,
-    contexts: ['/bookings/[id]', '/care-plans', '/care-plans/[id]'],
+    contexts: ['/bookings/[id]', '/settings/care-plans', '/settings/care-plans/[id]'],
     steps: 5,
     tips: 2,
     related: ['manage-booking'],

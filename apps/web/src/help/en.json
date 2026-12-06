@@ -44,7 +44,7 @@
         "1": "Open [[ui:nav.requests]]. [[ui:requests.tabs.open]] shows the requests still being worked on; [[ui:requests.tabs.unmatched]] shows the ones without a caregiver. Click a request to open it.",
         "2": "Under [[ui:requests.detail.handledBy]], click [[ui:requests.detail.assignToMe]] so the team knows you are looking after it. Read the client's message and care needs, and call the client if anything is unclear.",
         "3": "If no caregiver is attached yet, click [[ui:suggestions.find]] under [[ui:suggestions.title]] and [[ui:suggestions.attach]] the one who fits best. Call the caregiver to check they can take the work.",
-        "4": "Under [[ui:requests.detail.actions]], click [[ui:requests.detail.move.PICK_UP]] when you start working on it. The client is told the team is on it.",
+        "4": "At the top of a new request, click [[ui:requests.detail.move.PICK_UP]] when you start working on it. It is assigned to you if nobody is handling it yet, and the client is told the team is on it.",
         "5": "When the client and the caregiver have spoken, click [[ui:requests.detail.move.INTRODUCED]]. If the request will not go ahead, click [[ui:requests.detail.move.CLOSED]] and choose the reason.",
         "6": "Once both sides agree, click [[ui:bookings.fromRequest.create]] to book the caregiver's shifts. The booking keeps a link to this request."
       },
@@ -115,6 +115,20 @@
         "1": "If an invoice goes unpaid past its due date, visits pause and nobody is sent. The booking shows a banner; [[ui:bookings.paused.resume]] restarts them with a reason.",
         "2": "Shifts that are already on an invoice or a pay statement are locked. Use [[ui:bookings.correct.button]] to change them.",
         "3": "When all the care is done, click [[ui:bookings.detail.complete]]."
+      }
+    },
+    "schedule-board": {
+      "title": "See every booking's schedule",
+      "summary": "One screen with all the shifts over a day, a week or a month, side by side, so you can see everything going on.",
+      "steps": {
+        "1": "Open [[ui:nav.schedule]]. Choose [[ui:schedule.views.day]], [[ui:schedule.views.week]], [[ui:schedule.views.fortnight]] or [[ui:schedule.views.month]].",
+        "2": "Under [[ui:schedule.groupBy]], show one row per booking, per caregiver or per client. A caregiver row shows if they are booked twice at once.",
+        "3": "Look for shifts marked [[ui:schedule.legend.cantMake]] or [[ui:schedule.legend.missed]]. Click any shift to open its booking.",
+        "4": "Move with the arrows, or click [[ui:schedule.today]] to come back to now. The red line is the time now."
+      },
+      "tips": {
+        "1": "Untick [[ui:schedule.showDrafts]] to see only what has been agreed with clients.",
+        "2": "Search by client, caregiver or booking reference to narrow a busy period."
       }
     },
     "todays-visits": {

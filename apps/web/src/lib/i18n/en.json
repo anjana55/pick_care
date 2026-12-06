@@ -30,7 +30,8 @@
       "office": "Office"
     },
     "account": "Account",
-    "peopleWaiting": "People waiting"
+    "peopleWaiting": "People waiting",
+    "schedule": "Schedule"
   },
   "login": {
     "title": "Sign in",
@@ -1182,7 +1183,7 @@
     "email": "Email",
     "billing": "Billing",
     "branding": "Branding",
-    "subtitleStaff": "Reference data used across the app. Only administrators can change it.",
+    "subtitleStaff": "Care plan templates you can create and edit, and reference data used across the app that only administrators can change.",
     "ai": "AI",
     "ads": "Ads",
     "analytics": "Analytics",
@@ -1195,7 +1196,8 @@
       "services": "Services",
       "referenceData": "Reference data",
       "data": "Data",
-      "team": "Team"
+      "team": "Team",
+      "care": "Care"
     },
     "reviews": "Reviews",
     "notifications": "Notifications",
@@ -1469,7 +1471,11 @@
       "autoNotifyOff": "Auto notify is off for this caregiver - they hear about requests when staff notify them.",
       "notifiedByEmail": "Sent by email.",
       "notifiedByWhatsapp": "Sent by WhatsApp.",
-      "caregiverPrefersCall": "This caregiver prefers a phone call - ring them on {phone}. Auto notify is not available for them."
+      "caregiverPrefersCall": "This caregiver prefers a phone call - ring them on {phone}. Auto notify is not available for them.",
+      "pickUp": {
+        "title": "New request - nobody has picked it up yet",
+        "assigns": "Picking it up assigns it to you."
+      }
     },
     "newPhoneRequest": "New phone request",
     "newRequestForClient": "New request",
@@ -4634,5 +4640,61 @@
     "none": "Nothing to confirm.",
     "from": "From a check-in on {when}",
     "open": "Open booking {reference}"
+  },
+  "schedule": {
+    "title": "Schedule",
+    "back": "Back to bookings",
+    "subtitle": "Every booking's shifts side by side, so you can see everything going on over a day, a week or a month. Click a shift to open its booking.",
+    "viewLabel": "Period",
+    "views": {
+      "day": "Day",
+      "week": "Week",
+      "fortnight": "2 weeks",
+      "month": "Month"
+    },
+    "previous": "Previous",
+    "next": "Next",
+    "today": "Today",
+    "jumpTo": "Go to date",
+    "groupBy": "Rows",
+    "groups": {
+      "booking": "Bookings",
+      "caregiver": "Caregivers",
+      "client": "Clients"
+    },
+    "search": "Search client, caregiver or reference",
+    "showDrafts": "Show draft bookings",
+    "totals": {
+      "bookings": "Bookings",
+      "caregivers": "Caregivers",
+      "shifts": "Shifts",
+      "hours": "Hours",
+      "cantMake": "Can't make it",
+      "missed": "Missed",
+      "cover": "Covered by another",
+      "drafts": "Draft shifts"
+    },
+    "truncated": "This period has more shifts than one screen can show. Choose a shorter period or search to narrow it.",
+    "empty": "No shifts in this period.",
+    "now": "Now",
+    "legend": {
+      "scheduled": "Scheduled",
+      "completed": "Done",
+      "draft": "Draft",
+      "cantMake": "Can't make it - needs cover",
+      "missed": "Missed",
+      "coverNote": "A dark left edge marks a shift covered by another caregiver."
+    },
+    "shiftStatus": {
+      "DRAFT": "Draft",
+      "SCHEDULED": "Scheduled",
+      "COMPLETED": "Done",
+      "MISSED": "Missed",
+      "CANCELLED": "Cancelled"
+    },
+    "cover": "Cover",
+    "paused": "Paused - unpaid invoice",
+    "draftBooking": "Draft booking",
+    "rowCounts": "{shifts} shifts · {hours} h"
   }
 }

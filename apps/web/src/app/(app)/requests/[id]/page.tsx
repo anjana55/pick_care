@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
-import { BellRing, CalendarPlus, ChevronLeft, ExternalLink, Phone } from 'lucide-react';
+import { BellRing, CalendarPlus, ChevronLeft, ExternalLink, Hand, Phone } from 'lucide-react';
 import { PUBLIC_CAREGIVER_STATUSES } from '@care-platform/shared';
 import { useTranslation } from '@/lib/i18n/provider';
 import { RecordPager } from '@/components/ui/record-pager';
@@ -113,6 +113,8 @@ export default function RequestDetailPage() {
         <AssignControl request={request} />
       </div>
 
+      <PickUpBanner request={request} />
+
       <div className="grid gap-4 lg:grid-cols-2">
         <ClientPanel request={request} />
         <CaregiverPanel request={request} />
@@ -196,6 +198,41 @@ export default function RequestDetailPage() {
         <StatusActions request={request} />
         <History request={request} />
       </div>
+    </div>
+  );
+}
+
+/**
+ * A new request's first move, at the top where it can't be missed: pick it
+ * up. It is assigned to whoever picks it up if nobody is handling it yet (the
+ * API does that), and the client and caregiver are told the team is on it.
+ */
+function PickUpBanner({ request }: { request: CareRequestDetail }) {
+  const { t } = useTranslation();
+  const update = useUpdateCareRequestStatus(request.id);
+  if (request.status !== 'NEW' || !request.allowedNextStatuses.includes('IN_PROGRESS')) return null;
+
+  return (
+    <div
+      className="mb-6 flex flex-col gap-3 rounded-lg border-2 border-brand bg-brand-light px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
+      data-testid="pick-up-banner"
+    >
+      <div>
+        <p className="font-semibold text-brand-dark">{t('requests.detail.pickUp.title')}</p>
+        <p className="mt-0.5 text-sm text-ink/70">
+          {!request.assignedTo && `${t('requests.detail.pickUp.assigns')} `}
+          {t('requests.detail.notifyHint.IN_PROGRESS')}
+        </p>
+        {update.isError && (
+          <p role="alert" className="mt-1 text-sm text-danger">
+            {update.error instanceof ApiError ? update.error.message : t('requests.detail.saveFailed')}
+          </p>
+        )}
+      </div>
+      <Button size="lg" className="shrink-0 gap-2" disabled={update.isPending} onClick={() => update.mutate({ status: 'IN_PROGRESS' })}>
+        <Hand size={18} aria-hidden />
+        {update.isPending ? t('common.loading') : t('requests.detail.move.PICK_UP')}
+      </Button>
     </div>
   );
 }
@@ -520,17 +557,20 @@ function StatusActions({ request }: { request: CareRequestDetail }) {
         ) : (
           <>
             <div className="flex flex-wrap gap-2">
-              {request.allowedNextStatuses.map((to) => (
-                <Button
-                  key={to}
-                  variant={target === to ? 'primary' : 'secondary'}
-                  size="sm"
-                  aria-pressed={target === to}
-                  onClick={() => setTarget(target === to ? null : to)}
-                >
-                  {moveLabel(to)}
-                </Button>
-              ))}
+              {/* A new request's pick-up has its own button at the top. */}
+              {request.allowedNextStatuses
+                .filter((to) => !(request.status === 'NEW' && to === 'IN_PROGRESS'))
+                .map((to) => (
+                  <Button
+                    key={to}
+                    variant={target === to ? 'primary' : 'secondary'}
+                    size="sm"
+                    aria-pressed={target === to}
+                    onClick={() => setTarget(target === to ? null : to)}
+                  >
+                    {moveLabel(to)}
+                  </Button>
+                ))}
             </div>
 
             {target && (

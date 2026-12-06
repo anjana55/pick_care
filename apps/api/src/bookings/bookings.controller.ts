@@ -6,10 +6,12 @@ import { CurrentUser, type AuthenticatedUser } from '../common/decorators/curren
 import type { RequestWithLanguage } from '../common/i18n/language.middleware';
 import { AddCareRequestNoteDto } from '../care-requests/dto/update-care-request-status.dto';
 import { BookingsService } from './bookings.service';
+import { BookingScheduleService } from './booking-schedule.service';
 import {
   ConfirmBookingDto,
   AddShiftDto,
   BookingQueryDto,
+  BookingScheduleQueryDto,
   CancelBookingDto,
   CreateBookingDto,
   ExtendBookingDto,
@@ -24,7 +26,10 @@ import {
 @Roles('ADMIN', 'STAFF')
 @Controller('bookings')
 export class BookingsController {
-  constructor(private readonly bookings: BookingsService) {}
+  constructor(
+    private readonly bookings: BookingsService,
+    private readonly schedule: BookingScheduleService,
+  ) {}
 
   @Get()
   findAll(@Query() query: BookingQueryDto) {
@@ -34,6 +39,12 @@ export class BookingsController {
   @Get('summary')
   summary() {
     return this.bookings.summary();
+  }
+
+  /** The schedule board: every booking's shifts over `days` days from `from` (Colombo dates; default today, 7 days). */
+  @Get('schedule')
+  board(@Query() query: BookingScheduleQueryDto) {
+    return this.schedule.board(query.from, query.days);
   }
 
   /** What a new booking starts with, for the form: today only when the client is billed. */
