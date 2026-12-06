@@ -1203,7 +1203,29 @@
     "notifications": "Notifications",
     "automation": "Automation",
     "pricing": "Rates and fees",
-    "checkIn": "Check-in"
+    "checkIn": "Check-in",
+    "allSettings": "All settings",
+    "desc": {
+      "branding": "Name, logo, colours and languages of the app",
+      "mobileApp": "App icon, store links and update prompts",
+      "socialAuth": "Sign in with Google and Facebook",
+      "whatsapp": "WhatsApp sign-in codes and messages",
+      "email": "Sending address and email delivery",
+      "billing": "Invoices, tax and online payment",
+      "pricing": "Hourly rates, fees and caregiver pay",
+      "ai": "AI search and the model it uses",
+      "automation": "AI agents and when staff step in",
+      "reviews": "Caregiver ratings and praise badges",
+      "checkIn": "GPS check-in and how close is close enough",
+      "notifications": "Reminders and in-app notices",
+      "ads": "Advertising and visitor analytics",
+      "carePlans": "Activity lists to apply to bookings",
+      "skills": "Caregiver skills and spoken languages",
+      "locations": "Districts and cities",
+      "users": "Staff, verifier and admin accounts",
+      "importExport": "Spreadsheets in and out",
+      "auditLog": "Who changed what, and when"
+    }
   },
   "brandingAdmin": {
     "companyTitle": "Company",
