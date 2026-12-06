@@ -1,4 +1,4 @@
-/** /settings is a container: the layout sends each role on to the first section it can open. */
+/** /settings is the overview of every section, drawn by the layout (it has the role and the groups). */
 export default function SettingsIndexPage() {
   return null;
 }
