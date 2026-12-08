@@ -25,7 +25,9 @@ function make(initial: Record<string, unknown> = {}) {
         shortName: 'PC',
         tagline: null,
         primaryColor: '#0F5C5C',
-        accentColor: '#BA5942',
+        accentColor: '#E8B03A',
+        fontFamily: 'atkinson',
+        surfaceTone: 'warm',
         logoKey: null,
         logoMimeType: null,
         logoVersion: null,
@@ -47,7 +49,9 @@ function make(initial: Record<string, unknown> = {}) {
           shortName: 'PC',
           tagline: null,
           primaryColor: '#0F5C5C',
-          accentColor: '#BA5942',
+          accentColor: '#E8B03A',
+          fontFamily: 'atkinson',
+          surfaceTone: 'warm',
           logoKey: null,
           logoMimeType: null,
           logoVersion: null,
@@ -81,7 +85,9 @@ describe('BrandingSettingsService', () => {
       tagline: null,
       officePhone: null,
       primaryColor: '#0F5C5C',
-      accentColor: '#BA5942',
+      accentColor: '#E8B03A',
+      fontFamily: 'atkinson',
+      surfaceTone: 'warm',
       logoVersion: null,
       assets: { logo: null, logoReverse: null, symbol: null, appIcon: null },
       defaultLocale: 'en',
@@ -112,13 +118,22 @@ describe('BrandingSettingsService', () => {
     expect(await service.companyName()).toBe('Golden Years Care');
   });
 
-  it.each([
-    ['primaryColor', '#F4B400'],
-    ['accentColor', '#9AD0F5'],
-  ])('refuses a %s too light for white text', async (field, color) => {
+  it('refuses a primary colour too light for white text', async () => {
     const { service, stored } = make({ companyName: 'Pick Care' });
-    await expect(service.update({ [field]: color }, 'admin-1')).rejects.toThrow(/too light for white text/);
-    expect(stored()[field]).not.toBe(color);
+    await expect(service.update({ primaryColor: '#F4B400' }, 'admin-1')).rejects.toThrow(/too light for white text/);
+    expect(stored().primaryColor).not.toBe('#F4B400');
+  });
+
+  it('accepts a light accent (ink text goes on it) but refuses one neither white nor ink reads on', async () => {
+    const { service, stored } = make({ companyName: 'Pick Care' });
+    await expect(service.update({ accentColor: '#9AD0F5' }, 'admin-1')).resolves.toMatchObject({ accentColor: '#9AD0F5' });
+    await expect(service.update({ accentColor: '#808080' }, 'admin-1')).rejects.toThrow(/Neither white nor dark text/);
+    expect(stored().accentColor).toBe('#9AD0F5');
+  });
+
+  it('saves the typeface and background tone', async () => {
+    const { service } = make({ companyName: 'Pick Care' });
+    await expect(service.update({ fontFamily: 'inter', surfaceTone: 'cool' }, 'admin-1')).resolves.toMatchObject({ fontFamily: 'inter', surfaceTone: 'cool' });
   });
 
   it('keeps the default language among those offered', async () => {

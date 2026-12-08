@@ -26,7 +26,7 @@ export function Callout({ n, size = 22, lang }: { n: number; size?: number; lang
   const colors = useColors();
   return (
     <View style={[styles.callout, { width: size, height: size, borderRadius: size / 2, backgroundColor: colors.accent }]}>
-      <Text lang={lang} style={{ color: '#FFFFFF', fontSize: size * 0.55, fontWeight: '800', lineHeight: size * 0.75 }}>
+      <Text lang={lang} style={{ color: colors.onAccent, fontSize: size * 0.55, fontWeight: '800', lineHeight: size * 0.75 }}>
         {n}
       </Text>
     </View>
@@ -200,7 +200,7 @@ function Block({ block, ctx }: { block: HelpBlock; ctx: Ctx }) {
     case 'stars':
       return (
         <Marked callout={block.callout} ctx={ctx} style={{ alignSelf: 'flex-start' }}>
-          <Text style={{ fontSize: SIZE.button, letterSpacing: 2, color: colors.accent }}>
+          <Text style={{ fontSize: SIZE.button, letterSpacing: 2, color: colors.accentText }}>
             {'★'.repeat(block.filled)}
             <Text style={{ color: tint(colors.ink, 0.18) }}>{'★'.repeat(5 - block.filled)}</Text>
           </Text>
@@ -221,7 +221,11 @@ function Block({ block, ctx }: { block: HelpBlock; ctx: Ctx }) {
             <Words
               text={block.text}
               ctx={ctx}
-              style={{ fontSize: 11, fontWeight: '700', color: block.tone === 'accent' ? colors.accent : block.tone === 'muted' ? colors.muted : colors.brand }}
+              style={{
+                fontSize: 11,
+                fontWeight: '700',
+                color: block.tone === 'accent' ? colors.accentText : block.tone === 'muted' ? colors.muted : colors.brand,
+              }}
             />
           </View>
         </Marked>

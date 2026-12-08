@@ -135,7 +135,7 @@ export function NearbyControls({ origin, onUseMyLocation, locating, onRadiusChan
           origin?.source === 'device' && 'text-accent-dark',
         )}
       >
-        {locating ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <LocateFixed className="h-4 w-4 text-accent" aria-hidden />}
+        {locating ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <LocateFixed className="h-4 w-4 text-accent-dark" aria-hidden />}
         {locating ? t('map.locating') : t('map.useMyLocation')}
       </button>
       {origin && onRadiusChange && (

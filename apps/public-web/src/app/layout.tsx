@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next';
+import '@fontsource-variable/atkinson-hyperlegible-next';
 import '@fontsource-variable/inter';
+import '@fontsource-variable/source-sans-3';
 import '@fontsource-variable/noto-sans-sinhala';
 import '@fontsource-variable/noto-sans-tamil';
 import './globals.css';
-import { brandingAssetUrl, brandingLogoUrl, defaultFaviconDataUrl, derivePalette, paletteCss } from '@care-platform/shared';
+import { brandingAssetUrl, brandingLogoUrl, defaultFaviconDataUrl, brandingCss, brandingPalette } from '@care-platform/shared';
 import { QueryProvider } from '@/lib/query-provider';
 import { AuthProvider } from '@/lib/api/auth-context';
 import { DeviceShortlistSync } from '@/components/care/device-shortlist-sync';
@@ -40,7 +42,7 @@ export async function generateViewport(): Promise<Viewport> {
     initialScale: 1,
     // Matches the `paper` token, so the browser chrome blends into the page
     // instead of drawing a hard white band above a pale background.
-    themeColor: derivePalette(b.primaryColor, b.accentColor).paper,
+    themeColor: brandingPalette(b).paper,
   };
 }
 
@@ -49,8 +51,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={branding.defaultLocale}>
       <head>
-        {/* The white-label palette (Settings > Branding), in place before the first paint. */}
-        <style id="brand-theme" dangerouslySetInnerHTML={{ __html: paletteCss(derivePalette(branding.primaryColor, branding.accentColor)) }} />
+        {/* The white-label palette and typeface (Settings > Branding), in place before the first paint. */}
+        <style id="brand-theme" dangerouslySetInnerHTML={{ __html: brandingCss(branding) }} />
       </head>
       <body className="min-h-screen bg-paper text-ink antialiased">
         {/* Google Analytics (Settings > Analytics) - public signed-out pages only, no query strings. */}

@@ -15,7 +15,7 @@ import { ReadinessBar } from './readiness-bar';
 import { StaffVacancyForm } from './staff-vacancy-form';
 
 const STATUS_STYLES: Record<VacancyStatus, string> = {
-  PENDING_REVIEW: 'bg-accent text-white',
+  PENDING_REVIEW: 'bg-accent text-on-accent',
   PUBLISHED: 'bg-brand-light text-brand-dark',
   REJECTED: 'bg-danger-light text-danger',
   CLOSED: 'bg-ink/10 text-muted',
@@ -181,7 +181,7 @@ export function VacancyCard({ vacancy: v, compact = false }: { vacancy: StaffVac
       >
         <span>
           {t('international.vacancies.applications', { count: v.applicationCount })}
-          {v.newApplications > 0 && <span className="ml-2 rounded-full bg-accent px-1.5 text-xs font-semibold text-white">{v.newApplications}</span>}
+          {v.newApplications > 0 && <span className="ml-2 rounded-full bg-accent px-1.5 text-xs font-semibold text-on-accent">{v.newApplications}</span>}
         </span>
         {open ? <ChevronUp size={16} aria-hidden /> : <ChevronDown size={16} aria-hidden />}
       </button>

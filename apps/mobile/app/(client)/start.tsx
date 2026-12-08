@@ -153,7 +153,7 @@ export default function Start() {
                         importantForAccessibility="no-hide-descendants"
                         accessibilityElementsHidden
                       >
-                        <Text style={styles.countText}>{badgeLabel(count)}</Text>
+                        <Text style={[styles.countText, { color: colors.onAccent }]}>{badgeLabel(count)}</Text>
                       </View>
                     ) : null}
                   </View>

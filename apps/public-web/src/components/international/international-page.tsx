@@ -142,7 +142,7 @@ export function InternationalPage() {
         {/* How it works */}
         <section className="py-16">
           <div className="mx-auto max-w-5xl px-4">
-            <p className="text-center text-xs font-bold text-accent">{t('international.steps.eyebrow')}</p>
+            <p className="text-center text-xs font-bold text-accent-dark">{t('international.steps.eyebrow')}</p>
             <h2 className="mt-2 text-center text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t('international.steps.title')}</h2>
             <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {steps.map((step, i) => (

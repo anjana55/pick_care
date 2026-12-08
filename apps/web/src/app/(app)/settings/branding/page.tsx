@@ -5,7 +5,18 @@ import { useRouter } from 'next/navigation';
 import { Check, RotateCcw, TriangleAlert } from 'lucide-react';
 import {
   DEFAULT_ACCENT_COLOR,
+  DEFAULT_BRAND_FONT,
   DEFAULT_PRIMARY_COLOR,
+  DEFAULT_SURFACE_TONE,
+  BRAND_FONTS,
+  BRAND_FONT_INFO,
+  SURFACE_TONES,
+  accentTextOn,
+  brandFontCssFamily,
+  makeAccentAccessible,
+  meetsAccentContrast,
+  type BrandFont,
+  type SurfaceTone,
   LOCALES,
   BRAND_ASSETS,
   MIN_BRAND_CONTRAST,
@@ -38,6 +49,8 @@ type Draft = {
   officePhone: string;
   primaryColor: string;
   accentColor: string;
+  fontFamily: BrandFont;
+  surfaceTone: SurfaceTone;
   defaultLocale: Locale;
   enabledLocales: Locale[];
   textScale: Record<Locale, number>;
@@ -51,6 +64,8 @@ function toDraft(s: BrandingSettings): Draft {
     officePhone: s.officePhone ?? '',
     primaryColor: s.primaryColor,
     accentColor: s.accentColor,
+    fontFamily: s.fontFamily ?? DEFAULT_BRAND_FONT,
+    surfaceTone: s.surfaceTone ?? DEFAULT_SURFACE_TONE,
     defaultLocale: s.defaultLocale,
     enabledLocales: s.enabledLocales,
     textScale: normalizeTextScale(s.textScale),
@@ -73,9 +88,10 @@ const errorText = (err: unknown, fallback: string) => (err instanceof ApiError &
  * WhatsApp notice read it, so a saved change repaints this page at once and
  * reaches everyone else on their next page load.
  *
- * Colours are checked here with the same rule the API enforces (WCAG AA with
- * white text, since buttons put white text on both), so an operator cannot
- * save a theme that makes the product unreadable.
+ * Colours are checked here with the same rules the API enforces (the primary
+ * colour must be readable with white text, the accent with white or ink text,
+ * whichever its fills get), so an operator cannot save a theme that makes the
+ * product unreadable.
  */
 export default function BrandingSettingsPage() {
   const { t } = useTranslation();
@@ -105,7 +121,8 @@ export default function BrandingSettingsPage() {
     setDraft({ ...draft, [key]: value });
   };
   const dirty = JSON.stringify(draft) !== JSON.stringify(toDraft(settings));
-  const colorsOk = [draft.primaryColor, draft.accentColor].every((c) => isHexColor(c) && contrastRatio(c, '#FFFFFF') >= MIN_BRAND_CONTRAST);
+  const colorsOk =
+    isHexColor(draft.primaryColor) && contrastRatio(draft.primaryColor, '#FFFFFF') >= MIN_BRAND_CONTRAST && meetsAccentContrast(draft.accentColor);
   const valid = draft.companyName.trim().length > 0 && colorsOk && draft.enabledLocales.length > 0;
 
   const submit = () => {
@@ -252,6 +269,7 @@ export default function BrandingSettingsPage() {
                 onChange={(v) => set('primaryColor', v)}
               />
               <ColorField
+                kind="accent"
                 id="accentColor"
                 label={t('brandingAdmin.accentColor')}
                 hint={t('brandingAdmin.accentHint')}
@@ -259,6 +277,70 @@ export default function BrandingSettingsPage() {
                 onChange={(v) => set('accentColor', v)}
               />
             </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>{t('brandingAdmin.typeTitle')}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-5">
+            <p className="text-sm text-muted">{t('brandingAdmin.typeHint')}</p>
+            <fieldset>
+              <legend className="mb-2 text-sm font-medium text-ink">{t('brandingAdmin.fontLabel')}</legend>
+              <div className="grid gap-2">
+                {BRAND_FONTS.map((font) => {
+                  const on = draft.fontFamily === font;
+                  return (
+                    <label
+                      key={font}
+                      className={cn(
+                        'flex cursor-pointer items-start gap-3 rounded border-2 px-3 py-2.5 transition-colors',
+                        on ? 'border-brand bg-brand-light/40' : 'border-border bg-white hover:border-brand/50',
+                      )}
+                    >
+                      <input type="radio" name="fontFamily" className="mt-1 h-4 w-4 accent-brand" checked={on} onChange={() => set('fontFamily', font)} />
+                      <span className="min-w-0">
+                        <span className="block text-sm font-medium text-ink">
+                          {BRAND_FONT_INFO[font].label}
+                          {font === DEFAULT_BRAND_FONT && <span className="ml-2 text-xs font-normal text-muted">{t('brandingAdmin.fontDefault')}</span>}
+                        </span>
+                        {/* The sample is drawn in the font itself: every option is bundled with the apps. */}
+                        <span className="mt-0.5 block text-lg text-ink" style={{ fontFamily: brandFontCssFamily(font) }}>
+                          {t('brandingAdmin.fontSample')} CG-2026-121564 Il1 O0
+                        </span>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+              <p className="mt-2 text-xs text-muted">{t('brandingAdmin.fontNote')}</p>
+            </fieldset>
+            <fieldset>
+              <legend className="mb-2 text-sm font-medium text-ink">{t('brandingAdmin.toneLabel')}</legend>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {SURFACE_TONES.map((tone) => {
+                  const on = draft.surfaceTone === tone;
+                  const swatch = derivePalette(isHexColor(draft.primaryColor) ? draft.primaryColor : DEFAULT_PRIMARY_COLOR, DEFAULT_ACCENT_COLOR, tone).paper;
+                  return (
+                    <label
+                      key={tone}
+                      className={cn(
+                        'flex cursor-pointer items-start gap-3 rounded border-2 px-3 py-2.5 transition-colors',
+                        on ? 'border-brand bg-brand-light/40' : 'border-border bg-white hover:border-brand/50',
+                      )}
+                    >
+                      <input type="radio" name="surfaceTone" className="mt-1 h-4 w-4 accent-brand" checked={on} onChange={() => set('surfaceTone', tone)} />
+                      <span aria-hidden className="mt-0.5 h-8 w-8 shrink-0 rounded border border-border" style={{ backgroundColor: swatch }} />
+                      <span className="min-w-0">
+                        <span className="block text-sm font-medium text-ink">{t(`brandingAdmin.tone.${tone}`)}</span>
+                        <span className="block text-xs text-muted">{t(`brandingAdmin.tone.${tone}Hint`)}</span>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
           </CardContent>
         </Card>
 
@@ -364,14 +446,35 @@ export default function BrandingSettingsPage() {
   );
 }
 
-/** A colour picker, its hex value, and whether white text on it is readable. */
-function ColorField({ id, label, hint, value, onChange }: { id: string; label: string; hint: string; value: string; onChange: (v: string) => void }) {
+/**
+ * A colour picker, its hex value, and whether its text is readable: white text
+ * for the primary colour; for the accent, white or ink, whichever its fills get.
+ */
+function ColorField({
+  id,
+  label,
+  hint,
+  value,
+  onChange,
+  kind = 'primary',
+}: {
+  id: string;
+  label: string;
+  hint: string;
+  value: string;
+  onChange: (v: string) => void;
+  kind?: 'primary' | 'accent';
+}) {
   const { t } = useTranslation();
   const [text, setText] = useState(value);
   useEffect(() => setText(value), [value]);
   const valid = isHexColor(value);
-  const ratio = valid ? contrastRatio(value, '#FFFFFF') : 0;
+  const onColour = kind === 'accent' && valid ? accentTextOn(value) : '#FFFFFF';
+  const ratio = valid ? contrastRatio(value, onColour) : 0;
   const passes = ratio >= MIN_BRAND_CONTRAST;
+  const okKey = kind === 'primary' ? 'brandingAdmin.contrastOk' : onColour === '#FFFFFF' ? 'brandingAdmin.accentWithWhite' : 'brandingAdmin.accentWithDark';
+  const lowKey = kind === 'primary' ? 'brandingAdmin.contrastLow' : 'brandingAdmin.accentLow';
+  const fix = () => onChange(kind === 'primary' ? makeAccessible(value) : makeAccentAccessible(value));
 
   return (
     <div>
@@ -403,10 +506,10 @@ function ColorField({ id, label, hint, value, onChange }: { id: string; label: s
       {valid && (
         <div className={cn('mt-2 flex flex-wrap items-center gap-2 text-xs', passes ? 'text-brand-dark' : 'text-danger')} aria-live="polite">
           {passes ? <Check size={13} aria-hidden /> : <TriangleAlert size={13} aria-hidden />}
-          <span>{t(passes ? 'brandingAdmin.contrastOk' : 'brandingAdmin.contrastLow', { ratio: ratio.toFixed(1), min: MIN_BRAND_CONTRAST })}</span>
+          <span>{t(passes ? okKey : lowKey, { ratio: ratio.toFixed(1), min: MIN_BRAND_CONTRAST })}</span>
           {!passes && (
-            <button type="button" className="font-semibold underline underline-offset-2 hover:text-ink" onClick={() => onChange(makeAccessible(value))}>
-              {t('brandingAdmin.makeAccessible')}
+            <button type="button" className="font-semibold underline underline-offset-2 hover:text-ink" onClick={fix}>
+              {t(kind === 'primary' ? 'brandingAdmin.makeAccessible' : 'brandingAdmin.makeAccentAccessible')}
             </button>
           )}
         </div>
@@ -424,14 +527,18 @@ function BrandPreview({ draft, shortName, logoUrl }: { draft: Draft; shortName: 
   const { t } = useTranslation();
   const p = derivePalette(
     isHexColor(draft.primaryColor) ? draft.primaryColor : DEFAULT_PRIMARY_COLOR,
-    isHexColor(draft.accentColor) ? draft.accentColor : DEFAULT_ACCENT_COLOR,
+    meetsAccentContrast(draft.accentColor) ? draft.accentColor : DEFAULT_ACCENT_COLOR,
+    draft.surfaceTone,
   );
   const name = draft.companyName.trim() || '—';
 
   return (
     <aside className="lg:sticky lg:top-20" aria-label={t('brandingAdmin.previewTitle')}>
       <p className="mb-2 text-xs font-semibold text-muted">{t('brandingAdmin.previewTitle')}</p>
-      <div className="overflow-hidden rounded-lg border shadow-sm" style={{ borderColor: p.border, backgroundColor: p.paper }}>
+      <div
+        className="overflow-hidden rounded-lg border shadow-sm"
+        style={{ borderColor: p.border, backgroundColor: p.paper, fontFamily: `${brandFontCssFamily(draft.fontFamily)}, sans-serif` }}
+      >
         <div className="flex items-center gap-2 border-b bg-white px-3 py-2.5" style={{ borderColor: p.border }}>
           {logoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -459,12 +566,15 @@ function BrandPreview({ draft, shortName, logoUrl }: { draft: Draft; shortName: 
           <div className="rounded-lg border bg-white p-3" style={{ borderColor: p.border }}>
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-medium text-ink">{t('brandingAdmin.previewCard')}</span>
-              <span className="rounded px-2 py-0.5 text-xs font-semibold text-white" style={{ backgroundColor: p.accent }}>
+              <span className="rounded px-2 py-0.5 text-xs font-semibold" style={{ backgroundColor: p.accent, color: p.onAccent }}>
                 {t('brandingAdmin.previewBadge')}
               </span>
             </div>
             <div className="mt-2 rounded px-2 py-1.5 text-xs" style={{ backgroundColor: p.brandLight, color: p.brandDark }}>
               {t('brandingAdmin.previewTint')}
+            </div>
+            <div className="mt-2 rounded px-2 py-1.5 text-xs font-medium" style={{ backgroundColor: p.accentLight, color: p.accentDark }}>
+              {t('brandingAdmin.previewAccentTint')}
             </div>
             <p className="mt-2 text-xs font-medium underline underline-offset-2" style={{ color: p.accentDark }}>
               {t('brandingAdmin.previewLink')}

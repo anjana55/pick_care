@@ -13,6 +13,8 @@ import {
   contrastRatio,
   initialsOf,
   meetsBrandContrast,
+  meetsAccentContrast,
+  accentTextOn,
   normalizeLocales,
   normalizeTextScale,
   resolveLocale,
@@ -132,6 +134,8 @@ export class BrandingSettingsService {
       officePhone: row.officePhone || null,
       primaryColor: row.primaryColor.toUpperCase(),
       accentColor: row.accentColor.toUpperCase(),
+      fontFamily: row.fontFamily,
+      surfaceTone: row.surfaceTone,
       logoVersion: versionOf(row, 'logo'),
       assets: {
         logo: versionOf(row, 'logo'),
@@ -180,16 +184,20 @@ export class BrandingSettingsService {
     const primaryColor = (dto.primaryColor ?? current.primaryColor).toUpperCase();
     const accentColor = (dto.accentColor ?? current.accentColor).toUpperCase();
 
-    for (const [label, color] of [
-      ['primary', primaryColor],
-      ['accent', accentColor],
-    ] as const) {
-      if (!meetsBrandContrast(color)) {
-        throw new BadRequestException(
-          `The ${label} colour ${color} is too light for white text (contrast ${contrastRatio(color, '#FFFFFF').toFixed(2)}:1, needs ${MIN_BRAND_CONTRAST}:1). Choose a darker shade.`,
-        );
-      }
+    // Primary buttons put white text on the primary colour, so it must be dark enough for that.
+    if (!meetsBrandContrast(primaryColor)) {
+      throw new BadRequestException(
+        `The primary colour ${primaryColor} is too light for white text (contrast ${contrastRatio(primaryColor, '#FFFFFF').toFixed(2)}:1, needs ${MIN_BRAND_CONTRAST}:1). Choose a darker shade.`,
+      );
     }
+    // The accent may be light or dark: its fills get white or ink text, whichever reads better.
+    if (!meetsAccentContrast(accentColor)) {
+      throw new BadRequestException(
+        `Neither white nor dark text is readable on the accent colour ${accentColor} (best contrast ${contrastRatio(accentColor, accentTextOn(accentColor)).toFixed(2)}:1, needs ${MIN_BRAND_CONTRAST}:1). Choose a lighter or darker shade.`,
+      );
+    }
+    const fontFamily = dto.fontFamily ?? current.fontFamily;
+    const surfaceTone = dto.surfaceTone ?? current.surfaceTone;
 
     const defaultLocale: Locale = dto.defaultLocale ?? resolveLocale(current.defaultLocale);
     const requested = dto.enabledLocales ?? (current.enabledLocales.split(',') as Locale[]);
@@ -210,6 +218,8 @@ export class BrandingSettingsService {
         officePhone,
         primaryColor,
         accentColor,
+        fontFamily,
+        surfaceTone,
         defaultLocale,
         enabledLocales: enabledLocales.join(','),
         textScale: formatTextScale(textScale),

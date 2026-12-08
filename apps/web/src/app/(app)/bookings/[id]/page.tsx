@@ -421,7 +421,7 @@ function ClientCheck({ booking }: { booking: BookingDetail }) {
                 ? t('bookings.clientCheck.needsRate')
                 : t('bookings.clientCheck.hint')}
         </p>
-        {ask.isError && <p className="mt-1 text-xs text-accent">{(ask.error as Error).message}</p>}
+        {ask.isError && <p className="mt-1 text-xs text-accent-dark">{(ask.error as Error).message}</p>}
       </div>
       {status !== 'ASKED' && status !== 'ACCEPTED' && (
         <Button variant="secondary" disabled={ask.isPending || noRate || booking.shifts.length === 0} onClick={() => ask.mutate(undefined)}>
@@ -613,10 +613,10 @@ function RateCard({ booking, editable }: { booking: BookingDetail; editable: boo
               t('bookings.new.payRateType'),
             )}
             {rateType === 'MONTHLY' && booking.rateType !== 'MONTHLY' && clientOwn > 0 && (
-              <p className="text-xs text-accent">{t('bookings.detail.monthlyClears', { count: clientOwn })}</p>
+              <p className="text-xs text-accent-dark">{t('bookings.detail.monthlyClears', { count: clientOwn })}</p>
             )}
             {payRateType === 'MONTHLY' && booking.payRateType !== 'MONTHLY' && payOwnBooked > 0 && (
-              <p className="text-xs text-accent">{t('bookings.detail.monthlyPayClears', { count: payOwnBooked })}</p>
+              <p className="text-xs text-accent-dark">{t('bookings.detail.monthlyPayClears', { count: payOwnBooked })}</p>
             )}
             <label htmlFor="billingTimingEdit" className="block text-xs font-medium text-muted">
               {t('bookings.billingTiming.label')}
@@ -686,7 +686,7 @@ function RateCard({ booking, editable }: { booking: BookingDetail; editable: boo
           </ul>
         )}
         {((e.total && e.unpriced > 0) || (pay.total && pay.unpriced > 0)) && (
-          <p className="text-xs text-accent">
+          <p className="text-xs text-accent-dark">
             {t('bookings.detail.unpricedShifts', { count: Math.max(e.total ? e.unpriced : 0, pay.total ? pay.unpriced : 0) })}
           </p>
         )}
@@ -841,7 +841,7 @@ function ShiftRow({ booking, shift }: { booking: BookingDetail; shift: BookingSh
           <>
             <div className="min-w-0 flex-1 text-sm">
               {shift.isCover ? (
-                <span className="inline-flex items-center gap-1 text-accent">
+                <span className="inline-flex items-center gap-1 text-accent-dark">
                   <UserRoundCog size={14} aria-hidden />
                   {t('bookings.detail.coveredBy', { name: shift.caregiver?.fullName ?? '—' })}
                 </span>
@@ -933,7 +933,7 @@ function ShiftRow({ booking, shift }: { booking: BookingDetail; shift: BookingSh
       {!editing && <ShiftRateChips shift={shift} />}
       {pricing && <ShiftRateEditor booking={booking} shift={shift} onDone={() => setPricing(false)} />}
       {shift.conflicts.length > 0 && (
-        <p className={cn('mt-1 pl-0 text-xs sm:pl-32', blocking.length ? 'text-danger' : 'text-accent')}>
+        <p className={cn('mt-1 pl-0 text-xs sm:pl-32', blocking.length ? 'text-danger' : 'text-accent-dark')}>
           <AlertTriangle size={12} className="mr-1 inline" aria-hidden />
           {t(blocking.length ? 'bookings.detail.conflictBlocking' : 'bookings.detail.conflictDraft', {
             refs: [...new Set(shift.conflicts.map((c) => c.withBookingReference))].join(', '),

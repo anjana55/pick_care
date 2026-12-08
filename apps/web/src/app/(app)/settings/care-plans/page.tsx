@@ -83,7 +83,7 @@ export default function CarePlanTemplatesPage() {
               {tpl.description && <p className="mt-1 line-clamp-2 text-sm text-muted">{tpl.description}</p>}
               <p className="mt-2 text-xs text-muted">
                 {t('carePlans.templates.activityCount', { count: tpl.activityCount })}
-                {tpl.criticalCount > 0 && <span className="text-accent"> · {t('carePlans.templates.criticalCount', { count: tpl.criticalCount })}</span>}
+                {tpl.criticalCount > 0 && <span className="text-accent-dark"> · {t('carePlans.templates.criticalCount', { count: tpl.criticalCount })}</span>}
               </p>
               {tpl.careTypes.length > 0 && (
                 <div className="mt-2 flex flex-wrap gap-1">

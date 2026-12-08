@@ -109,7 +109,7 @@ export default function CareOffersPage() {
         ))}
       {o.status === 'OFFERED' && (
         <>
-          <p className="mt-3 text-sm font-medium text-accent">{t('portal.offers.answerBy', { when: fmtDateTime(o.expiresAt, locale) })}</p>
+          <p className="mt-3 text-sm font-medium text-accent-dark">{t('portal.offers.answerBy', { when: fmtDateTime(o.expiresAt, locale) })}</p>
           <p className="text-xs text-muted">{isCover(o) ? t('portal.offers.cover.privacy') : t('portal.offers.privacy')}</p>
           {error?.offerId === o.id && (
             <p role="alert" className="mt-2 text-sm text-danger">

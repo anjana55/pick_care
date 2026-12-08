@@ -135,7 +135,7 @@ export function BookingCareLocationPanel({ bookingId, patientId }: { bookingId: 
         </>
       ) : suggestion ? (
         <div className="space-y-2 rounded border border-accent/30 bg-accent-light p-2">
-          <p className="text-accent">{t('careLocation.suggested')}</p>
+          <p className="text-accent-dark">{t('careLocation.suggested')}</p>
           <PinPicker value={suggestion} labels={labels} className="relative h-40 w-full overflow-hidden rounded border border-ink/10" />
           <div className="flex flex-wrap gap-2">
             <Button

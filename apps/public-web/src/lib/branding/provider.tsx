@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { DEFAULT_BRANDING, brandingLogoUrl, derivePalette, normalizeBranding, paletteCssVars, textScaleFor, type PublicBranding } from '@care-platform/shared';
+import { DEFAULT_BRANDING, brandingLogoUrl, brandingCssVars, normalizeBranding, textScaleFor, type PublicBranding } from '@care-platform/shared';
 import { API_URL } from '@/lib/api/client';
 import { I18nProvider, useTranslation } from '@/lib/i18n';
 
@@ -39,10 +39,10 @@ export function BrandingProvider({ initial, children }: { initial: PublicBrandin
   // Inline custom properties outrank the server-rendered :root rule, so a
   // newer palette from the API repaints the page in place.
   useEffect(() => {
-    const vars = paletteCssVars(derivePalette(branding.primaryColor, branding.accentColor));
+    const vars = brandingCssVars(branding);
     const root = document.documentElement.style;
     for (const [name, value] of Object.entries(vars)) root.setProperty(name, value);
-  }, [branding.primaryColor, branding.accentColor]);
+  }, [branding]);
 
   return (
     <BrandingContext.Provider value={branding}>

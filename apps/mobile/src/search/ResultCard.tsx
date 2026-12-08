@@ -43,7 +43,7 @@ export function ResultCard({ caregiver, onOpen }: { caregiver: PublicCaregiverSu
             <Ionicons
               name={caregiver.gender === 'MALE' ? 'man' : caregiver.gender === 'FEMALE' ? 'woman' : 'person'}
               size={30}
-              color={caregiver.gender === 'MALE' ? colors.brand : colors.accent}
+              color={caregiver.gender === 'MALE' ? colors.brand : colors.accentText}
             />
           )}
           {caregiver.verified ? (
@@ -70,7 +70,7 @@ export function ResultCard({ caregiver, onOpen }: { caregiver: PublicCaregiverSu
       </View>
 
       <View style={styles.infoRow}>
-        <Ionicons name="location-outline" size={17} color={colors.accent} />
+        <Ionicons name="location-outline" size={17} color={colors.accentText} />
         <Text style={[styles.line, { color: colors.muted, flex: 1 }]}>
           {place}
           {caregiver.distanceKm !== null && caregiver.distanceKm !== undefined ? (
@@ -80,7 +80,7 @@ export function ResultCard({ caregiver, onOpen }: { caregiver: PublicCaregiverSu
       </View>
       {nearestServiceCity ? (
         <View style={styles.infoRow}>
-          <Ionicons name="car-outline" size={17} color={colors.accent} />
+          <Ionicons name="car-outline" size={17} color={colors.accentText} />
           <Text style={[styles.line, { color: colors.ink, flex: 1 }]}>
             {t('map.travelsHere', { place: nearestServiceCity.name, km: nearestServiceCity.distanceKm! })}
           </Text>
@@ -88,7 +88,7 @@ export function ResultCard({ caregiver, onOpen }: { caregiver: PublicCaregiverSu
       ) : null}
       {caregiver.languages.length ? (
         <View style={styles.infoRow}>
-          <Ionicons name="chatbubbles-outline" size={17} color={colors.accent} />
+          <Ionicons name="chatbubbles-outline" size={17} color={colors.accentText} />
           <Text style={[styles.line, { color: colors.muted, flex: 1 }]}>{caregiver.languages.map((l) => l.name).join(' · ')}</Text>
         </View>
       ) : null}
@@ -109,7 +109,7 @@ export function ResultCard({ caregiver, onOpen }: { caregiver: PublicCaregiverSu
       ) : null}
       {caregiver.aiReason ? (
         <View style={[styles.reason, { backgroundColor: tint(colors.accent, 0.07) }]}>
-          <Text style={{ fontSize: SIZE.caption, fontWeight: '700', color: colors.accent }}>{t('results.aiReason')}</Text>
+          <Text style={{ fontSize: SIZE.caption, fontWeight: '700', color: colors.accentText }}>{t('results.aiReason')}</Text>
           <Text style={{ fontSize: SIZE.body, lineHeight: 22, color: colors.ink }}>{caregiver.aiReason}</Text>
         </View>
       ) : null}

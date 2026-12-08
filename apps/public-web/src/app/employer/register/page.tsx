@@ -237,7 +237,7 @@ export default function EmployerRegisterPage() {
 
             <aside className="h-fit space-y-4 rounded-lg border border-border bg-white p-5 text-sm">
               <h2 className="flex items-center gap-2 font-semibold text-ink">
-                <ShieldCheck className="h-5 w-5 text-accent" aria-hidden />
+                <ShieldCheck className="h-5 w-5 text-accent-dark" aria-hidden />
                 {t('employer.register.howTitle')}
               </h2>
               <ol className="list-inside list-decimal space-y-2 text-muted">

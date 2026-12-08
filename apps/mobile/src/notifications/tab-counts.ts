@@ -29,7 +29,7 @@ export function useTabBadge() {
     count > 0
       ? {
           tabBarBadge: count,
-          tabBarBadgeStyle: { backgroundColor: colors.accent, color: '#fff', fontSize: 12, fontWeight: '700' as const },
+          tabBarBadgeStyle: { backgroundColor: colors.accent, color: colors.onAccent, fontSize: 12, fontWeight: '700' as const },
           tabBarAccessibilityLabel: `${label}, ${t('clientHome.waiting', { count })}`,
         }
       : {};

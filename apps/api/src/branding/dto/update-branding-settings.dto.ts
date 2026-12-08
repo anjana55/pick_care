@@ -14,7 +14,7 @@ import {
   ValidatorConstraint,
   type ValidatorConstraintInterface,
 } from 'class-validator';
-import { LOCALES, TEXT_SCALE_MAX, TEXT_SCALE_MIN, type Locale } from '@care-platform/shared';
+import { BRAND_FONTS, LOCALES, SURFACE_TONES, TEXT_SCALE_MAX, TEXT_SCALE_MIN, type BrandFont, type Locale, type SurfaceTone } from '@care-platform/shared';
 
 /** Known languages only, each a whole percent within the allowed range. */
 @ValidatorConstraint({ name: 'textScale' })
@@ -70,10 +70,20 @@ export class UpdateBrandingSettingsDto {
   @Matches(/^#[0-9a-fA-F]{6}$/, { message: 'Enter the primary colour as a hex value, e.g. #5F6952' })
   primaryColor?: string;
 
-  @ApiPropertyOptional({ example: '#BA5942' })
+  @ApiPropertyOptional({ example: '#E8B03A', description: 'Light or dark: fills get white or ink text, whichever reads better.' })
   @IsOptional()
-  @Matches(/^#[0-9a-fA-F]{6}$/, { message: 'Enter the accent colour as a hex value, e.g. #2F7A84' })
+  @Matches(/^#[0-9a-fA-F]{6}$/, { message: 'Enter the accent colour as a hex value, e.g. #E8B03A' })
   accentColor?: string;
+
+  @ApiPropertyOptional({ enum: BRAND_FONTS, description: 'The typeface for Latin script. Sinhala and Tamil always use Noto Sans.' })
+  @IsOptional()
+  @IsIn(BRAND_FONTS, { message: 'Choose one of the offered typefaces' })
+  fontFamily?: BrandFont;
+
+  @ApiPropertyOptional({ enum: SURFACE_TONES, description: 'The page background: warm (neutral near-white) or cool (tinted with the primary colour).' })
+  @IsOptional()
+  @IsIn(SURFACE_TONES, { message: 'Choose a warm or cool background' })
+  surfaceTone?: SurfaceTone;
 
   @ApiPropertyOptional({ enum: LOCALES })
   @IsOptional()

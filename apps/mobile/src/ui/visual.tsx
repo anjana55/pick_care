@@ -24,7 +24,7 @@ export function tint(hex: string, alpha: number): string {
 
 type Tone = 'brand' | 'accent' | 'danger' | 'muted';
 const toneColor = (colors: Colors, tone: Tone) =>
-  tone === 'accent' ? colors.accent : tone === 'danger' ? colors.danger : tone === 'muted' ? colors.muted : colors.brand;
+  tone === 'accent' ? colors.accentText : tone === 'danger' ? colors.danger : tone === 'muted' ? colors.muted : colors.brand;
 
 /** An icon in a soft circle of its colour. */
 export function IconBadge({ name, tone = 'brand', size = 44, solid = false }: { name: IconName; tone?: Tone; size?: number; solid?: boolean }) {
@@ -69,7 +69,7 @@ export function Avatar({ name, size = 56, onBrand = false }: { name: string | nu
   const words = (name ?? '').trim().split(/\s+/).filter(Boolean);
   const initials = (words.length > 1 ? words[0][0] + words[words.length - 1][0] : (words[0] ?? '?').slice(0, 2)).toUpperCase();
   const hash = [...(name ?? '')].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
-  const base = hash % 2 ? colors.accent : colors.brand;
+  const base = hash % 2 ? colors.accentText : colors.brand;
   return (
     <View
       accessibilityElementsHidden
@@ -134,7 +134,7 @@ export function MenuRow({
       </View>
       {count > 0 ? (
         <View style={[styles.menuCount, { backgroundColor: colors.accent }]}>
-          <Text style={{ color: '#fff', fontSize: SIZE.body, fontWeight: '700' }}>{count}</Text>
+          <Text style={{ color: colors.onAccent, fontSize: SIZE.body, fontWeight: '700' }}>{count}</Text>
         </View>
       ) : null}
       <Ionicons name="chevron-forward" size={20} color={colors.muted} />
@@ -181,7 +181,7 @@ export function BrandMark({ size = 56, light = false }: { size?: number; light?:
           onError={() => setFailed(true)}
         />
       ) : (
-        <Ionicons name="heart" size={size * 0.55} color={colors.accent} />
+        <Ionicons name="heart" size={size * 0.55} color={colors.accentText} />
       )}
     </View>
   );

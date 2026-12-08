@@ -41,7 +41,7 @@ export function Callout({ n, className }: { n: number; className?: string }) {
     <span
       aria-hidden
       className={cn(
-        'inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-bold leading-none text-white ring-2 ring-white',
+        'inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-bold leading-none text-on-accent ring-2 ring-white',
         className,
       )}
     >
@@ -202,7 +202,7 @@ function Block({ block, ctx }: { block: HelpBlock; ctx: Ctx }) {
       );
     case 'stars':
       return (
-        <Marked callout={block.callout} className="text-sm tracking-wider text-accent" aria-hidden>
+        <Marked callout={block.callout} className="text-sm tracking-wider text-accent-dark" aria-hidden>
           {'★'.repeat(block.filled)}
           <span className="text-ink/20">{'★'.repeat(5 - block.filled)}</span>
         </Marked>

@@ -302,7 +302,7 @@ export function NormalSearchForm({ onSubmit, initialValues, submitLabel, compact
             type="button"
             onClick={locateMe}
             disabled={device.locating}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-dark hover:underline disabled:opacity-60"
           >
             {device.locating ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <LocateFixed className="h-4 w-4" aria-hidden />}
             {device.locating ? t('map.locating') : t('map.useMyLocation')}

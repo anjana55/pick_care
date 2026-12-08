@@ -277,7 +277,7 @@ export function AssistantLauncher() {
         aria-describedby="assistant-launcher-hint"
         title={open ? undefined : `${t('assistant.floating.open')} - ${t('assistant.floating.dragHint')}`}
         className={cn(
-          'fixed z-40 h-14 w-14 select-none items-center justify-center rounded-full bg-accent text-white shadow-lg hover:bg-accent-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2',
+          'fixed z-40 h-14 w-14 select-none items-center justify-center rounded-full bg-accent text-on-accent shadow-lg hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2',
           floating.dragging ? 'cursor-grabbing shadow-2xl ring-4 ring-accent/25' : 'cursor-grab transition-colors',
           // On a phone the open panel fills the screen and has its own close button.
           open ? 'hidden sm:flex' : 'flex',

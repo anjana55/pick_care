@@ -125,10 +125,11 @@ describe('welcome screen', () => {
     expect(screen.getByRole('radio', { name: 'தமிழ்' })).toHaveProp('accessibilityState', { selected: true });
   });
 
-  it('writes Sinhala and Tamil in the bundled Noto fonts, and English in the system font', async () => {
+  it('writes Sinhala and Tamil in the bundled Noto fonts, and English in the branding typeface', async () => {
     await renderWelcome();
     await screen.findByText(en.welcome.headline);
-    expect(screen.getByText(en.welcome.headline)).not.toHaveStyle({ fontFamily: expect.anything() });
+    // Atkinson Hyperlegible Next, the default in Settings > Branding, bundled with the app.
+    expect(screen.getByText(en.welcome.headline)).toHaveStyle({ fontFamily: expect.stringMatching(/^AtkinsonHyperlegibleNext_/) });
     // Each language's own name, in its own font, whatever the reading language.
     expect(screen.getByText('සිංහල')).toHaveStyle({ fontFamily: 'NotoSansSinhala_400Regular' });
     expect(screen.getByText('தமிழ்')).toHaveStyle({ fontFamily: 'NotoSansTamil_400Regular' });

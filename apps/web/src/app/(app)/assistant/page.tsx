@@ -149,7 +149,7 @@ export default function AssistantPage() {
         <div className="flex-1 overflow-y-auto p-4 sm:p-6" aria-live="polite">
           {empty ? (
             <div className="mx-auto mt-8 max-w-lg text-center">
-              <Bot className="mx-auto mb-3 text-accent" size={32} aria-hidden />
+              <Bot className="mx-auto mb-3 text-accent-dark" size={32} aria-hidden />
               <h1 className="text-lg font-semibold text-ink">{t('assistant.title')}</h1>
               <p className="mt-1 text-sm text-muted">{t('assistant.intro')}</p>
               <div className="mt-5 grid gap-2 sm:grid-cols-2">

@@ -12,34 +12,42 @@ module.exports = {
       // channels so opacity modifiers such as `border-brand/30` keep working.
       //
       // The fallbacks below - and the values an untouched deployment gets - are
-      // the Pick Care palette: deep teal primary #0F5C5C and terracotta accent
-      // #BA5942, with the other shades derived by `derivePalette`. Settings >
-      // Branding refuses colours that fail WCAG AA with white text.
+      // the Pick Care palette: deep teal primary #0F5C5C, turmeric accent
+      // #E8B03A and the warm background, with the other shades derived by
+      // `derivePalette`. Settings > Branding refuses a primary colour that fails
+      // WCAG AA with white text, and an accent that fails with both white and ink.
+      //
+      // The accent is a FILL: put `text-on-accent` on it (white or ink, whichever
+      // reads). Words in the accent colour use `text-accent-dark`, a shade
+      // readable on white, paper and accent-light. Never `text-accent`.
       colors: {
-        paper: 'rgb(var(--color-paper, 242 246 246) / <alpha-value>)', // #F2F6F6, 9.72:1 with ink
+        paper: 'rgb(var(--color-paper, 247 248 245) / <alpha-value>)', // #F7F8F5 warm (cool: tinted with the brand)
         ink: '#374046', //    10.58:1 on white
         // Secondary text. Use these instead of fading ink with opacity: ink/50 and
         // ink/60 measured 2.6:1 and 3.4:1, below the WCAG AA minimum of 4.5:1.
         muted: '#5B666D', //  5.89:1 on white, 5.41:1 on paper - helper text, captions, meta lines
         subtle: '#66727A', // 4.94:1 on white, 4.54:1 on paper - placeholders, disabled text
-        border: 'rgb(var(--color-border, 202 219 219) / <alpha-value>)', // #CADBDB, decorative hairline
+        border: 'rgb(var(--color-border, 215 224 220) / <alpha-value>)', // decorative hairline
         brand: {
           DEFAULT: 'rgb(var(--color-brand, 15 92 92) / <alpha-value>)', // #0F5C5C teal, 7.76:1 with white text
           dark: 'rgb(var(--color-brand-dark, 12 76 76) / <alpha-value>)', // #0C4C4C, 9.75:1
           light: 'rgb(var(--color-brand-light, 214 227 227) / <alpha-value>)', // #D6E3E3, tint behind brand content
         },
         accent: {
-          DEFAULT: 'rgb(var(--color-accent, 186 89 66) / <alpha-value>)', // #BA5942 terracotta, 4.57:1 with white text
-          dark: 'rgb(var(--color-accent-dark, 164 78 58) / <alpha-value>)', // #A44E3A, 5.63:1
-          light: 'rgb(var(--color-accent-light, 243 227 223) / <alpha-value>)', // #F3E3DF, tint behind accent content
+          DEFAULT: 'rgb(var(--color-accent, 232 176 58) / <alpha-value>)', // #E8B03A turmeric: fills only
+          dark: 'rgb(var(--color-accent-dark, 130 99 32) / <alpha-value>)', // #826320, accent-coloured words, 5.3:1 on paper
+          light: 'rgb(var(--color-accent-light, 250 239 216) / <alpha-value>)', // tint behind accent content
         },
+        // Text on an accent fill: ink on a light accent, white on a dark one.
+        'on-accent': 'rgb(var(--color-on-accent, 55 64 70) / <alpha-value>)',
         danger: {
           DEFAULT: '#A6402F', // 6.18:1 with white text
           light: '#F3DDD8',
         },
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        // --font-sans: the typeface chosen in Settings > Branding, then Noto for Sinhala and Tamil.
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         sinhala: ['var(--font-noto-si)', 'sans-serif'],
         tamil: ['var(--font-noto-ta)', 'sans-serif'],
       },

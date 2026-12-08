@@ -579,7 +579,7 @@ function PaymentsCard({ invoice }: { invoice: InvoiceDetail }) {
           {invoice.payments.map((p) => (
             <li key={p.id} className="flex items-start justify-between gap-2 py-2 text-sm">
               <div className="min-w-0">
-                <p className={cn('font-medium tabular-nums', Number(p.amount) < 0 ? 'text-accent' : 'text-ink')}>{formatLkr(p.amount)}</p>
+                <p className={cn('font-medium tabular-nums', Number(p.amount) < 0 ? 'text-accent-dark' : 'text-ink')}>{formatLkr(p.amount)}</p>
                 <p className="text-xs text-muted">
                   {fmtDate(p.paidOn, locale)} · {howLabel(p)}
                   {p.reference && ` · ${p.reference}`}

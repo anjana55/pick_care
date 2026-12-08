@@ -77,7 +77,7 @@ export function BookingCareLog({ bookingId }: { bookingId: string }) {
                 </div>
               ))}
               {data.totals.criticalNotConfirmed > 0 && (
-                <div className="flex items-center gap-1 text-accent">
+                <div className="flex items-center gap-1 text-accent-dark">
                   <AlertTriangle size={13} aria-hidden />
                   {t('carePlans.log.criticalNotConfirmed', {
                     count: data.totals.criticalNotConfirmed,
@@ -149,7 +149,7 @@ function LogItem({ bookingId: id, shift, item: i }: { bookingId: string; shift: 
         <span className="w-20 shrink-0 text-xs tabular-nums text-muted">{when}</span>
         <span className="min-w-0 flex-1 text-ink">
           {i.title}
-          {i.isCritical && <AlertTriangle size={12} className="ml-1 inline text-accent" aria-label={t('carePlans.critical')} />}
+          {i.isCritical && <AlertTriangle size={12} className="ml-1 inline text-accent-dark" aria-label={t('carePlans.critical')} />}
         </span>
         <span className={cn('rounded-full px-2 py-0.5 text-xs font-medium', TONE[key])}>{t(`carePlans.outcome.${key}`)}</span>
         {shift.canMark && !open && (

@@ -162,7 +162,7 @@ export function ShiftRateEditor({ booking, shift, onDone }: { booking: BookingDe
     <div className="mt-2 rounded border border-border bg-paper p-3 sm:ml-32">
       <Label className="mb-2 block">{t('bookings.shiftRate.title')}</Label>
       <ShiftRateFields booking={booking} value={value} onChange={setValue} locks={locks} idPrefix={`rate-${shift.id}`} />
-      {billedDocs.length > 0 && <p className="mt-2 text-xs text-accent">{t('bookings.shiftRate.billedHint', { docs: billedDocs.join(', ') })}</p>}
+      {billedDocs.length > 0 && <p className="mt-2 text-xs text-accent-dark">{t('bookings.shiftRate.billedHint', { docs: billedDocs.join(', ') })}</p>}
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <Button
           size="sm"

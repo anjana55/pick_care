@@ -145,7 +145,7 @@ export function PendingContactBanner({ publicId }: { publicId: string | null }) 
   if (!publicId) return null;
   return (
     <div className="mb-5 flex items-start gap-3 rounded-DEFAULT border border-accent/30 bg-accent-light p-3 text-sm text-ink">
-      <HeartHandshake className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
+      <HeartHandshake className="mt-0.5 h-5 w-5 shrink-0 text-accent-dark" aria-hidden />
       <p>{t('careIntent.pendingContact', { id: publicId.slice(0, 8) })}</p>
     </div>
   );

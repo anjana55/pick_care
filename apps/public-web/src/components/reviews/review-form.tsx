@@ -49,7 +49,7 @@ function ChipGroup<T extends string>({
               aria-pressed={on}
               onClick={() => onToggle(o)}
               className={`min-h-11 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-                on ? 'border-accent bg-accent text-white' : 'border-border bg-white text-ink/80 hover:border-accent'
+                on ? 'border-accent bg-accent text-on-accent' : 'border-border bg-white text-ink/80 hover:border-accent'
               }`}
             >
               {on ? '✓ ' : ''}

@@ -161,7 +161,7 @@ function Proposal({ proposal: p }: { proposal: ClientBookingProposal }) {
       )}
       {waiting && <p className="mt-3 text-xs text-muted">{t('account.bookingCheck.notBookedYet')}</p>}
       {answer.isError && (
-        <p role="alert" className="mt-2 text-sm text-accent">
+        <p role="alert" className="mt-2 text-sm text-accent-dark">
           {(answer.error as Error).message || t('account.bookingCheck.failed')}
         </p>
       )}

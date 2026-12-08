@@ -5,7 +5,7 @@ import { useTranslation } from '@/lib/i18n/provider';
 import { cn } from '@/lib/utils';
 
 const ENQUIRY_STYLES: Record<EmployerEnquiryStatus, string> = {
-  NEW: 'bg-accent text-white',
+  NEW: 'bg-accent text-on-accent',
   IN_PROGRESS: 'bg-accent-light text-accent-dark',
   INTRODUCED: 'bg-brand-light text-brand-dark',
   PLACED: 'bg-brand text-white',

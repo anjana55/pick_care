@@ -173,7 +173,7 @@ function NewPhoneRequestPage() {
                     <StatusBadge status={caregiver.status} label={t(`caregivers.status.${caregiver.status}`)} />
                   </div>
                   <div className="text-xs tabular-nums text-muted">{caregiver.registrationNumber}</div>
-                  {caregiver.status !== 'ACTIVE' && <p className="mt-1 text-xs text-accent">{t('requests.new.notListedWarning')}</p>}
+                  {caregiver.status !== 'ACTIVE' && <p className="mt-1 text-xs text-accent-dark">{t('requests.new.notListedWarning')}</p>}
                 </div>
                 <Button size="sm" variant="secondary" onClick={() => setCaregiver(null)}>
                   {t('requests.new.matchLater')}

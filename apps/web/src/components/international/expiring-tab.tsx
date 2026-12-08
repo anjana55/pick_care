@@ -65,7 +65,7 @@ export function ExpiringTab() {
                 </Link>
                 <span className="ml-2 text-xs tabular-nums text-muted">{d.registrationNumber}</span>
                 {d.placed && (
-                  <span className="ml-2 inline-flex items-center gap-1 rounded bg-accent px-1.5 py-0.5 text-xs font-medium text-white">
+                  <span className="ml-2 inline-flex items-center gap-1 rounded bg-accent px-1.5 py-0.5 text-xs font-medium text-on-accent">
                     <Plane size={11} aria-hidden />
                     {t('international.expiring.abroad')}
                   </span>

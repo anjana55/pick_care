@@ -35,7 +35,7 @@ const LABEL_WIDTH = 248;
 /** How one shift looks on the board: what needs action stands out, drafts are outlined, past work is quieter. */
 function barClass(s: ScheduleShift): string {
   if (s.status === 'MISSED') return 'bg-danger text-white';
-  if (s.cantMake && s.status === 'SCHEDULED') return 'bg-accent text-white';
+  if (s.cantMake && s.status === 'SCHEDULED') return 'bg-accent text-on-accent';
   if (s.status === 'DRAFT') return 'border border-dashed border-brand bg-white text-brand-dark';
   if (s.status === 'COMPLETED') return 'border border-brand/40 bg-brand-light text-brand-dark';
   return 'bg-brand text-white';

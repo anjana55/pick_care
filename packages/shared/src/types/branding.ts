@@ -11,10 +11,45 @@ import { LOCALES, DEFAULT_LOCALE, type Locale } from './locale';
 export const DEFAULT_COMPANY_NAME = 'Pick Care';
 export const DEFAULT_SHORT_NAME = 'PC';
 export const DEFAULT_PRIMARY_COLOR = '#0F5C5C';
-export const DEFAULT_ACCENT_COLOR = '#BA5942';
+/**
+ * Turmeric. The accent is used as a fill (badges, highlights, the verified
+ * strip) with whichever text reads best on it - white or ink - and, for words
+ * in the accent colour, a darker shade of it (`accentDark`). So it may be light.
+ */
+export const DEFAULT_ACCENT_COLOR = '#E8B03A';
+/** The accent Pick Care shipped with before turmeric; deployments still on it are moved over by migration 0062. */
+export const PREVIOUS_DEFAULT_ACCENT_COLOR = '#BA5942';
 
-/** WCAG AA for normal text. Buttons put white text on both colours, and both are used as text on white. */
+/** WCAG AA for normal text. Primary buttons put white text on the primary colour; the accent needs it with white or ink. */
 export const MIN_BRAND_CONTRAST = 4.5;
+
+/** The dark text used on light accent fills - the shared NEUTRALS ink. */
+export const ON_LIGHT_TEXT = '#374046';
+
+/**
+ * The typefaces a deployment can choose for Latin script (English). Each is
+ * bundled with the website, the staff app and the mobile app, so none is
+ * fetched from a font service. Sinhala and Tamil always use Noto Sans Sinhala
+ * and Noto Sans Tamil, which are drawn to sit beside any of these.
+ */
+export const BRAND_FONTS = ['atkinson', 'inter', 'source-sans'] as const;
+export type BrandFont = (typeof BRAND_FONTS)[number];
+export const DEFAULT_BRAND_FONT: BrandFont = 'atkinson';
+/** Display name and CSS family (the @fontsource-variable family) of each typeface. */
+export const BRAND_FONT_INFO: Record<BrandFont, { label: string; cssFamily: string }> = {
+  atkinson: { label: 'Atkinson Hyperlegible Next', cssFamily: 'Atkinson Hyperlegible Next Variable' },
+  inter: { label: 'Inter', cssFamily: 'Inter Variable' },
+  'source-sans': { label: 'Source Sans 3', cssFamily: 'Source Sans 3 Variable' },
+};
+
+/**
+ * The page background behind cards: `cool` is a whisper of the primary colour
+ * (what Pick Care used before December 2026), `warm` a neutral near-white that
+ * suits a light accent.
+ */
+export const SURFACE_TONES = ['warm', 'cool'] as const;
+export type SurfaceTone = (typeof SURFACE_TONES)[number];
+export const DEFAULT_SURFACE_TONE: SurfaceTone = 'warm';
 
 export const LOGO_MIME_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'] as const;
 export const LOGO_MAX_BYTES = 1024 * 1024;
@@ -69,7 +104,12 @@ export interface PublicBranding {
    */
   officePhone: string | null;
   primaryColor: string;
+  /** Any colour readable with white or with ink text; see accentTextOn. */
   accentColor: string;
+  /** The typeface for Latin script. */
+  fontFamily: BrandFont;
+  /** The page background: tinted with the primary colour, or a neutral near-white. */
+  surfaceTone: SurfaceTone;
   /** Changes whenever the logo does; null when there is no logo. Append as ?v= to bust caches. Same as assets.logo. */
   logoVersion: string | null;
   /** Each asset's version, null when it isn't uploaded. */
@@ -117,6 +157,8 @@ export const DEFAULT_BRANDING: PublicBranding = {
   officePhone: null,
   primaryColor: DEFAULT_PRIMARY_COLOR,
   accentColor: DEFAULT_ACCENT_COLOR,
+  fontFamily: DEFAULT_BRAND_FONT,
+  surfaceTone: DEFAULT_SURFACE_TONE,
   logoVersion: null,
   assets: { logo: null, logoReverse: null, symbol: null, appIcon: null },
   defaultLocale: DEFAULT_LOCALE,
@@ -223,6 +265,21 @@ export function meetsBrandContrast(hex: string): boolean {
   return isHexColor(hex) && contrastRatio(hex, '#FFFFFF') >= MIN_BRAND_CONTRAST;
 }
 
+/** White or ink, whichever reads better on `hex` - the text colour for an accent fill. */
+export function accentTextOn(hex: string): string {
+  if (!isHexColor(hex)) return '#FFFFFF';
+  return contrastRatio(hex, '#FFFFFF') >= contrastRatio(hex, ON_LIGHT_TEXT) ? '#FFFFFF' : ON_LIGHT_TEXT;
+}
+
+/**
+ * An accent is usable when white or ink text is readable on it. That allows a
+ * dark accent (white text, as terracotta was) and a light one (ink text, as
+ * turmeric is), and refuses only mid-tones neither reads on.
+ */
+export function meetsAccentContrast(hex: string): boolean {
+  return isHexColor(hex) && contrastRatio(hex, accentTextOn(hex)) >= MIN_BRAND_CONTRAST;
+}
+
 /**
  * The nearest darker shade of `hex` that is readable with white text: the
  * same hue, mixed toward black in small steps until it passes. Returns the
@@ -235,32 +292,66 @@ export function makeAccessible(hex: string): string {
   return out;
 }
 
+/**
+ * An accent that fails, moved to the nearer usable shade: lighter when it is
+ * light enough for ink text to get there, else darker for white text.
+ */
+export function makeAccentAccessible(hex: string): string {
+  if (!isHexColor(hex)) return DEFAULT_ACCENT_COLOR;
+  if (meetsAccentContrast(hex)) return hex.toUpperCase();
+  let lighter = hex.toUpperCase();
+  for (let w = 0.02; contrastRatio(lighter, ON_LIGHT_TEXT) < MIN_BRAND_CONTRAST && w <= 1; w += 0.02) lighter = mix(hex, '#FFFFFF', w);
+  const darker = makeAccessible(hex);
+  const dist = (a: string, b: string) => toRgb(a).reduce((sum, c, i) => sum + Math.abs(c - toRgb(b)[i]), 0);
+  return dist(hex, lighter) <= dist(hex, darker) ? lighter : darker;
+}
+
+/** A shade of `hex` readable as text (4.5:1) on both white and `paper`: mixed toward black until it is. */
+function readableTextShade(hex: string, paper: string): string {
+  let out = hex.toUpperCase();
+  for (let w = 0.04; (contrastRatio(out, '#FFFFFF') < MIN_BRAND_CONTRAST || contrastRatio(out, paper) < MIN_BRAND_CONTRAST) && w <= 1; w += 0.04) {
+    out = mix(hex, '#000000', w);
+  }
+  return out;
+}
+
 export interface BrandPalette {
   brand: string;
   brandDark: string;
   brandLight: string;
+  /** The accent as a fill. */
   accent: string;
+  /** Text on an accent fill: white or ink. */
+  onAccent: string;
+  /** Words in the accent colour: a shade readable on white, paper and accentLight. Also the hover of accent links. */
   accentDark: string;
+  /** A pale tint behind accent content. */
   accentLight: string;
-  /** Page background, a whisper of the brand colour. */
+  /** Page background: a whisper of the brand colour (cool) or a neutral near-white (warm). */
   paper: string;
   /** Hairlines. */
   border: string;
 }
 
-/** Every shade the UI uses, derived from the two colours an operator picks. */
-export function derivePalette(primary: string, accent: string): BrandPalette {
+/** Every shade the UI uses, derived from the colours and the background tone an operator picks. */
+export function derivePalette(primary: string, accent: string, tone: SurfaceTone = 'cool'): BrandPalette {
   const p = isHexColor(primary) ? primary.toUpperCase() : DEFAULT_PRIMARY_COLOR;
   const a = isHexColor(accent) ? accent.toUpperCase() : DEFAULT_ACCENT_COLOR;
-  const brandPart = {
+  const warm = tone === 'warm';
+  const paper = warm ? '#F7F8F5' : mix(p, '#FFFFFF', 0.945);
+  const accentLight = mix(a, '#FFFFFF', 0.82);
+  return {
     brand: p,
     brandDark: mix(p, '#000000', 0.17),
     brandLight: mix(p, '#FFFFFF', 0.83),
-    paper: mix(p, '#FFFFFF', 0.945),
-    border: mix(p, '#FFFFFF', 0.78),
+    paper,
+    border: warm ? mix(p, '#F2F2EE', 0.88) : mix(p, '#FFFFFF', 0.78),
+    accent: a,
+    onAccent: accentTextOn(a),
+    // Readable on paper and on the pale tint too, since badges put it there.
+    accentDark: readableTextShade(a, contrastRatio(accentLight, '#000000') < contrastRatio(paper, '#000000') ? accentLight : paper),
+    accentLight,
   };
-  const accentPart = { accent: a, accentDark: mix(a, '#000000', 0.12), accentLight: mix(a, '#FFFFFF', 0.83) };
-  return { ...brandPart, ...accentPart };
 }
 
 const CSS_VAR: Record<keyof BrandPalette, string> = {
@@ -268,6 +359,7 @@ const CSS_VAR: Record<keyof BrandPalette, string> = {
   brandDark: '--color-brand-dark',
   brandLight: '--color-brand-light',
   accent: '--color-accent',
+  onAccent: '--color-on-accent',
   accentDark: '--color-accent-dark',
   accentLight: '--color-accent-light',
   paper: '--color-paper',
@@ -293,6 +385,30 @@ export function paletteCss(palette: BrandPalette): string {
   return `:root{${body}}`;
 }
 
+/** The chosen typeface's CSS family, quoted, for `--font-brand`. */
+export function brandFontCssFamily(font: BrandFont | string | null | undefined): string {
+  const info = BRAND_FONT_INFO[(BRAND_FONTS as readonly string[]).includes(font as string) ? (font as BrandFont) : DEFAULT_BRAND_FONT];
+  return `'${info.cssFamily}'`;
+}
+
+/** The palette for a whole branding record. */
+export function brandingPalette(b: Pick<PublicBranding, 'primaryColor' | 'accentColor' | 'surfaceTone'>): BrandPalette {
+  return derivePalette(b.primaryColor, b.accentColor, b.surfaceTone);
+}
+
+/** Every CSS variable a branding record sets: the palette plus `--font-brand`. */
+export function brandingCssVars(b: Pick<PublicBranding, 'primaryColor' | 'accentColor' | 'surfaceTone' | 'fontFamily'>): Record<string, string> {
+  return { ...paletteCssVars(brandingPalette(b)), '--font-brand': brandFontCssFamily(b.fontFamily) };
+}
+
+/** `:root { ... }` for the server-rendered <style id="brand-theme">. */
+export function brandingCss(b: Pick<PublicBranding, 'primaryColor' | 'accentColor' | 'surfaceTone' | 'fontFamily'>): string {
+  const body = Object.entries(brandingCssVars(b))
+    .map(([k, v]) => `${k}:${v}`)
+    .join(';');
+  return `:root{${body}}`;
+}
+
 /**
  * Anything claimed to be branding -> a usable PublicBranding. The frontends
  * read it from the network on every page load; a missing or malformed field
@@ -312,7 +428,9 @@ export function normalizeBranding(raw: unknown): PublicBranding {
     tagline: str(r.tagline, 160),
     officePhone: str(r.officePhone, 32),
     primaryColor: meetsBrandContrast(r.primaryColor as string) ? (r.primaryColor as string).toUpperCase() : DEFAULT_PRIMARY_COLOR,
-    accentColor: meetsBrandContrast(r.accentColor as string) ? (r.accentColor as string).toUpperCase() : DEFAULT_ACCENT_COLOR,
+    accentColor: meetsAccentContrast(r.accentColor as string) ? (r.accentColor as string).toUpperCase() : DEFAULT_ACCENT_COLOR,
+    fontFamily: (BRAND_FONTS as readonly string[]).includes(r.fontFamily as string) ? (r.fontFamily as BrandFont) : DEFAULT_BRAND_FONT,
+    surfaceTone: (SURFACE_TONES as readonly string[]).includes(r.surfaceTone as string) ? (r.surfaceTone as SurfaceTone) : DEFAULT_SURFACE_TONE,
     logoVersion: version(assets.logo) ?? version(r.logoVersion),
     assets: {
       logo: version(assets.logo) ?? version(r.logoVersion),

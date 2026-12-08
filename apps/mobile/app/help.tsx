@@ -162,7 +162,7 @@ export default function HelpScreen() {
               </Text>
               {text.tips.map((tip, i) => (
                 <View key={i} style={{ flexDirection: 'row', gap: 8 }}>
-                  <Text style={{ fontSize: SIZE.bodyLarge, color: colors.accent }}>•</Text>
+                  <Text style={{ fontSize: SIZE.bodyLarge, color: colors.accentText }}>•</Text>
                   <View style={{ flex: 1 }}>
                     <RichText text={tip} sources={sources} locale={locale} size={16} />
                   </View>

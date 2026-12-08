@@ -128,7 +128,7 @@ export default function InternationalPage() {
                 <span
                   className={cn(
                     'rounded-full px-1.5 text-xs font-semibold tabular-nums',
-                    urgent ? 'bg-danger text-white' : current ? 'bg-white text-brand-dark' : 'bg-accent text-white',
+                    urgent ? 'bg-danger text-white' : current ? 'bg-white text-brand-dark' : 'bg-accent text-on-accent',
                   )}
                 >
                   {n}

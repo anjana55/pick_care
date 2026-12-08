@@ -11,6 +11,7 @@ import {
   type Locale,
   type PublicBranding,
 } from '@care-platform/shared';
+import { setBrandFont } from '@/ui/fonts';
 import { api } from '@/api';
 import { config } from '@/config';
 
@@ -69,6 +70,8 @@ export function BrandingProvider({
     // Normalised: a copy saved by an older version of the app has no `assets`.
     const raw = data ?? cached;
     const branding = raw ? normalizeBranding(raw) : { ...DEFAULT_BRANDING, companyName: config.brandName };
+    // For text drawn without a Text component (tab labels, inputs): see ui/fonts.
+    setBrandFont(branding.fontFamily);
     const assetUrl = (asset: BrandAsset, size: PngSize) => brandingAssetUrl(config.apiUrl, branding, asset, { png: size });
     return { branding, logoUrl: assetUrl('logo', 512), assetUrl };
   }, [data, cached]);
