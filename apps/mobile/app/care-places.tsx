@@ -8,7 +8,7 @@ import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, Field, FormError } from '@/ui/controls';
 import { PageHeader } from '@/ui/PageHeader';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { phonePosition, type Position } from '@/caregiver/position';
 import { PinMap } from '@/places/PinMap';
 import { AddressSearch } from '@/places/AddressSearch';
@@ -66,8 +66,8 @@ export default function CarePlacesScreen({ locate = phonePosition }: { locate?: 
       <ScrollView contentContainerStyle={styles.page}>
         {editing ? (
           <View style={[styles.card, { borderColor: colors.brand, backgroundColor: colors.surface }]}>
-            <Text style={{ fontSize: 18, fontWeight: '700', color: colors.ink }}>{editing.id ? t('places.moveTitle') : t('places.addTitle')}</Text>
-            <Text style={{ fontSize: 15, lineHeight: 22, color: colors.muted }}>{t('places.howTo')}</Text>
+            <Text style={{ fontSize: SIZE.button, fontWeight: '700', color: colors.ink }}>{editing.id ? t('places.moveTitle') : t('places.addTitle')}</Text>
+            <Text style={{ fontSize: SIZE.body, lineHeight: 22, color: colors.muted }}>{t('places.howTo')}</Text>
             <Button variant="secondary" label={locating ? t('common.loading') : t('places.useWhereIAm')} busy={locating} onPress={() => void here()} />
             <AddressSearch
               onPick={(m) => {
@@ -77,7 +77,7 @@ export default function CarePlacesScreen({ locate = phonePosition }: { locate?: 
               }}
             />
             <PinMap start={editing.start} goTo={editing.goTo} onMove={(point, zoomedIn) => setEditing((e) => (e ? { ...e, point, zoomedIn } : e))} />
-            {editing.point && !editing.zoomedIn ? <Text style={{ fontSize: 14, color: colors.danger }}>{t('places.zoomIn')}</Text> : null}
+            {editing.point && !editing.zoomedIn ? <Text style={{ fontSize: SIZE.body, color: colors.danger }}>{t('places.zoomIn')}</Text> : null}
             <Field
               label={t('places.label')}
               value={editing.label}
@@ -93,7 +93,7 @@ export default function CarePlacesScreen({ locate = phonePosition }: { locate?: 
 
         {!editing && places.data && places.data.length === 0 ? (
           <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.surface }]}>
-            <Text style={{ fontSize: 15, lineHeight: 22, color: colors.ink }}>{t('places.empty')}</Text>
+            <Text style={{ fontSize: SIZE.body, lineHeight: 22, color: colors.ink }}>{t('places.empty')}</Text>
             <Button label={t('places.addFirst')} onPress={() => edit()} />
           </View>
         ) : null}
@@ -101,8 +101,8 @@ export default function CarePlacesScreen({ locate = phonePosition }: { locate?: 
         {!editing
           ? (places.data ?? []).map((p) => (
               <View key={p.id} style={[styles.card, { borderColor: colors.border, backgroundColor: colors.surface }]}>
-                <Text style={{ fontSize: 17, fontWeight: '700', color: colors.ink }}>{p.label}</Text>
-                {p.isDefault ? <Text style={{ fontSize: 14, color: colors.brand }}>{t('places.default')}</Text> : null}
+                <Text style={{ fontSize: SIZE.bodyLarge, fontWeight: '700', color: colors.ink }}>{p.label}</Text>
+                {p.isDefault ? <Text style={{ fontSize: SIZE.body, color: colors.brand }}>{t('places.default')}</Text> : null}
                 <PinMap start={p} height={160} />
                 <Button variant="secondary" label={t('places.move')} onPress={() => edit(p)} />
                 {!p.isDefault ? (

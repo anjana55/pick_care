@@ -3,7 +3,7 @@ import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, V
 import { formatLkr } from '@care-platform/shared';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { EmptyState } from '@/ui/visual';
 import { PageHeader } from '@/ui/PageHeader';
 import { formatDate } from '@/ui/dates';
@@ -53,16 +53,16 @@ export default function Payments() {
                 style={styles.head}
               >
                 <View style={{ flex: 1, gap: 2 }}>
-                  <Text style={{ fontSize: 16, fontWeight: '600', color: colors.ink }}>
+                  <Text style={{ fontSize: SIZE.label, fontWeight: '600', color: colors.ink }}>
                     {formatDate(p.periodStart, locale)} – {formatDate(p.periodEnd, locale)}
                   </Text>
-                  <Text style={{ fontSize: 13, color: colors.muted }}>
+                  <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>
                     {p.reference}
                     {paid && p.paidOn ? ` · ${t('portal.payments.paidOn', { date: formatDate(p.paidOn, locale) })}` : ''}
                   </Text>
                 </View>
                 <View style={{ alignItems: 'flex-end', gap: 4 }}>
-                  <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>{formatLkr(p.total)}</Text>
+                  <Text style={{ fontSize: SIZE.label, fontWeight: '700', color: colors.ink }}>{formatLkr(p.total)}</Text>
                   <Text style={[styles.badge, { color: paid ? colors.brand : colors.ink, borderColor: paid ? colors.brand : colors.border }]}>
                     {t(`portal.payments.status.${p.status}`)}
                   </Text>
@@ -72,17 +72,17 @@ export default function Payments() {
                 <View style={[styles.lines, { borderColor: colors.border }]}>
                   {p.lines.map((l, i) => (
                     <View key={i} style={styles.line}>
-                      <Text style={{ flex: 1, fontSize: 14, color: colors.ink }}>
+                      <Text style={{ flex: 1, fontSize: SIZE.body, color: colors.ink }}>
                         {l.serviceDate ? <Text style={{ color: colors.muted }}>{formatDate(l.serviceDate, locale)} </Text> : null}
                         {l.description}
                       </Text>
-                      <Text style={{ fontSize: 14, color: Number(l.amount) < 0 ? colors.danger : colors.ink }}>{formatLkr(l.amount)}</Text>
+                      <Text style={{ fontSize: SIZE.body, color: Number(l.amount) < 0 ? colors.danger : colors.ink }}>{formatLkr(l.amount)}</Text>
                     </View>
                   ))}
                   {paid && p.paymentReference ? (
-                    <Text style={{ fontSize: 13, color: colors.muted }}>{t('portal.payments.reference', { reference: p.paymentReference })}</Text>
+                    <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>{t('portal.payments.reference', { reference: p.paymentReference })}</Text>
                   ) : null}
-                  {p.status === 'APPROVED' ? <Text style={{ fontSize: 13, color: colors.muted }}>{t('portal.payments.approvedHint')}</Text> : null}
+                  {p.status === 'APPROVED' ? <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>{t('portal.payments.approvedHint')}</Text> : null}
                 </View>
               ) : null}
             </View>
@@ -95,10 +95,10 @@ export default function Payments() {
 
 const styles = StyleSheet.create({
   page: { padding: 20, gap: 12, paddingBottom: 40 },
-  title: { fontSize: 26, fontWeight: '700' },
+  title: { fontSize: SIZE.display, fontWeight: '700' },
   card: { borderWidth: 1, borderRadius: 14, overflow: 'hidden' },
   head: { flexDirection: 'row', gap: 12, padding: 16, alignItems: 'center' },
-  badge: { fontSize: 12, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  badge: { fontSize: SIZE.caption, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
   lines: { borderTopWidth: StyleSheet.hairlineWidth, padding: 16, gap: 6 },
   line: { flexDirection: 'row', justifyContent: 'space-between', gap: 12 },
 });

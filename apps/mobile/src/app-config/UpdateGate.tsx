@@ -9,7 +9,7 @@ import { api } from '@/api';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, Screen } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 
 export const DISMISSED_KEY = 'update.dismissedVersion';
 
@@ -78,7 +78,7 @@ export function UpdateGate({ children, version = installedVersion() }: Props) {
       {offer ? (
         <View accessibilityRole="alert" style={[styles.offer, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <Text style={[styles.offerTitle, { color: colors.ink }]}>{t('update.availableTitle')}</Text>
-          <Text style={{ color: colors.muted, fontSize: 15, lineHeight: 22 }}>{t('update.availableBody')}</Text>
+          <Text style={{ color: colors.muted, fontSize: SIZE.body, lineHeight: 22 }}>{t('update.availableBody')}</Text>
           <View style={styles.offerActions}>
             <View style={{ flex: 1 }}>
               <Button label={t('update.update')} onPress={openStore} />
@@ -103,8 +103,8 @@ export function UpdateGate({ children, version = installedVersion() }: Props) {
 
 const styles = StyleSheet.create({
   required: { flex: 1, justifyContent: 'center', gap: 16 },
-  title: { fontSize: 26, lineHeight: 36, fontWeight: '700' },
-  body: { fontSize: 17, lineHeight: 26 },
+  title: { fontSize: SIZE.display, lineHeight: 36, fontWeight: '700' },
+  body: { fontSize: SIZE.bodyLarge, lineHeight: 26 },
   offer: {
     position: 'absolute',
     left: 16,
@@ -120,6 +120,6 @@ const styles = StyleSheet.create({
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 4 },
   },
-  offerTitle: { fontSize: 17, fontWeight: '700' },
+  offerTitle: { fontSize: SIZE.bodyLarge, fontWeight: '700' },
   offerActions: { flexDirection: 'row', gap: 12, marginTop: 4 },
 });

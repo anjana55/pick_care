@@ -7,7 +7,7 @@ import { useColors } from '@/theme';
 import { screenFor } from '@/push/notifications';
 import { config } from '@/config';
 import { formatDate, fmtDay, fmtTime } from '@/ui/dates';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { tint, type IconName } from '@/ui/visual';
 import { useMarkRead } from './api';
 import { useAuth } from '@/auth/AuthProvider';
@@ -73,7 +73,7 @@ export function TodoList({ items, onOpen }: { items: TodoItem[]; onOpen?: () => 
   const colors = useColors();
   const router = useRouter();
   const text = useTodoText();
-  if (!items.length) return <Text style={{ fontSize: 17, color: colors.muted }}>{t('notifications.todoEmpty')}</Text>;
+  if (!items.length) return <Text style={{ fontSize: SIZE.bodyLarge, color: colors.muted }}>{t('notifications.todoEmpty')}</Text>;
   return (
     <View style={{ gap: 12 }}>
       {items.map((item) => {
@@ -88,7 +88,7 @@ export function TodoList({ items, onOpen }: { items: TodoItem[]; onOpen?: () => 
               <View style={{ flex: 1, gap: 2 }}>
                 <Text style={[styles.todoText, { color: colors.ink }]}>{text(item)}</Text>
                 {item.dueOn && item.kind === 'PAY_INVOICE' ? (
-                  <Text style={{ fontSize: 15, color: colors.muted }}>{t('notifications.due', { date: formatDate(item.dueOn, locale) })}</Text>
+                  <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('notifications.due', { date: formatDate(item.dueOn, locale) })}</Text>
                 ) : null}
               </View>
             </View>
@@ -123,7 +123,7 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
   const router = useRouter();
   const markRead = useMarkRead();
   const role = useAuth().user?.role;
-  if (!items.length) return <Text style={{ fontSize: 17, color: colors.muted }}>{t('notifications.empty')}</Text>;
+  if (!items.length) return <Text style={{ fontSize: SIZE.bodyLarge, color: colors.muted }}>{t('notifications.empty')}</Text>;
   return (
     <View style={[styles.list, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       {pinImportant(items).map((item, i) => {
@@ -158,8 +158,8 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
                     <Text style={[styles.important, { backgroundColor: '#FDECC8', color: '#92400E' }]}>{t('notifications.important')}</Text>
                   ) : null}
                 </View>
-                <Text style={{ fontSize: 16, lineHeight: 23, color: colors.ink }}>{item.body}</Text>
-                <Text style={{ fontSize: 14, color: colors.muted }}>
+                <Text style={{ fontSize: SIZE.label, lineHeight: 23, color: colors.ink }}>{item.body}</Text>
+                <Text style={{ fontSize: SIZE.body, color: colors.muted }}>
                   {fmtDay(item.createdAt, locale)} · {fmtTime(item.createdAt)}
                 </Text>
               </View>
@@ -177,7 +177,7 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
                 }}
                 style={styles.link}
               >
-                <Text style={{ fontSize: 17, fontWeight: '700', color: colors.brand }}>{t('notifications.openLink')}</Text>
+                <Text style={{ fontSize: SIZE.bodyLarge, fontWeight: '700', color: colors.brand }}>{t('notifications.openLink')}</Text>
               </Pressable>
             ) : null}
           </View>
@@ -190,15 +190,15 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
 const styles = StyleSheet.create({
   todo: { borderWidth: 1, borderRadius: 18, padding: 16, gap: 14 },
   todoRow: { flexDirection: 'row', gap: 12, alignItems: 'center' },
-  todoText: { fontSize: 18, lineHeight: 25, fontWeight: '700' },
+  todoText: { fontSize: SIZE.button, lineHeight: 25, fontWeight: '700' },
   icon: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   action: { minHeight: 54, borderRadius: 27, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
-  actionText: { fontSize: 18, fontWeight: '800' },
+  actionText: { fontSize: SIZE.button, fontWeight: '800' },
   list: { borderWidth: 1, borderRadius: 18, overflow: 'hidden' },
   item: { flexDirection: 'row', gap: 12, padding: 16, alignItems: 'flex-start' },
   titleRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
-  title: { fontSize: 17, lineHeight: 24 },
-  important: { fontSize: 13, fontWeight: '800', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10, overflow: 'hidden' },
+  title: { fontSize: SIZE.bodyLarge, lineHeight: 24 },
+  important: { fontSize: SIZE.caption, fontWeight: '800', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10, overflow: 'hidden' },
   dot: { width: 12, height: 12, borderRadius: 6, marginTop: 8 },
   link: { minHeight: 48, justifyContent: 'center', paddingLeft: 76, paddingBottom: 8 },
 });

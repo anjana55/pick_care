@@ -3,7 +3,7 @@ import { Image, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } fr
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useBranding } from '@/branding/BrandingProvider';
 import { useColors, type Colors } from '@/theme';
-import { Text } from './Text';
+import { Text, SIZE } from './Text';
 
 /**
  * The app's visual building blocks: tinted icon badges, cards, avatars, empty
@@ -95,7 +95,7 @@ export function Pill({ label, tone = 'brand', icon }: { label: string; tone?: To
   return (
     <View style={[styles.pill, { backgroundColor: tint(c, 0.12) }]}>
       {icon ? <Ionicons name={icon} size={13} color={c} /> : null}
-      <Text style={{ fontSize: 12, fontWeight: '700', color: c }}>{label}</Text>
+      <Text style={{ fontSize: SIZE.caption, fontWeight: '700', color: c }}>{label}</Text>
     </View>
   );
 }
@@ -129,12 +129,12 @@ export function MenuRow({
     >
       <IconBadge name={icon} tone={tone} size={40} />
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={{ fontSize: 16, fontWeight: '600', color: tone === 'danger' ? colors.danger : colors.ink }}>{label}</Text>
-        {detail ? <Text style={{ fontSize: 13, color: colors.muted }}>{detail}</Text> : null}
+        <Text style={{ fontSize: SIZE.label, fontWeight: '600', color: tone === 'danger' ? colors.danger : colors.ink }}>{label}</Text>
+        {detail ? <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>{detail}</Text> : null}
       </View>
       {count > 0 ? (
         <View style={[styles.menuCount, { backgroundColor: colors.accent }]}>
-          <Text style={{ color: '#fff', fontSize: 14, fontWeight: '700' }}>{count}</Text>
+          <Text style={{ color: '#fff', fontSize: SIZE.body, fontWeight: '700' }}>{count}</Text>
         </View>
       ) : null}
       <Ionicons name="chevron-forward" size={20} color={colors.muted} />
@@ -248,11 +248,11 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  title: { fontSize: 26, lineHeight: 34, fontWeight: '700' },
+  title: { fontSize: SIZE.display, lineHeight: 34, fontWeight: '700' },
   empty: { alignItems: 'center', gap: 10, paddingVertical: 28, paddingHorizontal: 8 },
   emptyRing: { width: 112, height: 112, borderRadius: 56, alignItems: 'center', justifyContent: 'center', marginBottom: 6 },
-  emptyTitle: { fontSize: 19, fontWeight: '700', textAlign: 'center' },
-  emptyBody: { fontSize: 15, lineHeight: 22, textAlign: 'center' },
+  emptyTitle: { fontSize: SIZE.button, fontWeight: '700', textAlign: 'center' },
+  emptyBody: { fontSize: SIZE.body, lineHeight: 22, textAlign: 'center' },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
   menuCount: { minWidth: 26, height: 26, borderRadius: 13, paddingHorizontal: 7, alignItems: 'center', justifyContent: 'center' },
   menuRow: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 12 },

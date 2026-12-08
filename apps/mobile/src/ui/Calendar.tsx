@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { PageHeader } from './PageHeader';
-import { Text } from './Text';
+import { Text, SIZE } from './Text';
 import { tint } from './visual';
 
 /**
@@ -338,9 +338,9 @@ export function DateField({
         <Text style={[styles.fieldText, { color: value ? colors.ink : colors.muted }]}>{shown}</Text>
         <Ionicons name="chevron-forward" size={22} color={colors.muted} />
       </Pressable>
-      {hint && !error ? <Text style={{ fontSize: 15, lineHeight: 21, color: colors.muted }}>{hint}</Text> : null}
+      {hint && !error ? <Text style={{ fontSize: SIZE.body, lineHeight: 21, color: colors.muted }}>{hint}</Text> : null}
       {error ? (
-        <Text accessibilityRole="alert" style={{ fontSize: 15, color: colors.danger }}>
+        <Text accessibilityRole="alert" style={{ fontSize: SIZE.body, color: colors.danger }}>
           {error}
         </Text>
       ) : null}
@@ -415,7 +415,7 @@ const styles = StyleSheet.create({
   },
   month: {
     textAlign: 'center',
-    fontSize: 21,
+    fontSize: SIZE.title,
     fontWeight: '800',
     flexShrink: 1,
   },
@@ -429,7 +429,7 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingHorizontal: 8,
   },
-  pickTitle: { fontSize: 17, fontWeight: '700' },
+  pickTitle: { fontSize: SIZE.bodyLarge, fontWeight: '700' },
   yearList: { maxHeight: 360 },
   yearCell: { width: '25%', padding: 4 },
   monthCell: { width: '33.333%', padding: 4 },
@@ -440,13 +440,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 4,
   },
-  pickText: { fontSize: 17, fontWeight: '700', textAlign: 'center' },
-  year: { flex: 1, textAlign: 'center', fontSize: 19, fontWeight: '700' },
+  pickText: { fontSize: SIZE.bodyLarge, fontWeight: '700', textAlign: 'center' },
+  year: { flex: 1, textAlign: 'center', fontSize: SIZE.button, fontWeight: '700' },
   week: { flexDirection: 'row' },
   weekday: {
     width: `${100 / 7}%`,
     textAlign: 'center',
-    fontSize: 14,
+    fontSize: SIZE.body,
     fontWeight: '700',
   },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
@@ -457,8 +457,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  dayText: { fontSize: 18, fontWeight: '700' },
-  label: { fontSize: 16, fontWeight: '700' },
+  dayText: { fontSize: SIZE.button, fontWeight: '700' },
+  label: { fontSize: SIZE.label, fontWeight: '700' },
   field: {
     minHeight: 64,
     borderWidth: 1.5,
@@ -475,7 +475,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  fieldText: { flex: 1, fontSize: 18, fontWeight: '600' },
+  fieldText: { flex: 1, fontSize: SIZE.button, fontWeight: '600' },
   sheet: { padding: 20 },
   panel: {
     borderTopLeftRadius: 28,
@@ -484,9 +484,9 @@ const styles = StyleSheet.create({
     paddingTop: 20,
     gap: 8,
   },
-  panelLabel: { fontSize: 15, fontWeight: '600', color: '#D7E9EE' },
+  panelLabel: { fontSize: SIZE.body, fontWeight: '600', color: '#D7E9EE' },
   panelDate: {
-    fontSize: 22,
+    fontSize: SIZE.title,
     lineHeight: 30,
     fontWeight: '800',
     color: '#FFFFFF',
@@ -498,10 +498,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 8,
   },
-  confirmText: { fontSize: 19, fontWeight: '800' },
+  confirmText: { fontSize: SIZE.button, fontWeight: '800' },
   clear: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   clearText: {
-    fontSize: 17,
+    fontSize: SIZE.bodyLarge,
     fontWeight: '700',
     color: '#FFFFFF',
     textDecorationLine: 'underline',

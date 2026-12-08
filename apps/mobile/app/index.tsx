@@ -8,7 +8,7 @@ import { homeFor } from '@/auth/sides';
 import { LanguagePicker } from '@/ui/LanguagePicker';
 import { useAuth } from '@/auth/AuthProvider';
 import { useColors, type Colors } from '@/theme';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { CaregiversIllustration } from '@/ui/Illustration';
 import { BrandLogo, tint } from '@/ui/visual';
 import { Button } from '@/ui/controls';
@@ -94,12 +94,12 @@ const makeStyles = (colors: Colors) =>
     bandTop: { paddingHorizontal: 24, gap: 18 },
     art: { alignItems: 'center', marginTop: 12 },
     body: { paddingHorizontal: 24, paddingTop: 28, gap: 24 },
-    headline: { fontSize: 30, lineHeight: 38, fontWeight: '800', color: colors.deep },
-    subline: { fontSize: 18, lineHeight: 27, color: colors.muted },
+    headline: { fontSize: SIZE.display, lineHeight: 38, fontWeight: '800', color: colors.deep },
+    subline: { fontSize: SIZE.button, lineHeight: 27, color: colors.muted },
     // One flat style each: expo-router's <Link asChild> refuses an array of styles on its child.
     start: { minHeight: 64, borderRadius: 18, backgroundColor: colors.deep, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
-    startText: { fontSize: 22, fontWeight: '800', color: colors.brandText },
+    startText: { fontSize: SIZE.title, fontWeight: '800', color: colors.brandText },
     path: { gap: 10 },
-    pathLabel: { fontSize: 16, fontWeight: '700', color: colors.muted },
+    pathLabel: { fontSize: SIZE.label, fontWeight: '700', color: colors.muted },
     signIn: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border, paddingTop: 20 },
   });

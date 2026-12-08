@@ -4,7 +4,7 @@ import type { MapCityPoint, SearchOrigin } from '@care-platform/shared';
 import { webViewAvailable } from '@/care/PayhereSheet';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 
 /** The same map as the website: MapLibre with OpenFreeMap tiles - open source, no API key, no usage limits. */
 export const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
@@ -110,7 +110,7 @@ export function CaregiverMap({ origin, points, labelFor }: { origin: SearchOrigi
   }, [ready, scene]);
 
   if (!webViewAvailable() || failed) {
-    return failed ? <Text style={{ fontSize: 14, color: colors.muted }}>{t('map.failed')}</Text> : null;
+    return failed ? <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('map.failed')}</Text> : null;
   }
   const { WebView } = require('react-native-webview') as typeof import('react-native-webview');
   const pickedPoint = points.find((p) => p.key === picked);
@@ -137,7 +137,7 @@ export function CaregiverMap({ origin, points, labelFor }: { origin: SearchOrigi
         />
       </View>
       {pickedPoint ? (
-        <Text accessibilityLiveRegion="polite" style={{ fontSize: 14, color: colors.ink }}>
+        <Text accessibilityLiveRegion="polite" style={{ fontSize: SIZE.body, color: colors.ink }}>
           {labelFor(pickedPoint)}
         </Text>
       ) : null}

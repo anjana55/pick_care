@@ -5,7 +5,7 @@ import { ApiError } from '@/api';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, Screen } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { useCaregiverProfile } from '@/search/api';
 import { shortId } from '@/search/ResultCard';
 import { CaregiverActions } from '@/care/CaregiverActions';
@@ -43,7 +43,7 @@ export default function CaregiverProfile() {
       <Screen>
         {back}
         <View accessibilityRole="alert" style={styles.state}>
-          <Text style={{ color: colors.ink, fontSize: 17, textAlign: 'center' }}>{notFound ? t('profile.notFound') : t('error.title')}</Text>
+          <Text style={{ color: colors.ink, fontSize: SIZE.bodyLarge, textAlign: 'center' }}>{notFound ? t('profile.notFound') : t('error.title')}</Text>
           {notFound ? null : <Button variant="secondary" label={t('error.retry')} onPress={() => refetch()} />}
         </View>
       </Screen>
@@ -140,12 +140,12 @@ const styles = StyleSheet.create({
   page: { paddingBottom: 40, gap: 10 },
   state: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-  id: { fontSize: 12, fontWeight: '600', letterSpacing: 0.5, textTransform: 'uppercase' },
-  badge: { fontSize: 12, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
-  title: { fontSize: 26, fontWeight: '700' },
+  id: { fontSize: SIZE.caption, fontWeight: '600', letterSpacing: 0.5, textTransform: 'uppercase' },
+  badge: { fontSize: SIZE.caption, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  title: { fontSize: SIZE.display, fontWeight: '700' },
   section: { gap: 4, marginTop: 12 },
-  sectionTitle: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
-  body: { fontSize: 16, lineHeight: 24 },
+  sectionTitle: { fontSize: SIZE.caption, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
+  body: { fontSize: SIZE.label, lineHeight: 24 },
   skills: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  skill: { fontSize: 14, borderWidth: 1, borderRadius: 14, paddingHorizontal: 10, paddingVertical: 4, overflow: 'hidden' },
+  skill: { fontSize: SIZE.body, borderWidth: 1, borderRadius: 14, paddingHorizontal: 10, paddingVertical: 4, overflow: 'hidden' },
 });

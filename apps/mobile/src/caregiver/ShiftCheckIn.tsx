@@ -4,7 +4,7 @@ import { checkInOpen, type CaregiverShift } from '@care-platform/shared';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, Field, FormError } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { fmtTime } from '@/ui/dates';
 import { useNearHome, useShiftCheckIn, useShiftCheckOut } from './api';
 import { phonePosition, type Position } from './position';
@@ -34,17 +34,19 @@ export function ShiftCheckIn({ shift, locate = phonePosition }: { shift: Caregiv
   const [busy, setBusy] = useState(false);
   const c = shift.checkIn;
   // Paused by the office: nobody should go, so there is nothing to check in to.
-  if (shift.paused && !c?.checkedInAt) return <Text style={{ fontSize: 14, fontWeight: '600', color: colors.danger }}>{t('portal.shifts.paused')}</Text>;
+  if (shift.paused && !c?.checkedInAt) return <Text style={{ fontSize: SIZE.body, fontWeight: '600', color: colors.danger }}>{t('portal.shifts.paused')}</Text>;
   if (!c || (shift.status !== 'SCHEDULED' && shift.status !== 'COMPLETED')) return null;
 
   if (c.checkedInAt && c.checkedOutAt)
     return (
-      <Text style={{ fontSize: 14, color: colors.brand }}>{t('checkIn.caregiver.out', { in: fmtTime(c.checkedInAt), out: fmtTime(c.checkedOutAt) })}</Text>
+      <Text style={{ fontSize: SIZE.body, color: colors.brand }}>
+        {t('checkIn.caregiver.out', { in: fmtTime(c.checkedInAt), out: fmtTime(c.checkedOutAt) })}
+      </Text>
     );
   if (c.checkedInAt) {
     return (
       <View style={{ gap: 8 }}>
-        <Text style={{ fontSize: 14, fontWeight: '600', color: colors.brand }}>{t('checkIn.caregiver.in', { time: fmtTime(c.checkedInAt) })}</Text>
+        <Text style={{ fontSize: SIZE.body, fontWeight: '600', color: colors.brand }}>{t('checkIn.caregiver.in', { time: fmtTime(c.checkedInAt) })}</Text>
         <VisitChecks shift={shift} />
         {shift.status === 'SCHEDULED' ? (
           <Button
@@ -70,8 +72,8 @@ export function ShiftCheckIn({ shift, locate = phonePosition }: { shift: Caregiv
     );
   }
   if (shift.status !== 'SCHEDULED') return null;
-  if (c.codeLocked) return <Text style={{ fontSize: 14, color: colors.danger }}>{t('checkIn.caregiver.locked')}</Text>;
-  if (c.state === 'NOT_RECORDED') return <Text style={{ fontSize: 14, color: colors.muted }}>{t('checkIn.caregiver.notRecorded')}</Text>;
+  if (c.codeLocked) return <Text style={{ fontSize: SIZE.body, color: colors.danger }}>{t('checkIn.caregiver.locked')}</Text>;
+  if (c.state === 'NOT_RECORDED') return <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('checkIn.caregiver.notRecorded')}</Text>;
   // "On my way" sits with check-in until the caregiver arrives.
   const onMyWay = c.onMyWay ? <OnMyWay shift={shift} /> : null;
   if (!checkInOpen(c.state)) return onMyWay;
@@ -120,16 +122,16 @@ export function ShiftCheckIn({ shift, locate = phonePosition }: { shift: Caregiv
   return (
     <View style={{ gap: 8 }}>
       {atHome === true ? (
-        <Text accessibilityLiveRegion="polite" style={{ fontSize: 15, fontWeight: '600', color: colors.brand }}>
+        <Text accessibilityLiveRegion="polite" style={{ fontSize: SIZE.body, fontWeight: '600', color: colors.brand }}>
           {t('checkIn.caregiver.atHome')}
         </Text>
       ) : atHome === false ? (
-        <Text accessibilityLiveRegion="polite" style={{ fontSize: 15, fontWeight: '600', color: colors.danger }}>
+        <Text accessibilityLiveRegion="polite" style={{ fontSize: SIZE.body, fontWeight: '600', color: colors.danger }}>
           {t('checkIn.caregiver.notAtHome')}
         </Text>
       ) : null}
       {c.presence ? (
-        <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{t('visitChecks.notice', { minutes: c.presence.everyMinutes })}</Text>
+        <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>{t('visitChecks.notice', { minutes: c.presence.everyMinutes })}</Text>
       ) : null}
       <Field
         label={t('checkIn.caregiver.codeLabel')}

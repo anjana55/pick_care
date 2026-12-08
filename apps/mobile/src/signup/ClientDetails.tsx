@@ -7,7 +7,7 @@ import { useCities, useDistricts, useSkills } from '@/search/api';
 import { useColors } from '@/theme';
 import { Chips, SelectField } from '@/ui/choices';
 import { Button, Field } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { Card } from '@/ui/visual';
 
 /**
@@ -209,9 +209,9 @@ export function ClientDetails({
 
       {summary.length ? (
         <Card style={{ gap: 6 }}>
-          <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>{t('careIntent.fromSearch')}</Text>
+          <Text style={{ fontSize: SIZE.label, fontWeight: '700', color: colors.ink }}>{t('careIntent.fromSearch')}</Text>
           {summary.map((line) => (
-            <Text key={line} style={{ fontSize: 15, lineHeight: 22, color: colors.ink }}>
+            <Text key={line} style={{ fontSize: SIZE.body, lineHeight: 22, color: colors.ink }}>
               {line}
             </Text>
           ))}

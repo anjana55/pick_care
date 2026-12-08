@@ -6,7 +6,7 @@ import type { ClientBooking, MyIssueReport } from '@care-platform/shared';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { EmptyState } from '@/ui/visual';
 import { PageHeader } from '@/ui/PageHeader';
 import { fmtTime, formatDate } from '@/ui/dates';
@@ -112,7 +112,7 @@ function BookingCard({ booking: b, reports }: { booking: ClientBooking; reports:
             onPress={() => router.push({ pathname: '/caregivers/[publicId]', params: { publicId: b.caregiverPublicId } })}
           />
         ) : (
-          <Text style={{ flex: 1, fontSize: 14, color: colors.muted }}>{t('account.requests.notOnline')}</Text>
+          <Text style={{ flex: 1, fontSize: SIZE.body, color: colors.muted }}>{t('account.requests.notOnline')}</Text>
         )}
         <Text style={[styles.badge, { color: live ? colors.brand : colors.muted, borderColor: live ? colors.brand : colors.border }]}>
           {t(`account.bookings.status.${b.status}`)}
@@ -130,7 +130,7 @@ function BookingCard({ booking: b, reports }: { booking: ClientBooking; reports:
 
       {b.paymentHold ? (
         <View style={{ marginTop: 8 }}>
-          <Text style={{ fontSize: 15, fontWeight: '600', color: colors.danger }}>{t('payNow.pausedTitle')}</Text>
+          <Text style={{ fontSize: SIZE.body, fontWeight: '600', color: colors.danger }}>{t('payNow.pausedTitle')}</Text>
           <PayNow invoice={b.paymentHold} why={t('payNow.whyPaused')} />
         </View>
       ) : null}
@@ -164,7 +164,7 @@ function Field({ label, value }: { label: string; value: string }) {
   return (
     <View style={{ gap: 1 }}>
       <Text style={[styles.label, { color: colors.muted }]}>{label}</Text>
-      <Text style={{ fontSize: 16, color: colors.ink }}>{value}</Text>
+      <Text style={{ fontSize: SIZE.label, color: colors.ink }}>{value}</Text>
     </View>
   );
 }
@@ -172,9 +172,9 @@ function Field({ label, value }: { label: string; value: string }) {
 const styles = StyleSheet.create({
   list: { paddingHorizontal: 20, paddingBottom: 32 },
   head: { gap: 10, paddingTop: 16, paddingBottom: 16 },
-  title: { fontSize: 26, fontWeight: '700' },
+  title: { fontSize: SIZE.display, fontWeight: '700' },
   card: { borderWidth: 1, borderRadius: 14, padding: 16, gap: 8 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
-  label: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
-  badge: { fontSize: 12, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  label: { fontSize: SIZE.caption, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
+  badge: { fontSize: SIZE.caption, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
 });

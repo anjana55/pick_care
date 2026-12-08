@@ -8,7 +8,7 @@ import { caregiverOnly } from '@/auth/sides';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { Avatar, Card, EmptyState, IconBadge, Pill, tint } from '@/ui/visual';
 import { PageHeader } from '@/ui/PageHeader';
 import { ShiftRow } from '@/ui/ShiftRow';
@@ -91,12 +91,12 @@ export default function Today() {
           <View style={styles.heroRow}>
             <Avatar name={c?.fullName ?? user?.phone ?? user?.email} size={60} onBrand />
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={{ fontSize: 17, color: '#FFFFFF' }}>{t('portal.welcome')}</Text>
+              <Text style={{ fontSize: SIZE.bodyLarge, color: '#FFFFFF' }}>{t('portal.welcome')}</Text>
               <Text accessibilityRole="header" style={[styles.title, { color: colors.brandText }]}>
                 {c?.fullName ?? user?.phone ?? user?.email ?? ''}
               </Text>
               {c ? (
-                <Text style={{ fontSize: 15, color: '#FFFFFF' }}>
+                <Text style={{ fontSize: SIZE.body, color: '#FFFFFF' }}>
                   {t('portal.registrationNumber')} {c.registrationNumber}
                 </Text>
               ) : null}
@@ -105,7 +105,7 @@ export default function Today() {
           {c ? (
             <View style={[styles.statusBox, { backgroundColor: colors.surface }]}>
               <Pill icon="ellipse" tone={c.status === 'ACTIVE' ? 'brand' : 'accent'} label={t(`portal.status.${c.status}`)} />
-              <Text style={{ fontSize: 15, lineHeight: 22, color: colors.ink }}>{t(`portal.statusHelp.${c.status}`)}</Text>
+              <Text style={{ fontSize: SIZE.body, lineHeight: 22, color: colors.ink }}>{t(`portal.statusHelp.${c.status}`)}</Text>
             </View>
           ) : record.isError ? (
             <Text style={{ color: colors.brandText }}>{t('portal.loadError')}</Text>
@@ -135,12 +135,12 @@ export default function Today() {
                 {t('portal.checklist.documents.title')}
               </Text>
             </View>
-            {rejected ? <Text style={{ fontSize: 15, lineHeight: 22, color: colors.danger }}>{t('portal.documents.rejectedHint')}</Text> : null}
+            {rejected ? <Text style={{ fontSize: SIZE.body, lineHeight: 22, color: colors.danger }}>{t('portal.documents.rejectedHint')}</Text> : null}
             {missing.length ? (
               <View style={{ gap: 4 }}>
-                <Text style={{ fontSize: 15, lineHeight: 22, color: colors.ink }}>{t('portal.checklist.documents.hint')}</Text>
+                <Text style={{ fontSize: SIZE.body, lineHeight: 22, color: colors.ink }}>{t('portal.checklist.documents.hint')}</Text>
                 {missing.map((m) => (
-                  <Text key={m} style={{ fontSize: 15, lineHeight: 22, color: colors.muted }}>
+                  <Text key={m} style={{ fontSize: SIZE.body, lineHeight: 22, color: colors.muted }}>
                     {'•  '}
                     {t(`portal.documents.core.${m}`)}
                   </Text>
@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
   heroRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   statusBox: { borderRadius: 16, padding: 14, gap: 8 },
   card: { marginHorizontal: 20, gap: 10 },
-  title: { fontSize: 26, lineHeight: 34, fontWeight: '800' },
-  section: { flex: 1, fontSize: 20, fontWeight: '800' },
+  title: { fontSize: SIZE.display, lineHeight: 34, fontWeight: '800' },
+  section: { flex: 1, fontSize: SIZE.title, fontWeight: '800' },
   sectionRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
 });

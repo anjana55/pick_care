@@ -5,7 +5,7 @@ import { DEFAULT_SEARCH_RADIUS_KM, withDeviceOrigin, withProfileOrigin, type Dev
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { Card, EmptyState, IconBadge } from '@/ui/visual';
 import { PageHeader } from '@/ui/PageHeader';
 import { useCaregiverSearch, useClientSearchOrigin, useCoverage, useSearchConfig } from '@/search/api';
@@ -109,7 +109,7 @@ export default function Find() {
                 onPress={() => switchMode(m)}
                 style={[styles.mode, on && { backgroundColor: colors.brand }]}
               >
-                <Text style={{ fontSize: 15, fontWeight: '600', color: on ? colors.brandText : colors.ink }}>{t(`searchMode.${m}`)}</Text>
+                <Text style={{ fontSize: SIZE.body, fontWeight: '600', color: on ? colors.brandText : colors.ink }}>{t(`searchMode.${m}`)}</Text>
               </Pressable>
             );
           })}
@@ -149,7 +149,7 @@ export default function Find() {
             {t('results.title')}
             {typeof total === 'number' ? ` (${total})` : ''}
           </Text>
-          {aiRanked ? <Text style={{ color: colors.muted, fontSize: 14, lineHeight: 20 }}>{t('results.aiRankedNote')}</Text> : null}
+          {aiRanked ? <Text style={{ color: colors.muted, fontSize: SIZE.body, lineHeight: 20 }}>{t('results.aiRankedNote')}</Text> : null}
         </View>
       ) : null}
     </View>
@@ -174,7 +174,7 @@ export default function Find() {
           <IconBadge name="chatbubble-ellipses-outline" tone="accent" />
           <Text style={[styles.stateTitle, { color: colors.ink, flex: 1 }]}>{t('care.findForMe.title')}</Text>
         </View>
-        <Text style={{ color: colors.muted, fontSize: 15, lineHeight: 22 }}>{t('care.findForMe.body')}</Text>
+        <Text style={{ color: colors.muted, fontSize: SIZE.body, lineHeight: 22 }}>{t('care.findForMe.body')}</Text>
         <Button label={t('care.findForMe.cta')} onPress={askUs} />
       </Card>
     </View>
@@ -217,9 +217,9 @@ const styles = StyleSheet.create({
   modes: { flexDirection: 'row', borderWidth: 1, borderRadius: 12, padding: 4, gap: 4 },
   mode: { flex: 1, minHeight: 44, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
   resultsHead: { gap: 6, marginTop: 8 },
-  resultsTitle: { fontSize: 20, fontWeight: '700' },
+  resultsTitle: { fontSize: SIZE.title, fontWeight: '700' },
   state: { alignItems: 'center', gap: 10, paddingVertical: 24 },
-  stateTitle: { fontSize: 18, fontWeight: '700' },
+  stateTitle: { fontSize: SIZE.button, fontWeight: '700' },
   more: { marginTop: 16 },
   formCard: { padding: 16, gap: 20 },
 });

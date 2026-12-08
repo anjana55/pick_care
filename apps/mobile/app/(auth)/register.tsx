@@ -9,7 +9,7 @@ import { afterSignIn, sideFrom } from '@/auth/sides';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, FormError, Screen } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { Card } from '@/ui/visual';
 import { submitSignup, type ChosenSignIn } from '@/signup/api';
 import { ChosenSummary, MethodStep } from '@/signup/MethodStep';
@@ -140,7 +140,7 @@ export default function Register() {
             <Text accessibilityRole="header" style={[styles.heading, { color: colors.ink, textAlign: 'center' }]}>
               {t('signup.checkEmailTitle')}
             </Text>
-            <Text style={{ fontSize: 17, lineHeight: 25, color: colors.ink, textAlign: 'center' }}>
+            <Text style={{ fontSize: SIZE.bodyLarge, lineHeight: 25, color: colors.ink, textAlign: 'center' }}>
               {t('signup.checkEmailBody', { email: emailDone.email })}
             </Text>
             {emailDone.registrationNumber ? (
@@ -171,7 +171,7 @@ export default function Register() {
               {side === 'client' ? t('signup.detailsTitleClient') : t('signup.detailsTitleCaregiver')}
             </Text>
             {side === 'client' && answered.size ? (
-              <Text style={{ fontSize: 16, lineHeight: 23, color: colors.muted }}>{t('signup.detailsSubtitle')}</Text>
+              <Text style={{ fontSize: SIZE.label, lineHeight: 23, color: colors.muted }}>{t('signup.detailsSubtitle')}</Text>
             ) : null}
 
             {side === 'client' ? (
@@ -206,5 +206,5 @@ export default function Register() {
 
 const styles = StyleSheet.create({
   body: { paddingTop: 20, paddingBottom: 40, gap: 18 },
-  heading: { fontSize: 22, lineHeight: 30, fontWeight: '800' },
+  heading: { fontSize: SIZE.title, lineHeight: 30, fontWeight: '800' },
 });

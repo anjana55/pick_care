@@ -4296,7 +4296,9 @@
       "tooLow": "Below the lowest rate",
       "tooHigh": "Above the highest rate",
       "rate": "Rate (LKR)"
-    }
+    },
+    "unsaved": "{n} unsaved changes",
+    "fixFirst": "Fix the highlighted amounts to save."
   },
   "careOffers": {
     "title": "Offers to caregivers",

@@ -5,7 +5,7 @@ import { tint, type IconName } from './visual';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { fontFamilyFor } from './fonts';
-import { Text } from './Text';
+import { Text, SIZE } from './Text';
 import { Button } from './controls';
 
 export interface Choice<V extends string | number> {
@@ -57,7 +57,7 @@ export function Chips<V extends string | number>({
               <Ionicons name={c.icon} size={22} color={on ? colors.brandText : colors.accent} />
             </View>
           ) : null}
-          <Text style={{ fontSize: 15, lineHeight: 20, color: colors.ink, fontWeight: on ? '700' : '500' }}>{c.label}</Text>
+          <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.ink, fontWeight: on ? '700' : '500' }}>{c.label}</Text>
           {on ? <Ionicons name="checkmark-circle" size={20} color={colors.brand} style={styles.tileCheck} /> : null}
         </Pressable>
       );
@@ -68,7 +68,7 @@ export function Chips<V extends string | number>({
         {...a11y}
         style={[styles.chip, { borderColor: on ? colors.brand : colors.border, backgroundColor: on ? colors.brand : colors.surface }]}
       >
-        <Text style={{ fontSize: 15, color: on ? colors.brandText : colors.ink, fontWeight: on ? '600' : '400' }}>{c.label}</Text>
+        <Text style={{ fontSize: SIZE.body, color: on ? colors.brandText : colors.ink, fontWeight: on ? '600' : '400' }}>{c.label}</Text>
       </Pressable>
     );
   });
@@ -91,7 +91,7 @@ export function Chips<V extends string | number>({
         </View>
       )}
       {error ? (
-        <Text accessibilityRole="alert" style={{ fontSize: 14, color: colors.danger }}>
+        <Text accessibilityRole="alert" style={{ fontSize: SIZE.body, color: colors.danger }}>
           {error}
         </Text>
       ) : null}
@@ -149,11 +149,11 @@ export function SelectField<V extends string | number>({
         onPress={() => setOpen(true)}
         style={[styles.select, { borderColor: error ? colors.danger : colors.border, backgroundColor: colors.surface, opacity: disabled ? 0.5 : 1 }]}
       >
-        <Text style={{ fontSize: 17, color: current ? colors.ink : colors.muted }}>{current?.label ?? none ?? '—'}</Text>
+        <Text style={{ fontSize: SIZE.bodyLarge, color: current ? colors.ink : colors.muted }}>{current?.label ?? none ?? '—'}</Text>
         <Text style={{ color: colors.muted }}>▾</Text>
       </Pressable>
       {error ? (
-        <Text accessibilityRole="alert" style={{ fontSize: 14, color: colors.danger }}>
+        <Text accessibilityRole="alert" style={{ fontSize: SIZE.body, color: colors.danger }}>
           {error}
         </Text>
       ) : null}
@@ -190,7 +190,7 @@ export function SelectField<V extends string | number>({
                   onPress={() => pick(item.value)}
                   style={[styles.row, { borderColor: colors.border }]}
                 >
-                  <Text style={{ fontSize: 17, color: colors.ink, fontWeight: on ? '700' : '400' }}>{item.label}</Text>
+                  <Text style={{ fontSize: SIZE.bodyLarge, color: colors.ink, fontWeight: on ? '700' : '400' }}>{item.label}</Text>
                 </Pressable>
               );
             }}
@@ -204,7 +204,7 @@ export function SelectField<V extends string | number>({
 
 const styles = StyleSheet.create({
   group: { gap: 8 },
-  label: { fontSize: 15, fontWeight: '600' },
+  label: { fontSize: SIZE.body, fontWeight: '600' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { minHeight: 44, paddingHorizontal: 14, justifyContent: 'center', borderRadius: 22, borderWidth: 1 },
   scrollRow: { gap: 8, paddingRight: 8 },
@@ -222,7 +222,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   sheet: { flex: 1, paddingHorizontal: 24, paddingTop: 56, paddingBottom: 32, gap: 12 },
-  sheetTitle: { fontSize: 22, fontWeight: '700' },
-  filter: { minHeight: 48, borderWidth: 1, borderRadius: 10, paddingHorizontal: 14, fontSize: 17 },
+  sheetTitle: { fontSize: SIZE.title, fontWeight: '700' },
+  filter: { minHeight: 48, borderWidth: 1, borderRadius: 10, paddingHorizontal: 14, fontSize: SIZE.bodyLarge },
   row: { minHeight: 52, justifyContent: 'center', borderBottomWidth: StyleSheet.hairlineWidth },
 });

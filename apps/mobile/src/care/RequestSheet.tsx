@@ -14,7 +14,7 @@ import { useColors } from '@/theme';
 import { Button, FormError } from '@/ui/controls';
 import { Chips, SelectField } from '@/ui/choices';
 import { fontFamilyFor } from '@/ui/fonts';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { useCities, useDistricts } from '@/search/api';
 import { addDays, START_WINDOW_DAYS } from '@/search/NormalSearchForm';
 import { DateField } from '@/ui/Calendar';
@@ -173,7 +173,7 @@ export function RequestSheet({
                   },
                 ]}
               />
-              <Text style={{ fontSize: 13, color: tooLong ? colors.danger : colors.muted }}>
+              <Text style={{ fontSize: SIZE.caption, color: tooLong ? colors.danger : colors.muted }}>
                 {t('care.dialog.charsLeft', { count: CARE_REQUEST_MESSAGE_MAX - message.length })}
               </Text>
             </View>
@@ -191,8 +191,8 @@ export function RequestSheet({
 const styles = StyleSheet.create({
   sheet: { paddingHorizontal: 24, paddingTop: 56, paddingBottom: 40, gap: 18 },
   done: { flex: 1, justifyContent: 'center', paddingHorizontal: 24, gap: 14 },
-  title: { fontSize: 22, fontWeight: '700' },
-  body: { fontSize: 16, lineHeight: 24 },
-  label: { fontSize: 15, fontWeight: '600' },
-  input: { minHeight: 110, borderWidth: 1, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10, fontSize: 17, textAlignVertical: 'top' },
+  title: { fontSize: SIZE.title, fontWeight: '700' },
+  body: { fontSize: SIZE.label, lineHeight: 24 },
+  label: { fontSize: SIZE.body, fontWeight: '600' },
+  input: { minHeight: 110, borderWidth: 1, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10, fontSize: SIZE.bodyLarge, textAlignVertical: 'top' },
 });

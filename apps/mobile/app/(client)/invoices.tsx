@@ -4,7 +4,7 @@ import { formatLkr, type ClientInvoice } from '@care-platform/shared';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { EmptyState } from '@/ui/visual';
 import { PageHeader } from '@/ui/PageHeader';
 import { formatDate } from '@/ui/dates';
@@ -75,7 +75,7 @@ function InvoiceRow({ invoice: inv }: { invoice: ClientInvoice }) {
       style={({ pressed }) => [styles.card, { borderColor: colors.border, backgroundColor: colors.surface, opacity: pressed ? 0.85 : 1 }]}
     >
       <View style={styles.row}>
-        <Text style={{ fontSize: 17, fontWeight: '700', color: colors.ink }}>{inv.number}</Text>
+        <Text style={{ fontSize: SIZE.bodyLarge, fontWeight: '700', color: colors.ink }}>{inv.number}</Text>
         <View style={styles.badges}>
           {inv.overdue ? <Text style={[styles.badge, { color: colors.danger, borderColor: colors.danger }]}>{t('invoices.overdue')}</Text> : null}
           <Text style={[styles.badge, { color: toPay ? colors.brand : colors.muted, borderColor: toPay ? colors.brand : colors.border }]}>
@@ -83,16 +83,16 @@ function InvoiceRow({ invoice: inv }: { invoice: ClientInvoice }) {
           </Text>
         </View>
       </View>
-      <Text style={{ fontSize: 14, color: colors.muted }}>
+      <Text style={{ fontSize: SIZE.body, color: colors.muted }}>
         {t('invoices.issuedOn', { date: formatDate(inv.issueDate, locale) })}
         {inv.bookingReference ? ` · ${inv.bookingReference}` : ''}
       </Text>
       <View style={styles.row}>
         <Text style={{ color: colors.muted }}>{toPay ? t('invoices.balance') : t('invoices.total')}</Text>
-        <Text style={{ fontSize: 17, fontWeight: '700', color: colors.ink }}>{formatLkr(toPay ? inv.balance : inv.total)}</Text>
+        <Text style={{ fontSize: SIZE.bodyLarge, fontWeight: '700', color: colors.ink }}>{formatLkr(toPay ? inv.balance : inv.total)}</Text>
       </View>
       {toPay ? (
-        <Text style={{ fontSize: 14, color: inv.overdue ? colors.danger : colors.muted }}>
+        <Text style={{ fontSize: SIZE.body, color: inv.overdue ? colors.danger : colors.muted }}>
           {t('invoices.due')}: {formatDate(inv.dueDate, locale)}
         </Text>
       ) : null}
@@ -103,10 +103,10 @@ function InvoiceRow({ invoice: inv }: { invoice: ClientInvoice }) {
 const styles = StyleSheet.create({
   list: { paddingHorizontal: 20, paddingBottom: 32 },
   head: { gap: 10, paddingTop: 16, paddingBottom: 16 },
-  title: { fontSize: 26, fontWeight: '700' },
-  owing: { borderLeftWidth: 4, paddingLeft: 10, paddingVertical: 6, fontSize: 16 },
+  title: { fontSize: SIZE.display, fontWeight: '700' },
+  owing: { borderLeftWidth: 4, paddingLeft: 10, paddingVertical: 6, fontSize: SIZE.label },
   card: { borderWidth: 1, borderRadius: 14, padding: 16, gap: 6 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
   badges: { flexDirection: 'row', gap: 6 },
-  badge: { fontSize: 12, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  badge: { fontSize: SIZE.caption, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
 });

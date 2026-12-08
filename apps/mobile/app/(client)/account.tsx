@@ -7,7 +7,7 @@ import { Button, Screen } from '@/ui/controls';
 import { LanguagePicker } from '@/ui/LanguagePicker';
 import { AppLockSetting } from '@/auth/AppLock';
 import { useWaitingCounts } from '@/notifications/tab-counts';
-import { Text, TYPE } from '@/ui/Text';
+import { Text, TYPE, SIZE } from '@/ui/Text';
 import { Avatar, Card, Divider, IconBadge, MenuRow } from '@/ui/visual';
 import { locationTestAvailable } from '@/location/test-mode';
 import { HelpMenuRow } from '@/help/HelpLinks';
@@ -35,17 +35,17 @@ export default function Account() {
             <Avatar name={user.email ?? user.phone} size={64} />
             <View style={{ flex: 1, gap: 4 }}>
               <Text style={[styles.lead, { color: colors.ink }]}>{t('home.welcome')}</Text>
-              {user.phone || user.email ? <Text style={{ color: colors.muted, fontSize: 15 }}>{user.phone ?? user.email}</Text> : null}
+              {user.phone || user.email ? <Text style={{ color: colors.muted, fontSize: SIZE.body }}>{user.phone ?? user.email}</Text> : null}
             </View>
           </Card>
         ) : (
           <Card style={{ alignItems: 'stretch', gap: 14 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
               <IconBadge name="person-circle-outline" size={52} />
-              <Text style={{ flex: 1, color: colors.muted, fontSize: 15, lineHeight: 22 }}>{t('account.signedOutHint')}</Text>
+              <Text style={{ flex: 1, color: colors.muted, fontSize: SIZE.body, lineHeight: 22 }}>{t('account.signedOutHint')}</Text>
             </View>
             <Button label={t('signIn.client')} onPress={() => router.push({ pathname: '/sign-in', params: { role: 'client' } })} />
-            <Text style={{ color: colors.muted, fontSize: 15 }}>{t('signup.newHere')}</Text>
+            <Text style={{ color: colors.muted, fontSize: SIZE.body }}>{t('signup.newHere')}</Text>
             <Button variant="secondary" label={t('signup.createAccount')} onPress={() => router.push({ pathname: '/register', params: { role: 'client' } })} />
           </Card>
         )}
@@ -115,6 +115,6 @@ const styles = StyleSheet.create({
   profile: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   menu: { padding: 6, gap: 0 },
   section: { gap: 12 },
-  lead: { fontSize: 20, fontWeight: '600' },
-  label: { fontSize: 15, fontWeight: '600' },
+  lead: { fontSize: SIZE.title, fontWeight: '600' },
+  label: { fontSize: SIZE.body, fontWeight: '600' },
 });

@@ -5,7 +5,7 @@ import { CLIENT_CANCELLABLE_STATUSES, type ClientCareRequest } from '@care-platf
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, FormError } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { EmptyState } from '@/ui/visual';
 import { PageHeader } from '@/ui/PageHeader';
 import { formatDate } from '@/ui/dates';
@@ -94,9 +94,11 @@ function RequestCard({ request }: { request: ClientCareRequest }) {
           {t(`account.requests.status.${request.status}`)}
         </Text>
       </View>
-      <Text style={{ fontSize: 15, lineHeight: 22, color: colors.ink }}>{t(`account.requests.statusHelp.${request.status}`)}</Text>
-      {request.caregiverPublicId && !request.caregiver ? <Text style={{ fontSize: 14, color: colors.muted }}>{t('account.requests.notOnline')}</Text> : null}
-      <Text style={{ fontSize: 13, color: colors.muted }}>
+      <Text style={{ fontSize: SIZE.body, lineHeight: 22, color: colors.ink }}>{t(`account.requests.statusHelp.${request.status}`)}</Text>
+      {request.caregiverPublicId && !request.caregiver ? (
+        <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('account.requests.notOnline')}</Text>
+      ) : null}
+      <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>
         {t('account.requests.reference', { reference: request.reference })} · {t('account.requests.sentOn', { date: formatDate(request.createdAt, locale) })}
         {request.desiredStartDate ? ` · ${t('account.requests.startsOn', { date: formatDate(request.desiredStartDate, locale) })}` : ''}
         {request.schedule ? ` · ${t(`account.requests.details.schedules.${request.schedule}`)}` : ''}
@@ -115,7 +117,7 @@ function RequestCard({ request }: { request: ClientCareRequest }) {
       {canCancel ? (
         confirming ? (
           <View style={{ gap: 8 }}>
-            <Text accessibilityRole="alert" style={{ fontSize: 15, color: colors.ink }}>
+            <Text accessibilityRole="alert" style={{ fontSize: SIZE.body, color: colors.ink }}>
               {t('account.requests.cancelConfirm')}
             </Text>
             <View style={styles.row}>
@@ -143,9 +145,9 @@ function RequestCard({ request }: { request: ClientCareRequest }) {
 const styles = StyleSheet.create({
   list: { paddingHorizontal: 20, paddingBottom: 32 },
   head: { gap: 10, paddingTop: 16, paddingBottom: 16 },
-  title: { fontSize: 26, fontWeight: '700' },
+  title: { fontSize: SIZE.display, fontWeight: '700' },
   card: { borderWidth: 1, borderRadius: 14, padding: 16, gap: 6 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
-  who: { fontSize: 16, fontWeight: '700', flexShrink: 1 },
-  status: { fontSize: 12, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  who: { fontSize: SIZE.label, fontWeight: '700', flexShrink: 1 },
+  status: { fontSize: SIZE.caption, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
 });

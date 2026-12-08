@@ -4,7 +4,7 @@ import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
 import { PageHeader } from '@/ui/PageHeader';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { notificationsKey, useBellUser, useMarkRead, useNotifications, useNotificationsSummary } from '@/notifications/api';
 import { NotificationList, TodoList } from '@/notifications/Lists';
 
@@ -33,7 +33,7 @@ export default function NotificationsScreen() {
             {t('notifications.todo')}
           </Text>
           {summary.isLoading ? (
-            <Text style={{ fontSize: 17, color: colors.muted }}>{t('common.loading')}</Text>
+            <Text style={{ fontSize: SIZE.bodyLarge, color: colors.muted }}>{t('common.loading')}</Text>
           ) : (
             <TodoList items={summary.data?.todos ?? []} />
           )}
@@ -51,9 +51,9 @@ export default function NotificationsScreen() {
             />
           ) : null}
           {list.isError ? (
-            <Text style={{ fontSize: 17, color: colors.danger }}>{t('notifications.loadError')}</Text>
+            <Text style={{ fontSize: SIZE.bodyLarge, color: colors.danger }}>{t('notifications.loadError')}</Text>
           ) : list.isLoading ? (
-            <Text style={{ fontSize: 17, color: colors.muted }}>{t('common.loading')}</Text>
+            <Text style={{ fontSize: SIZE.bodyLarge, color: colors.muted }}>{t('common.loading')}</Text>
           ) : (
             <NotificationList items={items} />
           )}
@@ -68,5 +68,5 @@ export default function NotificationsScreen() {
 
 const styles = StyleSheet.create({
   body: { padding: 20, gap: 14 },
-  section: { fontSize: 22, fontWeight: '800' },
+  section: { fontSize: SIZE.title, fontWeight: '800' },
 });

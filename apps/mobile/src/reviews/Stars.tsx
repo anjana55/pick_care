@@ -3,7 +3,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import type { CaregiverRatingSummary, ReviewBadge } from '@care-platform/shared';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { tint } from '@/ui/visual';
 
 /** The star colour: a warm amber that reads as "rating" in every brand palette. */
@@ -48,7 +48,7 @@ export function StarPicker({ value, onChange }: { value: number; onChange: (v: n
           </Pressable>
         ))}
       </View>
-      <Text accessibilityLiveRegion="polite" style={{ minHeight: 24, fontSize: 17, fontWeight: '600', color: colors.ink }}>
+      <Text accessibilityLiveRegion="polite" style={{ minHeight: 24, fontSize: SIZE.bodyLarge, fontWeight: '600', color: colors.ink }}>
         {value ? t(`reviews.form.starHint.${value}`) : ''}
       </Text>
     </View>
@@ -66,8 +66,8 @@ export function RatingLine({ rating, showTopBadge = false }: { rating: Caregiver
     <View style={[styles.row, { flexWrap: 'wrap', gap: 6 }]}>
       <View accessible accessibilityLabel={`${t('reviews.outOfFive', { rating: rating.average })}, ${count}`} style={[styles.row, { gap: 4 }]}>
         <Ionicons name="star" size={16} color={STAR} />
-        <Text style={{ fontSize: 15, fontWeight: '700', color: colors.ink }}>{rating.average.toFixed(1)}</Text>
-        <Text style={{ fontSize: 14, color: colors.muted }}>· {count}</Text>
+        <Text style={{ fontSize: SIZE.body, fontWeight: '700', color: colors.ink }}>{rating.average.toFixed(1)}</Text>
+        <Text style={{ fontSize: SIZE.body, color: colors.muted }}>· {count}</Text>
       </View>
       {showTopBadge && top ? <BadgeChip badge={top.badge} /> : null}
     </View>
@@ -79,7 +79,7 @@ export function BadgeChip({ badge, count }: { badge: ReviewBadge; count?: number
   const colors = useColors();
   return (
     <View style={[styles.chip, { backgroundColor: tint(colors.accent, 0.14) }]}>
-      <Text style={{ fontSize: 13, fontWeight: '600', color: colors.ink }}>
+      <Text style={{ fontSize: SIZE.caption, fontWeight: '600', color: colors.ink }}>
         {t(`reviews.badge.${badge}`)}
         {count && count > 1 ? `  × ${count}` : ''}
       </Text>

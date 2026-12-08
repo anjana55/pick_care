@@ -7,7 +7,7 @@ import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, FormError, Screen } from '@/ui/controls';
 import { Chips } from '@/ui/choices';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { fmtDay, fmtTime, formatDate } from '@/ui/dates';
 import { Card, EmptyState, Pill } from '@/ui/visual';
 import { useAnswerCareOffer, useCareOffers } from '@/caregiver/api';
@@ -45,18 +45,18 @@ export default function Offers() {
 
   const fact = (label: string, value: string) => (
     <View style={{ gap: 2 }}>
-      <Text style={{ fontSize: 13, color: colors.muted }}>{label}</Text>
-      <Text style={{ fontSize: 17, fontWeight: '600', color: colors.ink }}>{value}</Text>
+      <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>{label}</Text>
+      <Text style={{ fontSize: SIZE.bodyLarge, fontWeight: '600', color: colors.ink }}>{value}</Text>
     </View>
   );
 
   const card = (o: CaregiverCareOffer) => (
     <Card key={o.id} style={styles.card}>
       <View style={{ gap: 6 }}>
-        <Text accessibilityRole="header" style={{ fontSize: 19, fontWeight: '700', color: colors.ink }}>
+        <Text accessibilityRole="header" style={{ fontSize: SIZE.button, fontWeight: '700', color: colors.ink }}>
           {isCover(o) ? t('portal.offers.cover.title') : o.careType ? t(`careTypes.${o.careType}`) : t('portal.offers.title')}
         </Text>
-        <Text style={{ fontSize: 13, color: colors.muted }}>
+        <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>
           {isCover(o) && o.careType ? `${t(`careTypes.${o.careType}`)} · ` : ''}
           {isCover(o) ? t('portal.offers.cover.reference', { reference: o.reference }) : t('portal.offers.reference', { reference: o.reference })}
         </Text>
@@ -79,12 +79,12 @@ export default function Offers() {
       )}
       {o.note ? (
         <View style={[styles.note, { backgroundColor: colors.background }]}>
-          <Text style={{ fontSize: 13, color: colors.muted }}>{t('portal.offers.note')}</Text>
-          <Text style={{ fontSize: 16, lineHeight: 23, color: colors.ink }}>{o.note}</Text>
+          <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>{t('portal.offers.note')}</Text>
+          <Text style={{ fontSize: SIZE.label, lineHeight: 23, color: colors.ink }}>{o.note}</Text>
         </View>
       ) : null}
       {o.status === 'ACCEPTED' ? (
-        <Text style={{ fontSize: 16, lineHeight: 23, color: colors.brand }}>
+        <Text style={{ fontSize: SIZE.label, lineHeight: 23, color: colors.brand }}>
           {isCover(o) ? t('portal.offers.cover.accepted') : t('portal.offers.accepted')}
         </Text>
       ) : null}
@@ -94,17 +94,17 @@ export default function Offers() {
       {o.status === 'OFFERED' ? (
         <>
           <View style={{ gap: 2 }}>
-            <Text style={{ fontSize: 16, fontWeight: '700', color: colors.accent }}>
+            <Text style={{ fontSize: SIZE.label, fontWeight: '700', color: colors.accent }}>
               {t('portal.offers.answerBy', { when: `${fmtDay(o.expiresAt, locale)}, ${fmtTime(o.expiresAt)}` })}
             </Text>
-            <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>
+            <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>
               {isCover(o) ? t('portal.offers.cover.privacy') : t('portal.offers.privacy')}
             </Text>
           </View>
           <FormError message={error?.offerId === o.id ? error.text : null} />
           {declining === o.id ? (
             <View style={{ gap: 12 }}>
-              <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{t('portal.offers.declineHint')}</Text>
+              <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>{t('portal.offers.declineHint')}</Text>
               <Chips
                 label={t('portal.offers.declineTitle')}
                 choices={CARE_OFFER_DECLINE_REASONS.map((r) => ({ value: r, label: t(`portal.offers.reasons.${r}`) }))}
@@ -172,7 +172,7 @@ export default function Offers() {
 const styles = StyleSheet.create({
   body: { paddingTop: 20, paddingBottom: 40, gap: 22 },
   group: { gap: 12 },
-  heading: { fontSize: 16, fontWeight: '700' },
+  heading: { fontSize: SIZE.label, fontWeight: '700' },
   card: { gap: 14 },
   note: { borderRadius: 10, padding: 12, gap: 2 },
 });

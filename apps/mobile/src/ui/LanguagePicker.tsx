@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation, type Locale } from '@/i18n';
 import { useColors } from '@/theme';
-import { Text } from './Text';
+import { Text, SIZE } from './Text';
 
 /** Each language in its own script - the one label every reader can find. */
 export const LANGUAGE_NAMES: Record<Locale, string> = { en: 'English', si: 'සිංහල', ta: 'தமிழ்' };
@@ -48,5 +48,5 @@ export function LanguagePicker({ onBrand = false }: { onBrand?: boolean }) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
   chip: { flexGrow: 1, minHeight: 52, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center', borderRadius: 16, borderWidth: 2 },
-  text: { fontSize: 17 },
+  text: { fontSize: SIZE.bodyLarge },
 });

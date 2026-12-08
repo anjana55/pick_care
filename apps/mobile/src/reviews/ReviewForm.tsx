@@ -16,7 +16,7 @@ import {
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, Field, FormError } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { StarPicker } from './Stars';
 
 const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
@@ -40,8 +40,8 @@ function Chips<T extends string>({
   const colors = useColors();
   return (
     <View style={{ gap: 6 }}>
-      <Text style={{ fontSize: 17, fontWeight: '700', color: colors.ink }}>{title}</Text>
-      <Text style={{ fontSize: 14, color: colors.muted }}>{hint}</Text>
+      <Text style={{ fontSize: SIZE.bodyLarge, fontWeight: '700', color: colors.ink }}>{title}</Text>
+      <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{hint}</Text>
       <View style={styles.chips}>
         {options.map((o) => {
           const on = chosen.includes(o);
@@ -54,7 +54,7 @@ function Chips<T extends string>({
               onPress={() => onToggle(o)}
               style={[styles.chip, { borderColor: on ? colors.deep : colors.border, backgroundColor: on ? colors.deep : colors.surface }]}
             >
-              <Text style={{ fontSize: 15, fontWeight: '600', color: on ? colors.brandText : colors.ink }}>
+              <Text style={{ fontSize: SIZE.body, fontWeight: '600', color: on ? colors.brandText : colors.ink }}>
                 {on ? '✓ ' : ''}
                 {labelOf(o)}
               </Text>
@@ -113,7 +113,7 @@ export function ReviewForm({
   return (
     <View style={{ gap: 20 }}>
       <View style={{ gap: 4 }}>
-        <Text style={{ fontSize: 17, fontWeight: '700', color: colors.ink }}>{t('reviews.form.starsQuestion')}</Text>
+        <Text style={{ fontSize: SIZE.bodyLarge, fontWeight: '700', color: colors.ink }}>{t('reviews.form.starsQuestion')}</Text>
         <StarPicker value={rating} onChange={setRating} />
         {tried && starsProblem ? <FormError message={starsProblem} /> : null}
       </View>

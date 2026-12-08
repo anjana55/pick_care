@@ -6,7 +6,7 @@ import { api } from '@/api';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, FormError } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { currentSession, finishTracking, isTracking, startTracking, type StartResult } from '@/location/tracker';
 import type { TrackSession } from '@/location/session';
 import { useCaregiver } from './api';
@@ -102,19 +102,19 @@ export function VisitChecks({ shift, deps = defaultDeps }: { shift: CaregiverShi
     <View style={{ gap: 8 }}>
       {p.askedAt ? (
         <View style={[styles.card, { borderColor: colors.danger, backgroundColor: colors.surface }]}>
-          <Text accessibilityRole="header" accessibilityLiveRegion="polite" style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>
+          <Text accessibilityRole="header" accessibilityLiveRegion="polite" style={{ fontSize: SIZE.label, fontWeight: '700', color: colors.ink }}>
             {t('visitChecks.askTitle')}
           </Text>
-          <Text style={{ fontSize: 15, lineHeight: 22, color: colors.ink }}>{t('visitChecks.askBody')}</Text>
+          <Text style={{ fontSize: SIZE.body, lineHeight: 22, color: colors.ink }}>{t('visitChecks.askBody')}</Text>
           <Button label={t('visitChecks.withClient')} busy={reply.isPending} onPress={() => reply.mutate('WITH_CLIENT')} />
           <Button variant="secondary" label={t('visitChecks.outForClient')} busy={reply.isPending} onPress={() => reply.mutate('OUT_FOR_CLIENT')} />
         </View>
       ) : null}
       {p.shareId && here !== false ? (
-        <Text style={{ fontSize: 14, color: colors.muted }}>{t('visitChecks.running', { minutes: p.everyMinutes })}</Text>
+        <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('visitChecks.running', { minutes: p.everyMinutes })}</Text>
       ) : (
         <View style={{ gap: 6 }}>
-          <Text style={{ fontSize: 14, color: colors.muted }}>{t('visitChecks.notThisPhone')}</Text>
+          <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('visitChecks.notThisPhone')}</Text>
           <Button variant="secondary" icon="navigate-outline" label={t('onMyWay.again')} busy={restart.isPending} onPress={() => restart.mutate()} />
         </View>
       )}

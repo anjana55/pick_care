@@ -6,7 +6,7 @@ import { useColors } from '@/theme';
 import { Button, Screen } from '@/ui/controls';
 import { LanguagePicker } from '@/ui/LanguagePicker';
 import { AppLockSetting } from '@/auth/AppLock';
-import { Text, TYPE } from '@/ui/Text';
+import { Text, TYPE, SIZE } from '@/ui/Text';
 import { useWaitingCounts } from '@/notifications/tab-counts';
 import { Avatar, Card, Divider, MenuRow, Pill } from '@/ui/visual';
 import { useCareOfferCount, useOwnCaregiver, useRateCard } from '@/caregiver/api';
@@ -36,13 +36,13 @@ export default function Me() {
         <Card style={styles.profile}>
           <Avatar name={c?.fullName ?? user?.email ?? user?.phone} size={64} />
           <View style={{ flex: 1, gap: 4 }}>
-            {c ? <Text style={{ fontSize: 20, fontWeight: '700', color: colors.ink }}>{c.fullName}</Text> : null}
+            {c ? <Text style={{ fontSize: SIZE.title, fontWeight: '700', color: colors.ink }}>{c.fullName}</Text> : null}
             {c ? (
-              <Text style={{ color: colors.muted, fontSize: 14 }}>
+              <Text style={{ color: colors.muted, fontSize: SIZE.body }}>
                 {t('portal.registrationNumber')} {c.registrationNumber}
               </Text>
             ) : null}
-            {user?.phone || user?.email ? <Text style={{ color: colors.muted, fontSize: 15 }}>{user.phone ?? user.email}</Text> : null}
+            {user?.phone || user?.email ? <Text style={{ color: colors.muted, fontSize: SIZE.body }}>{user.phone ?? user.email}</Text> : null}
             {c ? <Pill icon="ellipse" tone={c.status === 'ACTIVE' ? 'brand' : 'muted'} label={t(`portal.status.${c.status}`)} /> : null}
           </View>
         </Card>
@@ -115,5 +115,5 @@ const styles = StyleSheet.create({
   profile: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   menu: { padding: 6, gap: 0 },
   section: { gap: 8 },
-  label: { fontSize: 15, fontWeight: '600' },
+  label: { fontSize: SIZE.body, fontWeight: '600' },
 });

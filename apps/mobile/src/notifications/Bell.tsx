@@ -3,7 +3,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { useBellUser, useNotificationsSummary } from './api';
 
 /** The number on the bell: 1-9, then 9+. */
@@ -55,5 +55,5 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: '#FFFFFF',
   },
-  badgeText: { color: '#FFFFFF', fontSize: 13, fontWeight: '800', lineHeight: 16 },
+  badgeText: { color: '#FFFFFF', fontSize: SIZE.caption, fontWeight: '800', lineHeight: 16 },
 });

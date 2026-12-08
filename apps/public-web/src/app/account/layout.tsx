@@ -57,7 +57,7 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
       {ready ? (
         <>
           <div className="border-b border-border bg-white print:hidden">
-            <ScrollTabs label={t('account.navLabel')} className="mx-auto max-w-4xl">
+            <ScrollTabs label={t('account.navLabel')} className="mx-auto max-w-5xl">
               {SECTIONS.map((section) => {
                 const active =
                   pathname === section.href ||
@@ -78,7 +78,7 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
               })}
             </ScrollTabs>
           </div>
-          <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6 print:max-w-none print:p-0">
+          <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 print:max-w-none print:p-0">
             {children}
             {/* At the foot of every page rather than above its title, where it read as a heading. */}
             {pathname !== '/account/talk' && (

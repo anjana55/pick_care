@@ -15,7 +15,7 @@ import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
 import { Chips, SelectField } from '@/ui/choices';
 import { fontFamilyFor } from '@/ui/fonts';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { fmtDay, fmtTime } from '@/ui/dates';
 
 /**
@@ -50,7 +50,7 @@ export function IssueForm({
 
   return (
     <View style={{ gap: 14 }}>
-      <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{t('issues.formIntro')}</Text>
+      <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>{t('issues.formIntro')}</Text>
       <Chips
         label={t('issues.whatsWrong')}
         choices={categories.map((c) => ({ value: c, label: t(`issues.category.${c}`) }))}
@@ -108,7 +108,7 @@ export function IssueReportList({ reports, showBooking = false }: { reports: MyI
           <View style={styles.row}>
             <Text style={{ flex: 1, fontWeight: '600', color: colors.ink }}>
               {t(`issues.category.${r.category}`)}
-              <Text style={{ fontWeight: '400', fontSize: 13, color: colors.muted }}>
+              <Text style={{ fontWeight: '400', fontSize: SIZE.caption, color: colors.muted }}>
                 {'  '}
                 {showBooking ? `${r.bookingReference} · ` : ''}
                 {r.shiftStartsAt ? fmtDay(r.shiftStartsAt, locale) : t('issues.wholeBooking')}
@@ -123,9 +123,9 @@ export function IssueReportList({ reports, showBooking = false }: { reports: MyI
               {t(`issues.status.${r.status}`)}
             </Text>
           </View>
-          <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{r.message}</Text>
+          <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>{r.message}</Text>
           {r.resolutionNote ? (
-            <Text style={{ fontSize: 14, lineHeight: 20, color: colors.ink }}>{t('issues.ourAnswer', { note: r.resolutionNote })}</Text>
+            <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.ink }}>{t('issues.ourAnswer', { note: r.resolutionNote })}</Text>
           ) : null}
         </View>
       ))}
@@ -134,10 +134,10 @@ export function IssueReportList({ reports, showBooking = false }: { reports: MyI
 }
 
 const styles = StyleSheet.create({
-  label: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
-  fieldLabel: { fontSize: 15, fontWeight: '600' },
+  label: { fontSize: SIZE.caption, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
+  fieldLabel: { fontSize: SIZE.body, fontWeight: '600' },
   report: { borderWidth: 1, borderRadius: 10, padding: 10, gap: 4 },
   row: { flexDirection: 'row', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' },
-  badge: { fontSize: 12, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
-  input: { minHeight: 96, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontSize: 16, textAlignVertical: 'top' },
+  badge: { fontSize: SIZE.caption, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  input: { minHeight: 96, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontSize: SIZE.label, textAlignVertical: 'top' },
 });

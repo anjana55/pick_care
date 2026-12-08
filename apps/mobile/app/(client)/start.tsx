@@ -14,7 +14,7 @@ import { Bell, badgeLabel } from '@/notifications/Bell';
 import { NextForYou } from '@/notifications/NextForYou';
 import { useNotificationsSummary } from '@/notifications/api';
 import { HomeArt, type HomeArtName } from '@/ui/HomeArt';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { HeroBand, tint } from '@/ui/visual';
 
 type Route = '/find' | '/bookings' | '/invoices' | '/saved' | '/requests';
@@ -149,7 +149,7 @@ export default function Start() {
                     {count > 0 ? (
                       <View
                         testID={`count-${tile.key}`}
-                        style={[styles.count, { backgroundColor: colors.deep }]}
+                        style={[styles.count, { backgroundColor: colors.accent }]}
                         importantForAccessibility="no-hide-descendants"
                         accessibilityElementsHidden
                       >
@@ -191,14 +191,14 @@ function NextVisit({ next, onPress }: { next: NonNullable<ReturnType<typeof next
 }
 
 const styles = StyleSheet.create({
-  hello: { fontSize: 18, color: '#FFFFFF' },
-  title: { fontSize: 30, lineHeight: 38, fontWeight: '800', color: '#FFFFFF' },
+  hello: { fontSize: SIZE.button, color: '#FFFFFF' },
+  title: { fontSize: SIZE.display, lineHeight: 38, fontWeight: '800', color: '#FFFFFF' },
   search: { minHeight: 62, borderRadius: 18, flexDirection: 'row', alignItems: 'center', paddingLeft: 18, paddingRight: 7, gap: 8 },
-  searchText: { flex: 1, fontSize: 18 },
+  searchText: { flex: 1, fontSize: SIZE.button },
   searchIcon: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   top: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   body: { padding: 20, gap: 14 },
-  section: { fontSize: 22, fontWeight: '800', marginTop: 4 },
+  section: { fontSize: SIZE.title, fontWeight: '800', marginTop: 4 },
   card: {
     minHeight: 108,
     borderRadius: 20,
@@ -210,8 +210,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
   },
-  cardLabel: { fontSize: 21, lineHeight: 27, fontWeight: '800' },
-  cardHint: { fontSize: 16, lineHeight: 22 },
+  cardLabel: { fontSize: SIZE.title, lineHeight: 28, fontWeight: '800' },
+  cardHint: { fontSize: SIZE.label, lineHeight: 22 },
   art: { width: 108, height: 84, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   count: {
     position: 'absolute',
@@ -226,10 +226,10 @@ const styles = StyleSheet.create({
     borderWidth: 3,
     borderColor: '#FFFFFF',
   },
-  countText: { color: '#FFFFFF', fontSize: 16, fontWeight: '800', lineHeight: 20 },
+  countText: { color: '#FFFFFF', fontSize: SIZE.label, fontWeight: '800', lineHeight: 20 },
   next: { borderRadius: 20, padding: 18, flexDirection: 'row', alignItems: 'center', gap: 14 },
   nextIcon: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
-  nextLabel: { fontSize: 15, fontWeight: '600', color: '#D7E9EE' },
-  nextWho: { fontSize: 19, fontWeight: '800', color: '#FFFFFF' },
-  nextWhen: { fontSize: 16, color: '#FFFFFF' },
+  nextLabel: { fontSize: SIZE.body, fontWeight: '600', color: '#D7E9EE' },
+  nextWho: { fontSize: SIZE.button, fontWeight: '800', color: '#FFFFFF' },
+  nextWhen: { fontSize: SIZE.label, color: '#FFFFFF' },
 });

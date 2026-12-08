@@ -7,7 +7,7 @@ import { api } from '@/api';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, FormError } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { fmtTime } from '@/ui/dates';
 import { currentSession, finishTracking, isTracking, sendPoints, startTracking, type StartResult } from '@/location/tracker';
 import { useCaregiver } from './api';
@@ -90,7 +90,7 @@ export function OnMyWay({ shift, deps = defaultDeps }: { shift: CaregiverShift; 
 
   if (!omw || shift.cantMake || shift.paused) return null;
   const opens = Date.parse(omw.opensAt);
-  if (deps.now() < opens) return <Text style={{ fontSize: 14, color: colors.muted }}>{t('onMyWay.opensAt', { time: fmtTime(omw.opensAt) })}</Text>;
+  if (deps.now() < opens) return <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('onMyWay.opensAt', { time: fmtTime(omw.opensAt) })}</Text>;
 
   const tap = async () => {
     setProblem(null);
@@ -102,10 +102,10 @@ export function OnMyWay({ shift, deps = defaultDeps }: { shift: CaregiverShift; 
   if (omw.shareId && here !== false) {
     return (
       <View style={[styles.card, { borderColor: colors.brand, backgroundColor: colors.surface }]}>
-        <Text accessibilityLiveRegion="polite" style={{ fontSize: 15, fontWeight: '700', color: colors.brand }}>
+        <Text accessibilityLiveRegion="polite" style={{ fontSize: SIZE.body, fontWeight: '700', color: colors.brand }}>
           {t('onMyWay.sharing')}
         </Text>
-        <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{t('onMyWay.sharingHint')}</Text>
+        <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>{t('onMyWay.sharingHint')}</Text>
         <Button variant="secondary" label={t('onMyWay.stop')} busy={stop.isPending} onPress={() => stop.mutate()} />
         <FormError message={error} />
       </View>
@@ -115,10 +115,10 @@ export function OnMyWay({ shift, deps = defaultDeps }: { shift: CaregiverShift; 
   if (explaining) {
     return (
       <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.surface }]}>
-        <Text accessibilityRole="header" style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>
+        <Text accessibilityRole="header" style={{ fontSize: SIZE.label, fontWeight: '700', color: colors.ink }}>
           {t('onMyWay.explainTitle')}
         </Text>
-        <Text style={{ fontSize: 15, lineHeight: 22, color: colors.ink }}>{t('onMyWay.explain')}</Text>
+        <Text style={{ fontSize: SIZE.body, lineHeight: 22, color: colors.ink }}>{t('onMyWay.explain')}</Text>
         <Button
           label={t('onMyWay.agree')}
           busy={start.isPending}
@@ -142,7 +142,7 @@ export function OnMyWay({ shift, deps = defaultDeps }: { shift: CaregiverShift; 
         busy={start.isPending}
         onPress={() => void tap()}
       />
-      {omw.shareId ? <Text style={{ fontSize: 14, color: colors.muted }}>{t('onMyWay.notThisPhone')}</Text> : null}
+      {omw.shareId ? <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('onMyWay.notThisPhone')}</Text> : null}
       <FormError message={error} />
     </View>
   );

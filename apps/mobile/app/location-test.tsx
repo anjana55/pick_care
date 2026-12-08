@@ -5,7 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useColors } from '@/theme';
 import { Button, FormError } from '@/ui/controls';
 import { PageHeader } from '@/ui/PageHeader';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { locationTestAvailable } from '@/location/test-mode';
 import { summarise, toCsv, type TestSummary, type TrackKind, type TrackSession } from '@/location/session';
 import { clearPoints, currentSession, isTracking, readPoints, startTracking, stopTracking, type StartResult } from '@/location/tracker';
@@ -123,11 +123,11 @@ export default function LocationTestScreen() {
                 onPress={() => setChoice(i)}
                 style={[styles.option, { borderColor: choice === i ? colors.brand : colors.border, backgroundColor: colors.surface }]}
               >
-                <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>{test.label}</Text>
-                <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{test.hint}</Text>
+                <Text style={{ fontSize: SIZE.label, fontWeight: '700', color: colors.ink }}>{test.label}</Text>
+                <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>{test.hint}</Text>
               </Pressable>
             ))}
-            <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>
+            <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>
               Before starting: charge above 80%, close other navigation apps, and allow location "While using the app" only - not "Allow all the time". Don't
               swipe the app away during the test (that is a separate check).
             </Text>
@@ -140,9 +140,9 @@ export default function LocationTestScreen() {
 
         {session && summary ? (
           <View style={[styles.option, { borderColor: colors.border, backgroundColor: colors.surface }]}>
-            <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>{running ? 'Running' : 'Last test'}</Text>
+            <Text style={{ fontSize: SIZE.label, fontWeight: '700', color: colors.ink }}>{running ? 'Running' : 'Last test'}</Text>
             {lines(summary).map((line) => (
-              <Text key={line} style={{ fontSize: 15, color: colors.ink }}>
+              <Text key={line} style={{ fontSize: SIZE.body, color: colors.ink }}>
                 {line}
               </Text>
             ))}

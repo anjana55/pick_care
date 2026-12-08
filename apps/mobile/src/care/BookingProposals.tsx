@@ -5,7 +5,7 @@ import { CLIENT_REVIEW_NOTE_MAX, type ClientBookingProposal } from '@care-platfo
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, Field, FormError } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { formatDate, fmtWeekday } from '@/ui/dates';
 import { shortId } from '@/search/ResultCard';
 import { useAnswerBookingProposal, useBookingProposals } from './bookings-api';
@@ -104,7 +104,7 @@ function Proposal({ proposal: p }: { proposal: ClientBookingProposal }) {
           <Button variant="secondary" label={t('account.bookingCheck.back')} onPress={() => setChanging(false)} />
         </View>
       ) : null}
-      {waiting ? <Text style={{ color: colors.muted, fontSize: 13 }}>{t('account.bookingCheck.notBookedYet')}</Text> : null}
+      {waiting ? <Text style={{ color: colors.muted, fontSize: SIZE.caption }}>{t('account.bookingCheck.notBookedYet')}</Text> : null}
       <FormError message={error ? error.message || t('account.bookingCheck.failed') : null} />
     </View>
   );
@@ -114,13 +114,13 @@ function Row({ label, value }: { label: string; value: string }) {
   const colors = useColors();
   return (
     <View style={{ gap: 1 }}>
-      <Text style={{ fontSize: 12, color: colors.muted }}>{label}</Text>
-      <Text style={{ fontSize: 16, color: colors.ink }}>{value}</Text>
+      <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>{label}</Text>
+      <Text style={{ fontSize: SIZE.label, color: colors.ink }}>{value}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: 14, padding: 16, gap: 8 },
-  title: { fontSize: 17, fontWeight: '700' },
+  title: { fontSize: SIZE.bodyLarge, fontWeight: '700' },
 });

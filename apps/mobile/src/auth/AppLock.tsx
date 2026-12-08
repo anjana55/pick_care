@@ -7,7 +7,7 @@ import { useAuth } from '@/auth/AuthProvider';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { HeroBand } from '@/ui/visual';
 import { LOCK_AFTER_MS, confirmOwner, lockClock, readLockChoice, saveLockChoice, unlockKind, type LockChoice, type UnlockKind } from './app-lock';
 
@@ -210,7 +210,7 @@ function LockScreen({ onUnlocked }: { onUnlocked(): void }) {
         <Text style={styles.lockBody}>{t('appLock.lockedBody', { method: words })}</Text>
       </HeroBand>
       <View style={{ padding: 24, gap: 16 }}>
-        {tried ? <Text style={{ color: colors.muted, fontSize: 16, textAlign: 'center' }}>{t('appLock.notUnlocked')}</Text> : null}
+        {tried ? <Text style={{ color: colors.muted, fontSize: SIZE.label, textAlign: 'center' }}>{t('appLock.notUnlocked')}</Text> : null}
         <Button label={t('appLock.unlock')} icon="lock-open-outline" busy={busy} onPress={unlock} />
         <Button
           variant="link"
@@ -241,7 +241,9 @@ function Offer({ onDone, choose }: { onDone(): void; choose(choice: LockChoice):
           <Text accessibilityRole="header" style={[styles.offerTitle, { color: colors.deep }]}>
             {t('appLock.offerTitle', { method: words })}
           </Text>
-          <Text style={{ color: colors.muted, fontSize: 17, lineHeight: 24, textAlign: 'center' }}>{t('appLock.offerBody', { method: words })}</Text>
+          <Text style={{ color: colors.muted, fontSize: SIZE.bodyLarge, lineHeight: 24, textAlign: 'center' }}>
+            {t('appLock.offerBody', { method: words })}
+          </Text>
           <View style={{ alignSelf: 'stretch', gap: 10 }}>
             <Button
               label={t('appLock.offerYes')}
@@ -281,8 +283,8 @@ export function AppLockSetting() {
   return (
     <View style={styles.setting}>
       <View style={{ flex: 1, gap: 4 }}>
-        <Text style={{ fontSize: 15, fontWeight: '600', color: colors.ink }}>{t('appLock.settingLabel', { method: words })}</Text>
-        <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{t('appLock.settingHint')}</Text>
+        <Text style={{ fontSize: SIZE.body, fontWeight: '600', color: colors.ink }}>{t('appLock.settingLabel', { method: words })}</Text>
+        <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>{t('appLock.settingHint')}</Text>
       </View>
       <Switch
         accessibilityLabel={t('appLock.settingLabel', { method: words })}
@@ -301,10 +303,10 @@ export function AppLockSetting() {
 
 const styles = StyleSheet.create({
   lockIcon: { width: 84, height: 84, borderRadius: 42, alignItems: 'center', justifyContent: 'center' },
-  lockTitle: { fontSize: 28, lineHeight: 36, fontWeight: '800', color: '#FFFFFF', textAlign: 'center' },
-  lockBody: { fontSize: 18, lineHeight: 26, color: '#FFFFFF', textAlign: 'center', paddingHorizontal: 24 },
+  lockTitle: { fontSize: SIZE.display, lineHeight: 36, fontWeight: '800', color: '#FFFFFF', textAlign: 'center' },
+  lockBody: { fontSize: SIZE.button, lineHeight: 26, color: '#FFFFFF', textAlign: 'center', paddingHorizontal: 24 },
   scrim: { flex: 1, backgroundColor: 'rgba(0, 0, 0, 0.45)', justifyContent: 'center', padding: 24 },
   offer: { borderRadius: 24, padding: 24, alignItems: 'center', gap: 14 },
-  offerTitle: { fontSize: 22, lineHeight: 30, fontWeight: '800', textAlign: 'center' },
+  offerTitle: { fontSize: SIZE.title, lineHeight: 30, fontWeight: '800', textAlign: 'center' },
   setting: { flexDirection: 'row', alignItems: 'center', gap: 16 },
 });

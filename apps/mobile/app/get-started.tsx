@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from '@/i18n';
 import { useColors, type Colors } from '@/theme';
 import { PageHeader } from '@/ui/PageHeader';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { tint, type IconName } from '@/ui/visual';
 
 /**
@@ -59,8 +59,8 @@ function Choice({ icon, title, hint, onDeep = false }: { icon: IconName; title: 
 
 const choice = StyleSheet.create({
   icon: { width: 64, height: 64, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
-  title: { fontSize: 22, fontWeight: '800' },
-  hint: { fontSize: 16, lineHeight: 23 },
+  title: { fontSize: SIZE.title, fontWeight: '800' },
+  hint: { fontSize: SIZE.label, lineHeight: 23 },
 });
 
 const card = { minHeight: 132, borderRadius: 24, flexDirection: 'row', alignItems: 'center', gap: 16, padding: 20 } as const;

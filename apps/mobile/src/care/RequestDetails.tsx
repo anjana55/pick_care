@@ -6,7 +6,7 @@ import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, FormError } from '@/ui/controls';
 import { Chips, SelectField } from '@/ui/choices';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { DateField } from '@/ui/Calendar';
 import { useCities, useDistricts } from '@/search/api';
 import { addDays } from '@/search/NormalSearchForm';
@@ -57,8 +57,8 @@ export function RequestDetails({ request }: { request: ClientCareRequest }) {
 
   return (
     <View testID="request-details" style={{ gap: 10, borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 12, marginTop: 4 }}>
-      <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>{t('account.requests.details.title')}</Text>
-      <Text style={{ fontSize: 14, color: colors.muted }}>{t('account.requests.details.why')}</Text>
+      <Text style={{ fontSize: SIZE.label, fontWeight: '700', color: colors.ink }}>{t('account.requests.details.title')}</Text>
+      <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('account.requests.details.why')}</Text>
       {needs('CARE_TYPE') ? (
         <Chips
           label={t('account.requests.details.careType')}

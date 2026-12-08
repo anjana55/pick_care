@@ -11,7 +11,7 @@ import {
   type HelpTopicDef,
 } from '@care-platform/shared';
 import { useColors, type Colors } from '@/theme';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { tint } from '@/ui/visual';
 
 interface Ctx {
@@ -40,7 +40,7 @@ function Words({ text, ctx, style }: { text: HelpText; ctx: Ctx; style?: object 
     return <View style={{ width, height: 7, borderRadius: 4, backgroundColor: tint(ctx.colors.ink, 0.14) }} />;
   }
   return (
-    <Text lang={ctx.locale} style={[{ fontSize: 12, lineHeight: 17, color: ctx.colors.ink }, style]}>
+    <Text lang={ctx.locale} style={[{ fontSize: SIZE.caption, lineHeight: 17, color: ctx.colors.ink }, style]}>
       {words}
     </Text>
   );
@@ -89,7 +89,7 @@ function Block({ block, ctx }: { block: HelpBlock; ctx: Ctx }) {
     case 'title':
       return (
         <Marked callout={block.callout} ctx={ctx}>
-          <Words text={block.text} ctx={ctx} style={{ fontSize: 14, fontWeight: '800' }} />
+          <Words text={block.text} ctx={ctx} style={{ fontSize: SIZE.body, fontWeight: '800' }} />
         </Marked>
       );
     case 'text':
@@ -165,7 +165,7 @@ function Block({ block, ctx }: { block: HelpBlock; ctx: Ctx }) {
           ctx={ctx}
           style={[styles.card, { backgroundColor: colors.surface, borderColor: block.highlight ? colors.brand : tint(colors.ink, 0.08), gap: 8 }]}
         >
-          {block.title ? <Words text={block.title} ctx={ctx} style={{ fontSize: 13, fontWeight: '800' }} /> : null}
+          {block.title ? <Words text={block.title} ctx={ctx} style={{ fontSize: SIZE.caption, fontWeight: '800' }} /> : null}
           {block.children.map((b, i) => (
             <Block key={i} block={b} ctx={ctx} />
           ))}
@@ -200,7 +200,7 @@ function Block({ block, ctx }: { block: HelpBlock; ctx: Ctx }) {
     case 'stars':
       return (
         <Marked callout={block.callout} ctx={ctx} style={{ alignSelf: 'flex-start' }}>
-          <Text style={{ fontSize: 18, letterSpacing: 2, color: colors.accent }}>
+          <Text style={{ fontSize: SIZE.button, letterSpacing: 2, color: colors.accent }}>
             {'★'.repeat(block.filled)}
             <Text style={{ color: tint(colors.ink, 0.18) }}>{'★'.repeat(5 - block.filled)}</Text>
           </Text>
@@ -260,7 +260,7 @@ export function HelpDiagram({ def, sources, locale, label }: { def: HelpTopicDef
           <View style={[styles.navDot, { backgroundColor: colors.surface }]} />
           <View style={[styles.navDot, { backgroundColor: colors.surface }]} />
         </View>
-        {d.heading ? <Words text={d.heading} ctx={ctx} style={{ color: colors.brandText, fontSize: 15, fontWeight: '800', lineHeight: 20 }} /> : null}
+        {d.heading ? <Words text={d.heading} ctx={ctx} style={{ color: colors.brandText, fontSize: SIZE.body, fontWeight: '800', lineHeight: 20 }} /> : null}
       </View>
       <View style={{ padding: 12, gap: 10 }}>
         {d.blocks.map((b, i) => (

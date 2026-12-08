@@ -9,7 +9,7 @@ import { useColors } from '@/theme';
 import { Button, Field, FormError } from '@/ui/controls';
 import { Chips, SelectField } from '@/ui/choices';
 import { PageHeader } from '@/ui/PageHeader';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { useMyRequests } from '@/care/api';
 import { useMyBookings } from '@/care/bookings-api';
 import { useMyShifts } from '@/caregiver/api';
@@ -75,8 +75,8 @@ export default function TalkScreen() {
       <ScrollView contentContainerStyle={styles.page}>
         {sent ? (
           <View accessibilityLiveRegion="polite" style={[styles.card, { borderColor: colors.brand }]}>
-            <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>{t('talk.sentTitle')}</Text>
-            <Text style={{ fontSize: 15, color: colors.muted }}>{t('talk.sentBody')}</Text>
+            <Text style={{ fontSize: SIZE.label, fontWeight: '700', color: colors.ink }}>{t('talk.sentTitle')}</Text>
+            <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('talk.sentBody')}</Text>
             <Button variant="link" label={t('talk.another')} onPress={() => setSent(false)} />
           </View>
         ) : (
@@ -95,13 +95,13 @@ export default function TalkScreen() {
         )}
         {(mine.data ?? []).length ? (
           <View style={{ gap: 8 }}>
-            <Text accessibilityRole="header" style={{ fontSize: 17, fontWeight: '700', color: colors.ink }}>
+            <Text accessibilityRole="header" style={{ fontSize: SIZE.bodyLarge, fontWeight: '700', color: colors.ink }}>
               {t('talk.mine')}
             </Text>
             {mine.data!.map((r) => (
               <View key={r.id} style={[styles.card, { borderColor: colors.border }]}>
-                <Text style={{ fontSize: 13, color: r.status === 'OPEN' ? colors.danger : colors.brand }}>{t(`talk.status.${r.status}`)}</Text>
-                <Text style={{ fontSize: 15, color: colors.ink }}>{r.message}</Text>
+                <Text style={{ fontSize: SIZE.caption, color: r.status === 'OPEN' ? colors.danger : colors.brand }}>{t(`talk.status.${r.status}`)}</Text>
+                <Text style={{ fontSize: SIZE.body, color: colors.ink }}>{r.message}</Text>
               </View>
             ))}
           </View>
