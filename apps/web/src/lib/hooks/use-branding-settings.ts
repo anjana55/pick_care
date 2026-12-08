@@ -1,7 +1,7 @@
 'use client';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { BRAND_ASSET_PATH, type BrandAsset, type Locale, type PublicBranding } from '@care-platform/shared';
+import { BRAND_ASSET_PATH, type BrandAsset, type BrandFont, type Locale, type PublicBranding, type SurfaceTone } from '@care-platform/shared';
 import { api } from '../api/client';
 import { BRANDING_QUERY_KEY } from '../branding/provider';
 
@@ -20,6 +20,8 @@ export interface BrandingSettingsInput {
   officePhone?: string;
   primaryColor?: string;
   accentColor?: string;
+  fontFamily?: BrandFont;
+  surfaceTone?: SurfaceTone;
   defaultLocale?: Locale;
   enabledLocales?: Locale[];
   /** Text size per language, in percent. */

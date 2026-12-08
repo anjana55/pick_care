@@ -111,7 +111,7 @@ export default function WorkAbroadPage() {
 
         <section className="border-y border-border bg-white py-16">
           <div className="mx-auto max-w-5xl px-4">
-            <div className="flex items-center gap-2 text-accent">
+            <div className="flex items-center gap-2 text-accent-dark">
               <BookOpen className="h-5 w-5" aria-hidden />
               <p className="text-xs font-bold">{t('workAbroad.training.eyebrow')}</p>
             </div>
@@ -137,7 +137,7 @@ export default function WorkAbroadPage() {
             <ol className="mt-10 space-y-3">
               {steps.map((step, i) => (
                 <li key={step.title} className="flex gap-4 rounded-lg border border-border bg-white p-5">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-white">{i + 1}</span>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-on-accent">{i + 1}</span>
                   <div>
                     <h3 className="text-sm font-semibold text-ink">{step.title}</h3>
                     <p className="mt-1 text-sm text-muted">{step.body}</p>
@@ -147,7 +147,7 @@ export default function WorkAbroadPage() {
             </ol>
 
             <div className="mt-10 flex gap-3 rounded-lg border border-accent/30 bg-accent/5 p-5">
-              <Eye className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
+              <Eye className="mt-0.5 h-5 w-5 shrink-0 text-accent-dark" aria-hidden />
               <div>
                 <h3 className="text-sm font-semibold text-ink">{t('workAbroad.privacy.title')}</h3>
                 <p className="mt-1 text-sm text-muted">{t('workAbroad.privacy.body')}</p>

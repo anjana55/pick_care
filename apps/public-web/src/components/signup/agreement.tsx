@@ -105,7 +105,7 @@ export function CallOfficeCard({ compact = false }: { compact?: boolean }) {
       )}
       <a
         href={dial}
-        className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-DEFAULT bg-accent px-4 py-3 text-base font-semibold text-white hover:opacity-90"
+        className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-DEFAULT bg-accent px-4 py-3 text-base font-semibold text-on-accent hover:opacity-90"
       >
         <Phone className="h-5 w-5" aria-hidden />
         {t('signup.callOffice.cta', { phone: officePhone })}

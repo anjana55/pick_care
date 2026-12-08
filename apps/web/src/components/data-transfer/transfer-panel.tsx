@@ -292,7 +292,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
                   <CheckCircle2 size={16} aria-hidden />
                   {committed ? t('dataTransfer.summary.created', { n: report.created }) : t('dataTransfer.summary.ready', { n: report.ready })}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-accent">
+                <span className="inline-flex items-center gap-1.5 text-accent-dark">
                   <AlertTriangle size={16} aria-hidden />
                   {t('dataTransfer.summary.duplicates', { n: report.duplicates })}
                 </span>
@@ -361,7 +361,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
                         <td className="px-3 py-2">
                           <ul className="space-y-0.5">
                             {r.errors.map((issue, i) => (
-                              <li key={`e${i}`} className={r.outcome === 'DUPLICATE' ? 'text-accent' : 'text-danger'}>
+                              <li key={`e${i}`} className={r.outcome === 'DUPLICATE' ? 'text-accent-dark' : 'text-danger'}>
                                 {describe(issue)}
                               </li>
                             ))}

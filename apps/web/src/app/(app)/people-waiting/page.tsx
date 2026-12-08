@@ -92,7 +92,7 @@ function Row({ r }: { r: StaffTalkRequest }) {
       </div>
       <p className="mt-2 whitespace-pre-line text-sm text-ink">{r.message}</p>
       <p className="mt-2 flex flex-wrap items-center gap-3 text-sm">
-        <span className="font-medium text-accent">{t(`peopleWaiting.contact.${r.contact}`)}</span>
+        <span className="font-medium text-accent-dark">{t(`peopleWaiting.contact.${r.contact}`)}</span>
         {r.person.phone && <PhoneLink phone={r.person.phone} whatsapp />}
         {r.person.email && (
           <a href={`mailto:${r.person.email}`} className="text-brand hover:underline">

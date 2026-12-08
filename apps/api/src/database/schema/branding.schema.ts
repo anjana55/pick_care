@@ -2,6 +2,8 @@ import { mysqlTable, varchar, datetime, mysqlEnum } from 'drizzle-orm/mysql-core
 import { sql } from 'drizzle-orm';
 
 export const brandingLocaleEnum = ['en', 'si', 'ta'] as const;
+export const brandingFontEnum = ['atkinson', 'inter', 'source-sans'] as const;
+export const brandingSurfaceToneEnum = ['warm', 'cool'] as const;
 
 /**
  * Admin-managed white-label branding (Settings > Branding) - a single row,
@@ -22,7 +24,12 @@ export const brandingSettings = mysqlTable('branding_settings', {
   // Shown on "Call the office" buttons (registration first of all). Null hides them.
   officePhone: varchar('office_phone', { length: 32 }),
   primaryColor: varchar('primary_color', { length: 7 }).notNull().default('#0F5C5C'),
-  accentColor: varchar('accent_color', { length: 7 }).notNull().default('#BA5942'),
+  // Turmeric since migration 0062 (shared DEFAULT_ACCENT_COLOR); light accents get ink text.
+  accentColor: varchar('accent_color', { length: 7 }).notNull().default('#E8B03A'),
+  // Shared BRAND_FONTS id: the typeface for Latin script.
+  fontFamily: mysqlEnum('font_family', brandingFontEnum).notNull().default('atkinson'),
+  // Shared SURFACE_TONES: the page background, neutral (warm) or tinted with the primary colour (cool).
+  surfaceTone: mysqlEnum('surface_tone', brandingSurfaceToneEnum).notNull().default('warm'),
 
   logoKey: varchar('logo_key', { length: 255 }),
   logoMimeType: varchar('logo_mime_type', { length: 40 }),

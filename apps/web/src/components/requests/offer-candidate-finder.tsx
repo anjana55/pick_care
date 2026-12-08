@@ -362,7 +362,7 @@ function CandidateRow({ c, checked, disabled, onToggle }: { c: OfferCandidate; c
         </p>
         <p className="flex flex-wrap items-center gap-x-3 text-xs text-muted">
           <span className="inline-flex items-center gap-1">
-            <Star size={12} className={c.ratingAverage !== null ? 'fill-accent text-accent' : 'text-muted'} aria-hidden />
+            <Star size={12} className={c.ratingAverage !== null ? 'fill-accent text-accent-dark' : 'text-muted'} aria-hidden />
             {c.ratingAverage !== null ? t('offerFinder.rating', { avg: c.ratingAverage.toFixed(1), count: c.ratingCount }) : t('offerFinder.unrated')}
           </span>
           <span>

@@ -9,7 +9,7 @@ const BOOKING: Record<BookingStatus, string> = {
 };
 
 const SHIFT: Record<ShiftStatus, string> = {
-  DRAFT: 'border border-dashed border-accent text-accent',
+  DRAFT: 'border border-dashed border-accent text-accent-dark',
   SCHEDULED: 'bg-brand-light text-brand-dark',
   COMPLETED: 'bg-brand text-white',
   MISSED: 'bg-danger-light text-danger',

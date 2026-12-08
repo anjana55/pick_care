@@ -54,7 +54,7 @@ export function Chips<V extends string | number>({
         >
           {c.icon ? (
             <View style={[styles.tileIcon, { backgroundColor: on ? colors.brand : tint(colors.accent, 0.12) }]}>
-              <Ionicons name={c.icon} size={22} color={on ? colors.brandText : colors.accent} />
+              <Ionicons name={c.icon} size={22} color={on ? colors.brandText : colors.accentText} />
             </View>
           ) : null}
           <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.ink, fontWeight: on ? '700' : '500' }}>{c.label}</Text>

@@ -82,7 +82,7 @@ export function SkillsSection() {
                       {[s.nameEn, s.nameSi, s.nameTa].filter((n, i, all) => n && n !== s.name && all.indexOf(n) === i).join(' · ')}
                     </div>
                     {missing.length > 0 && (
-                      <div className="mt-1 text-xs text-accent">
+                      <div className="mt-1 text-xs text-accent-dark">
                         {t('skillsAdmin.missing', { languages: missing.map((l) => t(`skillsAdmin.languageName.${l}`)).join(', ') })}
                       </div>
                     )}

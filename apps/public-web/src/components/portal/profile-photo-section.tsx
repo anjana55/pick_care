@@ -104,7 +104,7 @@ export function ProfilePhotoSection() {
           {info?.pending && (
             <figure className="text-center">
               {photo(pending, t('portal.photo.pendingAlt'), true)}
-              <figcaption className="mt-1 text-xs font-medium text-accent">{t('portal.photo.waiting')}</figcaption>
+              <figcaption className="mt-1 text-xs font-medium text-accent-dark">{t('portal.photo.waiting')}</figcaption>
             </figure>
           )}
         </div>
@@ -113,7 +113,7 @@ export function ProfilePhotoSection() {
           <p className="mt-1 text-xs text-muted">{t('portal.photo.hint')}</p>
           {info?.pending && (
             <p className="mt-2 inline-flex items-start gap-1.5 text-xs text-muted">
-              <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden />
+              <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-dark" aria-hidden />
               {t('portal.photo.pendingNote')}
             </p>
           )}

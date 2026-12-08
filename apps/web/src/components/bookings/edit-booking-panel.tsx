@@ -316,7 +316,7 @@ export function EditBookingPanel({ booking, onClose }: { booking: BookingDetail;
                   </p>
                 )}
                 {!draft && !preview.billed.length && (
-                  <p className="mt-1 flex items-center gap-1.5 text-xs text-accent">
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-accent-dark">
                     <BellRing size={12} aria-hidden />
                     {t('bookings.edit.willNotify')}
                   </p>

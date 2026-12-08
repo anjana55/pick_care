@@ -103,7 +103,7 @@ export function PlacementsTab() {
                     </td>
                     <td className="px-4 py-3 text-xs">
                       {unpaid ? (
-                        <span className="text-accent">{t('international.placements.unpaid')}</span>
+                        <span className="text-accent-dark">{t('international.placements.unpaid')}</span>
                       ) : invoiced ? (
                         <span className="text-brand-dark">{t('international.placements.invoiced')}</span>
                       ) : (

@@ -41,7 +41,7 @@ export default function VacancyPage() {
         {v && (
           <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_20rem]">
             <article className="rounded-lg border border-border bg-white p-6">
-              <p className="text-xs font-semibold text-accent">{t('vacancies.roles', { count: v.rolesCount })}</p>
+              <p className="text-xs font-semibold text-accent-dark">{t('vacancies.roles', { count: v.rolesCount })}</p>
               <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">{v.title}</h1>
               <div className="mt-4">
                 <VacancyFacts vacancy={v} full />
@@ -64,7 +64,7 @@ export default function VacancyPage() {
               <ApplyPanel reference={v.reference} title={v.title} />
               <div className="rounded-lg border border-accent/30 bg-accent/5 p-4 text-sm text-ink/80">
                 <p className="flex items-center gap-2 font-semibold text-ink">
-                  <HandCoins className="h-4 w-4 text-accent" aria-hidden />
+                  <HandCoins className="h-4 w-4 text-accent-dark" aria-hidden />
                   {t('vacancies.noFeesTitle')}
                 </p>
                 <p className="mt-1">{t('vacancies.noFeesBody')}</p>

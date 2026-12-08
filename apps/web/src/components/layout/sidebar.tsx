@@ -187,7 +187,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
                   <span className="flex-1">{t(item.key)}</span>
                   {item.badge !== undefined && item.badge > 0 && (
                     <span
-                      className="min-w-[1.25rem] rounded-full bg-accent px-1.5 text-center text-xs font-semibold tabular-nums text-white"
+                      className="min-w-[1.25rem] rounded-full bg-accent px-1.5 text-center text-xs font-semibold tabular-nums text-on-accent"
                       aria-label={item.badgeLabel}
                     >
                       {item.badge}

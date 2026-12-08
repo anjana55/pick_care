@@ -178,7 +178,7 @@ export default function EmployerEnquiryPage() {
               {enquiry.message && <p className="mt-3 whitespace-pre-line rounded bg-paper p-3 text-sm text-ink/80">{enquiry.message}</p>}
               {enquiry.caregiver && (
                 <div className="mt-4 flex flex-wrap items-center gap-2 rounded border border-accent/30 bg-accent-light/40 p-3 text-sm">
-                  <UserRound size={16} className="text-accent" aria-hidden />
+                  <UserRound size={16} className="text-accent-dark" aria-hidden />
                   <span>{t('international.detail.askedAbout')}</span>
                   <Link href={`/caregivers/${enquiry.caregiver.id}`} className="font-medium text-brand-dark hover:underline">
                     {enquiry.caregiver.fullName} ({enquiry.caregiver.registrationNumber})

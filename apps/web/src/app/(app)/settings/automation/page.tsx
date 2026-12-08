@@ -253,7 +253,7 @@ export default function AutomationSettingsPage() {
 
           <p className="text-xs text-muted">
             {t('automation.recent', { executed: fn.recent.EXECUTED, proposed: fn.recent.PROPOSED, shadow: fn.recent.SHADOW })}
-            {fn.awaitingStaff > 0 && <span className="ml-2 font-medium text-accent">· {t('automation.awaiting', { n: fn.awaitingStaff })}</span>}
+            {fn.awaitingStaff > 0 && <span className="ml-2 font-medium text-accent-dark">· {t('automation.awaiting', { n: fn.awaitingStaff })}</span>}
           </p>
 
           <div>

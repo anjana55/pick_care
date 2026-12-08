@@ -547,7 +547,7 @@ export function CorrectBookingPanel({
           <Button variant="secondary" onClick={onClose}>
             {t('common.cancel')}
           </Button>
-          {shown && !fresh && <span className="text-xs text-accent">{t('bookings.correct.stale')}</span>}
+          {shown && !fresh && <span className="text-xs text-accent-dark">{t('bookings.correct.stale')}</span>}
         </div>
         {(preview.isError || apply.isError) && (
           <p role="alert" className="text-sm text-danger">
@@ -636,7 +636,7 @@ function PreviewView({
       {preview.warnings.length > 0 && (
         <ul className="space-y-1">
           {preview.warnings.map((w) => (
-            <li key={w} className="flex items-start gap-1.5 text-sm text-accent">
+            <li key={w} className="flex items-start gap-1.5 text-sm text-accent-dark">
               <AlertTriangle size={14} className="mt-0.5 shrink-0" aria-hidden />
               {w}
             </li>

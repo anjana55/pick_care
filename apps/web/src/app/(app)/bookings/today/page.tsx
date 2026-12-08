@@ -144,10 +144,10 @@ function VisitRow({ visit: v, date, on }: { visit: TodayVisit; date: string; on:
           <Link href={`/caregivers/${v.caregiver.id}`} className="text-ink hover:underline">
             {v.caregiver.fullName}
           </Link>
-          {v.isCover && <span className="ml-1 text-xs text-accent">({t('visits.cover')})</span>}
+          {v.isCover && <span className="ml-1 text-xs text-accent-dark">({t('visits.cover')})</span>}
           {v.paused && <p className="text-xs font-medium text-danger">{t('visits.paused')}</p>}
           {v.cantMake && <CantMakeNote visit={v} />}
-          {v.coverWaiting > 0 && <p className="text-xs font-medium text-accent">{t('visits.coverPanel.waiting', { n: v.coverWaiting })}</p>}
+          {v.coverWaiting > 0 && <p className="text-xs font-medium text-accent-dark">{t('visits.coverPanel.waiting', { n: v.coverWaiting })}</p>}
           <p className="text-xs text-muted">{v.caregiver.registrationNumber}</p>
           {v.caregiver.phone && (
             <p className="text-xs">

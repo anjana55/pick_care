@@ -11,7 +11,7 @@ export function VerifiedBadge({ size = 'sm' }: { size?: 'sm' | 'md' }) {
   return (
     <span
       title={t('results.verifiedHint')}
-      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-accent px-2.5 py-0.5 font-semibold text-white ${size === 'md' ? 'text-sm' : 'text-xs'}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-accent px-2.5 py-0.5 font-semibold text-on-accent ${size === 'md' ? 'text-sm' : 'text-xs'}`}
     >
       <ShieldCheck className={size === 'md' ? 'h-4 w-4' : 'h-3.5 w-3.5'} aria-hidden />
       {t('results.verified')}

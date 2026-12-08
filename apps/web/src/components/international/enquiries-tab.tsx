@@ -103,7 +103,7 @@ export function EnquiriesTab() {
                     {t(`international.employerTypes.${e.organisationType}`)} · {e.contactName}
                   </div>
                   {e.caregiver && (
-                    <div className="mt-1 flex items-center gap-1 text-xs text-accent">
+                    <div className="mt-1 flex items-center gap-1 text-xs text-accent-dark">
                       <UserRound size={12} aria-hidden />
                       {t('international.enquiries.aboutCaregiver', { name: e.caregiver.fullName, number: e.caregiver.registrationNumber })}
                     </div>

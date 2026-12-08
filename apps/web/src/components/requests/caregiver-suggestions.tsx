@@ -112,7 +112,7 @@ export function CaregiverSuggestions({ request }: { request: CareRequestDetail }
     <Card className="mt-4">
       <CardHeader className="flex flex-wrap items-center justify-between gap-2">
         <CardTitle className="flex items-center gap-2">
-          <Sparkles size={16} className="text-accent" aria-hidden />
+          <Sparkles size={16} className="text-accent-dark" aria-hidden />
           {t('suggestions.title')}
         </CardTitle>
         {asked && !isFetching && (

@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { NEUTRALS } from '@care-platform/shared';
+import { NEUTRALS, brandingPalette } from '@care-platform/shared';
 import { useBranding } from '@/branding/BrandingProvider';
 
 /**
@@ -20,9 +20,23 @@ const neutrals = {
   background: NEUTRALS.paper,
 } as const;
 
-export type Colors = typeof neutrals & { brand: string; accent: string };
+export type Colors = Omit<typeof neutrals, 'background' | 'border'> & {
+  brand: string;
+  /** The accent as a fill (badges, highlights). Put `onAccent` text on it. */
+  accent: string;
+  /** Text and icons on an accent fill: white or ink, whichever reads. */
+  onAccent: string;
+  /** Words and icons in the accent colour: a shade readable on white and the background. */
+  accentText: string;
+  /** The page background, from Settings > Branding's background tone. */
+  background: string;
+  border: string;
+};
 
 export function useColors(): Colors {
   const { branding } = useBranding();
-  return useMemo(() => ({ ...neutrals, brand: branding.primaryColor, accent: branding.accentColor }), [branding]);
+  return useMemo(() => {
+    const p = brandingPalette(branding);
+    return { ...neutrals, brand: p.brand, accent: p.accent, onAccent: p.onAccent, accentText: p.accentDark, background: p.paper };
+  }, [branding]);
 }

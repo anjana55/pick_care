@@ -16,7 +16,7 @@ import { InterviewsPanel } from './interviews-panel';
 
 const STATUS_STYLES: Record<CandidateStatus, string> = {
   PROPOSED: 'bg-accent-light text-accent-dark',
-  INTERVIEW_REQUESTED: 'bg-accent text-white',
+  INTERVIEW_REQUESTED: 'bg-accent text-on-accent',
   INTERVIEW_SCHEDULED: 'bg-brand-light text-brand-dark',
   SELECTED: 'bg-brand text-white',
   PLACED: 'bg-brand-dark text-white',

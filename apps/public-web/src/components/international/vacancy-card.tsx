@@ -47,7 +47,7 @@ export function VacancyFacts({ vacancy: v, full = false }: { vacancy: PublicVaca
     <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-muted">
       {facts.map(({ icon: Icon, text }) => (
         <li key={text} className="flex items-center gap-1.5">
-          <Icon className="h-4 w-4 shrink-0 text-accent" aria-hidden />
+          <Icon className="h-4 w-4 shrink-0 text-accent-dark" aria-hidden />
           {text}
         </li>
       ))}

@@ -69,7 +69,9 @@ export default function PaymentsPage() {
                               {l.serviceDate && <span className="mr-2 tabular-nums text-muted">{fmtDate(l.serviceDate, locale)}</span>}
                               {l.description}
                             </span>
-                            <span className={`whitespace-nowrap tabular-nums ${Number(l.amount) < 0 ? 'text-accent' : 'text-ink'}`}>{formatLkr(l.amount)}</span>
+                            <span className={`whitespace-nowrap tabular-nums ${Number(l.amount) < 0 ? 'text-accent-dark' : 'text-ink'}`}>
+                              {formatLkr(l.amount)}
+                            </span>
                           </li>
                         ))}
                       </ul>

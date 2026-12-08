@@ -115,7 +115,7 @@ export default function ClientsListPage() {
               {t('accountDeletions.title')}
               {deletionsWaiting > 0 && (
                 <span
-                  className="min-w-[1.25rem] rounded-full bg-accent px-1.5 text-center text-xs font-semibold tabular-nums text-white"
+                  className="min-w-[1.25rem] rounded-full bg-accent px-1.5 text-center text-xs font-semibold tabular-nums text-on-accent"
                   aria-label={t('accountDeletions.waitingCount', { count: deletionsWaiting })}
                 >
                   {deletionsWaiting}

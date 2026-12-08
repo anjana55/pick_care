@@ -2,14 +2,14 @@ import { cn } from '@/lib/utils';
 import type { InvoiceStatus, PayoutStatus } from '@/lib/api/types';
 
 const INVOICE: Record<InvoiceStatus, string> = {
-  DRAFT: 'border border-dashed border-accent text-accent',
+  DRAFT: 'border border-dashed border-accent text-accent-dark',
   ISSUED: 'bg-brand-light text-brand-dark',
   PAID: 'bg-brand text-white',
   VOID: 'bg-ink/10 text-muted line-through',
 };
 
 const PAYOUT: Record<PayoutStatus, string> = {
-  DRAFT: 'border border-dashed border-accent text-accent',
+  DRAFT: 'border border-dashed border-accent text-accent-dark',
   APPROVED: 'bg-brand-light text-brand-dark',
   PAID: 'bg-brand text-white',
   VOID: 'bg-ink/10 text-muted line-through',

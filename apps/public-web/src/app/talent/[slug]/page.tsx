@@ -142,13 +142,13 @@ export default function TalentProfilePage() {
                 <Section title={t('talent.workAbroad')}>
                   {talent.targetCountries.length > 0 && (
                     <p className="flex items-start gap-2 text-sm text-ink/80">
-                      <Plane className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
+                      <Plane className="mt-0.5 h-4 w-4 shrink-0 text-accent-dark" aria-hidden />
                       {t('talent.wantsToWorkIn', { countries: talent.targetCountries.map(countries.name).join(', ') })}
                     </p>
                   )}
                   {talent.availableFrom && (
                     <p className="mt-1.5 flex items-start gap-2 text-sm text-ink/80">
-                      <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
+                      <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-accent-dark" aria-hidden />
                       {t('talent.availableFrom', { month: month(talent.availableFrom) })}
                     </p>
                   )}

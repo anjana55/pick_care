@@ -109,7 +109,7 @@ export function ResultCard({
 
       {caregiver.aiReason && (
         <p className="mt-4 rounded-DEFAULT border border-accent/30 bg-accent/5 p-3 text-sm text-ink/80">
-          <span className="block text-xs font-semibold text-accent">{t('results.aiReason')}</span>
+          <span className="block text-xs font-semibold text-accent-dark">{t('results.aiReason')}</span>
           {caregiver.aiReason}
         </p>
       )}
@@ -137,7 +137,7 @@ export function ResultCard({
             type="button"
             onClick={onShowOnMap}
             aria-pressed={shownOnMap}
-            className="flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+            className="flex items-center gap-1.5 text-sm font-medium text-accent-dark hover:underline"
           >
             <MapPinned className="h-4 w-4" aria-hidden />
             {shownOnMap ? t('map.hideFromMap') : t('map.showOnMap')}

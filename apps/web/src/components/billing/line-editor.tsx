@@ -226,7 +226,7 @@ export function LineEditor({
                       />
                     )}
                     {problem && <p className="mt-1 text-xs text-danger">{t(problem)}</p>}
-                    {unpriced && !problem && <p className="mt-1 text-xs text-accent">{t('billing.lines.unpriced')}</p>}
+                    {unpriced && !problem && <p className="mt-1 text-xs text-accent-dark">{t('billing.lines.unpriced')}</p>}
                   </td>
                   <td className="px-3 py-2 text-right tabular-nums">
                     {readOnly ? (
@@ -319,7 +319,7 @@ export function LineEditor({
                       />
                     </td>
                   )}
-                  <td className={cn('px-3 py-2 text-right font-medium tabular-nums', line && Number(line.amount) < 0 ? 'text-accent' : 'text-ink')}>
+                  <td className={cn('px-3 py-2 text-right font-medium tabular-nums', line && Number(line.amount) < 0 ? 'text-accent-dark' : 'text-ink')}>
                     {line ? formatLkr(line.amount).replace('LKR ', '') : '—'}
                   </td>
                   {!readOnly && (

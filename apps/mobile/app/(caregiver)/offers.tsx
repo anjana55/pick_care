@@ -94,7 +94,7 @@ export default function Offers() {
       {o.status === 'OFFERED' ? (
         <>
           <View style={{ gap: 2 }}>
-            <Text style={{ fontSize: SIZE.label, fontWeight: '700', color: colors.accent }}>
+            <Text style={{ fontSize: SIZE.label, fontWeight: '700', color: colors.accentText }}>
               {t('portal.offers.answerBy', { when: `${fmtDay(o.expiresAt, locale)}, ${fmtTime(o.expiresAt)}` })}
             </Text>
             <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>

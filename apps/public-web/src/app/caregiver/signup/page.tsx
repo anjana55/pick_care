@@ -129,7 +129,7 @@ export default function CaregiverSignupPage() {
           {emailResult.registrationNumber && <p className="mb-4 text-xs text-muted">{t('signup.regNumber', { number: emailResult.registrationNumber })}</p>}
           {emailResult.devVerificationUrl && (
             <div className="mb-4 rounded border border-dashed border-accent bg-accent-light p-3 text-left">
-              <p className="mb-2 text-xs font-medium text-accent">{t('signup.devLink')}</p>
+              <p className="mb-2 text-xs font-medium text-accent-dark">{t('signup.devLink')}</p>
               <Link href={emailResult.devVerificationUrl.replace(/^https?:\/\/[^/]+/, '')} className="break-all text-xs text-brand-dark underline">
                 {emailResult.devVerificationUrl}
               </Link>

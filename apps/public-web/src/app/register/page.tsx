@@ -169,7 +169,7 @@ export default function RegisterPage() {
                 {carried.pendingCaregiver && <p className="mb-4 text-sm text-muted">{t('careIntent.verifyThenBack')}</p>}
                 {emailResult.devVerificationUrl && (
                   <div className="mb-4 rounded border border-dashed border-accent bg-accent-light p-3 text-left">
-                    <p className="mb-2 text-xs font-medium text-accent">{t('signup.devLink')}</p>
+                    <p className="mb-2 text-xs font-medium text-accent-dark">{t('signup.devLink')}</p>
                     <Link href={emailResult.devVerificationUrl.replace(/^https?:\/\/[^/]+/, '')} className="break-all text-xs text-brand-dark underline">
                       {emailResult.devVerificationUrl}
                     </Link>

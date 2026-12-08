@@ -139,7 +139,11 @@ function CheckinRow({ placement: p, checkin: c }: { placement: StaffPlacement; c
         <span className="font-medium text-ink">{t(`international.placements.checkin.${c.kind}`)}</span>
         {c.completedOn ? (
           <span className="flex items-center gap-1.5 text-xs">
-            <CheckCircle2 size={14} className={c.outcome === 'URGENT' ? 'text-danger' : c.outcome === 'CONCERN' ? 'text-accent' : 'text-brand'} aria-hidden />
+            <CheckCircle2
+              size={14}
+              className={c.outcome === 'URGENT' ? 'text-danger' : c.outcome === 'CONCERN' ? 'text-accent-dark' : 'text-brand'}
+              aria-hidden
+            />
             {day(c.completedOn, locale)} · {c.outcome ? t(`international.placements.outcome.${c.outcome}`) : ''}
           </span>
         ) : (

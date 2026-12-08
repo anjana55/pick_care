@@ -232,7 +232,7 @@ export function ActivityEditor({
                   <label className="flex items-center gap-1.5 text-sm text-ink">
                     <input
                       type="checkbox"
-                      className="h-4 w-4 rounded border-border text-accent focus:ring-accent"
+                      className="h-4 w-4 rounded border-border text-accent-dark focus:ring-accent"
                       checked={d.isCritical}
                       onChange={(e) => set(d.key, { isCritical: e.target.checked })}
                     />

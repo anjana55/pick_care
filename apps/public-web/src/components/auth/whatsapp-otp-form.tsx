@@ -91,7 +91,7 @@ export function WhatsappOtpForm({ phone, purpose, portal, codeLength, resendAfte
 
       {shownDevOtp && (
         <div className="rounded border border-dashed border-accent bg-accent-light p-3">
-          <p className="text-xs font-medium text-accent">{t('whatsapp.otp.devCode')}</p>
+          <p className="text-xs font-medium text-accent-dark">{t('whatsapp.otp.devCode')}</p>
           <p className="mt-1 font-mono text-sm text-ink">{shownDevOtp}</p>
         </div>
       )}

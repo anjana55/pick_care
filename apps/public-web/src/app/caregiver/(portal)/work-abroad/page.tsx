@@ -138,7 +138,7 @@ function ReadinessCard() {
             <ul className="mb-2 flex flex-wrap gap-2">
               {form.targetCountries.map((code) => (
                 <li key={code} className="flex items-center gap-1 rounded-full bg-accent-light py-1 pl-3 pr-1.5 text-sm text-ink">
-                  <Plane className="h-3.5 w-3.5 text-accent" aria-hidden />
+                  <Plane className="h-3.5 w-3.5 text-accent-dark" aria-hidden />
                   {countries.name(code)}
                   <button
                     type="button"

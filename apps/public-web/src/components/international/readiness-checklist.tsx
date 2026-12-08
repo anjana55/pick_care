@@ -85,7 +85,7 @@ export function EmployerInterestCard() {
   return (
     <section aria-labelledby="interest-title" className="rounded-lg border border-accent/40 bg-accent/5 p-5 sm:p-6">
       <h2 id="interest-title" className="flex items-center gap-2 text-lg font-semibold text-ink">
-        <Briefcase className="h-5 w-5 text-accent" aria-hidden />
+        <Briefcase className="h-5 w-5 text-accent-dark" aria-hidden />
         {t('portal.workAbroad.interest.title')}
       </h2>
       <p className="mt-1 text-sm text-muted">{t('portal.workAbroad.interest.intro')}</p>

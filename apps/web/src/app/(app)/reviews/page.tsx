@@ -72,7 +72,7 @@ export default function ReviewsPage() {
               >
                 {t(`reviews.tabs.${f}`)}
                 {n ? (
-                  <span className="min-w-[1.25rem] rounded-full bg-accent px-1.5 text-center text-xs font-semibold tabular-nums text-white">{n}</span>
+                  <span className="min-w-[1.25rem] rounded-full bg-accent px-1.5 text-center text-xs font-semibold tabular-nums text-on-accent">{n}</span>
                 ) : null}
               </button>
             );

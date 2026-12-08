@@ -13,7 +13,7 @@ import { DeleteRecordButton } from '@/components/overseas-admin/delete-record-bu
 import { countryName, day, money } from './shared';
 
 export const OFFER_STYLES: Record<OfferStatus, string> = {
-  PENDING_REVIEW: 'bg-accent text-white',
+  PENDING_REVIEW: 'bg-accent text-on-accent',
   RETURNED: 'bg-amber-100 text-amber-900',
   SENT: 'bg-brand-light text-brand-dark',
   ACCEPTED: 'bg-brand text-white',

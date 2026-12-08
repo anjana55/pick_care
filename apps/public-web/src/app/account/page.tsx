@@ -91,7 +91,7 @@ export default function AccountHomePage() {
                   </span>
                   {count > 0 ? (
                     <span
-                      className="shrink-0 rounded-full bg-accent px-2.5 py-0.5 text-sm font-semibold tabular-nums text-white"
+                      className="shrink-0 rounded-full bg-accent px-2.5 py-0.5 text-sm font-semibold tabular-nums text-on-accent"
                       aria-label={t('clientHome.waiting', { count })}
                     >
                       {count}

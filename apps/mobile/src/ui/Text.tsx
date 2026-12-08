@@ -1,6 +1,6 @@
 import { StyleSheet, Text as RNText, type TextProps } from 'react-native';
 import { useTranslation } from '@/i18n';
-import { useTextScale } from '@/branding/BrandingProvider';
+import { useBranding, useTextScale } from '@/branding/BrandingProvider';
 import { fontFamilyFor } from './fonts';
 
 /** React Native's size for text that sets none. */
@@ -54,7 +54,8 @@ export function Text({ style, lang, ...props }: TextProps & { lang?: 'en' | 'si'
   const { locale } = useTranslation();
   const flat = StyleSheet.flatten(style) ?? {};
   const bold = BOLD.has(String(flat.fontWeight ?? ''));
-  const fontFamily = fontFamilyFor(lang ?? locale, bold);
+  const { branding } = useBranding();
+  const fontFamily = fontFamilyFor(lang ?? locale, bold, branding.fontFamily);
   const scaled = scaleTextStyle(flat, useTextScale(lang ?? locale));
   // With a per-weight font file the weight is in the family: drop fontWeight so
   // Android doesn't synthesise a second, smudged bold on top of it.
