@@ -77,7 +77,7 @@ export function ExpiringTab() {
                 <span
                   className={cn(
                     'rounded px-2 py-0.5 text-xs font-medium',
-                    d.state === 'EXPIRED' ? 'bg-danger-light text-danger' : 'bg-accent-light text-accent',
+                    d.state === 'EXPIRED' ? 'bg-danger-light text-danger' : 'bg-accent-light text-accent-dark',
                   )}
                 >
                   {d.state === 'EXPIRED'

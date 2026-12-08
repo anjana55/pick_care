@@ -7,7 +7,7 @@ import { useTranslation } from '@/i18n';
 import { useColors, type Colors } from '@/theme';
 import { fontFamilyFor } from './fonts';
 import { PageHeader } from './PageHeader';
-import { Text, scaleTextStyle } from './Text';
+import { Text, scaleTextStyle, TYPE } from './Text';
 import { useTextScale } from '@/branding/BrandingProvider';
 
 /**
@@ -137,7 +137,7 @@ export function PasswordField(props: Omit<FieldProps, 'accessory' | 'secureTextE
           hitSlop={8}
           style={{ minHeight: 48, minWidth: 48, paddingHorizontal: 12, justifyContent: 'center' }}
         >
-          <Text style={{ color: colors.brand, fontSize: 15, fontWeight: '600' }}>{t(visible ? 'common.hidePassword' : 'common.showPassword')}</Text>
+          <Text style={{ color: colors.brand, ...TYPE.body, fontWeight: '600' }}>{t(visible ? 'common.hidePassword' : 'common.showPassword')}</Text>
         </Pressable>
       }
     />
@@ -149,7 +149,7 @@ export function FormError({ message }: { message: string | null }) {
   const colors = useColors();
   if (!message) return null;
   return (
-    <Text accessibilityRole="alert" style={{ color: colors.danger, fontSize: 15, lineHeight: 22 }}>
+    <Text accessibilityRole="alert" style={{ color: colors.danger, ...TYPE.body }}>
       {message}
     </Text>
   );
@@ -160,18 +160,19 @@ const button = { minHeight: 56, borderRadius: 16, alignItems: 'center', justifyC
 
 const makeStyles = (colors: Colors) =>
   StyleSheet.create({
-    primary: { ...button, backgroundColor: colors.deep },
+    // The brand colour, as on the website - not a navy that made the app look like another product.
+    primary: { ...button, backgroundColor: colors.brand },
     secondary: { ...button, backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.brand },
     link: { minHeight: 48, justifyContent: 'center' },
     // The label shrinks and wraps beside the icon: a long label (Sinhala and
     // Tamil run longer) must never push the icon outside the button.
     buttonRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, maxWidth: '100%' },
     buttonLabel: { flexShrink: 1 },
-    primaryText: { fontSize: 18, fontWeight: '700', color: colors.brandText, textAlign: 'center' },
-    secondaryText: { fontSize: 18, fontWeight: '700', color: colors.brand, textAlign: 'center' },
-    linkText: { fontSize: 17, fontWeight: '700', color: colors.brand },
+    primaryText: { ...TYPE.button, fontWeight: '700', color: colors.brandText, textAlign: 'center' },
+    secondaryText: { ...TYPE.button, fontWeight: '700', color: colors.brand, textAlign: 'center' },
+    linkText: { ...TYPE.bodyLarge, fontWeight: '700', color: colors.brand },
     field: { gap: 6 },
-    label: { fontSize: 16, fontWeight: '700', color: colors.ink },
+    label: { ...TYPE.label, fontWeight: '700', color: colors.ink },
     box: {
       minHeight: 56,
       flexDirection: 'row',
@@ -183,6 +184,6 @@ const makeStyles = (colors: Colors) =>
     },
     input: { flex: 1, minHeight: 54, paddingHorizontal: 16, fontSize: 18, color: colors.ink },
     inputError: { borderColor: colors.danger },
-    hint: { fontSize: 15, color: colors.muted },
-    error: { fontSize: 14, color: colors.danger },
+    hint: { ...TYPE.body, color: colors.muted },
+    error: { ...TYPE.body, color: colors.danger },
   });

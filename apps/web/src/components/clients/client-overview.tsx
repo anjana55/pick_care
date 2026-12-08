@@ -46,7 +46,7 @@ export function ClientOverview({ client }: { client: Client }) {
 
   return (
     <div className="space-y-4">
-      {isLegacy && <p className="rounded bg-accent-light px-3 py-2 text-xs text-accent">{t('clients.detail.legacyNote')}</p>}
+      {isLegacy && <p className="rounded bg-accent-light px-3 py-2 text-xs text-accent-dark">{t('clients.detail.legacyNote')}</p>}
 
       <div className="grid gap-4 md:grid-cols-2">
         <Panel title={guardian ? t('clients.detail.recipient') : t('clients.detail.accountHolder')}>
@@ -102,12 +102,31 @@ export function ClientOverview({ client }: { client: Client }) {
         </Panel>
 
         <Panel title={t('clients.detail.profile')}>
-          <Row label={t('personalInfo.fields.fullName')}>{client.fullName}</Row>
-          <Row label={t('personalInfo.fields.permanentAddress')}>{client.permanentAddress || none}</Row>
-          <Row label={t('personalInfo.fields.dateOfBirth')}>{client.dateOfBirth ? client.dateOfBirth.slice(0, 10) : none}</Row>
-          <Row label={t('personalInfo.fields.gender')}>{client.gender ? t(`personalInfo.options.gender.${client.gender}`) : none}</Row>
-          <Row label={t('personalInfo.fields.nic')}>{client.nic || none}</Row>
-          <Row label={t('personalInfo.fields.postalCode')}>{client.postalCode || none}</Row>
+          {/* Staff fill these in over time. Missing ones are listed once rather than as a
+              column of "Not provided" rows that buried the answers. */}
+          {(() => {
+            const fields: { label: string; value: ReactNode | null }[] = [
+              { label: t('personalInfo.fields.fullName'), value: client.fullName },
+              { label: t('personalInfo.fields.permanentAddress'), value: client.permanentAddress || null },
+              { label: t('personalInfo.fields.dateOfBirth'), value: client.dateOfBirth ? client.dateOfBirth.slice(0, 10) : null },
+              { label: t('personalInfo.fields.gender'), value: client.gender ? t(`personalInfo.options.gender.${client.gender}`) : null },
+              { label: t('personalInfo.fields.nic'), value: client.nic || null },
+              { label: t('personalInfo.fields.postalCode'), value: client.postalCode || null },
+            ];
+            const missing = fields.filter((f) => f.value === null).map((f) => f.label);
+            return (
+              <>
+                {fields
+                  .filter((f) => f.value !== null)
+                  .map((f) => (
+                    <Row key={f.label} label={f.label}>
+                      {f.value}
+                    </Row>
+                  ))}
+                {missing.length > 0 && <p className="pt-2 text-sm text-muted">{t('clients.detail.missing', { fields: missing.join(', ') })}</p>}
+              </>
+            );
+          })()}
         </Panel>
 
         <Panel title={t('clients.detail.registration')}>

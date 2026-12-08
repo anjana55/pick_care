@@ -38,7 +38,7 @@ export default function EmployerLoginPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader maxWidth="sm" backHref="/international" backLabel={t('employer.backToHire')} />
+      <SiteHeader audience="employer" maxWidth="sm" backHref="/international" backLabel={t('employer.backToHire')} />
       <div className="flex flex-1 items-center justify-center px-4 py-10">
         <div className="w-full max-w-sm rounded-lg border border-border bg-white p-8">
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-light text-brand-dark">

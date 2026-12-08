@@ -147,7 +147,7 @@ export function AssistantLauncher() {
           className="fixed inset-0 z-50 flex flex-col bg-white sm:rounded-xl sm:border sm:border-border sm:shadow-2xl"
         >
           <header className="flex items-start gap-3 border-b border-border px-4 py-3">
-            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-light text-accent">
+            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-light text-accent-dark">
               <Bot size={17} aria-hidden />
             </div>
             <div className="min-w-0 flex-1">

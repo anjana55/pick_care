@@ -37,10 +37,10 @@ describe('LanguageSwitcher', () => {
 
     expect(screen.getByText(heroTitle('en'))).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'සිං' }));
+    fireEvent.click(screen.getByRole('button', { name: 'සිංහල' }));
     expect(screen.getByText(heroTitle('si'))).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'த' }));
+    fireEvent.click(screen.getByRole('button', { name: 'தமிழ்' }));
     expect(screen.getByText(heroTitle('ta'))).toBeInTheDocument();
   });
 
@@ -53,7 +53,7 @@ describe('LanguageSwitcher', () => {
 
   it('persists the chosen locale to localStorage', () => {
     render(renderWithProviders(<LanguageSwitcher />));
-    fireEvent.click(screen.getByRole('button', { name: 'සිං' }));
+    fireEvent.click(screen.getByRole('button', { name: 'සිංහල' }));
     expect(window.localStorage.getItem('care-platform-public-locale')).toBe('si');
   });
 });

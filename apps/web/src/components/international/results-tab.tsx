@@ -85,7 +85,7 @@ export function ResultRow({ result: a, showCaregiver = true }: { result: StaffAs
         className={
           a.verified
             ? 'rounded bg-brand-light px-2 py-0.5 text-xs font-medium text-brand-dark'
-            : 'rounded bg-accent-light px-2 py-0.5 text-xs font-medium text-accent'
+            : 'rounded bg-accent-light px-2 py-0.5 text-xs font-medium text-accent-dark'
         }
       >
         {a.verified ? t('international.results.verified') : t('international.results.unverified')}

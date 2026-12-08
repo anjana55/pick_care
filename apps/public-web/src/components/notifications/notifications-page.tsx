@@ -1,14 +1,18 @@
 'use client';
 
+import Link from 'next/link';
 import { useTranslation } from '@/lib/i18n';
 import { useBellUser, useMarkRead, useNotifications, useNotificationsSummary } from '@/lib/hooks/use-notifications';
 import { Button } from '@/components/ui/button';
 import { TodoList } from './todo-list';
 import { NotificationList } from './notification-list';
-import { CommunicationPreferencesSection } from './communication-preferences';
 
-/** The full notifications page for a client or caregiver: To do, then the history, older ones on request. */
-export function NotificationsPage() {
+/**
+ * The full notifications page for a client or caregiver: the history, older ones on
+ * request. To do lives on the Home page and contact preferences under Settings
+ * (client) or Profile (caregiver) - showing them here too repeated both.
+ */
+export function NotificationsPage({ settingsHref }: { settingsHref: string }) {
   const { t } = useTranslation();
   const user = useBellUser();
   const summary = useNotificationsSummary();
@@ -20,12 +24,6 @@ export function NotificationsPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold text-ink">{t('notifications.title')}</h1>
-      <section aria-labelledby="todo-heading">
-        <h2 id="todo-heading" className="mb-2 text-lg font-semibold text-ink">
-          {t('notifications.todo')}
-        </h2>
-        {summary.isLoading ? <p className="text-sm text-muted">{t('common.loading')}</p> : <TodoList items={summary.data?.todos ?? []} role={user.role} />}
-      </section>
       <section aria-labelledby="history-heading">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h2 id="history-heading" className="text-lg font-semibold text-ink">
@@ -52,7 +50,11 @@ export function NotificationsPage() {
           </div>
         )}
       </section>
-      <CommunicationPreferencesSection />
+      <p className="text-sm text-muted">
+        <Link href={settingsHref} className="font-medium text-brand-dark hover:underline">
+          {t('notifications.contactSettingsLink')}
+        </Link>
+      </p>
     </div>
   );
 }

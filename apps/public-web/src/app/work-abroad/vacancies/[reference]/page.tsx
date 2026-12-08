@@ -25,7 +25,7 @@ export default function VacancyPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader maxWidth="full" />
+      <SiteHeader audience="caregiver" maxWidth="full" />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
         <Link href="/work-abroad/vacancies" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
           <ArrowLeft className="h-4 w-4" aria-hidden />
@@ -41,7 +41,7 @@ export default function VacancyPage() {
         {v && (
           <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_20rem]">
             <article className="rounded-lg border border-border bg-white p-6">
-              <p className="text-xs font-semibold uppercase tracking-wide text-accent">{t('vacancies.roles', { count: v.rolesCount })}</p>
+              <p className="text-xs font-semibold text-accent">{t('vacancies.roles', { count: v.rolesCount })}</p>
               <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">{v.title}</h1>
               <div className="mt-4">
                 <VacancyFacts vacancy={v} full />

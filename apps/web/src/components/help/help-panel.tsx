@@ -271,7 +271,7 @@ export function HelpPanel() {
               ) : null}
               {areas.map((area) => (
                 <section key={area} aria-labelledby={`help-area-${area}`}>
-                  <h3 id={`help-area-${area}`} className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
+                  <h3 id={`help-area-${area}`} className="mb-2 text-xs font-semibold text-muted">
                     {helpPhrase(sources, locale, `areas.${area}`)}
                   </h3>
                   <ul className="space-y-2">

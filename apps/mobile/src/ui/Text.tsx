@@ -15,6 +15,22 @@ export function scaleTextStyle(flat: { fontSize?: number; lineHeight?: number },
   };
 }
 
+/**
+ * The app's type scale. Use these steps instead of a new fontSize: the app had
+ * fifteen different sizes set inline, so a size change meant hunting through
+ * every screen. Shared building blocks (controls, PageHeader) use them now;
+ * screens move over as they are next edited.
+ */
+export const TYPE = {
+  caption: { fontSize: 13, lineHeight: 18 },
+  body: { fontSize: 15, lineHeight: 22 },
+  bodyLarge: { fontSize: 17, lineHeight: 24 },
+  label: { fontSize: 16, lineHeight: 22 },
+  button: { fontSize: 18, lineHeight: 24 },
+  title: { fontSize: 22, lineHeight: 28 },
+  display: { fontSize: 28, lineHeight: 36 },
+} as const;
+
 const BOLD = new Set(['bold', '600', '700', '800', '900']);
 
 /**

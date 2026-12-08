@@ -77,7 +77,10 @@ function ResetPasswordInner() {
               <XCircle size={40} className="mx-auto mb-4 text-danger" aria-hidden />
               <h1 className="mb-2 text-lg font-semibold text-ink">{t('passwordReset.invalidTitle')}</h1>
               <p className="text-sm text-muted">{t('passwordReset.invalidBody')}</p>
-              <Link href="/forgot-password" className="mt-6 inline-block text-sm font-medium text-brand-dark hover:underline">
+              <Link
+                href="/forgot-password"
+                className="mt-6 inline-flex h-10 items-center rounded-DEFAULT bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark"
+              >
                 {t('passwordReset.askAgain')}
               </Link>
             </div>

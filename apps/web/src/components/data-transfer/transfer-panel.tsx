@@ -69,7 +69,7 @@ function OutcomeBadge({ outcome }: { outcome: ImportRowResult['outcome'] }) {
   const styles: Record<ImportRowResult['outcome'], string> = {
     READY: 'bg-brand-light text-brand-dark',
     CREATED: 'bg-brand-light text-brand-dark',
-    DUPLICATE: 'bg-accent-light text-accent',
+    DUPLICATE: 'bg-accent-light text-accent-dark',
     ERROR: 'bg-danger-light text-danger',
   };
   return (
@@ -201,7 +201,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
         <CardContent className="space-y-5">
           <ol className="grid gap-4 md:grid-cols-3">
             <li className="rounded border border-border p-4">
-              <div className="text-xs font-semibold uppercase tracking-wide text-muted">{t('dataTransfer.step', { n: 1 })}</div>
+              <div className="text-xs font-semibold text-muted">{t('dataTransfer.step', { n: 1 })}</div>
               <p className="mt-1 text-sm text-ink">{t('dataTransfer.step1')}</p>
               <Button variant="secondary" size="sm" className="mt-3" onClick={() => template.mutate()} disabled={template.isPending}>
                 <FileSpreadsheet size={14} aria-hidden className="mr-1.5" />
@@ -209,11 +209,11 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
               </Button>
             </li>
             <li className="rounded border border-border p-4">
-              <div className="text-xs font-semibold uppercase tracking-wide text-muted">{t('dataTransfer.step', { n: 2 })}</div>
+              <div className="text-xs font-semibold text-muted">{t('dataTransfer.step', { n: 2 })}</div>
               <p className="mt-1 text-sm text-ink">{t(`dataTransfer.${kind}.step2`)}</p>
             </li>
             <li className="rounded border border-border p-4">
-              <div className="text-xs font-semibold uppercase tracking-wide text-muted">{t('dataTransfer.step', { n: 3 })}</div>
+              <div className="text-xs font-semibold text-muted">{t('dataTransfer.step', { n: 3 })}</div>
               <p className="mt-1 text-sm text-ink">{t('dataTransfer.step3')}</p>
             </li>
           </ol>
@@ -333,7 +333,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
 
               <div className="overflow-x-auto rounded border border-border">
                 <table className="w-full min-w-[40rem] text-left text-sm">
-                  <thead className="bg-paper text-xs uppercase tracking-wide text-muted">
+                  <thead className="bg-paper text-xs text-muted">
                     <tr>
                       <th className="px-3 py-2 font-medium">{t('dataTransfer.table.row')}</th>
                       <th className="px-3 py-2 font-medium">{t('dataTransfer.table.name')}</th>

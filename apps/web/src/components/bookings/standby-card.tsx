@@ -56,7 +56,7 @@ export function StandbyCard({ bookingId, editable }: { bookingId: string; editab
         )}
         {editable && data.suggestions.length > 0 && (
           <div>
-            <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted">{t('bookings.standby.suggestions')}</p>
+            <p className="mb-1 text-xs font-medium text-muted">{t('bookings.standby.suggestions')}</p>
             <ul className="space-y-1">
               {data.suggestions.map((s) => (
                 <li key={s.caregiverId} className="flex items-center justify-between gap-2">

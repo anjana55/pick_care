@@ -355,7 +355,9 @@ export default function CaregiverProfilePage() {
                     {t('common.edit')}
                   </Button>
                   <Button
-                    variant="danger"
+                    variant="ghost"
+                    // Quiet, not a filled red button beside Edit: deleting is rare and has its own confirmation.
+                    className="text-danger hover:bg-danger-light hover:text-danger"
                     onClick={() => {
                       deleteCaregiver.reset();
                       setIsDeleteConfirm(true);
@@ -599,7 +601,7 @@ export default function CaregiverProfilePage() {
                 ) : (
                   <div className="flex flex-wrap gap-2">
                     {caregiver.languages.map((l) => (
-                      <span key={l.languageId} className="rounded bg-accent-light px-2 py-1 text-xs text-accent">
+                      <span key={l.languageId} className="rounded bg-accent-light px-2 py-1 text-xs text-accent-dark">
                         {l.name} · {l.proficiency}
                       </span>
                     ))}

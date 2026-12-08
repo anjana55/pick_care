@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 import { countryName, day } from './shared';
 
 export const PLACEMENT_STYLES: Record<PlacementStatus, string> = {
-  PRE_DEPARTURE: 'bg-accent-light text-accent',
+  PRE_DEPARTURE: 'bg-accent-light text-accent-dark',
   DEPLOYED: 'bg-brand-light text-brand-dark',
   COMPLETED: 'bg-ink/10 text-muted',
   ENDED_EARLY: 'bg-danger-light text-danger',
@@ -55,7 +55,7 @@ export function PlacementsTab() {
       {sorted.length > 0 && (
         <div className="overflow-x-auto rounded-lg border border-border bg-white">
           <table className="table-stack w-full text-sm">
-            <thead className="border-b border-border text-left text-xs uppercase tracking-wide text-muted">
+            <thead className="border-b border-border text-left text-xs text-muted">
               <tr>
                 <th className="px-4 py-2 font-medium">{t('international.placements.caregiver')}</th>
                 <th className="px-4 py-2 font-medium">{t('international.placements.where')}</th>

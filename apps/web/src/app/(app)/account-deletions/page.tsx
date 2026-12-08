@@ -73,7 +73,7 @@ export default function AccountDeletionsPage() {
           {data && data.length > 0 && (
             <div className="overflow-x-auto">
               <table className="table-stack w-full text-sm">
-                <thead className="border-b border-border text-left text-xs uppercase tracking-wide text-muted">
+                <thead className="border-b border-border text-left text-xs text-muted">
                   <tr>
                     <th className="px-4 py-3">{t('accountDeletions.columns.who')}</th>
                     <th className="px-4 py-3">{t('accountDeletions.columns.asked')}</th>

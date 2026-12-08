@@ -43,7 +43,7 @@ export function ResultCard({
           <CaregiverAvatar photoUrl={caregiver.photoUrl} alt={t('profile.photoAlt')} className="h-14 w-14" />
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-xs font-medium uppercase tracking-wide text-muted">{t('profile.anonymousId', { id: caregiver.publicId.slice(0, 8) })}</p>
+              <p className="text-xs font-medium text-muted">{t('profile.anonymousId', { id: caregiver.publicId.slice(0, 8) })}</p>
               {caregiver.verified && <VerifiedBadge />}
             </div>
             <h3 className="mt-0.5 text-base font-semibold text-ink">

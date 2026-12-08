@@ -197,7 +197,9 @@ export default function ClientDetailPage() {
               {/* Deleting a client account is admin-only, matching the API. */}
               {isAdmin && (
                 <Button
-                  variant="danger"
+                  variant="ghost"
+                  // Quiet, not a filled red button beside Edit: deleting is rare and has its own confirmation.
+                  className="text-danger hover:bg-danger-light hover:text-danger"
                   onClick={() => {
                     deleteMutation.reset();
                     setIsDeleteConfirm(true);

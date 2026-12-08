@@ -102,7 +102,7 @@ function RequestRow({ request }: { request: ClientCareRequest }) {
           <CaregiverSummary publicId={request.caregiverPublicId} caregiver={request.caregiver} unavailableText={t('account.requests.notOnline')} />
         ) : (
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-muted">{t('account.requests.noCaregiverLabel')}</p>
+            <p className="text-xs font-medium text-muted">{t('account.requests.noCaregiverLabel')}</p>
             <p className="mt-0.5 text-base font-semibold text-ink">{t('account.requests.matching')}</p>
           </div>
         )}

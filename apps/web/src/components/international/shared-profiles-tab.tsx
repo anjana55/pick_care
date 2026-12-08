@@ -95,7 +95,7 @@ function ReviewCard({ item }: { item: SharedProfileReviewItem }) {
                   ? 'bg-brand-light text-brand-dark'
                   : item.status === 'REJECTED'
                     ? 'bg-danger-light text-danger'
-                    : 'bg-accent-light text-accent',
+                    : 'bg-accent-light text-accent-dark',
               )}
             >
               {t(`international.profiles.status.${item.status}`)}

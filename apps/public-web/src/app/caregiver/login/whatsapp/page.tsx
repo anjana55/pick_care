@@ -66,7 +66,7 @@ function WhatsappCaregiverLoginInner() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader maxWidth="sm" />
+      <SiteHeader audience="caregiver" maxWidth="sm" />
 
       <div className="flex flex-1 items-center justify-center px-4 py-10">
         <div className="w-full max-w-sm rounded-lg border border-border bg-white p-8">

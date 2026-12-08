@@ -66,7 +66,7 @@ describe('white-label branding on the public site', () => {
       within(group)
         .getAllByRole('button')
         .map((b) => b.textContent),
-    ).toEqual(['EN', 'සිං']);
+    ).toEqual(['English', 'සිංහල']);
     unmount();
 
     renderWith({ ...GOLDEN, enabledLocales: ['si'] }, <LanguageSwitcher />);

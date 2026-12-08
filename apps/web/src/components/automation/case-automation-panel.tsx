@@ -13,7 +13,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Input, Label } from '@/components/ui/input';
 import { DecisionResult, ProposalActions } from './proposal-actions';
 
-const OUTCOME_STYLES = { SHADOW: 'bg-ink/10 text-muted', PROPOSED: 'bg-accent-light text-accent', EXECUTED: 'bg-brand-light text-brand-dark' } as const;
+const OUTCOME_STYLES = { SHADOW: 'bg-ink/10 text-muted', PROPOSED: 'bg-accent-light text-accent-dark', EXECUTED: 'bg-brand-light text-brand-dark' } as const;
 
 /**
  * Who is driving this case - an agent or staff - with "Take over" / "Hand
@@ -84,7 +84,7 @@ export function CaseAutomationPanel({ caseType, caseId, className }: { caseType:
 
       {note && (
         <div className="mt-3 border-t border-border pt-3">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">{t('automation.case.note.title')}</h3>
+          <h3 className="text-xs font-semibold text-muted">{t('automation.case.note.title')}</h3>
           <dl className="mt-1 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[10rem_1fr]">
             <dt className="text-muted">{t('automation.case.note.done')}</dt>
             <dd className="text-ink">{note.done}</dd>

@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 const ENQUIRY_STYLES: Record<EmployerEnquiryStatus, string> = {
   NEW: 'bg-accent text-white',
-  IN_PROGRESS: 'bg-accent-light text-accent',
+  IN_PROGRESS: 'bg-accent-light text-accent-dark',
   INTRODUCED: 'bg-brand-light text-brand-dark',
   PLACED: 'bg-brand text-white',
   CLOSED: 'bg-ink/10 text-muted',

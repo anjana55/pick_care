@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import { PhoneLink } from '@/components/clients/contact-links';
 
 const STATUS_STYLES: Record<CareOfferStatus, string> = {
-  OFFERED: 'bg-accent-light text-accent',
+  OFFERED: 'bg-accent-light text-accent-dark',
   ACCEPTED: 'bg-brand-light text-brand-dark',
   DECLINED: 'bg-danger-light text-danger',
   EXPIRED: 'bg-ink/10 text-muted',
@@ -76,7 +76,7 @@ export function CoverPanel({ shiftId, onClose }: { shiftId: string; onClose: () 
 
       {data.offers.length > 0 && (
         <div>
-          <h4 className="text-xs font-medium uppercase tracking-wide text-muted">{t('visits.coverPanel.asked')}</h4>
+          <h4 className="text-xs font-medium text-muted">{t('visits.coverPanel.asked')}</h4>
           <ul>
             {data.offers.map((o) => (
               <li key={o.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border py-2 first:border-t-0">
@@ -116,7 +116,7 @@ export function CoverPanel({ shiftId, onClose }: { shiftId: string; onClose: () 
 
       {showSuggestions && (
         <div>
-          <h4 className="text-xs font-medium uppercase tracking-wide text-muted">{t('visits.coverPanel.suggested')}</h4>
+          <h4 className="text-xs font-medium text-muted">{t('visits.coverPanel.suggested')}</h4>
           {data.suggestions.length === 0 ? (
             <p className="mt-1 text-sm text-muted">{waiting ? t('visits.coverPanel.noneLeft') : t('visits.coverPanel.none')}</p>
           ) : (

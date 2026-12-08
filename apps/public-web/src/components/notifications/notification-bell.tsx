@@ -108,13 +108,13 @@ function BellPanel({ role, href, onClose }: { role: string; href: string; onClos
       <div className="max-h-[70vh] space-y-4 overflow-y-auto p-4">
         {todos.length > 0 && (
           <section>
-            <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t('notifications.todo')}</h2>
+            <h2 className="mb-2 text-sm font-semibold text-muted">{t('notifications.todo')}</h2>
             <TodoList items={todos.slice(0, 5)} role={role} compact onOpen={onClose} />
           </section>
         )}
         <section>
           <div className="mb-2 flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">{t('notifications.recent')}</h2>
+            <h2 className="text-sm font-semibold text-muted">{t('notifications.recent')}</h2>
             {(summary.data?.unread ?? 0) > 0 && (
               <button type="button" onClick={() => markRead.mutate({ all: true })} className="min-h-9 text-sm font-medium text-brand hover:underline">
                 {t('notifications.markAllRead')}

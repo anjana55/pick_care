@@ -11,15 +11,14 @@ import { BrandMark } from '@/components/layout/brand-mark';
 import { LanguageSwitcher } from '@/components/common/language-switcher';
 import { NotificationBell } from '@/components/notifications/notification-bell';
 import { hardNavigate } from '@/lib/navigation';
-import { useCareOfferCount } from '@/lib/hooks/use-caregiver-portal';
+import { useCareOfferCount, useOwnCaregiver } from '@/lib/hooks/use-caregiver-portal';
 
-// Six tabs, so the strip fits a phone without scrolling sideways. Two pages have
-// no tab: ratings open from the profile (which stays lit on them), and
-// notifications from the bell in the header.
-const SECTIONS: { href: string; key: string; also?: string }[] = [
+// Six tabs. Three pages have no tab: documents and ratings open from the profile
+// (which stays lit on them), and notifications from the bell in the header.
+const SECTIONS: { href: string; key: string; also?: string[] }[] = [
   { href: '/caregiver/dashboard', key: 'nav.home' },
-  { href: '/caregiver/profile', key: 'portal.nav.profile', also: '/caregiver/ratings' },
-  { href: '/caregiver/documents', key: 'portal.nav.documents' },
+  // Documents and ratings open from the profile, which stays lit on them.
+  { href: '/caregiver/profile', key: 'portal.nav.profile', also: ['/caregiver/ratings', '/caregiver/documents'] },
   { href: '/caregiver/care-offers', key: 'portal.offers.nav' },
   { href: '/caregiver/shifts', key: 'portal.nav.shifts' },
   { href: '/caregiver/payments', key: 'portal.nav.payments' },
@@ -70,7 +69,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
           <div className="flex items-center gap-3">
             <NotificationBell />
             <LanguageSwitcher />
-            <span className="hidden text-xs text-muted lg:inline">{user.email ?? user.phone}</span>
+            <PortalAccountName fallback={user.email ?? user.phone ?? ''} />
             <Button
               variant="secondary"
               size="sm"
@@ -85,7 +84,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
         </div>
         <ScrollTabs label={t('portal.nav.label')} className="mx-auto max-w-4xl">
           {SECTIONS.map((section) => {
-            const active = pathname === section.href || pathname === section.also;
+            const active = pathname === section.href || Boolean(pathname && section.also?.includes(pathname));
             return (
               <Link
                 key={section.href}
@@ -110,15 +109,35 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
         </ScrollTabs>
       </header>
       <main className="mx-auto max-w-4xl px-4 py-6 print:max-w-none print:p-0">
+        {children}
+        {/* At the foot of every page rather than above its title, where it read as a heading. */}
         {pathname !== '/caregiver/talk' && (
-          <p className="mb-3 text-right text-sm print:hidden">
-            <Link href="/caregiver/talk" className="font-medium text-brand hover:underline">
+          <p className="mt-10 border-t border-border pt-4 text-sm print:hidden">
+            <Link href="/caregiver/talk" className="font-medium text-brand-dark hover:underline">
               {t('talk.link')}
             </Link>
           </p>
         )}
-        {children}
       </main>
     </div>
+  );
+}
+
+/**
+ * Who is signed in, by name with an initial, rather than the login email in small
+ * grey type. Rendered only once the guard has passed, so the profile request is
+ * never made for a visitor who is not a caregiver.
+ */
+function PortalAccountName({ fallback }: { fallback: string }) {
+  const { data: caregiver } = useOwnCaregiver();
+  const name = caregiver?.fullName || fallback;
+  if (!name) return null;
+  return (
+    <span className="hidden items-center gap-2 lg:flex">
+      <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-light text-sm font-semibold text-brand-dark">
+        {name.trim().charAt(0).toUpperCase()}
+      </span>
+      <span className="max-w-[12rem] truncate text-sm font-medium text-ink">{name}</span>
+    </span>
   );
 }

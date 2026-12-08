@@ -276,7 +276,7 @@ function QuickSearchDialog({ onClose }: { onClose: () => void }) {
                 const offset = shown.slice(0, g).reduce((n, prev) => n + prev.hits.length, 0);
                 return (
                   <div key={kind.key} className="mb-1 last:mb-0">
-                    <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-muted">{t(kind.label)}</p>
+                    <p className="px-3 pb-1 pt-2 text-xs font-semibold text-muted">{t(kind.label)}</p>
                     <ul>
                       {hits.map((hit, h) => {
                         const i = offset + h;

@@ -77,7 +77,7 @@ describe('location dropdowns follow the site language', () => {
   it('relabels the districts in Sinhala when the language changes', () => {
     renderForm();
 
-    fireEvent.click(screen.getByRole('button', { name: 'සිං' }));
+    fireEvent.click(screen.getByRole('button', { name: 'සිංහල' }));
 
     expect(districtOptions()).toContain('කොළඹ');
     expect(districtOptions()).not.toContain('Colombo');
@@ -86,7 +86,7 @@ describe('location dropdowns follow the site language', () => {
   it('relabels the districts in Tamil when the language changes', () => {
     renderForm();
 
-    fireEvent.click(screen.getByRole('button', { name: 'த' }));
+    fireEvent.click(screen.getByRole('button', { name: 'தமிழ்' }));
 
     expect(districtOptions()).toContain('கொழும்பு');
     expect(districtOptions()).not.toContain('Colombo');
@@ -101,7 +101,7 @@ describe('location dropdowns follow the site language', () => {
     fireEvent.change(districtSelect(), { target: { value: '1' } });
     expect(citySelect().querySelectorAll('option').length).toBeGreaterThan(1);
 
-    fireEvent.click(screen.getByRole('button', { name: 'සිං' }));
+    fireEvent.click(screen.getByRole('button', { name: 'සිංහල' }));
 
     expect(screen.getByRole('option', { name: 'දෙහිවල' })).toBeInTheDocument();
     expect(screen.queryByRole('option', { name: 'Dehiwala' })).not.toBeInTheDocument();
@@ -111,7 +111,7 @@ describe('location dropdowns follow the site language', () => {
     renderForm();
     fireEvent.change(districtSelect(), { target: { value: '1' } });
 
-    fireEvent.click(screen.getByRole('button', { name: 'සිං' }));
+    fireEvent.click(screen.getByRole('button', { name: 'සිංහල' }));
 
     expect(districtSelect()).toHaveValue('1');
   });
@@ -123,7 +123,7 @@ describe('location dropdowns follow the site language', () => {
     renderForm();
     expect(asked.tree.at(-1)).toBe('en');
 
-    fireEvent.click(screen.getByRole('button', { name: 'සිං' }));
+    fireEvent.click(screen.getByRole('button', { name: 'සිංහල' }));
 
     expect(asked.tree.at(-1)).toBe('si');
   });
@@ -133,7 +133,7 @@ describe('location dropdowns follow the site language', () => {
     fireEvent.change(districtSelect(), { target: { value: '1' } });
     expect(asked.cities.at(-1)).toBe('en');
 
-    fireEvent.click(screen.getByRole('button', { name: 'த' }));
+    fireEvent.click(screen.getByRole('button', { name: 'தமிழ்' }));
 
     expect(asked.cities.at(-1)).toBe('ta');
   });

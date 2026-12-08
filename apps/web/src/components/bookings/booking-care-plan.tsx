@@ -79,7 +79,7 @@ export function BookingCarePlan({ bookingId, editable }: { bookingId: string; ed
               </p>
             )}
             {data.inForceOn > data.today && (
-              <p className="rounded border border-accent/30 bg-accent-light px-3 py-2 text-sm text-accent">
+              <p className="rounded border border-accent/30 bg-accent-light px-3 py-2 text-sm text-accent-dark">
                 {t('carePlans.plan.pendingFrom', { date: fmtDate(data.inForceOn, locale) })}
               </p>
             )}
@@ -115,7 +115,7 @@ function ActivityList({ activities, locale }: { activities: CarePlanActivityView
           <div className="flex flex-wrap items-baseline gap-x-2">
             <span className="font-medium text-ink">{pickText(a.title, locale)}</span>
             {a.isCritical && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-accent-light px-1.5 py-0.5 text-xs text-accent">
+              <span className="inline-flex items-center gap-1 rounded-full bg-accent-light px-1.5 py-0.5 text-xs text-accent-dark">
                 <AlertTriangle size={11} aria-hidden />
                 {t('carePlans.critical')}
               </span>

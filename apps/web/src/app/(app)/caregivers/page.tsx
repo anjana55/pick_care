@@ -3,18 +3,15 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowDownUp, Plus, Search } from 'lucide-react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRecordTrail } from '@/lib/record-trail';
 import { useTranslation } from '@/lib/i18n/provider';
 import { useCaregivers, caregiverListPath } from '@/lib/hooks/use-caregivers';
 import type { CaregiverSearchFilters } from '@/lib/api/types';
 import { useAuth } from '@/lib/api/auth-context';
-import { api, ApiError } from '@/lib/api/client';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/ui/badge';
-import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { ListPagination } from '@/components/ui/list-pagination';
 import { CaregiverFilterBar, EMPTY_ADVANCED_FILTERS, toApiFilters, type AdvancedFilters } from '@/components/caregivers/advanced-filters';
 import { CAREGIVER_STATUS_OPTIONS } from '@/lib/caregiver-status';
@@ -25,13 +22,11 @@ import { HelpHint } from '@/components/help/help-button';
 export default function CaregiversListPage() {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const queryClient = useQueryClient();
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
   const [page, setPage] = useState(1);
   useInitialParam('status', CAREGIVER_STATUS_OPTIONS, setStatus);
   const [advanced, setAdvanced] = useState<AdvancedFilters>(EMPTY_ADVANCED_FILTERS);
-  const [deleteTarget, setDeleteTarget] = useState<{ id: string; name: string } | null>(null);
 
   // Also left as the trail the record pages' previous / next follow (lib/record-trail).
   const listFilters: CaregiverSearchFilters = {
@@ -48,14 +43,6 @@ export default function CaregiversListPage() {
     setAdvanced(next);
     setPage(1);
   };
-
-  const deleteMutation = useMutation({
-    mutationFn: (id: string) => api.delete(`/caregivers/${id}`),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['caregivers'] });
-      setDeleteTarget(null);
-    },
-  });
 
   const isAdminOrStaff = user?.role === 'ADMIN' || user?.role === 'STAFF';
 
@@ -120,7 +107,7 @@ export default function CaregiversListPage() {
 
       <div className="overflow-hidden rounded-lg border border-border bg-white">
         <table className="table-stack w-full text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
+          <thead className="border-b border-border bg-paper text-xs text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('caregivers.table.registrationNumber')}</th>
               <th className="px-4 py-3 font-medium">{t('caregivers.table.name')}</th>
@@ -165,19 +152,12 @@ export default function CaregiversListPage() {
                 </td>
                 {isAdminOrStaff && (
                   <td className="px-4 py-3">
+                    {/* Delete lives on the caregiver's own page, behind a confirmation - not
+                        one click away on every row of the list. */}
                     <div className="flex items-center gap-2">
                       <Link href={`/caregivers/${c.id}?edit=1`} className="text-sm text-brand-dark hover:underline">
                         {t('common.edit')}
                       </Link>
-                      <button
-                        onClick={() => {
-                          deleteMutation.reset();
-                          setDeleteTarget({ id: c.id, name: c.fullName });
-                        }}
-                        className="text-sm text-danger hover:underline"
-                      >
-                        {t('common.delete')}
-                      </button>
                     </div>
                   </td>
                 )}
@@ -186,19 +166,6 @@ export default function CaregiversListPage() {
           </tbody>
         </table>
       </div>
-
-      {deleteTarget && (
-        <ConfirmDialog
-          title={t('caregivers.deleteTitle')}
-          message={t('caregivers.confirmDeleteNamed', { name: deleteTarget.name })}
-          tone="danger"
-          confirmLabel={t('common.delete')}
-          pending={deleteMutation.isPending}
-          error={deleteMutation.error instanceof ApiError ? deleteMutation.error.message : deleteMutation.error ? t('common.actionFailed') : null}
-          onCancel={() => setDeleteTarget(null)}
-          onConfirm={() => deleteMutation.mutate(deleteTarget.id)}
-        />
-      )}
 
       {data && <ListPagination page={data.page} totalPages={data.totalPages} total={data.total} noun={t('caregivers.countNoun')} onPage={setPage} />}
     </div>

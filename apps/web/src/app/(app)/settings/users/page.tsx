@@ -133,7 +133,7 @@ export default function UsersPage() {
 
       <div className="overflow-hidden rounded-lg border border-border bg-white">
         <table className="table-stack w-full text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
+          <thead className="border-b border-border bg-paper text-xs text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('users.table.name')}</th>
               <th className="px-4 py-3 font-medium">{t('users.table.email')}</th>

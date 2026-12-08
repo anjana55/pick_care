@@ -80,7 +80,7 @@ export function VerificationFileCard({ caregiverId }: { caregiverId: string }) {
           )}
           {file.readings.length > 0 && (
             <div>
-              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">{t('caregivers.verificationFile.readings')}</p>
+              <p className="mb-2 text-xs font-medium text-muted">{t('caregivers.verificationFile.readings')}</p>
               <ul className="space-y-2 text-sm">
                 {file.readings.map((r) => (
                   <li key={r.documentId} className="rounded border border-border px-3 py-2" data-testid="document-reading">
@@ -106,7 +106,7 @@ export function VerificationFileCard({ caregiverId }: { caregiverId: string }) {
           )}
           {file.references.length > 0 && (
             <div>
-              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">{t('caregivers.verificationFile.referees')}</p>
+              <p className="mb-2 text-xs font-medium text-muted">{t('caregivers.verificationFile.referees')}</p>
               <ul className="space-y-2 text-sm">
                 {file.references.map((r) => (
                   <li key={r.id} className="rounded border border-border px-3 py-2" data-testid="referee-answer">

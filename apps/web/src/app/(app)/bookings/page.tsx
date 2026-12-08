@@ -62,25 +62,17 @@ export default function BookingsPage() {
           <HelpHint topic="create-booking" />
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {/* The template library lives in Settings; it is linked here too, beside the bookings it is applied to. */}
-          <Link
-            href="/bookings/schedule"
-            className="inline-flex h-9 items-center gap-2 rounded border border-border bg-white px-4 text-sm font-medium text-ink hover:bg-paper"
-          >
+          {/* One main button (New booking); the other views are quiet links beside it, not three more
+              buttons of equal weight. The template library lives in Settings and is linked here too. */}
+          <Link href="/bookings/schedule" className="inline-flex h-9 items-center gap-1.5 rounded px-2 text-sm font-medium text-brand-dark hover:bg-paper">
             <ChartGantt size={16} aria-hidden />
             {t('nav.schedule')}
           </Link>
-          <Link
-            href="/bookings/today"
-            className="inline-flex h-9 items-center gap-2 rounded border border-border bg-white px-4 text-sm font-medium text-ink hover:bg-paper"
-          >
+          <Link href="/bookings/today" className="inline-flex h-9 items-center gap-1.5 rounded px-2 text-sm font-medium text-brand-dark hover:bg-paper">
             <MapPinCheck size={16} aria-hidden />
             {t('bookings.todayVisits')}
           </Link>
-          <Link
-            href="/settings/care-plans"
-            className="inline-flex h-9 items-center gap-2 rounded border border-border bg-white px-4 text-sm font-medium text-ink hover:bg-paper"
-          >
+          <Link href="/settings/care-plans" className="inline-flex h-9 items-center gap-1.5 rounded px-2 text-sm font-medium text-brand-dark hover:bg-paper">
             <ClipboardList size={16} aria-hidden />
             {t('carePlans.templates.title')}
           </Link>
@@ -108,11 +100,11 @@ export default function BookingsPage() {
             )}
           >
             {t(`bookings.tabs.${key}`)}
-            {summary && key !== 'all' && key !== 'issues' && key !== 'care' && (
+            {summary && key !== 'all' && key !== 'issues' && key !== 'care' && summary.byStatus[key] > 0 && (
               <span className="rounded-full bg-paper px-1.5 text-xs tabular-nums text-muted">{summary.byStatus[key]}</span>
             )}
             {summary && key === 'issues' && summary.openIssues > 0 && (
-              <span className="rounded-full bg-accent-light px-1.5 text-xs tabular-nums text-accent">{summary.openIssues}</span>
+              <span className="rounded-full bg-accent-light px-1.5 text-xs tabular-nums text-accent-dark">{summary.openIssues}</span>
             )}
           </button>
         ))}
@@ -133,7 +125,7 @@ export default function BookingsPage() {
 
       <div className="overflow-x-auto rounded-lg border border-border bg-white">
         <table className="table-stack w-full min-w-[760px] text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
+          <thead className="border-b border-border bg-paper text-xs text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('bookings.table.reference')}</th>
               <th className="px-4 py-3 font-medium">{t('bookings.table.client')}</th>
@@ -167,7 +159,7 @@ export default function BookingsPage() {
                   </Link>
                   {b.openIssues > 0 && (
                     <span
-                      className="ml-2 inline-flex items-center gap-1 rounded-full bg-accent-light px-1.5 py-0.5 text-xs text-accent"
+                      className="ml-2 inline-flex items-center gap-1 rounded-full bg-accent-light px-1.5 py-0.5 text-xs text-accent-dark"
                       title={t('bookings.issues.openCount', { count: b.openIssues })}
                     >
                       <MessageSquareWarning size={12} aria-hidden />

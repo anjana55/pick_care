@@ -177,7 +177,7 @@ function KpiTile({
   return (
     <div className="flex min-w-0 flex-col justify-between rounded-xl border border-border bg-white p-3 sm:p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)]" title={hint}>
       <div>
-        <div className="text-xs font-medium uppercase tracking-wide text-muted sm:text-xs">{label}</div>
+        <div className="text-xs font-medium text-muted sm:text-xs">{label}</div>
         <div className="mt-1.5 text-xl font-bold tracking-tight text-ink sm:text-2xl">{value}</div>
         <div className="mt-1 min-h-[20px]">
           {kpi ? <Delta kpi={kpi} vsLabel={vsLabel} /> : hint ? <span className="text-xs text-muted">{hint}</span> : null}
@@ -515,104 +515,10 @@ function DashboardBody({ data }: { data: BusinessInsights }) {
 
   return (
     <>
-      {/* 1. Headline numbers */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-        <KpiTile
-          label={t('dashboard.kpi.invoiced')}
-          value={compactLkr(k.invoiced.value)}
-          kpi={k.invoiced}
-          spark={data.series.invoiced}
-          vsLabel={vs}
-          hint={formatLkr(k.invoiced.value)}
-        />
-        <KpiTile
-          label={t('dashboard.kpi.collected')}
-          value={compactLkr(k.collected.value)}
-          kpi={k.collected}
-          spark={data.series.collected}
-          vsLabel={vs}
-          hint={formatLkr(k.collected.value)}
-        />
-        <KpiTile
-          label={t('dashboard.kpi.grossMargin')}
-          value={compactLkr(k.grossMargin.value)}
-          kpi={k.grossMargin}
-          vsLabel={vs}
-          hint={t('dashboard.kpi.grossMarginHint')}
-        />
-        <KpiTile label={t('dashboard.kpi.careHours')} value={int(k.careHours.value)} kpi={k.careHours} spark={data.series.careHours} vsLabel={vs} />
-        <KpiTile label={t('dashboard.kpi.newRequests')} value={int(k.newRequests.value)} kpi={k.newRequests} spark={data.series.requests} vsLabel={vs} />
-        <KpiTile label={t('dashboard.kpi.placements')} value={int(k.placements.value)} kpi={k.placements} spark={data.series.placements} vsLabel={vs} />
-        <KpiTile
-          label={t('dashboard.kpi.clients')}
-          value={int(k.activeClients)}
-          vsLabel={vs}
-          hint={t('dashboard.kpi.clientsHint', { n: int(k.newClients.value) })}
-        />
-        <KpiTile
-          label={t('dashboard.kpi.caregivers')}
-          value={int(k.activeCaregivers)}
-          vsLabel={vs}
-          hint={t('dashboard.kpi.caregiversHint', { n: int(k.newCaregivers.value) })}
-        />
-      </div>
-
-      {/* 2. Vital signs */}
-      <Panel title={t('dashboard.dials.title')} subtitle={t('dashboard.dials.subtitle')}>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
-          {dials.map(({ key, r, detail }) => {
-            const level = levelOf(r, DIALS[key]);
-            return (
-              <Gauge
-                key={key}
-                value={r.value}
-                target={DIALS[key].good}
-                level={level}
-                levelLabel={level ? t(`dashboard.health.${level}`) : ''}
-                label={t(`dashboard.dials.${key}`)}
-                detail={detail}
-                emptyLabel={t('dashboard.noData')}
-              />
-            );
-          })}
-        </div>
-      </Panel>
-
-      {/* 3. Money + today's list */}
+      {/* Needs attention beside the headline numbers, at the top. */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
-        <Panel
-          className="xl:col-span-2"
-          title={t('dashboard.revenue.title')}
-          subtitle={`${t('dashboard.revenue.subtitle')}${running ? ` · ${t('dashboard.runningTotal')}` : ''}`}
-          action={
-            <Legend
-              items={[
-                { label: t('dashboard.revenue.invoiced'), color: S1 },
-                { label: t('dashboard.revenue.collected'), color: S2 },
-              ]}
-            />
-          }
-        >
-          {allZero(data.series.invoiced, data.series.collected) ? (
-            <NoChartData label={t('dashboard.noData')} />
-          ) : (
-            <LineChart
-              labels={bucketLabels}
-              tooltipTitles={trendTitles}
-              series={[
-                { key: 'invoiced', label: t('dashboard.revenue.invoiced'), values: trend(data.series.invoiced), color: S1 },
-                { key: 'collected', label: t('dashboard.revenue.collected'), values: trend(data.series.collected), color: S2 },
-              ]}
-              format={(n) => formatLkr(n)}
-              axisFormat={axisLkr}
-              ariaLabel={t('dashboard.revenue.title')}
-              height={340}
-            />
-          )}
-        </Panel>
-
-        {/* On a phone the to-do list comes before the chart. */}
-        <Panel className="order-first xl:order-none" title={t('dashboard.attention.title')} subtitle={t('dashboard.attention.subtitle')}>
+        {/* What staff should do comes first on every width - it was in the third row on a laptop. */}
+        <Panel title={t('dashboard.attention.title')} subtitle={t('dashboard.attention.subtitle')}>
           {attention.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-2 py-10 text-center">
               <CheckCircle2 className="h-8 w-8" style={{ color: 'var(--viz-good)' }} aria-hidden />
@@ -643,6 +549,101 @@ function DashboardBody({ data }: { data: BusinessInsights }) {
                 );
               })}
             </ul>
+          )}
+        </Panel>
+        {/* 1. Headline numbers */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 xl:col-span-2">
+          <KpiTile
+            label={t('dashboard.kpi.invoiced')}
+            value={compactLkr(k.invoiced.value)}
+            kpi={k.invoiced}
+            spark={data.series.invoiced}
+            vsLabel={vs}
+            hint={formatLkr(k.invoiced.value)}
+          />
+          <KpiTile
+            label={t('dashboard.kpi.collected')}
+            value={compactLkr(k.collected.value)}
+            kpi={k.collected}
+            spark={data.series.collected}
+            vsLabel={vs}
+            hint={formatLkr(k.collected.value)}
+          />
+          <KpiTile
+            label={t('dashboard.kpi.grossMargin')}
+            value={compactLkr(k.grossMargin.value)}
+            kpi={k.grossMargin}
+            vsLabel={vs}
+            hint={t('dashboard.kpi.grossMarginHint')}
+          />
+          <KpiTile label={t('dashboard.kpi.careHours')} value={int(k.careHours.value)} kpi={k.careHours} spark={data.series.careHours} vsLabel={vs} />
+          <KpiTile label={t('dashboard.kpi.newRequests')} value={int(k.newRequests.value)} kpi={k.newRequests} spark={data.series.requests} vsLabel={vs} />
+          <KpiTile label={t('dashboard.kpi.placements')} value={int(k.placements.value)} kpi={k.placements} spark={data.series.placements} vsLabel={vs} />
+          <KpiTile
+            label={t('dashboard.kpi.clients')}
+            value={int(k.activeClients)}
+            vsLabel={vs}
+            hint={t('dashboard.kpi.clientsHint', { n: int(k.newClients.value) })}
+          />
+          <KpiTile
+            label={t('dashboard.kpi.caregivers')}
+            value={int(k.activeCaregivers)}
+            vsLabel={vs}
+            hint={t('dashboard.kpi.caregiversHint', { n: int(k.newCaregivers.value) })}
+          />
+        </div>
+      </div>
+
+      {/* 2. Vital signs */}
+      <Panel title={t('dashboard.dials.title')} subtitle={t('dashboard.dials.subtitle')}>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
+          {dials.map(({ key, r, detail }) => {
+            const level = levelOf(r, DIALS[key]);
+            return (
+              <Gauge
+                key={key}
+                value={r.value}
+                target={DIALS[key].good}
+                level={level}
+                levelLabel={level ? t(`dashboard.health.${level}`) : ''}
+                label={t(`dashboard.dials.${key}`)}
+                detail={detail}
+                emptyLabel={t('dashboard.noData')}
+              />
+            );
+          })}
+        </div>
+      </Panel>
+
+      {/* 3. Money */}
+      <div>
+        <Panel
+          title={t('dashboard.revenue.title')}
+          subtitle={`${t('dashboard.revenue.subtitle')}${running ? ` · ${t('dashboard.runningTotal')}` : ''}`}
+          action={
+            <Legend
+              items={[
+                { label: t('dashboard.revenue.invoiced'), color: S1 },
+                { label: t('dashboard.revenue.collected'), color: S2 },
+              ]}
+            />
+          }
+        >
+          {allZero(data.series.invoiced, data.series.collected) ? (
+            <NoChartData label={t('dashboard.noData')} />
+          ) : (
+            <LineChart
+              labels={bucketLabels}
+              tooltipTitles={trendTitles}
+              series={[
+                { key: 'invoiced', label: t('dashboard.revenue.invoiced'), values: trend(data.series.invoiced), color: S1 },
+                { key: 'collected', label: t('dashboard.revenue.collected'), values: trend(data.series.collected), color: S2 },
+              ]}
+              format={(n) => formatLkr(n)}
+              axisFormat={axisLkr}
+              ariaLabel={t('dashboard.revenue.title')}
+              height={340}
+            />
           )}
         </Panel>
       </div>
@@ -720,7 +721,7 @@ function DashboardBody({ data }: { data: BusinessInsights }) {
             />
           )}
           <div className="mt-5 border-t border-border pt-4">
-            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{t('dashboard.closeReasons.title')}</h3>
+            <h3 className="mb-3 text-xs font-semibold text-muted">{t('dashboard.closeReasons.title')}</h3>
             {req.closeReasons.length === 0 ? (
               <p className="text-sm text-muted">{t('dashboard.noData')}</p>
             ) : (

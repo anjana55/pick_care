@@ -29,11 +29,24 @@ interface SiteHeaderProps {
    */
   backLabel?: string;
   backHref?: string;
+  /**
+   * Who the page is for. It decides where "Sign in" and the create-account button
+   * lead: a caregiver page offers caregiver sign-up, not a family account.
+   */
+  audience?: 'family' | 'caregiver' | 'employer';
   className?: string;
 }
 
+const AUDIENCE = {
+  family: { signIn: '/login', signUp: '/register', label: 'signup.createAccount' },
+  caregiver: { signIn: '/caregiver/login', signUp: '/caregiver/join', label: 'footer.joinCaregiver' },
+  employer: { signIn: '/employer/login', signUp: '/employer/register', label: 'employer.register.title' },
+} as const;
+
 const WIDTH: Record<NonNullable<SiteHeaderProps['maxWidth']>, string> = {
-  sm: 'max-w-sm',
+  // A narrow sign-in card still gets a full-width bar: the logo, language and
+  // account links did not fit in 24rem.
+  sm: 'max-w-5xl',
   '3xl': 'max-w-3xl',
   '4xl': 'max-w-4xl',
   '5xl': 'max-w-5xl',
@@ -46,7 +59,8 @@ const WIDTH: Record<NonNullable<SiteHeaderProps['maxWidth']>, string> = {
  * into six files, which is how the brand link ended up as a plain <span> on one
  * of them - there was no single place to fix it.
  */
-export function SiteHeader({ maxWidth = '5xl', showBackLink = true, backLabel, backHref = '/', className }: SiteHeaderProps) {
+export function SiteHeader({ maxWidth = '5xl', showBackLink = true, backLabel, backHref = '/', audience = 'family', className }: SiteHeaderProps) {
+  const links = AUDIENCE[audience];
   const { t } = useTranslation();
   const { user, logout } = useAuth();
   const signOut = () => {
@@ -57,13 +71,19 @@ export function SiteHeader({ maxWidth = '5xl', showBackLink = true, backLabel, b
   return (
     <header className={cn('sticky top-0 z-20 border-b border-border bg-white/90 backdrop-blur', className)}>
       <div className={cn('mx-auto flex items-center gap-3 px-4 py-3', WIDTH[maxWidth])}>
-        {showBackLink ? (
-          <Link href={backHref} className="flex min-w-0 items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-brand">
+        {/* The logo is on every page and is the way home; a back link only appears when it
+            leads somewhere other than home (back to results, back to hiring). */}
+        <Link href="/" className="shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+          <BrandMark className="text-sm" />
+        </Link>
+        {showBackLink && backHref !== '/' && (
+          <Link
+            href={backHref}
+            className="hidden min-w-0 items-center gap-1.5 border-l border-border pl-3 text-sm font-medium text-muted transition-colors hover:text-brand sm:flex"
+          >
             <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden />
             <span className="truncate">{backLabel ?? t('nav.backHome')}</span>
           </Link>
-        ) : (
-          <BrandMark className="text-sm" />
         )}
 
         <div className="flex-1" />
@@ -88,15 +108,15 @@ export function SiteHeader({ maxWidth = '5xl', showBackLink = true, backLabel, b
           <LanguageSwitcher />
           {!user && (
             <>
-              <Link href="/login" className="whitespace-nowrap text-sm font-medium text-muted transition-colors hover:text-ink">
+              <Link href={links.signIn} className="whitespace-nowrap text-sm font-medium text-muted transition-colors hover:text-ink">
                 {t('nav.signIn')}
               </Link>
               {/* Registering is its own path, next to signing in rather than behind it. */}
               <Link
-                href="/register"
+                href={links.signUp}
                 className="hidden whitespace-nowrap rounded-full bg-brand px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark min-[400px]:inline-flex"
               >
-                {t('signup.createAccount')}
+                {t(links.label)}
               </Link>
             </>
           )}

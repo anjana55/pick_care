@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils';
 import type { BookingStatus, ShiftStatus } from '@/lib/api/types';
 
 const BOOKING: Record<BookingStatus, string> = {
-  DRAFT: 'bg-accent-light text-accent',
+  DRAFT: 'bg-accent-light text-accent-dark',
   CONFIRMED: 'bg-brand text-white',
   COMPLETED: 'bg-brand-light text-brand-dark',
   CANCELLED: 'bg-ink/10 text-muted',

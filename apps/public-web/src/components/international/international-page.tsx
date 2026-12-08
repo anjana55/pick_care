@@ -80,12 +80,12 @@ export function InternationalPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader maxWidth="full" />
+      <SiteHeader audience="employer" maxWidth="full" />
 
       <main className="flex-1">
         {/* Hero */}
+        {/* The overseas pages share one hero: flat brand colour, no gradient wash. */}
         <section className="relative overflow-hidden bg-brand-dark text-white">
-          <div className="absolute inset-0 bg-gradient-to-br from-brand via-brand-dark to-accent opacity-90" aria-hidden />
           <div className={`relative mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:py-20 ${stats.length > 0 ? 'lg:grid-cols-[1.2fr_.8fr] lg:items-center' : ''}`}>
             <div>
               <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wide">{t('international.pill')}</span>
@@ -142,7 +142,7 @@ export function InternationalPage() {
         {/* How it works */}
         <section className="py-16">
           <div className="mx-auto max-w-5xl px-4">
-            <p className="text-center text-xs font-bold uppercase tracking-[0.1em] text-accent">{t('international.steps.eyebrow')}</p>
+            <p className="text-center text-xs font-bold text-accent">{t('international.steps.eyebrow')}</p>
             <h2 className="mt-2 text-center text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t('international.steps.title')}</h2>
             <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {steps.map((step, i) => (

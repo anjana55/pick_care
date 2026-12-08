@@ -17,7 +17,7 @@ import { countryName } from './shared';
 const FILTERS = ['PENDING_REVIEW', 'VERIFIED', 'REJECTED', 'SUSPENDED', 'all'] as const;
 
 const STATUS_STYLES: Record<string, string> = {
-  PENDING_REVIEW: 'bg-accent-light text-accent',
+  PENDING_REVIEW: 'bg-accent-light text-accent-dark',
   VERIFIED: 'bg-brand-light text-brand-dark',
   REJECTED: 'bg-danger-light text-danger',
   SUSPENDED: 'bg-danger-light text-danger',

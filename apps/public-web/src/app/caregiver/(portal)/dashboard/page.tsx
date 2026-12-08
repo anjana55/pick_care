@@ -60,7 +60,12 @@ export default function CaregiverDashboardPage() {
       <MyRatingsTile />
 
       <section className="rounded-lg border border-border bg-white p-5">
-        <h2 className="mb-3 text-sm font-semibold text-ink">{t('portal.checklist.title')}</h2>
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-base font-semibold text-ink">{t('portal.checklist.title')}</h2>
+          <span className="text-sm font-semibold tabular-nums text-brand-dark">
+            {t('portal.workAbroad.checklist.progress', { done: steps.filter((s) => s.done).length, total: steps.length })}
+          </span>
+        </div>
         <ul className="divide-y divide-border">
           {steps.map((step) => (
             <li key={step.key} className="flex items-center justify-between gap-3 py-3">

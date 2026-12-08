@@ -89,7 +89,7 @@ export default function EmployerRegisterPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader maxWidth="3xl" backHref="/international" backLabel={t('employer.backToHire')} />
+      <SiteHeader audience="employer" maxWidth="3xl" backHref="/international" backLabel={t('employer.backToHire')} />
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
         {done ? (
           <div role="status" className="rounded-lg border border-brand/30 bg-white p-8 text-center">

@@ -223,7 +223,7 @@ describe('the notifications page', () => {
       important: true,
     });
     answer({ unread: 2, todos: [], badge: 2 }, { items: [notice(), announcement], nextCursor: 'c-1' });
-    renderUi(<NotificationsPage />);
+    renderUi(<NotificationsPage settingsHref="/account/settings" />);
     const items = await screen.findAllByRole('listitem');
     expect(items[0]).toHaveTextContent('Office closed on Poya day');
     expect(items[0]).toHaveTextContent('Important');
@@ -243,9 +243,10 @@ describe('the notifications page', () => {
 
   it('says when there is nothing yet', async () => {
     answer({ unread: 0, todos: [], badge: 0 });
-    renderUi(<NotificationsPage />);
+    renderUi(<NotificationsPage settingsHref="/account/settings" />);
     expect(await screen.findByText('No notifications yet.')).toBeInTheDocument();
-    expect(screen.getByText('Nothing to do right now.')).toBeInTheDocument();
+    // To do lives on the Home page now, not here as well.
+    expect(screen.queryByText('Nothing to do right now.')).not.toBeInTheDocument();
   });
 
   it('pins only unread important notices', () => {

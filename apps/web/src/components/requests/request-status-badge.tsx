@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils';
 import type { CareRequestStatus } from '@/lib/api/types';
 
 const STYLES: Record<CareRequestStatus, string> = {
-  NEW: 'bg-accent-light text-accent',
+  NEW: 'bg-accent-light text-accent-dark',
   IN_PROGRESS: 'bg-brand-light text-brand-dark',
   INTRODUCED: 'bg-brand text-white',
   CLOSED: 'bg-ink/10 text-muted',

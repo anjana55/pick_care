@@ -60,6 +60,8 @@ interface CaregiverMapProps {
   gestures?: 'cooperative' | 'free';
   /** Where the key goes: under the map (default) or floating over its bottom-right corner, clear of a panel on the left. */
   legend?: 'below' | 'overlay';
+  /** Called once if the map cannot load, so the page can give its space to the list instead. */
+  onFailed?: () => void;
 }
 
 /** Mainland Sri Lanka - what an empty map frames, rather than a fixed centre a side panel could cover. */
@@ -124,6 +126,7 @@ export function CaregiverMap({
   padding = 32,
   gestures = 'cooperative',
   legend = 'below',
+  onFailed,
 }: CaregiverMapProps) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
@@ -131,6 +134,11 @@ export function CaregiverMap({
   const markers = useRef<Marker[]>([]);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (failed) onFailed?.();
+    // Only the change to failed matters; a new callback identity must not call it again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [failed]);
   // Read through a ref so a parent re-creating its label functions on every
   // render does not redraw the markers and re-frame a map the visitor has panned.
   const labelsRef = useRef(labels);

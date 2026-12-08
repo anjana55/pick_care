@@ -71,7 +71,7 @@ export default function PayoutPage() {
       <CaseAutomationPanel caseType="PAYOUT" caseId={id} />
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="hidden text-xs uppercase tracking-wide text-muted print:block">{t('billing.payout.printTitle')}</p>
+          <p className="hidden text-xs text-muted print:block">{t('billing.payout.printTitle')}</p>
           <div className="flex items-center gap-1.5">
             <h1 className="flex items-center gap-3 text-xl font-semibold tabular-nums text-ink">
               {payout.reference}
@@ -157,7 +157,7 @@ function PayoutEditor({ payout }: { payout: PayoutDetail }) {
   return (
     <div className="space-y-4">
       {draft && payout.unpricedLines > 0 && (
-        <p className="flex items-start gap-2 rounded border border-accent/30 bg-accent-light px-3 py-2 text-sm text-accent print:hidden">
+        <p className="flex items-start gap-2 rounded border border-accent/30 bg-accent-light px-3 py-2 text-sm text-accent-dark print:hidden">
           <AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden />
           {t('billing.payout.unpriced', { count: payout.unpricedLines })}
         </p>

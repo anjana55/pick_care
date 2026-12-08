@@ -6,6 +6,7 @@ import { useTranslation } from '@/lib/i18n/provider';
 import { useAuth } from '@/lib/api/auth-context';
 import { ChangePasswordModal } from '@/components/users/change-password-modal';
 import { cn } from '@/lib/utils';
+import { LanguageToggle } from '@/components/layout/language-toggle';
 
 const ITEM = 'flex w-full items-center gap-3 rounded px-3 py-2 text-left text-sm text-ink/80 hover:bg-paper hover:text-ink';
 
@@ -46,7 +47,7 @@ export function AccountMenu() {
   const role = t(`users.role.${user.role}`);
 
   return (
-    <div ref={wrap} className="relative border-l border-border pl-4">
+    <div ref={wrap} className="relative border-l border-border pl-2 sm:pl-4">
       <button
         ref={trigger}
         type="button"
@@ -96,6 +97,11 @@ export function AccountMenu() {
                 {t('changePassword.title')}
               </button>
             )}
+            {/* The language also lives here: the top bar shows its own switch only on wide screens. */}
+            <div className="flex items-center justify-between gap-3 px-3 py-2 lg:hidden">
+              <span className="text-sm text-ink/80">{t('common.language')}</span>
+              <LanguageToggle />
+            </div>
             <button type="button" role="menuitem" className={ITEM} onClick={logout}>
               <LogOut size={16} aria-hidden className="text-muted" />
               {t('nav.logout')}

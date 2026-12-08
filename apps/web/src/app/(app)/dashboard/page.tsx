@@ -45,7 +45,7 @@ function VerifierDashboard() {
               href="/caregivers?status=UNDER_VERIFICATION"
               className="group flex items-center gap-4 rounded-xl border border-border bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-brand"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent-dark">
                 <ShieldCheck className="h-5 w-5" aria-hidden />
               </span>
               <span className="flex-1">
@@ -58,7 +58,7 @@ function VerifierDashboard() {
               href="/caregivers?status=DOCUMENTS_PENDING"
               className="group flex items-center gap-4 rounded-xl border border-border bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-brand"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-light text-accent-dark">
                 <FileWarning className="h-5 w-5" aria-hidden />
               </span>
               <span className="flex-1">

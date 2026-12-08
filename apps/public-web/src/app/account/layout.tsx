@@ -11,15 +11,15 @@ import { SiteFooter } from '@/components/layout/site-footer';
 import { ScrollTabs } from '@/components/ui/scroll-tabs';
 
 // Notifications have no tab: they open from the bell in the header.
-const SECTIONS: { href: string; key: string; exact?: boolean }[] = [
+const SECTIONS: { href: string; key: string; exact?: boolean; also?: string[] }[] = [
   // Home first: what is waiting, and a card for everything else.
   { href: '/account', key: 'nav.home', exact: true },
   { href: '/account/requests', key: 'account.nav.requests' },
   { href: '/account/bookings', key: 'account.nav.bookings' },
   { href: '/account/invoices', key: 'account.nav.invoices' },
   { href: '/account/saved', key: 'account.nav.saved' },
-  { href: '/account/places', key: 'account.nav.places' },
-  { href: '/account/sign-in', key: 'account.nav.signIn' },
+  // Contact preferences, Where care happens and Sign-in methods live under Settings.
+  { href: '/account/settings', key: 'account.nav.settings', also: ['/account/places', '/account/sign-in'] },
 ];
 
 /**
@@ -52,14 +52,17 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
     <div className="flex min-h-screen flex-col bg-paper print:bg-white">
       {/* Printing an invoice prints the invoice only. */}
       <div className="print:hidden">
-        <SiteHeader maxWidth="4xl" backHref="/find" backLabel={t('account.findCaregivers')} />
+        <SiteHeader maxWidth="5xl" backHref="/find" backLabel={t('account.findCaregivers')} />
       </div>
       {ready ? (
         <>
           <div className="border-b border-border bg-white print:hidden">
             <ScrollTabs label={t('account.navLabel')} className="mx-auto max-w-4xl">
               {SECTIONS.map((section) => {
-                const active = pathname === section.href || (!section.exact && Boolean(pathname?.startsWith(`${section.href}/`)));
+                const active =
+                  pathname === section.href ||
+                  (!section.exact && Boolean(pathname?.startsWith(`${section.href}/`))) ||
+                  Boolean(section.also?.some((p) => pathname === p || pathname?.startsWith(`${p}/`)));
                 return (
                   <Link
                     key={section.href}
@@ -76,14 +79,15 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
             </ScrollTabs>
           </div>
           <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6 print:max-w-none print:p-0">
+            {children}
+            {/* At the foot of every page rather than above its title, where it read as a heading. */}
             {pathname !== '/account/talk' && (
-              <p className="mb-3 text-right text-sm print:hidden">
-                <Link href="/account/talk" className="font-medium text-brand hover:underline">
+              <p className="mt-10 border-t border-border pt-4 text-sm print:hidden">
+                <Link href="/account/talk" className="font-medium text-brand-dark hover:underline">
                   {t('talk.link')}
                 </Link>
               </p>
             )}
-            {children}
           </main>
         </>
       ) : (

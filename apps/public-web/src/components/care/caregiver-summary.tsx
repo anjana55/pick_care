@@ -27,7 +27,7 @@ export function CaregiverSummary({
   if (!caregiver) {
     return (
       <div>
-        <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
+        <p className="text-xs font-medium text-muted">{label}</p>
         <p className="mt-0.5 text-sm text-muted">{unavailableText ?? t('account.requests.unavailable')}</p>
       </div>
     );
@@ -36,7 +36,7 @@ export function CaregiverSummary({
   return (
     <div className="min-w-0">
       <div className="flex flex-wrap items-center gap-2">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
+        <p className="text-xs font-medium text-muted">{label}</p>
         {caregiver.verified && <VerifiedBadge />}
       </div>
       <Link href={`/caregivers/${publicId}`} className="mt-0.5 block text-base font-semibold text-ink hover:text-brand-dark hover:underline">

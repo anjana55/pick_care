@@ -47,7 +47,7 @@ export function CareNeedSummary({ title, lines, action }: { title: string; lines
   return (
     <div className="rounded-DEFAULT border border-brand-light bg-brand-light/40 p-4">
       <div className="flex items-start justify-between gap-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-brand-dark">{title}</p>
+        <p className="text-xs font-semibold text-brand-dark">{title}</p>
         {action}
       </div>
       <ul className="mt-2 space-y-1">

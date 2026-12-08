@@ -7,7 +7,7 @@ import { useAuth } from '@/auth/AuthProvider';
 import { homeFor } from '@/auth/sides';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
-import { Text } from './Text';
+import { Text, TYPE } from './Text';
 import { HeroBand, type IconName } from './visual';
 import { Bell } from '@/notifications/Bell';
 import { helpPhrase } from '@care-platform/shared';
@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
   nav: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 },
   navButton: { minHeight: 50, borderRadius: 25, paddingLeft: 12, paddingRight: 18, flexDirection: 'row', alignItems: 'center', gap: 6 },
   navLabel: { fontSize: 18, fontWeight: '700' },
-  title: { fontSize: 28, lineHeight: 36, fontWeight: '800' },
+  title: { ...TYPE.display, fontWeight: '800' },
   titleRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   helpButton: { width: 50, height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center' },
   subtitle: { fontSize: 17, lineHeight: 24, color: '#FFFFFF' },

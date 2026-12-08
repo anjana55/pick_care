@@ -1,5 +1,6 @@
 'use client';
 
+import { AlertTriangle } from 'lucide-react';
 import { BookedShifts } from '@/components/care/booked-shifts';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@/lib/i18n';
@@ -130,6 +131,13 @@ export default function CaregiverShiftsPage() {
   return (
     <div className="space-y-8">
       <h1 className="text-xl font-semibold text-ink">{t('portal.shifts.title')}</h1>
+      {/* The most important thing on the page when it applies: nobody can find them. */}
+      {noShift && (
+        <p role="status" className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm font-medium text-amber-900">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          {t('portal.shifts.noneSelected')}
+        </p>
+      )}
       <BookedShifts />
       <form onSubmit={onSubmit} className="space-y-5" noValidate>
         <div>
@@ -179,11 +187,6 @@ export default function CaregiverShiftsPage() {
               </label>
             ))}
           </div>
-          {noShift && (
-            <p role="status" className="mt-3 text-xs text-amber-700">
-              {t('portal.shifts.noneSelected')}
-            </p>
-          )}
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div>

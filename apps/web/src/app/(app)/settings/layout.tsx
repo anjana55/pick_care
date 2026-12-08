@@ -93,17 +93,19 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
 
         {/* Wide screens: the sections down the side as icon buttons, in groups. */}
         <nav aria-label={t('settings.title')} className="hidden lg:block">
-          <div className="sticky top-6 max-h-[calc(100vh-3rem)] space-y-2.5 overflow-y-auto pb-2 pr-1">
+          {/* One plain list, groups marked by their headings - not six boxed lists beside the main
+              menu, which made the page read as three columns of navigation. */}
+          <div className="sticky top-6 max-h-[calc(100vh-3rem)] space-y-4 overflow-y-auto pb-2 pr-1">
             <Link
               href="/settings"
-              className="flex h-10 items-center gap-2.5 rounded-md border border-border bg-white px-3 text-sm font-medium text-ink/80 shadow-sm transition-colors hover:border-brand/50 hover:text-brand-dark"
+              className="flex h-9 items-center gap-2.5 rounded-md px-2 text-sm font-medium text-brand-dark transition-colors hover:bg-brand-light"
             >
               <LayoutGrid size={17} aria-hidden />
               {t('settings.allSettings')}
             </Link>
             {groups.map((g) => (
-              <div key={g.key} className="rounded-lg border border-border bg-white p-1.5 shadow-sm">
-                <p className="mb-1 flex items-center gap-1.5 px-2 pt-0.5 text-xs font-semibold uppercase tracking-wide text-muted">
+              <div key={g.key}>
+                <p className="mb-1 flex items-center gap-1.5 px-2 pt-0.5 text-xs font-semibold text-muted">
                   <g.icon size={13} aria-hidden />
                   {t(g.key)}
                 </p>
@@ -117,10 +119,10 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
                           aria-current={current ? 'page' : undefined}
                           className={cn(
                             'flex h-8 items-center gap-2.5 rounded-md px-2 text-sm transition-colors',
-                            current ? 'bg-brand font-medium text-white shadow-sm' : 'text-ink/75 hover:bg-brand-light hover:text-brand-dark',
+                            current ? 'bg-brand-light font-medium text-brand-dark' : 'text-ink/80 hover:bg-white hover:text-brand-dark',
                           )}
                         >
-                          <s.icon size={17} aria-hidden className={current ? 'text-white' : 'text-muted'} />
+                          <s.icon size={17} aria-hidden className={current ? 'text-brand-dark' : 'text-muted'} />
                           <span className="truncate">{t(s.key)}</span>
                         </Link>
                       </li>
@@ -145,7 +147,7 @@ function SettingsOverview({ groups }: { groups: SettingsGroup[] }) {
     <div className="space-y-8">
       {groups.map((g) => (
         <section key={g.key} aria-labelledby={`settings-group-${g.key}`}>
-          <h2 id={`settings-group-${g.key}`} className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted">
+          <h2 id={`settings-group-${g.key}`} className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted">
             <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-paper text-muted">
               <g.icon size={15} aria-hidden />
             </span>

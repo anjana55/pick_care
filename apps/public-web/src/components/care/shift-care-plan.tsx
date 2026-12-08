@@ -19,7 +19,7 @@ export function ShiftCarePlan({ shiftId }: { shiftId: string }) {
 
   return (
     <div className="mt-2 rounded border border-border bg-paper/50 p-3">
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('carePlan.caregiverTitle')}</p>
+      <p className="text-xs font-semibold text-muted">{t('carePlan.caregiverTitle')}</p>
       {data.planNotes && <p className="mt-2 whitespace-pre-wrap rounded bg-white px-3 py-2 text-sm text-ink">{data.planNotes}</p>}
       {data.items.length === 0 ? (
         <p className="mt-2 text-sm text-muted">{t('carePlan.nothingDue')}</p>

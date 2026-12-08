@@ -58,6 +58,7 @@ export function FinderPage({ variant = 'find', children }: FinderPageProps = {})
   const { data: config, isLoading: configLoading } = useSearchConfig();
   // null until the visitor (or a restored normal search) picks a mode: AI
   // Search is the default whenever it is switched on, Normal Search otherwise.
+  const [mapFailed, setMapFailed] = useState(false);
   const [chosenMode, setChosenMode] = useState<SearchMode | null>(null);
   const [request, setRequest] = useState<SearchRequest | null>(null);
   // Set when the current results came from AI Search: what the visitor typed.
@@ -211,9 +212,13 @@ export function FinderPage({ variant = 'find', children }: FinderPageProps = {})
       <SiteHeader maxWidth="full" showBackLink={variant !== 'landing'} />
 
       <main className="flex-1">
-        <section className="relative lg:h-[calc(100dvh-3.6rem)] lg:min-h-[600px]">
-          {/* The map: the top of the page on a phone, the whole of it on desktop. */}
-          <div ref={mapRef} className="relative h-[45vh] min-h-[300px] scroll-mt-16 lg:absolute lg:inset-0 lg:h-auto">
+        <section className={mapFailed ? 'relative' : 'relative lg:h-[calc(100dvh-3.6rem)] lg:min-h-[600px]'}>
+          {/* If the map cannot load, the search and the list take the whole width
+              rather than sitting beside an empty grey box. */}
+          {mapFailed && <p className="mx-auto max-w-3xl px-4 pt-5 text-sm text-muted">{mapLabels.failed}</p>}
+          {/* The map: the top of the page on a phone (kept short so the search starts on
+              the first screen), the whole of it on desktop. */}
+          <div ref={mapRef} className={mapFailed ? 'hidden' : 'relative h-[32vh] min-h-[220px] scroll-mt-16 lg:absolute lg:inset-0 lg:h-auto'}>
             <CaregiverMap
               className="relative h-full w-full bg-paper"
               origin={mapOrigin}
@@ -224,6 +229,7 @@ export function FinderPage({ variant = 'find', children }: FinderPageProps = {})
               padding={isDesktop ? PANEL_CLEARANCE : { top: 64, right: 24, bottom: 40, left: 24 }}
               gestures={isDesktop ? 'free' : 'cooperative'}
               legend="overlay"
+              onFailed={() => setMapFailed(true)}
             />
             <NearbyControls
               className="absolute left-3 top-3 z-[2] lg:left-[calc(440px+3rem)] lg:top-6"
@@ -237,9 +243,13 @@ export function FinderPage({ variant = 'find', children }: FinderPageProps = {})
           {/* The search: a sheet over the bottom of the map on a phone, a floating panel on desktop. */}
           <div
             ref={panelRef}
-            className="relative z-10 -mt-6 rounded-t-3xl bg-white px-4 pb-8 pt-3 shadow-[0_-10px_30px_-12px_rgba(0,0,0,0.25)] lg:absolute lg:left-6 lg:top-6 lg:mt-0 lg:max-h-[calc(100%-3rem)] lg:w-[440px] lg:overflow-y-auto lg:overscroll-contain lg:rounded-2xl lg:px-6 lg:pb-6 lg:pt-6 lg:shadow-2xl"
+            className={
+              mapFailed
+                ? 'mx-auto max-w-3xl px-4 pb-8 pt-4'
+                : 'relative z-10 -mt-6 rounded-t-3xl bg-white px-4 pb-8 pt-3 shadow-[0_-10px_30px_-12px_rgba(0,0,0,0.25)] lg:absolute lg:left-6 lg:top-6 lg:mt-0 lg:max-h-[calc(100%-3rem)] lg:w-[440px] lg:overflow-y-auto lg:overscroll-contain lg:rounded-2xl lg:px-6 lg:pb-6 lg:pt-6 lg:shadow-2xl'
+            }
           >
-            <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-border lg:hidden" aria-hidden />
+            {!mapFailed && <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-border lg:hidden" aria-hidden />}
 
             <h1 className="text-2xl font-bold tracking-tight text-ink">{t('hero.title')}</h1>
             <p className="mt-1 text-sm text-muted">{t('hero.subtitle')}</p>
@@ -256,8 +266,9 @@ export function FinderPage({ variant = 'find', children }: FinderPageProps = {})
                 <div className="h-56 animate-pulse rounded-lg bg-paper" aria-hidden />
               ) : (
                 <>
-                  <SearchModeToggle mode={mode} onChange={setChosenMode} aiEnabled={aiEnabled} fullWidth />
-                  <div className="mt-4">
+                  {/* With AI Search switched off there is nothing to choose between, so no tabs. */}
+                  {aiEnabled && <SearchModeToggle mode={mode} onChange={setChosenMode} aiEnabled={aiEnabled} fullWidth />}
+                  <div className={aiEnabled ? 'mt-4' : undefined}>
                     {showAi ? (
                       <AiSearchPanel
                         key={formKey}

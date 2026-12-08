@@ -1,21 +1,23 @@
 import { useMemo } from 'react';
+import { NEUTRALS } from '@care-platform/shared';
 import { useBranding } from '@/branding/BrandingProvider';
 
 /**
  * Colours. The brand and accent come from the deployment's branding (the API
  * only accepts colours that keep white text readable on them - WCAG AA); the
- * neutrals are the app's own.
+ * neutrals are shared with the website and the staff app (NEUTRALS in
+ * packages/shared), so the three read as one product.
  */
 const neutrals = {
   brandText: '#FFFFFF',
-  ink: '#1C2B36',
-  muted: '#4A5A66',
-  /** Deep navy: main buttons, the chosen day, the panel under a calendar - strong against any brand colour. */
+  ink: NEUTRALS.ink,
+  muted: NEUTRALS.muted,
+  /** Deep navy: the chosen day and the panel under a calendar - strong against any brand colour. Main buttons use the brand, as on the web. */
   deep: '#12304A',
-  danger: '#B91C1C',
-  border: '#C9D6DC',
-  surface: '#FFFFFF',
-  background: '#F4F8F8',
+  danger: NEUTRALS.danger,
+  border: NEUTRALS.border,
+  surface: NEUTRALS.surface,
+  background: NEUTRALS.paper,
 } as const;
 
 export type Colors = typeof neutrals & { brand: string; accent: string };

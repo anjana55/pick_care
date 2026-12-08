@@ -125,7 +125,7 @@ export function RegistrationGate({ open, onClose, reason, caregiverPublicId, ret
 
         {/* Two plainly different paths: new here, or already registered. How to sign in is chosen on the next page. */}
         <div className="mt-5 space-y-2">
-          <p className="text-xs font-medium uppercase tracking-wide text-muted">{t('signup.newHere')}</p>
+          <p className="text-xs font-medium text-muted">{t('signup.newHere')}</p>
           <Link href="/register" onClick={leave} className={primary}>
             <UserPlus className="h-4 w-4" aria-hidden />
             {t('signup.createAccount')}
@@ -133,7 +133,7 @@ export function RegistrationGate({ open, onClose, reason, caregiverPublicId, ret
         </div>
 
         <div className="mt-5 space-y-2 border-t border-border pt-4">
-          <p className="text-xs font-medium uppercase tracking-wide text-muted">{t('registrationGate.haveAccount')}</p>
+          <p className="text-xs font-medium text-muted">{t('registrationGate.haveAccount')}</p>
           <Link href="/login" onClick={leave} className={secondary}>
             <LogIn className="h-4 w-4" aria-hidden />
             {t('registrationGate.signIn')}
