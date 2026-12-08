@@ -68,8 +68,8 @@ export function BrandAssetSlot({
       </div>
       <div className="min-w-0 flex-1 space-y-1.5">
         <h3 className="text-sm font-semibold text-ink">{k('title')}</h3>
-        <p className="text-sm text-ink/60">{k('hint')}</p>
-        <p className="text-xs text-ink/50">{k('spec')}</p>
+        <p className="text-sm text-muted">{k('hint')}</p>
+        <p className="text-xs text-muted">{k('spec')}</p>
         <div className="flex flex-wrap gap-2 pt-1">
           <input
             ref={input}

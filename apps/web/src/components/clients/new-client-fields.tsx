@@ -157,7 +157,7 @@ export function NewClientFields({
             {t('requests.new.phone')}
           </Label>
           <Input id="phone" type="tel" autoComplete="off" placeholder="0771234567" value={caller.phone} onChange={(e) => set('phone', e.target.value)} />
-          <p className="mt-1 text-xs text-ink/50">{t('requests.new.phoneHint')}</p>
+          <p className="mt-1 text-xs text-muted">{t('requests.new.phoneHint')}</p>
         </div>
         <div>
           <Label htmlFor="email">{t('requests.new.email')}</Label>
@@ -176,7 +176,7 @@ export function NewClientFields({
               });
             }}
           />
-          <p className="mt-1 text-xs text-ink/50">{t('clients.new.emailHint')}</p>
+          <p className="mt-1 text-xs text-muted">{t('clients.new.emailHint')}</p>
         </div>
         <div>
           <Label htmlFor="alternatePhone">{t('requests.new.alternatePhone')}</Label>
@@ -344,7 +344,7 @@ export function NewClientFields({
         <input type="checkbox" className="mt-0.5 h-4 w-4" checked={caller.consentConfirmed} onChange={(e) => set('consentConfirmed', e.target.checked)} />
         <span>
           <span className="font-medium text-ink">{t(`${wording}.consent`)}</span>
-          <span className="block text-xs text-ink/60">{t(`${wording}.consentHint`)}</span>
+          <span className="block text-xs text-muted">{t(`${wording}.consentHint`)}</span>
         </span>
       </label>
     </div>

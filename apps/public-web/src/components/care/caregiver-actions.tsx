@@ -65,7 +65,7 @@ export function CaregiverActions({ publicId, caregiverLabel }: { publicId: strin
   if (loading) return <div className="mt-8 h-11" aria-hidden />;
 
   if (user && !client) {
-    return <p className="mt-8 rounded-DEFAULT bg-paper p-3 text-sm text-ink/70">{t('care.caregiverAccountNote')}</p>;
+    return <p className="mt-8 rounded-DEFAULT bg-paper p-3 text-sm text-muted">{t('care.caregiverAccountNote')}</p>;
   }
 
   if (!client) {
@@ -174,7 +174,7 @@ export function DeviceSaveButton({ publicId, caregiverLabel, variant }: { public
     <div className="flex flex-1 flex-col">
       {toggle}
       {shown && (
-        <p role="status" className="mt-1 text-xs text-ink/60">
+        <p role="status" className="mt-1 text-xs text-muted">
           {t('care.savedOnDevice')}
         </p>
       )}
@@ -208,7 +208,7 @@ function SaveToggle({
         title={label}
         className={cn(
           'flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors',
-          shown ? 'border-brand bg-brand-light text-brand-dark' : 'border-border text-ink/50 hover:text-brand',
+          shown ? 'border-brand bg-brand-light text-brand-dark' : 'border-border text-muted hover:text-brand',
           failed && 'border-danger text-danger',
         )}
       >
@@ -226,7 +226,7 @@ function SaveToggle({
         aria-label={label}
         className={cn(
           'flex items-center justify-center gap-2 rounded-DEFAULT border px-4 py-2.5 text-sm font-medium transition-colors',
-          shown ? 'border-brand bg-brand-light text-brand-dark' : 'border-border text-ink/70 hover:bg-paper',
+          shown ? 'border-brand bg-brand-light text-brand-dark' : 'border-border text-muted hover:bg-paper',
         )}
       >
         <Heart className={cn('h-4 w-4', shown && 'fill-current')} aria-hidden />

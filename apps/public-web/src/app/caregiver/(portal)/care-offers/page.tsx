@@ -14,9 +14,9 @@ const isCover = (o: CaregiverCareOffer) => o.kind === 'COVER';
 const STATUS_STYLES: Record<CaregiverCareOffer['status'], string> = {
   OFFERED: 'bg-accent-light text-accent',
   ACCEPTED: 'bg-brand-light text-brand-dark',
-  DECLINED: 'bg-ink/10 text-ink/70',
-  EXPIRED: 'bg-ink/10 text-ink/70',
-  WITHDRAWN: 'bg-ink/10 text-ink/70',
+  DECLINED: 'bg-ink/10 text-muted',
+  EXPIRED: 'bg-ink/10 text-muted',
+  WITHDRAWN: 'bg-ink/10 text-muted',
 };
 
 /**
@@ -44,12 +44,12 @@ export default function CareOffersPage() {
   const details = (o: CaregiverCareOffer) => (
     <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-3">
       <div>
-        <dt className="text-xs text-ink/60">{t('portal.offers.where')}</dt>
+        <dt className="text-xs text-muted">{t('portal.offers.where')}</dt>
         <dd className="font-medium text-ink">{[o.city?.[locale], o.district?.[locale]].filter(Boolean).join(', ') || '—'}</dd>
       </div>
       {o.shift ? (
         <div>
-          <dt className="text-xs text-ink/60">{t('portal.offers.cover.when')}</dt>
+          <dt className="text-xs text-muted">{t('portal.offers.cover.when')}</dt>
           <dd className="font-medium text-ink">
             {t('portal.offers.cover.whenValue', {
               day: fmtDay(o.shift.startsAt, locale),
@@ -60,12 +60,12 @@ export default function CareOffersPage() {
         </div>
       ) : (
         <div>
-          <dt className="text-xs text-ink/60">{t('portal.offers.starts')}</dt>
+          <dt className="text-xs text-muted">{t('portal.offers.starts')}</dt>
           <dd className="font-medium text-ink">{o.desiredStartDate ? fmtDate(o.desiredStartDate, locale) : t('portal.offers.startsOpen')}</dd>
         </div>
       )}
       <div>
-        <dt className="text-xs text-ink/60">{t('portal.offers.rate')}</dt>
+        <dt className="text-xs text-muted">{t('portal.offers.rate')}</dt>
         <dd className="font-medium text-ink">
           {o.payRate !== null && o.rateType
             ? t('portal.offers.rateValue', { amount: money(o.payRate), unit: t(`portal.offers.units.${o.rateType}`) })
@@ -82,7 +82,7 @@ export default function CareOffersPage() {
           <h3 className="text-base font-semibold text-ink">
             {isCover(o) ? t('portal.offers.cover.title') : o.careType ? t(`careTypes.${o.careType}`) : t('portal.offers.title')}
           </h3>
-          <p className="text-xs text-ink/60">
+          <p className="text-xs text-muted">
             {isCover(o) && o.careType && `${t(`careTypes.${o.careType}`)} · `}
             {isCover(o) ? t('portal.offers.cover.reference', { reference: o.reference }) : t('portal.offers.reference', { reference: o.reference })}
           </p>
@@ -92,7 +92,7 @@ export default function CareOffersPage() {
       {details(o)}
       {o.note && (
         <p className="mt-3 rounded bg-paper px-3 py-2 text-sm text-ink">
-          <span className="block text-xs text-ink/60">{t('portal.offers.note')}</span>
+          <span className="block text-xs text-muted">{t('portal.offers.note')}</span>
           {o.note}
         </p>
       )}
@@ -110,7 +110,7 @@ export default function CareOffersPage() {
       {o.status === 'OFFERED' && (
         <>
           <p className="mt-3 text-sm font-medium text-accent">{t('portal.offers.answerBy', { when: fmtDateTime(o.expiresAt, locale) })}</p>
-          <p className="text-xs text-ink/60">{isCover(o) ? t('portal.offers.cover.privacy') : t('portal.offers.privacy')}</p>
+          <p className="text-xs text-muted">{isCover(o) ? t('portal.offers.cover.privacy') : t('portal.offers.privacy')}</p>
           {error?.offerId === o.id && (
             <p role="alert" className="mt-2 text-sm text-danger">
               {error.text}
@@ -119,7 +119,7 @@ export default function CareOffersPage() {
           {declining === o.id ? (
             <fieldset className="mt-3 rounded border border-border p-3">
               <legend className="px-1 text-sm font-semibold text-ink">{t('portal.offers.declineTitle')}</legend>
-              <p className="mb-2 text-xs text-ink/60">{t('portal.offers.declineHint')}</p>
+              <p className="mb-2 text-xs text-muted">{t('portal.offers.declineHint')}</p>
               {CARE_OFFER_DECLINE_REASONS.map((r) => (
                 <label key={r} className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-ink">
                   <input type="radio" name={`reason-${o.id}`} className="h-5 w-5 accent-brand" checked={reason === r} onChange={() => setReason(r)} />
@@ -182,15 +182,15 @@ export default function CareOffersPage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-xl font-semibold text-ink">{t('portal.offers.title')}</h1>
-        <p className="mt-1 text-sm text-ink/60">{t('portal.offers.subtitle')}</p>
+        <p className="mt-1 text-sm text-muted">{t('portal.offers.subtitle')}</p>
       </div>
-      {isLoading && <p className="text-sm text-ink/60">{t('common.loading')}</p>}
+      {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
       {isError && (
         <p role="alert" className="text-sm text-danger">
           {t('portal.loadError')}
         </p>
       )}
-      {data && data.length === 0 && <p className="rounded-lg border border-border bg-white p-5 text-sm text-ink/70">{t('portal.offers.none')}</p>}
+      {data && data.length === 0 && <p className="rounded-lg border border-border bg-white p-5 text-sm text-muted">{t('portal.offers.none')}</p>}
       {waiting.length > 0 && (
         <section aria-labelledby="offers-waiting">
           <h2 id="offers-waiting" className="mb-2 text-sm font-semibold text-ink">

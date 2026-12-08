@@ -13,7 +13,7 @@ import { countryName, day } from './shared';
 export const PLACEMENT_STYLES: Record<PlacementStatus, string> = {
   PRE_DEPARTURE: 'bg-accent-light text-accent',
   DEPLOYED: 'bg-brand-light text-brand-dark',
-  COMPLETED: 'bg-ink/10 text-ink/60',
+  COMPLETED: 'bg-ink/10 text-muted',
   ENDED_EARLY: 'bg-danger-light text-danger',
 };
 
@@ -34,7 +34,7 @@ export function PlacementsTab() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-2xl text-sm text-ink/60">{t('international.placements.hint')}</p>
+        <p className="max-w-2xl text-sm text-muted">{t('international.placements.hint')}</p>
         <Select
           className="sm:w-56"
           value={filter}
@@ -48,14 +48,14 @@ export function PlacementsTab() {
           ))}
         </Select>
       </div>
-      {isLoading && <p className="py-8 text-center text-sm text-ink/50">{t('common.loading')}</p>}
+      {isLoading && <p className="py-8 text-center text-sm text-muted">{t('common.loading')}</p>}
       {!isLoading && sorted.length === 0 && (
-        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-ink/50">{t('international.placements.empty')}</p>
+        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-muted">{t('international.placements.empty')}</p>
       )}
       {sorted.length > 0 && (
         <div className="overflow-x-auto rounded-lg border border-border bg-white">
-          <table className="w-full text-sm">
-            <thead className="border-b border-border text-left text-xs uppercase tracking-wide text-ink/50">
+          <table className="table-stack w-full text-sm">
+            <thead className="border-b border-border text-left text-xs uppercase tracking-wide text-muted">
               <tr>
                 <th className="px-4 py-2 font-medium">{t('international.placements.caregiver')}</th>
                 <th className="px-4 py-2 font-medium">{t('international.placements.where')}</th>
@@ -75,11 +75,11 @@ export function PlacementsTab() {
                       <Link href={`/international/placements/${p.id}`} className="font-medium text-brand-dark hover:underline">
                         {p.fullName}
                       </Link>
-                      <div className="text-xs text-ink/50">{p.registrationNumber}</div>
+                      <div className="text-xs text-muted">{p.registrationNumber}</div>
                     </td>
                     <td className="px-4 py-3">
                       <div>{p.organisationName}</div>
-                      <div className="text-xs text-ink/50">
+                      <div className="text-xs text-muted">
                         {countryName(p.country, locale)}
                         {p.jobTitle && ` · ${p.jobTitle}`}
                       </div>
@@ -96,9 +96,9 @@ export function PlacementsTab() {
                           {t(`international.placements.checkin.${p.nextCheckin.kind}`)} · {day(p.nextCheckin.dueOn, locale)}
                         </span>
                       ) : p.status === 'PRE_DEPARTURE' ? (
-                        <span className="text-xs text-ink/50">{t('international.placements.afterArrival')}</span>
+                        <span className="text-xs text-muted">{t('international.placements.afterArrival')}</span>
                       ) : (
-                        <span className="text-ink/40">-</span>
+                        <span className="text-muted">-</span>
                       )}
                     </td>
                     <td className="px-4 py-3 text-xs">
@@ -107,7 +107,7 @@ export function PlacementsTab() {
                       ) : invoiced ? (
                         <span className="text-brand-dark">{t('international.placements.invoiced')}</span>
                       ) : (
-                        <span className="text-ink/50">{t('international.placements.notInvoiced')}</span>
+                        <span className="text-muted">{t('international.placements.notInvoiced')}</span>
                       )}
                     </td>
                   </tr>

@@ -38,18 +38,18 @@ export function TalentCard({ talent }: { talent: PublicTalentCard }) {
         <TalentPhoto photoUrl={talent.photoUrl} firstName={talent.firstName} className="h-14 w-14 shrink-0 text-xl" />
         <div className="min-w-0">
           <p className="truncate text-base font-semibold text-ink group-hover:text-brand-dark">{talent.firstName}</p>
-          {talent.headline && <p className="line-clamp-2 text-sm text-ink/60">{talent.headline}</p>}
+          {talent.headline && <p className="line-clamp-2 text-sm text-muted">{talent.headline}</p>}
         </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
         {talent.verified && <VerifiedBadge />}
-        <span className="rounded-full bg-paper px-2.5 py-0.5 text-xs text-ink/70">{t('results.yearsExperience', { years: talent.yearsExperience })}</span>
+        <span className="rounded-full bg-paper px-2.5 py-0.5 text-xs text-muted">{t('results.yearsExperience', { years: talent.yearsExperience })}</span>
       </div>
 
       {talent.languages.length > 0 && (
-        <p className="flex items-start gap-1.5 text-sm text-ink/70">
-          <LanguagesIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink/40" aria-hidden />
+        <p className="flex items-start gap-1.5 text-sm text-muted">
+          <LanguagesIcon className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden />
           {talent.languages.map((l) => l.name).join(' · ')}
         </p>
       )}
@@ -60,8 +60,8 @@ export function TalentCard({ talent }: { talent: PublicTalentCard }) {
         </p>
       )}
       {talent.targetCountries.length > 0 && (
-        <p className="flex items-start gap-1.5 text-xs text-ink/60">
-          <Plane className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink/40" aria-hidden />
+        <p className="flex items-start gap-1.5 text-xs text-muted">
+          <Plane className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" aria-hidden />
           {t('talent.wantsToWorkIn', { countries: talent.targetCountries.map(countries.name).join(', ') })}
         </p>
       )}

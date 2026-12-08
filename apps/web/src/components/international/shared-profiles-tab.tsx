@@ -26,7 +26,7 @@ export function SharedProfilesTab() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-2xl text-sm text-ink/60">{t('international.profiles.hint')}</p>
+        <p className="max-w-2xl text-sm text-muted">{t('international.profiles.hint')}</p>
         <Select
           className="sm:w-56"
           value={filter}
@@ -40,9 +40,9 @@ export function SharedProfilesTab() {
           ))}
         </Select>
       </div>
-      {isLoading && <p className="py-8 text-center text-sm text-ink/50">{t('common.loading')}</p>}
+      {isLoading && <p className="py-8 text-center text-sm text-muted">{t('common.loading')}</p>}
       {!isLoading && data.length === 0 && (
-        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-ink/50">{t('international.profiles.empty')}</p>
+        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-muted">{t('international.profiles.empty')}</p>
       )}
       <div className="grid gap-4 lg:grid-cols-2">
         {data.map((item) => (
@@ -80,7 +80,7 @@ function ReviewCard({ item }: { item: SharedProfileReviewItem }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={photo} alt={item.firstName} className="h-24 w-24 shrink-0 rounded-full object-cover" />
         ) : (
-          <span className="flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-full bg-paper text-center text-[10px] text-ink/40">
+          <span className="flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-full bg-paper text-center text-xs text-muted">
             <ImageOff size={20} aria-hidden />
             {t('international.profiles.noPhoto')}
           </span>
@@ -100,17 +100,17 @@ function ReviewCard({ item }: { item: SharedProfileReviewItem }) {
             >
               {t(`international.profiles.status.${item.status}`)}
             </span>
-            {!item.isShared && <span className="rounded bg-ink/10 px-2 py-0.5 text-xs text-ink/60">{t('international.profiles.paused')}</span>}
+            {!item.isShared && <span className="rounded bg-ink/10 px-2 py-0.5 text-xs text-muted">{t('international.profiles.paused')}</span>}
           </div>
-          <Link href={`/caregivers/${item.caregiverId}`} className="text-xs text-ink/60 hover:text-brand-dark hover:underline">
+          <Link href={`/caregivers/${item.caregiverId}`} className="text-xs text-muted hover:text-brand-dark hover:underline">
             {item.fullName} · {item.registrationNumber}
           </Link>
           {item.headline && <p className="mt-2 text-sm font-medium text-ink/80">{item.headline}</p>}
-          {item.bio && <p className="mt-1 whitespace-pre-line text-sm text-ink/70">{item.bio}</p>}
+          {item.bio && <p className="mt-1 whitespace-pre-line text-sm text-muted">{item.bio}</p>}
         </div>
       </div>
 
-      <p className="mt-3 text-xs text-ink/50">
+      <p className="mt-3 text-xs text-muted">
         {item.consentAcceptedAt
           ? t('international.profiles.consentOn', { date: new Date(item.consentAcceptedAt).toLocaleString() })
           : t('international.profiles.noConsent')}

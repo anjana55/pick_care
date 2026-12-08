@@ -17,8 +17,8 @@ export const OFFER_STYLES: Record<OfferStatus, string> = {
   RETURNED: 'bg-amber-100 text-amber-900',
   SENT: 'bg-brand-light text-brand-dark',
   ACCEPTED: 'bg-brand text-white',
-  DECLINED: 'bg-ink/10 text-ink/70',
-  WITHDRAWN: 'bg-ink/10 text-ink/50',
+  DECLINED: 'bg-ink/10 text-muted',
+  WITHDRAWN: 'bg-ink/10 text-muted',
 };
 
 const FILTERS = ['PENDING_REVIEW', 'open', 'SENT', 'ACCEPTED', 'DECLINED', 'RETURNED', 'WITHDRAWN', 'all'] as const;
@@ -45,7 +45,7 @@ export function OffersTab() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-2xl text-sm text-ink/60">{t('international.offers.hint')}</p>
+        <p className="max-w-2xl text-sm text-muted">{t('international.offers.hint')}</p>
         <Select
           className="sm:w-56"
           value={filter}
@@ -59,9 +59,9 @@ export function OffersTab() {
           ))}
         </Select>
       </div>
-      {isLoading && <p className="py-8 text-center text-sm text-ink/50">{t('common.loading')}</p>}
+      {isLoading && <p className="py-8 text-center text-sm text-muted">{t('common.loading')}</p>}
       {!isLoading && data.length === 0 && (
-        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-ink/50">{t('international.offers.empty')}</p>
+        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-muted">{t('international.offers.empty')}</p>
       )}
       <ul className="space-y-2">
         {data.map((o) => (
@@ -83,11 +83,11 @@ function OfferRow({ offer: o, initiallyOpen }: { offer: StaffJobOffer; initially
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full flex-wrap items-center gap-3 px-4 py-3 text-left">
         {open ? <ChevronDown size={16} aria-hidden /> : <ChevronRight size={16} aria-hidden />}
         <span className="font-medium text-ink">{o.fullName}</span>
-        <span className="text-xs tabular-nums text-ink/50">{o.registrationNumber}</span>
-        <span className="text-sm text-ink/70">
+        <span className="text-xs tabular-nums text-muted">{o.registrationNumber}</span>
+        <span className="text-sm text-muted">
           {o.organisationName} · {o.jobTitle} · {countryName(o.country, locale)}
         </span>
-        <span className="text-xs tabular-nums text-ink/50">{o.reference}</span>
+        <span className="text-xs tabular-nums text-muted">{o.reference}</span>
         <span className={cn('ml-auto rounded px-2 py-0.5 text-xs font-medium', o.expired ? 'bg-danger/10 text-danger' : OFFER_STYLES[o.status])}>
           {o.expired ? t('international.offers.expired') : t(`international.offers.status.${o.status}`)}
         </span>
@@ -108,7 +108,7 @@ function OfferRow({ offer: o, initiallyOpen }: { offer: StaffJobOffer; initially
             <Signature label={t('international.offers.employerSigned')} signature={o.employerSignature} />
             <Signature label={t('international.offers.caregiverSigned')} signature={o.caregiverSignature} />
           </div>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink/50">
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
             <Link href={`/international/${o.enquiryId}`} className="text-brand-dark hover:underline">
               {t('international.offers.openEnquiry', { reference: o.enquiryReference })}
             </Link>
@@ -123,7 +123,7 @@ function OfferRow({ offer: o, initiallyOpen }: { offer: StaffJobOffer; initially
 
           {o.status === 'PENDING_REVIEW' && (
             <div className="space-y-2 rounded border border-dashed border-brand/40 p-3">
-              <p className="text-sm text-ink/70">{t('international.offers.reviewHint')}</p>
+              <p className="text-sm text-muted">{t('international.offers.reviewHint')}</p>
               <Textarea
                 rows={2}
                 maxLength={500}
@@ -158,16 +158,16 @@ function Signature({ label, signature }: { label: string; signature: StaffJobOff
   const { t, locale } = useTranslation();
   return (
     <div className="rounded border border-dashed border-border px-3 py-2">
-      <p className="text-xs text-ink/50">{label}</p>
+      <p className="text-xs text-muted">{label}</p>
       {signature ? (
         <p>
           <span className="font-serif text-base italic text-ink">{signature.name}</span>
-          <span className="ml-2 text-xs text-ink/50">
+          <span className="ml-2 text-xs text-muted">
             {new Date(signature.signedAt).toLocaleString(locale === 'en' ? 'en-GB' : `${locale}-LK`, { timeZone: 'Asia/Colombo' })}
           </span>
         </p>
       ) : (
-        <p className="text-ink/40">{t('international.offers.notSigned')}</p>
+        <p className="text-muted">{t('international.offers.notSigned')}</p>
       )}
     </div>
   );
@@ -194,7 +194,7 @@ export function TermsTable({ terms: o }: { terms: OfferTerms }) {
       <dl className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
         {rows.map(([k, v]) => (
           <div key={k} className="flex justify-between gap-3 border-b border-border py-1">
-            <dt className="text-ink/60">{k}</dt>
+            <dt className="text-muted">{k}</dt>
             <dd className="text-right font-medium text-ink">{v}</dd>
           </div>
         ))}

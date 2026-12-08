@@ -73,11 +73,11 @@ export function ClientFiltersPanel({
         </div>
         <div className="flex items-center gap-2">
           {activeCount > 0 && (
-            <button type="button" onClick={() => onChange(EMPTY_CLIENT_FILTERS)} className="text-xs font-medium text-ink/50 hover:text-danger">
+            <button type="button" onClick={() => onChange(EMPTY_CLIENT_FILTERS)} className="text-xs font-medium text-muted hover:text-danger">
               {t('filters.clearAll')}
             </button>
           )}
-          <button type="button" onClick={onClose} aria-label={t('clients.detail.close')} className="text-ink/40 hover:text-ink">
+          <button type="button" onClick={onClose} aria-label={t('clients.detail.close')} className="text-muted hover:text-ink">
             <X size={16} />
           </button>
         </div>
@@ -165,7 +165,7 @@ export function ClientFilterChips({
       {filters.verification && (
         <FilterChip label={filters.verification === 'VERIFIED' ? t('clients.verified') : t('clients.unverified')} onRemove={clear('verification')} />
       )}
-      <button type="button" onClick={() => onChange(EMPTY_CLIENT_FILTERS)} className="text-xs font-medium text-ink/40 hover:text-danger">
+      <button type="button" onClick={() => onChange(EMPTY_CLIENT_FILTERS)} className="text-xs font-medium text-muted hover:text-danger">
         {t('filters.clearAll')}
       </button>
     </div>

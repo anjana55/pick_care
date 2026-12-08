@@ -225,7 +225,7 @@ function CallbackInner({ side }: { side: SocialSide }) {
 
   return (
     <div className="py-16 text-center">
-      <p className="text-sm text-ink/60">{t('common.loading')}</p>
+      <p className="text-sm text-muted">{t('common.loading')}</p>
     </div>
   );
 }
@@ -241,7 +241,7 @@ export function SocialCallback({ side }: { side: SocialSide }) {
         <Suspense
           fallback={
             <div className="py-16 text-center">
-              <p className="text-sm text-ink/60">{t('common.loading')}</p>
+              <p className="text-sm text-muted">{t('common.loading')}</p>
             </div>
           }
         >

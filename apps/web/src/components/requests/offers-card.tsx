@@ -16,8 +16,8 @@ const STATUS_STYLES: Record<CareOfferStatus, string> = {
   OFFERED: 'bg-accent-light text-accent',
   ACCEPTED: 'bg-brand-light text-brand-dark',
   DECLINED: 'bg-danger-light text-danger',
-  EXPIRED: 'bg-ink/10 text-ink/70',
-  WITHDRAWN: 'bg-ink/10 text-ink/70',
+  EXPIRED: 'bg-ink/10 text-muted',
+  WITHDRAWN: 'bg-ink/10 text-muted',
 };
 const money = (n: number) => n.toLocaleString('en-LK');
 
@@ -50,11 +50,11 @@ export function OffersCard({ requestId, canSend }: { requestId: string; canSend:
     <Card className="mt-4">
       <CardHeader>
         <CardTitle>{t('careOffers.title')}</CardTitle>
-        <p className="mt-1 text-xs text-ink/60">{t('careOffers.hint')}</p>
+        <p className="mt-1 text-xs text-muted">{t('careOffers.hint')}</p>
       </CardHeader>
       <CardContent className="space-y-3">
         {data.length === 0 ? (
-          <p className="text-sm text-ink/60">{t('careOffers.none')}</p>
+          <p className="text-sm text-muted">{t('careOffers.none')}</p>
         ) : (
           <ul>
             {data.map((o) => (
@@ -63,9 +63,9 @@ export function OffersCard({ requestId, canSend }: { requestId: string; canSend:
                   <Link href={`/caregivers/${o.caregiver.id}`} className="text-sm font-medium text-ink hover:underline">
                     {o.caregiver.fullName}
                   </Link>
-                  <span className="ml-2 text-xs text-ink/50">{o.caregiver.registrationNumber}</span>
-                  <p className="text-xs text-ink/70">{rateText(o)}</p>
-                  <p className="text-xs text-ink/50">
+                  <span className="ml-2 text-xs text-muted">{o.caregiver.registrationNumber}</span>
+                  <p className="text-xs text-muted">{rateText(o)}</p>
+                  <p className="text-xs text-muted">
                     {o.status === 'OFFERED'
                       ? t('careOffers.until', { when: fmtDateTime(o.expiresAt, locale) })
                       : o.respondedAt
@@ -73,7 +73,7 @@ export function OffersCard({ requestId, canSend }: { requestId: string; canSend:
                         : fmtDateTime(o.expiresAt, locale)}
                     {o.sentByName && ` · ${t('careOffers.by', { name: o.sentByName })}`}
                   </p>
-                  {o.note && <p className="text-xs text-ink/60">{o.note}</p>}
+                  {o.note && <p className="text-xs text-muted">{o.note}</p>}
                 </div>
                 <span className={cn('rounded px-2 py-0.5 text-xs font-medium', STATUS_STYLES[o.status])}>
                   {t(`careOffers.statuses.${o.status}`)}

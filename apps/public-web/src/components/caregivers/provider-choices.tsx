@@ -79,7 +79,7 @@ export function ProviderChoices({
     <>
       {expired && <p className="mt-3 text-sm text-danger">{expiredMessage ?? t('caregiverSignup.tokenExpired')}</p>}
       {!expired && (
-        <p className="mt-3 text-xs text-ink/40" aria-live="polite">
+        <p className="mt-3 text-xs text-muted" aria-live="polite">
           {t('caregiverSignup.linkExpiresIn')} {Math.ceil(secondsLeft / 60)} {t('caregiverSignup.minutes')}
         </p>
       )}
@@ -99,7 +99,7 @@ export function ProviderChoices({
 
   return (
     <div>
-      <p className="mb-3 text-sm text-ink/60">{t('caregiverSignup.chooseProvider')}</p>
+      <p className="mb-3 text-sm text-muted">{t('caregiverSignup.chooseProvider')}</p>
 
       <div className="grid gap-2">
         {available.map((provider) => (
@@ -119,7 +119,7 @@ export function ProviderChoices({
 
       {offerPassword && (
         <>
-          <p className="my-3 text-center text-xs uppercase tracking-wide text-ink/40">{t('caregiverSignup.or')}</p>
+          <p className="my-3 text-center text-xs uppercase tracking-wide text-muted">{t('caregiverSignup.or')}</p>
           <EmailPasswordChoice pendingToken={pendingToken} initialEmail={formEmail} disabled={expired || pending !== null} />
         </>
       )}
@@ -161,7 +161,7 @@ function EmailPasswordChoice({
         <p className="text-sm font-semibold text-ink">
           {done.verificationSent ? t('caregiverSignup.checkEmailTitle') : t('caregiverSignup.passwordSet', { email: done.email })}
         </p>
-        {done.verificationSent && <p className="mt-1 text-sm text-ink/70">{t('caregiverSignup.checkEmailBody', { email: done.email })}</p>}
+        {done.verificationSent && <p className="mt-1 text-sm text-muted">{t('caregiverSignup.checkEmailBody', { email: done.email })}</p>}
         <Link href="/caregiver/login" className="mt-3 inline-block text-sm font-medium text-brand-dark hover:underline">
           {t('caregiverSignup.goToSignIn')}
         </Link>
@@ -217,7 +217,7 @@ function EmailPasswordChoice({
       <div>
         <Label htmlFor="signup-password">{t('login.password')}</Label>
         <PasswordInput id="signup-password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-        <p className="mt-1 text-xs text-ink/50">{t('caregiverSignup.passwordHint')}</p>
+        <p className="mt-1 text-xs text-muted">{t('caregiverSignup.passwordHint')}</p>
       </div>
       <div>
         <Label htmlFor="signup-confirm">{t('register.confirmPassword')}</Label>

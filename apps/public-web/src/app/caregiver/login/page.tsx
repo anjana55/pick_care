@@ -65,11 +65,11 @@ export default function CaregiverLoginPage() {
       <div className="flex flex-1 items-center justify-center px-4 py-10">
         <div className="w-full max-w-sm rounded-lg border border-border bg-white p-8">
           <h1 className="text-lg font-semibold text-ink">{t('caregiverLogin.title')}</h1>
-          <p className="mt-1 text-sm text-ink/60">{t('caregiverLogin.subtitle')}</p>
+          <p className="mt-1 text-sm text-muted">{t('caregiverLogin.subtitle')}</p>
 
           <div className="mt-6">
             <SocialLoginButtons>
-              <div className="my-5 flex items-center gap-3 text-xs text-ink/40" role="separator">
+              <div className="my-5 flex items-center gap-3 text-xs text-muted" role="separator">
                 <span className="h-px flex-1 bg-border" />
                 {t('caregiverLogin.orEmail')}
                 <span className="h-px flex-1 bg-border" />
@@ -103,7 +103,7 @@ export default function CaregiverLoginPage() {
                   <p role="alert" className="text-sm text-danger">
                     {serverError}
                   </p>
-                  <p className="mt-1 text-xs text-ink/40">{t('login.unverifiedHint')}</p>
+                  <p className="mt-1 text-xs text-muted">{t('login.unverifiedHint')}</p>
                 </div>
               )}
 
@@ -114,7 +114,7 @@ export default function CaregiverLoginPage() {
           </form>
 
           {whatsapp?.caregiver.login && (
-            <p className="mt-6 text-center text-sm text-ink/60">
+            <p className="mt-6 text-center text-sm text-muted">
               {t('whatsapp.login.noEmail')}{' '}
               <Link href="/caregiver/login/whatsapp" className="font-medium text-brand-dark hover:underline">
                 {t('whatsapp.login.useWhatsapp')}
@@ -122,7 +122,7 @@ export default function CaregiverLoginPage() {
             </p>
           )}
 
-          <p className="mt-4 text-center text-sm text-ink/60">
+          <p className="mt-4 text-center text-sm text-muted">
             {t('caregiverClaim.loginPrompt')}{' '}
             <Link href="/caregiver/claim" className="font-medium text-brand-dark hover:underline">
               {t('caregiverClaim.finishCta')}
@@ -148,7 +148,7 @@ export default function CaregiverLoginPage() {
             why they were refused. Plain <a> for the staff area: it is a
             different app, which this router cannot resolve.
           */}
-          <div className="mt-6 space-y-1 border-t border-border pt-4 text-center text-xs text-ink/50">
+          <div className="mt-6 space-y-1 border-t border-border pt-4 text-center text-xs text-muted">
             <p>
               {t('login.clientPrompt')}{' '}
               <Link href="/login" className="font-medium text-brand-dark hover:underline">

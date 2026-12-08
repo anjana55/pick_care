@@ -79,7 +79,7 @@ export default function WorkAbroadPage() {
                 </span>
                 <div>
                   <h2 className="text-sm font-semibold text-ink">{t(`workAbroad.benefits.${key}Title`)}</h2>
-                  <p className="mt-1 text-sm text-ink/60">{t(`workAbroad.benefits.${key}Body`)}</p>
+                  <p className="mt-1 text-sm text-muted">{t(`workAbroad.benefits.${key}Body`)}</p>
                 </div>
               </div>
             ))}
@@ -95,7 +95,7 @@ export default function WorkAbroadPage() {
                 </span>
                 <div>
                   <h2 className="text-base font-semibold text-ink">{t('workAbroad.vacancies.title')}</h2>
-                  <p className="mt-1 text-sm text-ink/60">{t('workAbroad.vacancies.body')}</p>
+                  <p className="mt-1 text-sm text-muted">{t('workAbroad.vacancies.body')}</p>
                 </div>
               </div>
               <Link
@@ -116,10 +116,10 @@ export default function WorkAbroadPage() {
               <p className="text-xs font-bold uppercase tracking-[0.1em]">{t('workAbroad.training.eyebrow')}</p>
             </div>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t('workAbroad.training.title')}</h2>
-            <p className="mt-2 max-w-2xl text-sm text-ink/60">{t('workAbroad.training.body')}</p>
+            <p className="mt-2 max-w-2xl text-sm text-muted">{t('workAbroad.training.body')}</p>
             {isLoading && <div className="mt-8 h-32 animate-pulse rounded-lg bg-paper" aria-hidden />}
             {!isLoading && programmes.length === 0 && (
-              <p className="mt-8 rounded-lg border border-dashed border-border p-6 text-center text-sm text-ink/60">{t('workAbroad.training.empty')}</p>
+              <p className="mt-8 rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted">{t('workAbroad.training.empty')}</p>
             )}
             {programmes.length > 0 && (
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -140,7 +140,7 @@ export default function WorkAbroadPage() {
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-white">{i + 1}</span>
                   <div>
                     <h3 className="text-sm font-semibold text-ink">{step.title}</h3>
-                    <p className="mt-1 text-sm text-ink/60">{step.body}</p>
+                    <p className="mt-1 text-sm text-muted">{step.body}</p>
                   </div>
                 </li>
               ))}
@@ -150,7 +150,7 @@ export default function WorkAbroadPage() {
               <Eye className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
               <div>
                 <h3 className="text-sm font-semibold text-ink">{t('workAbroad.privacy.title')}</h3>
-                <p className="mt-1 text-sm text-ink/70">{t('workAbroad.privacy.body')}</p>
+                <p className="mt-1 text-sm text-muted">{t('workAbroad.privacy.body')}</p>
               </div>
             </div>
 

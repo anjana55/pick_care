@@ -33,11 +33,11 @@ function VerifierDashboard() {
           <h1 className="text-2xl font-bold tracking-tight text-ink">{t('dashboard.title')}</h1>
           <HelpHint topic="verify-caregiver" />
         </div>
-        <p className="mt-1 text-sm text-ink/60">{t('dashboard.verifierSubtitle')}</p>
+        <p className="mt-1 text-sm text-muted">{t('dashboard.verifierSubtitle')}</p>
       </div>
 
       {isLoading || !data ? (
-        <p className="text-sm text-ink/50">{t('common.loading')}</p>
+        <p className="text-sm text-muted">{t('common.loading')}</p>
       ) : (
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -50,9 +50,9 @@ function VerifierDashboard() {
               </span>
               <span className="flex-1">
                 <span className="block text-3xl font-bold tabular-nums text-ink">{data.awaitingVerification}</span>
-                <span className="text-sm text-ink/60">{t('dashboard.awaitingVerification')}</span>
+                <span className="text-sm text-muted">{t('dashboard.awaitingVerification')}</span>
               </span>
-              <ArrowRight className="h-5 w-5 text-ink/30 group-hover:text-ink/60" aria-hidden />
+              <ArrowRight className="h-5 w-5 text-muted group-hover:text-muted" aria-hidden />
             </Link>
             <Link
               href="/caregivers?status=DOCUMENTS_PENDING"
@@ -63,15 +63,15 @@ function VerifierDashboard() {
               </span>
               <span className="flex-1">
                 <span className="block text-3xl font-bold tabular-nums text-ink">{data.documentsRequiringAttention}</span>
-                <span className="text-sm text-ink/60">{t('dashboard.documentsRequiringAttention')}</span>
+                <span className="text-sm text-muted">{t('dashboard.documentsRequiringAttention')}</span>
               </span>
-              <ArrowRight className="h-5 w-5 text-ink/30 group-hover:text-ink/60" aria-hidden />
+              <ArrowRight className="h-5 w-5 text-muted group-hover:text-muted" aria-hidden />
             </Link>
           </div>
 
           <section className="rounded-xl border border-border bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <h2 className="text-sm font-semibold text-ink">{t('dashboard.pipeline.title')}</h2>
-            <p className="mb-4 mt-0.5 text-xs text-ink/55">{t('dashboard.pipeline.subtitle')}</p>
+            <p className="mb-4 mt-0.5 text-xs text-muted">{t('dashboard.pipeline.subtitle')}</p>
             <HBarList
               ariaLabel={t('dashboard.pipeline.title')}
               rows={PIPELINE.map((key, i) => {
@@ -79,7 +79,7 @@ function VerifierDashboard() {
                 return { key, label: t(`caregivers.status.${key}`), value: n, display: String(n), color: `var(--viz-ramp-${Math.min(5, i + 1)})` };
               })}
             />
-            <p className="mt-3 text-[11px] text-ink/50">
+            <p className="mt-3 text-xs text-muted">
               {t('dashboard.totalCaregivers')}: <span className="font-semibold text-ink">{data.totalCaregivers}</span> · {t('dashboard.suspended')}:{' '}
               <span className="font-semibold text-ink">{data.suspended}</span>
             </p>

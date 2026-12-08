@@ -3,14 +3,15 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 rounded font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:pointer-events-none',
   {
     variants: {
       variant: {
-        primary: 'bg-brand text-white hover:bg-brand-dark',
-        secondary: 'bg-white text-ink border border-border hover:bg-paper',
-        ghost: 'text-ink hover:bg-paper',
-        danger: 'bg-danger text-white hover:bg-danger/90',
+        // Disabled is a neutral grey, not a faded brand colour, which read as a broken button.
+        primary: 'bg-brand text-white hover:bg-brand-dark disabled:bg-border disabled:text-muted',
+        secondary: 'bg-white text-ink border border-border hover:bg-paper disabled:bg-paper disabled:text-subtle',
+        ghost: 'text-ink hover:bg-paper disabled:text-subtle',
+        danger: 'bg-danger text-white hover:bg-danger/90 disabled:bg-border disabled:text-muted',
       },
       size: {
         sm: 'h-8 px-3 text-sm',

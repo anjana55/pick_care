@@ -84,7 +84,7 @@ export function SignInMethodStep({ side, onChosen }: { side: SignupSide; onChose
     <div className="space-y-4">
       <div>
         <h2 className="text-lg font-semibold text-ink">{t('signup.chooseTitle')}</h2>
-        <p className="mt-1 text-sm text-ink/60">{t('signup.chooseSubtitle')}</p>
+        <p className="mt-1 text-sm text-muted">{t('signup.chooseSubtitle')}</p>
       </div>
 
       {withCallOffice([
@@ -168,7 +168,7 @@ function MethodCard({
         <span className="mt-0.5">{icon}</span>
         <span>
           <span className="block text-sm font-semibold text-ink">{title}</span>
-          <span className="block text-xs text-ink/60">{hint}</span>
+          <span className="block text-xs text-muted">{hint}</span>
         </span>
       </button>
       {open && <div className="border-t border-border p-4">{children}</div>}
@@ -243,7 +243,7 @@ function WhatsappVerify({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
           />
-          <p className="mt-1 text-xs text-ink/50">{t('signup.whatsappNumberHint')}</p>
+          <p className="mt-1 text-xs text-muted">{t('signup.whatsappNumberHint')}</p>
         </div>
         <FieldError message={error ?? undefined} />
         <Button type="button" className="w-full" onClick={send} disabled={busy || !isPhoneNumber(phone, 7)}>
@@ -256,7 +256,7 @@ function WhatsappVerify({
   return (
     <div className="space-y-3">
       <p className="text-sm text-ink">{t('signup.codeSentTo', { phone: sent.phone })}</p>
-      {sent.devOtp && <p className="text-xs text-ink/50">{t('signup.devCode', { code: sent.devOtp })}</p>}
+      {sent.devOtp && <p className="text-xs text-muted">{t('signup.devCode', { code: sent.devOtp })}</p>}
       <div>
         <Label htmlFor="signup-code">{t('signup.code')}</Label>
         <Input
@@ -275,13 +275,13 @@ function WhatsappVerify({
       <div className="flex flex-wrap justify-between gap-2 text-sm">
         <button
           type="button"
-          className="font-medium text-brand-dark hover:underline disabled:text-ink/40 disabled:no-underline"
+          className="font-medium text-brand-dark hover:underline disabled:text-subtle disabled:no-underline"
           onClick={send}
           disabled={wait > 0 || busy}
         >
           {wait > 0 ? t('signup.resendIn', { seconds: wait }) : t('signup.resend')}
         </button>
-        <button type="button" className="text-ink/60 underline" onClick={() => (setSent(null), setCode(''), setError(null))}>
+        <button type="button" className="text-muted underline" onClick={() => (setSent(null), setCode(''), setError(null))}>
           {t('signup.changeNumber')}
         </button>
       </div>
@@ -323,7 +323,7 @@ function EmailPassword({ onDone }: { onDone: (email: string, password: string) =
             {t('signup.passwordLabel')}
           </Label>
           <PasswordInput id="signup-password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-          <p className="mt-1 text-xs text-ink/50">{t('signup.passwordHint')}</p>
+          <p className="mt-1 text-xs text-muted">{t('signup.passwordHint')}</p>
           <FieldError message={checked ? passwordError : undefined} />
         </div>
         <div>

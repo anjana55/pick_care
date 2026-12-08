@@ -30,8 +30,8 @@ export function CaregiverResultsCard({ caregiverId }: { caregiverId: string }) {
         <CardTitle>{t('international.results.cardTitle')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
-        {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
-        {!isLoading && data.length === 0 && <p className="text-sm text-ink/50">{t('international.results.noneForCaregiver')}</p>}
+        {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
+        {!isLoading && data.length === 0 && <p className="text-sm text-muted">{t('international.results.noneForCaregiver')}</p>}
         {data.length > 0 && (
           <ul className="divide-y divide-border rounded border border-border">
             {data.map((a) => (

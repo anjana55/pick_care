@@ -41,7 +41,7 @@ function OnTheWayCard({ bookingId }: { bookingId: string }) {
       <h2 id={`otw-${bookingId}`} className="text-base font-semibold text-ink">
         {t('onTheWay.title', { name: data.caregiverName })}
       </h2>
-      <p aria-live="polite" className={`text-sm font-medium ${data.stale ? 'text-ink/60' : 'text-brand-dark'}`}>
+      <p aria-live="polite" className={`text-sm font-medium ${data.stale ? 'text-muted' : 'text-brand-dark'}`}>
         {eta}
       </p>
       {data.position && (

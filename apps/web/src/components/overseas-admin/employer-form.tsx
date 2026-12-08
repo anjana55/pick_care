@@ -133,7 +133,7 @@ export function EmployerForm({ employer, onDone }: { employer?: EmployerAdminRow
             {t('overseasAdmin.employer.signInEmail')}
           </Label>
           <Input id="em-email" type="email" value={v.email} onChange={(e) => set('email', e.target.value)} maxLength={255} required />
-          {employer && <p className="mt-1 text-xs text-ink/50">{t('overseasAdmin.employer.emailHint')}</p>}
+          {employer && <p className="mt-1 text-xs text-muted">{t('overseasAdmin.employer.emailHint')}</p>}
         </div>
         <div>
           <Label htmlFor="em-phone">{t('international.detail.phone')}</Label>
@@ -160,7 +160,7 @@ export function EmployerForm({ employer, onDone }: { employer?: EmployerAdminRow
               <input type="checkbox" className="mt-1" checked={sendLink} onChange={(e) => setSendLink(e.target.checked)} />
               <span>
                 {t('overseasAdmin.employer.sendLink')}
-                <span className="block text-xs text-ink/50">{t('overseasAdmin.employer.sendLinkHint')}</span>
+                <span className="block text-xs text-muted">{t('overseasAdmin.employer.sendLinkHint')}</span>
               </span>
             </label>
           </>

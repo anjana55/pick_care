@@ -62,7 +62,7 @@ export function BookingCareLocationPanel({ bookingId, patientId }: { bookingId: 
             setFocus({ ...point, zoom: zoomForPrecision(m.precision) });
           }}
         />
-        <p className="text-xs text-ink/60">{t('careLocation.editHint')}</p>
+        <p className="text-xs text-muted">{t('careLocation.editHint')}</p>
         <PinPicker value={editing.point} start={location ?? suggestion} focus={focus} onChange={(point) => setEditing({ ...editing, point })} labels={labels} />
         <div>
           <Label htmlFor="care-location-label">{t('careLocation.label')}</Label>
@@ -105,7 +105,7 @@ export function BookingCareLocationPanel({ bookingId, patientId }: { bookingId: 
       </p>
       {location ? (
         <>
-          <p className="text-ink/70">
+          <p className="text-muted">
             {location.label} · {chosenForBooking ? t('careLocation.forThisBooking') : t('careLocation.clientDefault')} · {place(location)}
           </p>
           <PinPicker value={location} labels={labels} className="relative h-40 w-full overflow-hidden rounded border border-ink/10" />
@@ -156,7 +156,7 @@ export function BookingCareLocationPanel({ bookingId, patientId }: { bookingId: 
         </div>
       ) : (
         <div className="space-y-2">
-          <p className="text-ink/60">{t('careLocation.none')}</p>
+          <p className="text-muted">{t('careLocation.none')}</p>
           <Button size="sm" variant="secondary" onClick={() => setEditing({ id: null, point: null, label: '' })}>
             {t('careLocation.add')}
           </Button>

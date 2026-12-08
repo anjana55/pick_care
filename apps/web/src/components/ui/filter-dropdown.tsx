@@ -95,7 +95,7 @@ export function FilterDropdown<V extends string | number>({
         onClick={() => setOpen((o) => !o)}
         className={cn(
           'inline-flex h-9 max-w-[16rem] items-center gap-1.5 rounded border px-3 text-sm transition-colors',
-          summary ? 'border-brand bg-brand-light text-brand-dark' : 'border-border bg-white text-ink/70 hover:bg-paper',
+          summary ? 'border-brand bg-brand-light text-brand-dark' : 'border-border bg-white text-muted hover:bg-paper',
         )}
       >
         <span className={cn('shrink-0', summary && 'font-medium')}>{label}</span>
@@ -107,7 +107,7 @@ export function FilterDropdown<V extends string | number>({
         <div className="absolute left-0 z-40 mt-1 w-72 rounded-lg border border-border bg-white shadow-lg">
           {options.length > 8 && (
             <div className="relative border-b border-border p-2">
-              <Search size={14} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink/40" />
+              <Search size={14} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
               <input
                 autoFocus
                 value={query}
@@ -117,10 +117,10 @@ export function FilterDropdown<V extends string | number>({
               />
             </div>
           )}
-          {hint && <p className="px-3 pt-2 text-xs text-ink/50">{hint}</p>}
+          {hint && <p className="px-3 pt-2 text-xs text-muted">{hint}</p>}
           <ul id={listId} role="listbox" aria-multiselectable={multiple} aria-label={label} className="max-h-72 overflow-y-auto py-1">
-            {loading && <li className="px-3 py-2 text-sm text-ink/40">…</li>}
-            {!loading && visible.length === 0 && <li className="px-3 py-2 text-sm text-ink/40">{noMatchesText}</li>}
+            {loading && <li className="px-3 py-2 text-sm text-muted">…</li>}
+            {!loading && visible.length === 0 && <li className="px-3 py-2 text-sm text-muted">{noMatchesText}</li>}
             {visible.map((o) => {
               const on = selected.includes(o.value);
               return (
@@ -142,7 +142,7 @@ export function FilterDropdown<V extends string | number>({
                     </span>
                     <span className="min-w-0">
                       <span className="block text-ink">{o.label}</span>
-                      {o.hint && <span className="block text-xs text-ink/40">{o.hint}</span>}
+                      {o.hint && <span className="block text-xs text-muted">{o.hint}</span>}
                     </span>
                   </button>
                 </li>
@@ -151,7 +151,7 @@ export function FilterDropdown<V extends string | number>({
           </ul>
           {selected.length > 0 && (
             <div className="border-t border-border px-3 py-2 text-right">
-              <button type="button" onClick={() => onChange([])} className="text-xs font-medium text-ink/50 hover:text-danger">
+              <button type="button" onClick={() => onChange([])} className="text-xs font-medium text-muted hover:text-danger">
                 {clearText}
               </button>
             </div>

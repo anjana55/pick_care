@@ -61,7 +61,7 @@ export default function EmployerAccountPage() {
           save.mutate(body, { onSuccess: () => setSaved(true) });
         }}
       >
-        {locked && <p className="text-xs text-ink/50">{t('employer.account.locked')}</p>}
+        {locked && <p className="text-xs text-muted">{t('employer.account.locked')}</p>}
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <Label htmlFor="acc-org">{t('international.form.organisationName')}</Label>
@@ -104,7 +104,7 @@ export default function EmployerAccountPage() {
             <Input id="acc-regno" value={v.companyRegistrationNumber ?? ''} onChange={set('companyRegistrationNumber')} maxLength={100} />
           </div>
         </div>
-        <p className="text-xs text-ink/50">{t('employer.account.email', { email: account.email ?? '' })}</p>
+        <p className="text-xs text-muted">{t('employer.account.email', { email: account.email ?? '' })}</p>
         {save.isError && (
           <p role="alert" className="text-sm text-danger">
             {save.error instanceof ApiError ? save.error.message : t('portal.saveError')}

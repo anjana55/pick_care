@@ -45,7 +45,7 @@ export function InterviewRequestPanel({ slug, firstName }: { slug: string; first
   }
   if (!open.length) {
     return (
-      <p className="rounded-DEFAULT border border-border bg-paper px-4 py-3 text-sm text-ink/70">
+      <p className="rounded-DEFAULT border border-border bg-paper px-4 py-3 text-sm text-muted">
         {t('employer.request.noEnquiry')}{' '}
         <Link href={`/employer/enquiries/new?talent=${encodeURIComponent(slug)}`} className="font-semibold text-brand hover:text-brand-dark">
           {t('employer.nav.newEnquiry')}
@@ -75,7 +75,7 @@ export function InterviewRequestPanel({ slug, firstName }: { slug: string; first
         {t('employer.request.title', { name: firstName })}
       </p>
       {open.length > 1 && (
-        <label className="block text-xs text-ink/60">
+        <label className="block text-xs text-muted">
           {t('employer.request.forEnquiry')}
           <Select className="mt-1" value={chosen} onChange={(e) => setEnquiryId(e.target.value)}>
             {open.map((e) => (
@@ -96,7 +96,7 @@ export function InterviewRequestPanel({ slug, firstName }: { slug: string; first
         className="w-full rounded-DEFAULT border border-border bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand"
       />
       {already ? (
-        <p className="text-sm text-ink/60">{t('employer.request.already')}</p>
+        <p className="text-sm text-muted">{t('employer.request.already')}</p>
       ) : (
         <Button type="submit" disabled={requestInterview.isPending}>
           {t('employer.overview.requestInterview')}
@@ -107,7 +107,7 @@ export function InterviewRequestPanel({ slug, firstName }: { slug: string; first
           {requestInterview.error instanceof ApiError ? requestInterview.error.message : t('portal.saveError')}
         </p>
       )}
-      <p className="text-xs text-ink/50">{t('employer.request.hint')}</p>
+      <p className="text-xs text-muted">{t('employer.request.hint')}</p>
     </form>
   );
 }

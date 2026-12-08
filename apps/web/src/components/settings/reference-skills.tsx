@@ -67,18 +67,18 @@ export function SkillsSection() {
   return (
     <section id="skills" className="scroll-mt-6">
       <h2 className="mb-1 text-lg font-semibold text-ink">{t('nav.skills')}</h2>
-      <p className="mb-4 text-sm text-ink/60">{t('skillsAdmin.subtitle')}</p>
+      <p className="mb-4 text-sm text-muted">{t('skillsAdmin.subtitle')}</p>
       <div className={isAdmin ? 'grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]' : 'max-w-2xl'}>
         <Card>
           <CardContent className="divide-y divide-border py-0">
-            {isLoading && <p className="py-5 text-sm text-ink/50">{t('common.loading')}</p>}
+            {isLoading && <p className="py-5 text-sm text-muted">{t('common.loading')}</p>}
             {skills?.map((s) => {
               const missing = [!s.nameSi?.trim() && 'si', !s.nameTa?.trim() && 'ta'].filter(Boolean) as string[];
               return (
                 <div key={s.id} className="flex items-start justify-between gap-3 py-3 first:pt-5 last:pb-5">
                   <div className="min-w-0">
                     <div className="text-sm text-ink">{s.name}</div>
-                    <div className="mt-0.5 text-xs text-ink/50">
+                    <div className="mt-0.5 text-xs text-muted">
                       {[s.nameEn, s.nameSi, s.nameTa].filter((n, i, all) => n && n !== s.name && all.indexOf(n) === i).join(' · ')}
                     </div>
                     {missing.length > 0 && (
@@ -88,7 +88,7 @@ export function SkillsSection() {
                     )}
                   </div>
                   <div className="flex shrink-0 items-center gap-3">
-                    {s.category && <span className="text-xs text-ink/40">{s.category}</span>}
+                    {s.category && <span className="text-xs text-muted">{s.category}</span>}
                     {isAdmin && (
                       <button type="button" onClick={() => startEdit(s)} className="text-xs font-medium text-brand-dark hover:underline">
                         {t('common.edit')}
@@ -132,7 +132,7 @@ export function SkillsSection() {
                   <Input {...field('categoryTa')} lang="ta" />
                 </div>
               </div>
-              <p className="text-xs text-ink/50">{t('skillsAdmin.fallbackHint')}</p>
+              <p className="text-xs text-muted">{t('skillsAdmin.fallbackHint')}</p>
               {save.isError && (
                 <p role="alert" className="text-sm text-danger">
                   {save.error instanceof ApiError ? save.error.message : t('common.actionFailed')}

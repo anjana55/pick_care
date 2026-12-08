@@ -32,13 +32,13 @@ export default function PricingSettingsPage() {
   }, [authLoading, user, isAdmin, router]);
 
   if (authLoading || !user || !isAdmin || isLoading || !data) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   return (
     <div className="max-w-3xl">
       <h2 className="mb-1 text-lg font-semibold text-ink">{t('pricing.title')}</h2>
-      <p className="mb-4 text-sm text-ink/60">{t('pricing.subtitle')}</p>
+      <p className="mb-4 text-sm text-muted">{t('pricing.subtitle')}</p>
       <div className="space-y-4">
         {data.map((p) => (
           <CareTypeCard key={p.careType} pricing={p} />
@@ -147,7 +147,7 @@ function CareTypeCard({ pricing }: { pricing: CareTypePricing }) {
           </div>
         </div>
         {sample !== null && sample > 0 && (
-          <p className="text-xs text-ink/60">
+          <p className="text-xs text-muted">
             {t('pricing.example', { rate: money(sample), unit, price: money(clientPriceFor(sample, Number(draft.feePercent))) })}
           </p>
         )}

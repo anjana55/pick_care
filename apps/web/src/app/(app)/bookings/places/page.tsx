@@ -22,17 +22,17 @@ export default function PlacesToConfirmPage() {
   });
   const labels = { map: t('careLocation.map'), pin: t('careLocation.pin'), failed: t('careLocation.mapFailed') };
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="max-w-4xl">
       <h1 className="text-xl font-semibold text-ink">{t('placesToConfirm.title')}</h1>
-      <p className="mt-1 text-sm text-ink/60">{t('placesToConfirm.subtitle')}</p>
+      <p className="mt-1 text-sm text-muted">{t('placesToConfirm.subtitle')}</p>
       <div className="mt-4 space-y-3">
-        {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
-        {data && data.length === 0 && <p className="text-sm text-ink/50">{t('placesToConfirm.none')}</p>}
+        {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
+        {data && data.length === 0 && <p className="text-sm text-muted">{t('placesToConfirm.none')}</p>}
         {data?.map((p) => (
           <article key={p.id} className="grid gap-3 rounded-lg border border-border bg-white p-4 sm:grid-cols-[1fr_16rem]">
             <div className="space-y-1 text-sm">
               <p className="font-semibold text-ink">{p.clientName}</p>
-              <p className="text-ink/60">{t('placesToConfirm.from', { when: fmtDateTime(p.suggestedAt, locale) })}</p>
+              <p className="text-muted">{t('placesToConfirm.from', { when: fmtDateTime(p.suggestedAt, locale) })}</p>
               {p.bookingId ? (
                 <Link href={`/bookings/${p.bookingId}`} className="inline-block font-medium text-brand-dark hover:underline">
                   {t('placesToConfirm.open', { reference: p.bookingReference ?? '' })}

@@ -16,7 +16,7 @@ const STATUS_STYLES: Record<string, string> = {
   REJECTED: 'bg-danger-light text-danger',
   // Shared by both ladders.
   ACTIVE: 'bg-brand text-white',
-  INACTIVE: 'bg-ink/10 text-ink/60',
+  INACTIVE: 'bg-ink/10 text-muted',
   SUSPENDED: 'bg-danger-light text-danger',
   // Client-only (see clientStatusEnum on the API).
   PENDING_REVIEW: 'bg-accent-light text-accent',

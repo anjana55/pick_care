@@ -19,9 +19,9 @@ export function outcomeKey(i: Pick<CareChecklistItem, 'status' | 'source'>): 'op
   return i.source === 'AUTO' ? 'auto' : 'done';
 }
 const TONE = {
-  open: 'bg-paper text-ink/60',
+  open: 'bg-paper text-muted',
   done: 'bg-brand-light text-brand-dark',
-  auto: 'bg-ink/5 text-ink/50',
+  auto: 'bg-ink/5 text-muted',
   notDone: 'bg-red-100 text-red-800',
 } as const;
 
@@ -54,7 +54,7 @@ export function BookingCareLog({ bookingId }: { bookingId: string }) {
             max={range.to}
             onChange={(e) => e.target.value && setRange((r) => ({ ...r, from: e.target.value }))}
           />
-          <span className="text-ink/40">–</span>
+          <span className="text-muted">–</span>
           <Input
             type="date"
             className="h-8 w-36"
@@ -66,13 +66,13 @@ export function BookingCareLog({ bookingId }: { bookingId: string }) {
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
+        {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
         {data && (
           <>
             <dl className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
               {(['due', 'done', 'notDone', 'auto', 'open'] as const).map((k) => (
                 <div key={k} className="flex items-baseline gap-1">
-                  <dt className="text-ink/50">{t(`carePlans.log.totals.${k}`)}</dt>
+                  <dt className="text-muted">{t(`carePlans.log.totals.${k}`)}</dt>
                   <dd className="font-semibold tabular-nums text-ink">{data.totals[k]}</dd>
                 </div>
               ))}
@@ -85,7 +85,7 @@ export function BookingCareLog({ bookingId }: { bookingId: string }) {
                 </div>
               )}
             </dl>
-            {data.shifts.length === 0 && <p className="text-sm text-ink/50">{t('carePlans.log.empty')}</p>}
+            {data.shifts.length === 0 && <p className="text-sm text-muted">{t('carePlans.log.empty')}</p>}
             <ul className="space-y-4">
               {data.shifts.map((s) => (
                 <ShiftLog key={s.shiftId} bookingId={bookingId} shift={s} />
@@ -104,16 +104,16 @@ function ShiftLog({ shift: s, bookingId: id }: { shift: CareChecklistShift; book
     <li className="rounded border border-border">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border bg-paper px-3 py-2 text-sm">
         <span className="font-medium text-ink">{fmtDay(s.startsAt, locale)}</span>
-        <span className="tabular-nums text-ink/70">
+        <span className="tabular-nums text-muted">
           {fmtTime(s.startsAt, locale)}–{fmtTime(s.endsAt, locale)}
         </span>
         {s.caregiverName && (
-          <span className="text-ink/60">
+          <span className="text-muted">
             {s.caregiverName}
             {s.isCover && <span className="ml-1 text-amber-700">{t('carePlans.log.cover')}</span>}
           </span>
         )}
-        <span className="ml-auto text-xs text-ink/50">
+        <span className="ml-auto text-xs text-muted">
           {s.locked
             ? t('carePlans.log.closed')
             : t('carePlans.log.openUntil', {
@@ -123,7 +123,7 @@ function ShiftLog({ shift: s, bookingId: id }: { shift: CareChecklistShift; book
         </span>
       </div>
       {s.items.length === 0 ? (
-        <p className="px-3 py-2 text-sm text-ink/50">{t('carePlans.log.nothingDue')}</p>
+        <p className="px-3 py-2 text-sm text-muted">{t('carePlans.log.nothingDue')}</p>
       ) : (
         <ul className="divide-y divide-border">
           {s.items.map((i) => (
@@ -146,7 +146,7 @@ function LogItem({ bookingId: id, shift, item: i }: { bookingId: string; shift: 
   return (
     <li className="px-3 py-2 text-sm">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="w-20 shrink-0 text-xs tabular-nums text-ink/50">{when}</span>
+        <span className="w-20 shrink-0 text-xs tabular-nums text-muted">{when}</span>
         <span className="min-w-0 flex-1 text-ink">
           {i.title}
           {i.isCritical && <AlertTriangle size={12} className="ml-1 inline text-accent" aria-label={t('carePlans.critical')} />}
@@ -159,8 +159,8 @@ function LogItem({ bookingId: id, shift, item: i }: { bookingId: string; shift: 
         )}
       </div>
       {(i.reason || i.recordedBy || (i.source && i.source !== 'AUTO')) && (
-        <p className="mt-0.5 pl-[5.75rem] text-xs text-ink/50">
-          {i.reason && <span className="text-ink/70">“{i.reason}” </span>}
+        <p className="mt-0.5 pl-[5.75rem] text-xs text-muted">
+          {i.reason && <span className="text-muted">“{i.reason}” </span>}
           {i.source && i.source !== 'AUTO' && t(`carePlans.log.source.${i.source}`)}
           {i.recordedBy && ` · ${i.recordedBy}`}
           {i.recordedAt && i.source !== 'AUTO' && ` · ${fmtDateTime(i.recordedAt, locale)}`}

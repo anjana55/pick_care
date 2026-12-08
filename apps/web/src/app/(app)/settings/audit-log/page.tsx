@@ -24,7 +24,7 @@ export default function AuditLogPage() {
   });
 
   if (user?.role !== 'ADMIN') {
-    return <p className="text-sm text-ink/50">Only administrators can view the audit log.</p>;
+    return <p className="text-sm text-muted">Only administrators can view the audit log.</p>;
   }
 
   return (
@@ -32,20 +32,20 @@ export default function AuditLogPage() {
       <h2 className="mb-4 text-lg font-semibold text-ink">{t('nav.auditLog')}</h2>
       <Card>
         <CardContent className="divide-y divide-border py-0">
-          {isLoading && <p className="py-5 text-sm text-ink/50">{t('common.loading')}</p>}
+          {isLoading && <p className="py-5 text-sm text-muted">{t('common.loading')}</p>}
           {data?.map((entry) => (
             <div key={entry.id} className="flex items-center justify-between py-3 text-sm first:pt-5 last:pb-5">
               <div>
                 <span className="font-medium text-ink">{entry.action.replace(/_/g, ' ')}</span>
-                <span className="ml-2 text-ink/40">
+                <span className="ml-2 text-muted">
                   {entry.entityType}
                   {entry.entityId ? ` · ${entry.entityId.slice(0, 8)}` : ''}
                 </span>
               </div>
-              <span className="text-ink/40">{new Date(entry.createdAt).toLocaleString()}</span>
+              <span className="text-muted">{new Date(entry.createdAt).toLocaleString()}</span>
             </div>
           ))}
-          {data?.length === 0 && <p className="py-5 text-sm text-ink/40">No audit entries yet.</p>}
+          {data?.length === 0 && <p className="py-5 text-sm text-muted">No audit entries yet.</p>}
         </CardContent>
       </Card>
     </div>

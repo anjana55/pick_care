@@ -66,7 +66,7 @@ export function PasswordHelpCard({ path, refresh, email, hasPassword }: { path: 
             <KeyRound size={16} aria-hidden className="text-brand" />
             {t('passwordHelp.title')}
           </h3>
-          <p className="mt-2 text-sm text-ink/60">{t('passwordHelp.noEmail')}</p>
+          <p className="mt-2 text-sm text-muted">{t('passwordHelp.noEmail')}</p>
         </CardContent>
       </Card>
     );
@@ -80,7 +80,7 @@ export function PasswordHelpCard({ path, refresh, email, hasPassword }: { path: 
             <KeyRound size={16} aria-hidden className="text-brand" />
             {t('passwordHelp.title')}
           </h3>
-          <p className="mt-1 text-sm text-ink/60">{hasPassword ? t('passwordHelp.introHas') : t('passwordHelp.introNone')}</p>
+          <p className="mt-1 text-sm text-muted">{hasPassword ? t('passwordHelp.introHas') : t('passwordHelp.introNone')}</p>
         </div>
 
         <div role="radiogroup" aria-label={t('passwordHelp.title')} className="grid gap-3 sm:grid-cols-2">
@@ -98,7 +98,7 @@ export function PasswordHelpCard({ path, refresh, email, hasPassword }: { path: 
                   {m === 'SEND_LINK' ? <Mail size={14} aria-hidden /> : <KeyRound size={14} aria-hidden />}
                   {t(`passwordHelp.${m === 'SEND_LINK' ? 'sendLink' : 'setPassword'}`)}
                 </span>
-                <span className="mt-0.5 block text-xs text-ink/60">
+                <span className="mt-0.5 block text-xs text-muted">
                   {m === 'SEND_LINK' ? t('passwordHelp.sendLinkHint', { email }) : t('passwordHelp.setPasswordHint')}
                 </span>
               </span>
@@ -124,7 +124,7 @@ export function PasswordHelpCard({ path, refresh, email, hasPassword }: { path: 
                 {t('passwordHelp.generate')}
               </Button>
             </div>
-            <p className={cn('mt-1 text-xs', password && password.length < MIN_LENGTH ? 'text-danger' : 'text-ink/50')}>
+            <p className={cn('mt-1 text-xs', password && password.length < MIN_LENGTH ? 'text-danger' : 'text-muted')}>
               {t('passwordHelp.rule', { n: MIN_LENGTH })}
             </p>
           </div>
@@ -140,7 +140,7 @@ export function PasswordHelpCard({ path, refresh, email, hasPassword }: { path: 
           >
             {mode === 'SEND_LINK' ? t('passwordHelp.sendLinkButton') : t('passwordHelp.setPasswordButton')}
           </Button>
-          <span className="text-xs text-ink/50">{t('passwordHelp.auditNote')}</span>
+          <span className="text-xs text-muted">{t('passwordHelp.auditNote')}</span>
         </div>
 
         {done && (
@@ -162,7 +162,7 @@ export function PasswordHelpCard({ path, refresh, email, hasPassword }: { path: 
                   <Copy size={14} aria-hidden className="mr-1.5" />
                   {copied ? t('passwordHelp.copied') : t('passwordHelp.copy')}
                 </Button>
-                <span className="w-full text-xs text-ink/60">{t('passwordHelp.shownOnce')}</span>
+                <span className="w-full text-xs text-muted">{t('passwordHelp.shownOnce')}</span>
               </div>
             )}
           </div>

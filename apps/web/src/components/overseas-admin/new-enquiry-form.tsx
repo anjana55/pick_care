@@ -89,7 +89,7 @@ export function NewEnquiryForm({ onCancel }: { onCancel: () => void }) {
         <h2 className="font-semibold text-ink">{t('overseasAdmin.newEnquiry.title')}</h2>
         <RequiredLegend label={t('common.requiredField')} />
       </div>
-      <p className="text-sm text-ink/60">{t('overseasAdmin.newEnquiry.hint')}</p>
+      <p className="text-sm text-muted">{t('overseasAdmin.newEnquiry.hint')}</p>
       <fieldset className="grid gap-4 sm:grid-cols-2">
         <legend className="mb-2 text-sm font-semibold text-ink">{t('international.detail.employer')}</legend>
         <div>

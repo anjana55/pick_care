@@ -15,13 +15,13 @@ export function BookingReviews({ reviews }: { reviews: ReviewableCaregiver[] }) 
   if (!reviews.length) return null;
   return (
     <div className="mt-3 border-t border-border pt-3">
-      <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-ink/50">{t('reviews.yourRating')}</p>
+      <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted">{t('reviews.yourRating')}</p>
       <ul className="space-y-2">
         {reviews.map((r) => (
           <li key={r.caregiverPublicId} className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm text-ink/80">
               {t('profile.anonymousId', { id: r.caregiverPublicId.slice(0, 8) })}
-              {r.isCover && <span className="text-ink/50"> · {t('reviews.cover')}</span>}
+              {r.isCover && <span className="text-muted"> · {t('reviews.cover')}</span>}
             </span>
             {r.review ? (
               <Link href={rateHref(r)} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-brand hover:underline">
@@ -37,7 +37,7 @@ export function BookingReviews({ reviews }: { reviews: ReviewableCaregiver[] }) 
                 {t('reviews.rateCaregiver')}
               </Link>
             ) : (
-              <span className="text-xs text-ink/50">{t('reviews.closed')}</span>
+              <span className="text-xs text-muted">{t('reviews.closed')}</span>
             )}
           </li>
         ))}
@@ -58,7 +58,7 @@ export function PendingReviewsBanner() {
         <Star className="h-5 w-5 fill-amber-400 text-amber-500" aria-hidden />
         {t('reviews.bannerTitle')}
       </h2>
-      <p className="mt-1 text-sm text-ink/70">{data.length === 1 ? t('reviews.bannerOne') : t('reviews.bannerMany', { count: data.length })}</p>
+      <p className="mt-1 text-sm text-muted">{data.length === 1 ? t('reviews.bannerOne') : t('reviews.bannerMany', { count: data.length })}</p>
       <Link
         href={rateHref(first)}
         className="mt-3 inline-flex min-h-11 items-center rounded-DEFAULT bg-brand px-4 text-sm font-medium text-white hover:bg-brand-dark"

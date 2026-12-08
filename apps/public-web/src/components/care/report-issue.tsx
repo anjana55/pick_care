@@ -56,7 +56,7 @@ export function ReportIssueForm({
         if (valid) onSubmit({ category: category as IssueReportCategory, message: message.trim(), ...(shiftId ? { shiftId } : {}) });
       }}
     >
-      <p className="text-sm text-ink/70">{t('issues.formIntro')}</p>
+      <p className="text-sm text-muted">{t('issues.formIntro')}</p>
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
           <Label htmlFor={`${idp}-category`} required>
@@ -119,7 +119,7 @@ export function ReportIssueForm({
 const TONE: Record<MyIssueReport['status'], string> = {
   OPEN: 'bg-amber-100 text-amber-800',
   RESOLVED: 'bg-brand-light text-brand-dark',
-  DISMISSED: 'bg-paper text-ink/60',
+  DISMISSED: 'bg-paper text-muted',
 };
 
 /** The person's own reports with where each stands and our team's answer. */
@@ -133,14 +133,14 @@ export function IssueReportList({ reports, showBooking = false }: { reports: MyI
           <div className="flex flex-wrap items-start justify-between gap-2">
             <span className="font-medium text-ink">
               {t(`issues.category.${r.category}`)}
-              <span className="ml-1 text-xs font-normal text-ink/50">
+              <span className="ml-1 text-xs font-normal text-muted">
                 {showBooking ? `${r.bookingReference} · ` : ''}
                 {r.shiftStartsAt ? fmtDay(r.shiftStartsAt, locale) : t('issues.wholeBooking')}
               </span>
             </span>
             <span className={cn('rounded-full px-2.5 py-0.5 text-xs font-medium', TONE[r.status])}>{t(`issues.status.${r.status}`)}</span>
           </div>
-          <p className="mt-1 whitespace-pre-wrap text-ink/70">{r.message}</p>
+          <p className="mt-1 whitespace-pre-wrap text-muted">{r.message}</p>
           {r.resolutionNote && <p className="mt-1 text-ink">{t('issues.ourAnswer', { note: r.resolutionNote })}</p>}
         </li>
       ))}

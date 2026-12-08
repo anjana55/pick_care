@@ -44,7 +44,7 @@ const CLOSE_REASONS: CareRequestCloseReason[] = [
 ];
 
 const textareaClass =
-  'w-full rounded border border-border bg-white px-3 py-2 text-sm text-ink placeholder:text-ink/40 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20';
+  'w-full rounded border border-border bg-white px-3 py-2 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20';
 
 /**
  * One request, laid out for the call: the client on the left, the caregiver on
@@ -65,11 +65,11 @@ export default function RequestDetailPage() {
   }, [authLoading, user, router]);
 
   if (authLoading || isLoading) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
   if (isError || !request) {
     return (
-      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-sm text-ink/60">
+      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-sm text-muted">
         <span>{t('requests.notFound')}</span>
         <Link href="/requests" className="text-brand-dark hover:underline">
           {t('requests.back')}
@@ -81,7 +81,7 @@ export default function RequestDetailPage() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <Link href="/requests" className="inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink">
+        <Link href="/requests" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
           <ChevronLeft size={16} />
           {t('requests.back')}
         </Link>
@@ -98,12 +98,12 @@ export default function RequestDetailPage() {
             </h1>
             <HelpHint topic="handle-request" />
           </div>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-muted">
             {t('requests.detail.received', { date: new Date(request.createdAt).toLocaleString() })}
             {' · '}
             {t('requests.detail.updatesIn', { language: t(`requests.detail.language.${request.language}`) })}
             {request.source === 'PHONE' && (
-              <span className="ml-2 inline-flex items-center gap-1 rounded bg-paper px-1.5 py-0.5 text-xs text-ink/70">
+              <span className="ml-2 inline-flex items-center gap-1 rounded bg-paper px-1.5 py-0.5 text-xs text-muted">
                 <Phone size={12} aria-hidden />
                 {request.createdBy ? t('requests.detail.takenByPhone', { name: request.createdBy.fullName }) : t('requests.source.PHONE')}
               </span>
@@ -128,20 +128,20 @@ export default function RequestDetailPage() {
           {(request.careType || request.requestDistrict || request.desiredStartDate) && (
             <dl className="mb-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-3">
               <div>
-                <dt className="text-xs text-ink/50">{t('requests.detail.careType')}</dt>
+                <dt className="text-xs text-muted">{t('requests.detail.careType')}</dt>
                 <dd className="font-medium text-ink">{request.careType ? t(`careTypes.${request.careType}`) : '—'}</dd>
               </div>
               <div>
-                <dt className="text-xs text-ink/50">{t('requests.detail.careWhere')}</dt>
+                <dt className="text-xs text-muted">{t('requests.detail.careWhere')}</dt>
                 <dd className="text-ink">{[request.requestCity, request.requestDistrict].filter(Boolean).join(', ') || '—'}</dd>
               </div>
               <div>
-                <dt className="text-xs text-ink/50">{t('requests.detail.careFrom')}</dt>
+                <dt className="text-xs text-muted">{t('requests.detail.careFrom')}</dt>
                 <dd className="text-ink">{request.desiredStartDate ?? '—'}</dd>
               </div>
               {request.schedule && (
                 <div>
-                  <dt className="text-xs text-ink/50">{t('requests.intake.schedule')}</dt>
+                  <dt className="text-xs text-muted">{t('requests.intake.schedule')}</dt>
                   <dd className="text-ink">{t(`requests.intake.schedules.${request.schedule}`)}</dd>
                 </div>
               )}
@@ -151,7 +151,7 @@ export default function RequestDetailPage() {
             <p className="mb-3 rounded border border-accent/30 bg-accent-light px-3 py-2 text-sm text-ink" data-testid="intake-gaps">
               {t('requests.intake.missing', { what: request.intake.gaps.map((g) => t(`requests.intake.gaps.${g}`)).join(', ') })}
               {request.intake.asked && !request.intake.answeredAt && (
-                <span className="block text-xs text-ink/60">
+                <span className="block text-xs text-muted">
                   {t('requests.intake.asked', {
                     what: request.intake.asked.gaps.map((g) => t(`requests.intake.gaps.${g}`)).join(', '),
                     when: new Date(request.intake.asked.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }),
@@ -163,7 +163,7 @@ export default function RequestDetailPage() {
           {request.message ? (
             <p className="whitespace-pre-wrap text-sm text-ink">{request.message}</p>
           ) : (
-            <p className="text-sm text-ink/50">{t('requests.detail.noMessage')}</p>
+            <p className="text-sm text-muted">{t('requests.detail.noMessage')}</p>
           )}
         </CardContent>
       </Card>
@@ -219,7 +219,7 @@ function PickUpBanner({ request }: { request: CareRequestDetail }) {
     >
       <div>
         <p className="font-semibold text-brand-dark">{t('requests.detail.pickUp.title')}</p>
-        <p className="mt-0.5 text-sm text-ink/70">
+        <p className="mt-0.5 text-sm text-muted">
           {!request.assignedTo && `${t('requests.detail.pickUp.assigns')} `}
           {t('requests.detail.notifyHint.IN_PROGRESS')}
         </p>
@@ -246,7 +246,7 @@ function AssignControl({ request }: { request: CareRequestDetail }) {
 
   return (
     <div className="flex flex-col items-start gap-1 sm:items-end">
-      <span className="text-xs text-ink/50">{t('requests.detail.handledBy')}</span>
+      <span className="text-xs text-muted">{t('requests.detail.handledBy')}</span>
       <div className="flex items-center gap-2">
         <Select
           className="w-52"
@@ -280,7 +280,7 @@ function AssignControl({ request }: { request: CareRequestDetail }) {
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-4 border-b border-border py-2 last:border-0">
-      <span className="shrink-0 text-sm text-ink/60">{label}</span>
+      <span className="shrink-0 text-sm text-muted">{label}</span>
       <span className="min-w-0 text-right text-sm text-ink">{children}</span>
     </div>
   );
@@ -324,12 +324,12 @@ function ClientPanel({ request }: { request: CareRequestDetail }) {
               {c.email}
             </a>
           ) : (
-            <span className="text-ink/50">{t('requests.detail.noEmail')}</span>
+            <span className="text-muted">{t('requests.detail.noEmail')}</span>
           )}
         </Row>
         <Row label={t('requests.detail.preferredContact')}>
           {opt('contactMethod', c.preferredContactMethod)}
-          {c.preferredContactTime && <span className="text-ink/50"> · {opt('contactTime', c.preferredContactTime)}</span>}
+          {c.preferredContactTime && <span className="text-muted"> · {opt('contactTime', c.preferredContactTime)}</span>}
         </Row>
         {c.registrantType === 'GUARDIAN' && (
           <Row label={t('requests.detail.careFor')}>
@@ -346,12 +346,12 @@ function ClientPanel({ request }: { request: CareRequestDetail }) {
         {c.careAddress && <Row label={t('requests.detail.careAddress')}>{c.careAddress}</Row>}
         <Row label={t('requests.detail.schedule')}>
           {opt('careSchedule', c.careSchedule)}
-          {c.careStart && <span className="text-ink/50"> · {opt('careStart', c.careStart)}</span>}
+          {c.careStart && <span className="text-muted"> · {opt('careStart', c.careStart)}</span>}
         </Row>
         <Row label={t('requests.detail.genderPreference')}>{opt('caregiverGender', c.preferredCaregiverGender)}</Row>
         {c.careNeeds && (
           <div className="pt-2">
-            <p className="text-sm text-ink/60">{t('requests.detail.careNeeds')}</p>
+            <p className="text-sm text-muted">{t('requests.detail.careNeeds')}</p>
             <p className="mt-1 whitespace-pre-wrap text-sm text-ink">{c.careNeeds}</p>
           </div>
         )}
@@ -383,11 +383,11 @@ function CaregiverPanel({ request }: { request: CareRequestDetail }) {
           {!g && <p className="mb-3 rounded bg-accent-light px-3 py-2 text-sm text-accent">{t('requests.detail.noCaregiver')}</p>}
           {request.canChangeCaregiver ? (
             <>
-              <p className="mb-2 text-sm text-ink/60">{t('requests.detail.pickCaregiverHint')}</p>
+              <p className="mb-2 text-sm text-muted">{t('requests.detail.pickCaregiverHint')}</p>
               <CaregiverPicker autoFocus={picking} onPick={(c) => pick(c.id)} onCancel={g ? () => setPicking(false) : undefined} />
             </>
           ) : (
-            <p className="text-sm text-ink/60">{t('requests.detail.caregiverLocked')}</p>
+            <p className="text-sm text-muted">{t('requests.detail.caregiverLocked')}</p>
           )}
           {error && (
             <p role="alert" className="mt-2 text-sm text-danger">
@@ -437,7 +437,7 @@ function CaregiverPanel({ request }: { request: CareRequestDetail }) {
               {g.email}
             </a>
           ) : (
-            <span className="text-ink/50">{t('requests.detail.noEmail')}</span>
+            <span className="text-muted">{t('requests.detail.noEmail')}</span>
           )}
         </Row>
         <Row label={t('requests.detail.location')}>{[g.city, g.district].filter(Boolean).join(', ') || '—'}</Row>
@@ -499,7 +499,7 @@ function NotifyCaregiverRow({ request }: { request: CareRequestDetail }) {
           </Button>
         )}
       </div>
-      <p className="mt-1 text-xs text-ink/50">
+      <p className="mt-1 text-xs text-muted">
         {g.preferredContactMethod === 'PHONE_CALL'
           ? t('requests.detail.caregiverPrefersCall', { phone: g.primaryPhone ?? '—' })
           : g.autoNotifyRequests
@@ -553,7 +553,7 @@ function StatusActions({ request }: { request: CareRequestDetail }) {
       </CardHeader>
       <CardContent>
         {request.allowedNextStatuses.length === 0 ? (
-          <p className="text-sm text-ink/60">{t('requests.detail.noMoves')}</p>
+          <p className="text-sm text-muted">{t('requests.detail.noMoves')}</p>
         ) : (
           <>
             <div className="flex flex-wrap gap-2">
@@ -594,7 +594,7 @@ function StatusActions({ request }: { request: CareRequestDetail }) {
                   <Label htmlFor="moveNote">{t('requests.detail.noteOptional')}</Label>
                   <textarea id="moveNote" rows={2} maxLength={2000} className={textareaClass} value={note} onChange={(e) => setNote(e.target.value)} />
                 </div>
-                <p className="text-xs text-ink/50">{t(`requests.detail.notifyHint.${target}`)}</p>
+                <p className="text-xs text-muted">{t(`requests.detail.notifyHint.${target}`)}</p>
                 <div className="flex gap-2">
                   <Button size="sm" disabled={update.isPending || (target === 'CLOSED' && !closeReason)} onClick={submit}>
                     {update.isPending ? t('common.loading') : t('requests.detail.confirmMove', { action: moveLabel(target) })}
@@ -613,7 +613,7 @@ function StatusActions({ request }: { request: CareRequestDetail }) {
           </>
         )}
         {request.closeReason && request.status === 'CLOSED' && (
-          <p className="mt-4 text-sm text-ink/70">{t('requests.detail.closedBecause', { reason: t(`requests.closeReason.${request.closeReason}`) })}</p>
+          <p className="mt-4 text-sm text-muted">{t('requests.detail.closedBecause', { reason: t(`requests.closeReason.${request.closeReason}`) })}</p>
         )}
       </CardContent>
     </Card>
@@ -684,10 +684,10 @@ function History({ request }: { request: CareRequestDetail }) {
           {[...request.events].reverse().map((e) => (
             <li key={e.id} className="border-l-2 border-border pl-3">
               <p className="text-sm text-ink">{describe(e)}</p>
-              {e.closeReason && <p className="mt-0.5 text-sm text-ink/70">{t(`requests.closeReason.${e.closeReason}`)}</p>}
+              {e.closeReason && <p className="mt-0.5 text-sm text-muted">{t(`requests.closeReason.${e.closeReason}`)}</p>}
               {/* An ASSIGNED event's note is the assignee's name, already in the line above. */}
-              {e.note && e.type !== 'ASSIGNED' && e.type !== 'CAREGIVER_CHANGED' && <p className="mt-0.5 whitespace-pre-wrap text-sm text-ink/70">{e.note}</p>}
-              <p className="mt-0.5 text-xs text-ink/50">
+              {e.note && e.type !== 'ASSIGNED' && e.type !== 'CAREGIVER_CHANGED' && <p className="mt-0.5 whitespace-pre-wrap text-sm text-muted">{e.note}</p>}
+              <p className="mt-0.5 text-xs text-muted">
                 {new Date(e.createdAt).toLocaleString()}
                 {e.actor && ` · ${t('requests.detail.by', { name: e.actor.fullName })}`}
               </p>

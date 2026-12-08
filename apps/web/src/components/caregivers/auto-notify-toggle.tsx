@@ -48,7 +48,7 @@ export function AutoNotifyToggle({
               className="h-5 w-5 rounded border-border text-brand focus:ring-brand"
             />
           </label>
-          <p className="mt-1 text-xs text-ink/60">
+          <p className="mt-1 text-xs text-muted">
             {phoneOnly ? t('caregivers.autoNotify.phoneCall') : enabled ? t('caregivers.autoNotify.on') : t('caregivers.autoNotify.off')}
           </p>
           {error && (

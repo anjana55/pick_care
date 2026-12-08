@@ -24,7 +24,7 @@ export function NotificationsPage() {
         <h2 id="todo-heading" className="mb-2 text-lg font-semibold text-ink">
           {t('notifications.todo')}
         </h2>
-        {summary.isLoading ? <p className="text-sm text-ink/60">{t('common.loading')}</p> : <TodoList items={summary.data?.todos ?? []} role={user.role} />}
+        {summary.isLoading ? <p className="text-sm text-muted">{t('common.loading')}</p> : <TodoList items={summary.data?.todos ?? []} role={user.role} />}
       </section>
       <section aria-labelledby="history-heading">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -40,7 +40,7 @@ export function NotificationsPage() {
         {list.isError ? (
           <p className="text-sm text-red-700">{t('notifications.loadError')}</p>
         ) : list.isLoading ? (
-          <p className="text-sm text-ink/60">{t('common.loading')}</p>
+          <p className="text-sm text-muted">{t('common.loading')}</p>
         ) : (
           <NotificationList items={items} role={user.role} />
         )}

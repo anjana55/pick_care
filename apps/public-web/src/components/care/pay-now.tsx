@@ -20,7 +20,7 @@ export function PayNow({ invoice, why }: { invoice: PayableInvoice; why: string 
     <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded border border-brand/30 bg-white px-3 py-2" data-testid={`pay-${invoice.id}`}>
       <div className="min-w-0 text-sm">
         <p className="font-medium text-ink">{t('payNow.amount', { amount: formatLkr(invoice.balance), number: invoice.number ?? '' })}</p>
-        <p className="text-xs text-ink/60">
+        <p className="text-xs text-muted">
           {why}
           {invoice.dueDate && ` ${t('payNow.due', { date: fmtDate(invoice.dueDate, locale) })}`}
         </p>

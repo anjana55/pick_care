@@ -72,7 +72,7 @@ import { HelpHint } from '@/components/help/help-button';
 function Field({ label, value }: { label: string; value: string | number | null | undefined }) {
   return (
     <div>
-      <div className="text-xs text-ink/50">{label}</div>
+      <div className="text-xs text-muted">{label}</div>
       <div className="text-sm text-ink">{value ?? '—'}</div>
     </div>
   );
@@ -266,7 +266,7 @@ export default function CaregiverProfilePage() {
   // Deleted (or never there): say so, rather than "Loading" forever or a stale copy with a Delete that can only fail.
   if (caregiverError instanceof ApiError && caregiverError.status === 404) {
     return (
-      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-sm text-ink/60">
+      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-sm text-muted">
         <span>{t('caregivers.notFound')}</span>
         <Link href="/caregivers" className="text-brand-dark hover:underline">
           {t('caregivers.backToList')}
@@ -274,7 +274,7 @@ export default function CaregiverProfilePage() {
       </div>
     );
   }
-  if (isLoading || !caregiver) return <p className="text-sm text-ink/50">{t('common.loading')}</p>;
+  if (isLoading || !caregiver) return <p className="text-sm text-muted">{t('common.loading')}</p>;
 
   // Reopening a rejected registration (back to Draft) is an admin decision.
   const nextStatuses = caregiver.status === 'REJECTED' && user?.role !== 'ADMIN' ? [] : allowedNextStatuses(caregiver.status);
@@ -321,7 +321,7 @@ export default function CaregiverProfilePage() {
               <h1 className="text-xl font-semibold text-ink">{caregiver.fullName}</h1>
               <HelpHint topic="verify-caregiver" />
             </div>
-            <p className="text-sm text-ink/50">{caregiver.registrationNumber}</p>
+            <p className="text-sm text-muted">{caregiver.registrationNumber}</p>
             <CaregiverRef publicId={caregiver.publicId} status={caregiver.status} detailed className="mt-1" />
           </div>
         </div>
@@ -452,7 +452,7 @@ export default function CaregiverProfilePage() {
                     ))}
                     <div className="flex flex-wrap items-end gap-3 rounded border border-dashed border-border p-3">
                       <div className="min-w-[180px] flex-1">
-                        <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.selectSkill')}</div>
+                        <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.selectSkill')}</div>
                         <Select
                           value={skillId}
                           onChange={(e) => {
@@ -472,7 +472,7 @@ export default function CaregiverProfilePage() {
                         </Select>
                       </div>
                       <div className="w-40">
-                        <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.proficiency')}</div>
+                        <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.proficiency')}</div>
                         <Select value={skillProficiency} onChange={(e) => setSkillProficiency(e.target.value)}>
                           {['BASIC', 'INTERMEDIATE', 'ADVANCED', 'EXPERT'].map((p) => (
                             <option key={p} value={p}>
@@ -482,7 +482,7 @@ export default function CaregiverProfilePage() {
                         </Select>
                       </div>
                       <div className="w-36">
-                        <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.yearsOfExperience')}</div>
+                        <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.yearsOfExperience')}</div>
                         <input
                           type="number"
                           min={0}
@@ -512,7 +512,7 @@ export default function CaregiverProfilePage() {
                         {t('caregivers.edit.addSkill')}
                       </Button>
                     </div>
-                    {caregiver.skills.length === 0 && <p className="text-sm text-ink/40">{t('caregivers.edit.noSkills')}</p>}
+                    {caregiver.skills.length === 0 && <p className="text-sm text-muted">{t('caregivers.edit.noSkills')}</p>}
                   </div>
                 ) : (
                   <div className="flex flex-wrap gap-2">
@@ -521,7 +521,7 @@ export default function CaregiverProfilePage() {
                         {s.name} · {s.proficiency}
                       </span>
                     ))}
-                    {caregiver.skills.length === 0 && <span className="text-sm text-ink/40">None recorded</span>}
+                    {caregiver.skills.length === 0 && <span className="text-sm text-muted">None recorded</span>}
                   </div>
                 )}
               </CardContent>
@@ -546,7 +546,7 @@ export default function CaregiverProfilePage() {
                     ))}
                     <div className="flex flex-wrap items-end gap-3 rounded border border-dashed border-border p-3">
                       <div className="min-w-[180px] flex-1">
-                        <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.selectLanguage')}</div>
+                        <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.selectLanguage')}</div>
                         <Select
                           value={languageId}
                           onChange={(e) => {
@@ -565,7 +565,7 @@ export default function CaregiverProfilePage() {
                         </Select>
                       </div>
                       <div className="w-40">
-                        <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.proficiency')}</div>
+                        <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.proficiency')}</div>
                         <Select value={languageProficiency} onChange={(e) => setLanguageProficiency(e.target.value)}>
                           {['BASIC', 'CONVERSATIONAL', 'FLUENT', 'NATIVE'].map((p) => (
                             <option key={p} value={p}>
@@ -594,7 +594,7 @@ export default function CaregiverProfilePage() {
                         {t('caregivers.edit.addLanguage')}
                       </Button>
                     </div>
-                    {caregiver.languages.length === 0 && <p className="text-sm text-ink/40">{t('caregivers.edit.noLanguages')}</p>}
+                    {caregiver.languages.length === 0 && <p className="text-sm text-muted">{t('caregivers.edit.noLanguages')}</p>}
                   </div>
                 ) : (
                   <div className="flex flex-wrap gap-2">
@@ -603,7 +603,7 @@ export default function CaregiverProfilePage() {
                         {l.name} · {l.proficiency}
                       </span>
                     ))}
-                    {caregiver.languages.length === 0 && <span className="text-sm text-ink/40">None recorded</span>}
+                    {caregiver.languages.length === 0 && <span className="text-sm text-muted">None recorded</span>}
                   </div>
                 )}
               </CardContent>
@@ -622,12 +622,12 @@ export default function CaregiverProfilePage() {
               <h4 className="text-sm font-semibold text-ink">{t('caregivers.edit.qualifications')}</h4>
               {isEditing ? (
                 <>
-                  {isLoadingQualifications && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
+                  {isLoadingQualifications && <p className="text-sm text-muted">{t('common.loading')}</p>}
                   {qualifications?.map((q) => (
                     <div key={q.id} className="flex items-center justify-between rounded border border-border px-3 py-2">
                       <div>
                         <div className="text-sm text-ink">{q.name}</div>
-                        <div className="text-xs text-ink/50">
+                        <div className="text-xs text-muted">
                           {q.type.replace('_', ' ')} · {q.institution}
                           {q.certificateNumber && ` · ${q.certificateNumber}`}
                         </div>
@@ -657,7 +657,7 @@ export default function CaregiverProfilePage() {
                   <div className="rounded border border-dashed border-border bg-white p-5 space-y-2">
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                       <div>
-                        <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.qualificationName')}</div>
+                        <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.qualificationName')}</div>
                         <input
                           type="text"
                           value={qualName}
@@ -666,7 +666,7 @@ export default function CaregiverProfilePage() {
                         />
                       </div>
                       <div>
-                        <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.qualificationType')}</div>
+                        <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.qualificationType')}</div>
                         <Select value={qualType} onChange={(e) => setQualType(e.target.value)}>
                           {['NVQ', 'NURSING_DIPLOMA', 'NURSING_DEGREE', 'CAREGIVER_CERTIFICATE', 'FIRST_AID', 'OTHER'].map((tp) => (
                             <option key={tp} value={tp}>
@@ -676,7 +676,7 @@ export default function CaregiverProfilePage() {
                         </Select>
                       </div>
                       <div>
-                        <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.institution')}</div>
+                        <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.institution')}</div>
                         <input
                           type="text"
                           value={qualInstitution}
@@ -685,7 +685,7 @@ export default function CaregiverProfilePage() {
                         />
                       </div>
                       <div>
-                        <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.certificateNumber')}</div>
+                        <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.certificateNumber')}</div>
                         <input
                           type="text"
                           value={qualCertificateNumber}
@@ -694,7 +694,7 @@ export default function CaregiverProfilePage() {
                         />
                       </div>
                       <div>
-                        <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.issueDate')}</div>
+                        <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.issueDate')}</div>
                         <input
                           type="date"
                           value={qualIssueDate}
@@ -732,7 +732,7 @@ export default function CaregiverProfilePage() {
                       {t('caregivers.edit.addQualification')}
                     </Button>
                   </div>
-                  {qualifications?.length === 0 && <p className="text-sm text-ink/40">{t('caregivers.edit.noQualifications')}</p>}
+                  {qualifications?.length === 0 && <p className="text-sm text-muted">{t('caregivers.edit.noQualifications')}</p>}
                 </>
               ) : (
                 <div className="space-y-2">
@@ -740,7 +740,7 @@ export default function CaregiverProfilePage() {
                     <div key={q.id} className="flex items-center justify-between rounded border border-border px-3 py-2">
                       <div>
                         <div className="text-sm text-ink">{q.name}</div>
-                        <div className="text-xs text-ink/50">
+                        <div className="text-xs text-muted">
                           {q.type.replace('_', ' ')} · {q.institution}
                           {q.certificateNumber && ` · ${q.certificateNumber}`}
                         </div>
@@ -762,7 +762,7 @@ export default function CaregiverProfilePage() {
                       {q.verificationStatus && !(user?.role === 'ADMIN' || user?.role === 'VERIFIER') && <VerificationBadge status={q.verificationStatus} />}
                     </div>
                   ))}
-                  {(!qualifications || qualifications.length === 0) && <p className="text-sm text-ink/40">{t('caregivers.edit.noQualifications')}</p>}
+                  {(!qualifications || qualifications.length === 0) && <p className="text-sm text-muted">{t('caregivers.edit.noQualifications')}</p>}
                 </div>
               )}
             </CardContent>
@@ -779,7 +779,7 @@ export default function CaregiverProfilePage() {
               <div className="rounded border border-dashed border-border bg-white p-5">
                 <div className="flex flex-wrap items-end gap-3">
                   <div>
-                    <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.documentType')}</div>
+                    <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.documentType')}</div>
                     <Select value={docType} onChange={(e) => setDocType(e.target.value)}>
                       {[
                         'NIC',
@@ -799,13 +799,13 @@ export default function CaregiverProfilePage() {
                     </Select>
                   </div>
                   <div>
-                    <label htmlFor="doc-expiry" className="mb-1 block text-xs font-medium text-ink/70">
+                    <label htmlFor="doc-expiry" className="mb-1 block text-xs font-medium text-muted">
                       {t('caregivers.edit.expiresOn')}
                     </label>
                     <Input id="doc-expiry" type="date" value={docExpiry} onChange={(e) => setDocExpiry(e.target.value)} className="w-40" />
                   </div>
                   <div>
-                    <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.fileLabel')}</div>
+                    <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.fileLabel')}</div>
                     <input
                       ref={fileInputRef}
                       type="file"
@@ -815,19 +815,19 @@ export default function CaregiverProfilePage() {
                         if (file)
                           uploadDocument.mutate({ documentType: docType, file, expiresOn: docExpiry || undefined }, { onSuccess: () => setDocExpiry('') });
                       }}
-                      className="text-sm text-ink/70 file:mr-3 file:rounded file:border-0 file:bg-brand-light file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-brand-dark"
+                      className="text-sm text-muted file:mr-3 file:rounded file:border-0 file:bg-brand-light file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-brand-dark"
                     />
                   </div>
-                  {uploadDocument.isPending && <span className="flex items-center gap-1 text-xs text-ink/50">{t('caregivers.edit.uploading')}</span>}
+                  {uploadDocument.isPending && <span className="flex items-center gap-1 text-xs text-muted">{t('caregivers.edit.uploading')}</span>}
                 </div>
               </div>
               {caregiver.documents.map((d) => (
                 <div key={d.id} className="flex items-center justify-between py-3 first:pt-5 last:pb-5">
                   <div>
                     <div className="text-sm text-ink">{d.documentType.replace('_', ' ')}</div>
-                    <div className="text-xs text-ink/50">{d.originalFilename}</div>
+                    <div className="text-xs text-muted">{d.originalFilename}</div>
                     {user?.role === 'ADMIN' || user?.role === 'VERIFIER' ? (
-                      <label className="mt-1 flex items-center gap-2 text-xs text-ink/60">
+                      <label className="mt-1 flex items-center gap-2 text-xs text-muted">
                         {t('caregivers.edit.expires')}
                         <input
                           type="date"
@@ -843,7 +843,7 @@ export default function CaregiverProfilePage() {
                       </label>
                     ) : (
                       d.expiresOn && (
-                        <div className="text-xs text-ink/60">
+                        <div className="text-xs text-muted">
                           {t('caregivers.edit.expires')} {d.expiresOn}
                         </div>
                       )
@@ -891,7 +891,7 @@ export default function CaregiverProfilePage() {
                   {!(user?.role === 'ADMIN' || user?.role === 'VERIFIER') && <VerificationBadge status={d.verificationStatus} />}
                 </div>
               ))}
-              {caregiver.documents.length === 0 && <p className="py-5 text-sm text-ink/40">No documents uploaded.</p>}
+              {caregiver.documents.length === 0 && <p className="py-5 text-sm text-muted">No documents uploaded.</p>}
             </CardContent>
           </Card>
           {isAdminOrStaff && (
@@ -909,7 +909,7 @@ export default function CaregiverProfilePage() {
               <div className="rounded border border-dashed border-border bg-white p-5 space-y-2">
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <div>
-                    <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.referenceName')}</div>
+                    <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.referenceName')}</div>
                     <input
                       type="text"
                       value={refName}
@@ -918,7 +918,7 @@ export default function CaregiverProfilePage() {
                     />
                   </div>
                   <div>
-                    <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.referenceRelationship')}</div>
+                    <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.referenceRelationship')}</div>
                     <input
                       type="text"
                       value={refRelationship}
@@ -927,7 +927,7 @@ export default function CaregiverProfilePage() {
                     />
                   </div>
                   <div>
-                    <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.referencePhone')}</div>
+                    <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.referencePhone')}</div>
                     <input
                       type="tel"
                       value={refPhone}
@@ -938,7 +938,7 @@ export default function CaregiverProfilePage() {
                     {refPhoneInvalid && <p className="mt-1 text-xs text-danger">{t('personalInfo.validation.primaryPhone.invalid')}</p>}
                   </div>
                   <div>
-                    <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.referenceEmail')}</div>
+                    <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.referenceEmail')}</div>
                     <input
                       type="email"
                       value={refEmail}
@@ -947,7 +947,7 @@ export default function CaregiverProfilePage() {
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.referenceNotes')}</div>
+                    <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.referenceNotes')}</div>
                     <input
                       type="text"
                       value={refNotes}
@@ -983,11 +983,11 @@ export default function CaregiverProfilePage() {
                 <div key={r.id} className="flex items-center justify-between py-3 first:pt-5 last:pb-5">
                   <div>
                     <div className="text-sm text-ink">
-                      {r.name} <span className="text-ink/40">· {r.relationship}</span>
+                      {r.name} <span className="text-muted">· {r.relationship}</span>
                     </div>
-                    <div className="text-xs text-ink/50">{r.phone}</div>
-                    {r.email && <div className="text-xs text-ink/40">{r.email}</div>}
-                    {r.notes && <div className="text-xs text-ink/40">{r.notes}</div>}
+                    <div className="text-xs text-muted">{r.phone}</div>
+                    {r.email && <div className="text-xs text-muted">{r.email}</div>}
+                    {r.notes && <div className="text-xs text-muted">{r.notes}</div>}
                   </div>
                   <div className="flex items-center gap-2">
                     {(user?.role === 'ADMIN' || user?.role === 'VERIFIER') && (
@@ -1030,7 +1030,7 @@ export default function CaregiverProfilePage() {
                   {!(user?.role === 'ADMIN' || user?.role === 'VERIFIER') && <VerificationBadge status={r.verificationStatus} />}
                 </div>
               ))}
-              {references?.length === 0 && <p className="py-5 text-sm text-ink/40">No references on file.</p>}
+              {references?.length === 0 && <p className="py-5 text-sm text-muted">No references on file.</p>}
             </CardContent>
           </Card>
         </TabsContent>
@@ -1042,7 +1042,7 @@ export default function CaregiverProfilePage() {
               <div className="rounded border border-dashed border-border bg-white p-5 space-y-2">
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                   <div>
-                    <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.verificationType')}</div>
+                    <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.verificationType')}</div>
                     <Select value={verifType} onChange={(e) => setVerifType(e.target.value)}>
                       {['IDENTITY', 'POLICE_CLEARANCE', 'QUALIFICATION', 'EXPERIENCE', 'REFERENCE', 'OVERALL'].map((tp) => (
                         <option key={tp} value={tp}>
@@ -1052,7 +1052,7 @@ export default function CaregiverProfilePage() {
                     </Select>
                   </div>
                   <div>
-                    <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.verificationStatus')}</div>
+                    <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.verificationStatus')}</div>
                     <Select value={verifStatus} onChange={(e) => setVerifStatus(e.target.value)}>
                       {['PENDING', 'IN_PROGRESS', 'VERIFIED', 'REJECTED'].map((s) => (
                         <option key={s} value={s}>
@@ -1062,7 +1062,7 @@ export default function CaregiverProfilePage() {
                     </Select>
                   </div>
                   <div>
-                    <div className="mb-1 text-xs font-medium text-ink/70">{t('caregivers.edit.verificationNotes')}</div>
+                    <div className="mb-1 text-xs font-medium text-muted">{t('caregivers.edit.verificationNotes')}</div>
                     <input
                       type="text"
                       value={verifNotes}
@@ -1096,7 +1096,7 @@ export default function CaregiverProfilePage() {
                 <div key={v.id} className="flex items-center justify-between py-3 first:pt-5 last:pb-5">
                   <div>
                     <div className="text-sm text-ink">{v.verificationType.replace('_', ' ')}</div>
-                    {v.notes && <div className="text-xs text-ink/40">{v.notes}</div>}
+                    {v.notes && <div className="text-xs text-muted">{v.notes}</div>}
                   </div>
                   {(user?.role === 'ADMIN' || user?.role === 'VERIFIER') && (
                     <Select
@@ -1115,7 +1115,7 @@ export default function CaregiverProfilePage() {
                   {!(user?.role === 'ADMIN' || user?.role === 'VERIFIER') && <VerificationBadge status={v.status} />}
                 </div>
               ))}
-              {verifications?.length === 0 && <p className="py-5 text-sm text-ink/40">No verification records yet.</p>}
+              {verifications?.length === 0 && <p className="py-5 text-sm text-muted">No verification records yet.</p>}
             </CardContent>
           </Card>
         </TabsContent>
@@ -1188,9 +1188,9 @@ export default function CaregiverProfilePage() {
                     </div>
                     {healthError && <div className="col-span-2 rounded border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">{healthError}</div>}
                     <div className="sm:col-span-2">
-                      <div className="mb-1 text-xs font-medium text-ink/70">{t('healthInfo.surgicalHistory')}</div>
+                      <div className="mb-1 text-xs font-medium text-muted">{t('healthInfo.surgicalHistory')}</div>
                       <textarea
-                        className="w-full rounded border border-border bg-white px-3 py-2 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-brand"
+                        className="w-full rounded border border-border bg-white px-3 py-2 text-sm text-ink placeholder:text-subtle focus:outline-none focus:ring-2 focus:ring-brand"
                         rows={2}
                         value={healthForm.surgicalHistory}
                         onChange={(e) => setHealthForm((f) => ({ ...f, surgicalHistory: e.target.value }))}
@@ -1198,9 +1198,9 @@ export default function CaregiverProfilePage() {
                       />
                     </div>
                     <div className="sm:col-span-2">
-                      <div className="mb-1 text-xs font-medium text-ink/70">{t('healthInfo.mentalHealth')}</div>
+                      <div className="mb-1 text-xs font-medium text-muted">{t('healthInfo.mentalHealth')}</div>
                       <textarea
-                        className="w-full rounded border border-border bg-white px-3 py-2 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-brand"
+                        className="w-full rounded border border-border bg-white px-3 py-2 text-sm text-ink placeholder:text-subtle focus:outline-none focus:ring-2 focus:ring-brand"
                         rows={2}
                         value={healthForm.mentalHealthInformation}
                         onChange={(e) => setHealthForm((f) => ({ ...f, mentalHealthInformation: e.target.value }))}
@@ -1208,9 +1208,9 @@ export default function CaregiverProfilePage() {
                       />
                     </div>
                     <div className="sm:col-span-2">
-                      <div className="mb-1 text-xs font-medium text-ink/70">{t('healthInfo.otherNotes')}</div>
+                      <div className="mb-1 text-xs font-medium text-muted">{t('healthInfo.otherNotes')}</div>
                       <textarea
-                        className="w-full rounded border border-border bg-white px-3 py-2 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-brand"
+                        className="w-full rounded border border-border bg-white px-3 py-2 text-sm text-ink placeholder:text-subtle focus:outline-none focus:ring-2 focus:ring-brand"
                         rows={2}
                         value={healthForm.otherNotes}
                         onChange={(e) => setHealthForm((f) => ({ ...f, otherNotes: e.target.value }))}
@@ -1230,7 +1230,7 @@ export default function CaregiverProfilePage() {
                 )}
               </CardContent>
             </Card>
-            <p className="mt-3 text-xs text-ink/40">Access to this tab is restricted and every view is recorded in the audit log.</p>
+            <p className="mt-3 text-xs text-muted">Access to this tab is restricted and every view is recorded in the audit log.</p>
           </TabsContent>
         )}
 
@@ -1268,10 +1268,10 @@ export default function CaregiverProfilePage() {
                 {auditEntries?.map((a: any) => (
                   <div key={a.id} className="flex items-center justify-between py-3 first:pt-5 last:pb-5 text-sm">
                     <span className="text-ink">{a.action.replace(/_/g, ' ')}</span>
-                    <span className="text-ink/40">{new Date(a.createdAt).toLocaleString()}</span>
+                    <span className="text-muted">{new Date(a.createdAt).toLocaleString()}</span>
                   </div>
                 ))}
-                {auditEntries?.length === 0 && <p className="py-5 text-sm text-ink/40">No audit entries yet.</p>}
+                {auditEntries?.length === 0 && <p className="py-5 text-sm text-muted">No audit entries yet.</p>}
               </CardContent>
             </Card>
           </TabsContent>

@@ -46,7 +46,7 @@ function EmployerInvoicePage() {
   if (isError || !invoice) {
     return (
       <div className="rounded-lg border border-border bg-white p-8 text-center">
-        <p className="text-sm text-ink/60">{t('employer.invoices.notFound')}</p>
+        <p className="text-sm text-muted">{t('employer.invoices.notFound')}</p>
         <Link href="/employer/placements" className="mt-3 inline-block text-sm font-semibold text-brand">
           {t('employer.nav.placements')}
         </Link>
@@ -57,7 +57,7 @@ function EmployerInvoicePage() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <Link href="/employer/placements" className="inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink">
+        <Link href="/employer/placements" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
           <ChevronLeft size={16} aria-hidden />
           {t('employer.nav.placements')}
         </Link>
@@ -74,7 +74,7 @@ function EmployerInvoicePage() {
       {payment === 'return' && (
         <p
           role="status"
-          className={`mb-4 flex items-center gap-2 rounded-lg px-4 py-3 text-sm print:hidden ${invoice.status === 'PAID' ? 'bg-brand-light text-brand-dark' : 'bg-white text-ink/70'}`}
+          className={`mb-4 flex items-center gap-2 rounded-lg px-4 py-3 text-sm print:hidden ${invoice.status === 'PAID' ? 'bg-brand-light text-brand-dark' : 'bg-white text-muted'}`}
         >
           {invoice.status === 'PAID' ? (
             t('invoices.pay.thanks')
@@ -87,7 +87,7 @@ function EmployerInvoicePage() {
         </p>
       )}
       {payment === 'cancelled' && invoice.status === 'ISSUED' && (
-        <p className="mb-4 rounded-lg bg-white px-4 py-3 text-sm text-ink/70 print:hidden">{t('invoices.pay.cancelled')}</p>
+        <p className="mb-4 rounded-lg bg-white px-4 py-3 text-sm text-muted print:hidden">{t('invoices.pay.cancelled')}</p>
       )}
 
       {invoice.payOnline && (
@@ -97,7 +97,7 @@ function EmployerInvoicePage() {
               <h2 id="pay-online" className="text-base font-semibold text-ink">
                 {t('invoices.pay.title', { amount: formatMoney(invoice.balance, invoice.currency, locale) })}
               </h2>
-              <p className="text-sm text-ink/60">{t('employer.invoices.payHint')}</p>
+              <p className="text-sm text-muted">{t('employer.invoices.payHint')}</p>
             </div>
             <button
               type="button"
@@ -124,7 +124,7 @@ function EmployerInvoicePage() {
         </section>
       )}
       {invoice.status === 'ISSUED' && !invoice.payOnline && (
-        <p className="mb-4 rounded-lg bg-white px-4 py-3 text-sm text-ink/70 print:hidden">{t('invoices.pay.offline')}</p>
+        <p className="mb-4 rounded-lg bg-white px-4 py-3 text-sm text-muted print:hidden">{t('invoices.pay.offline')}</p>
       )}
 
       <PlacementInvoiceView invoice={invoice} />
@@ -146,14 +146,14 @@ function PlacementInvoiceView({ invoice: i }: { invoice: PlacementInvoice }) {
       <header className="flex flex-col gap-6 border-b border-border pb-6 sm:flex-row sm:items-start sm:justify-between print:flex-row">
         <div className="max-w-xs">
           <p className="text-lg font-semibold">{s.name}</p>
-          {s.address && <p className="whitespace-pre-line text-ink/70">{s.address}</p>}
-          <p className="text-ink/70">{[s.phone, s.email].filter(Boolean).join(' · ')}</p>
-          {s.registrationNumber && <p className="text-ink/60">{t('invoices.doc.regNo', { number: s.registrationNumber })}</p>}
+          {s.address && <p className="whitespace-pre-line text-muted">{s.address}</p>}
+          <p className="text-muted">{[s.phone, s.email].filter(Boolean).join(' · ')}</p>
+          {s.registrationNumber && <p className="text-muted">{t('invoices.doc.regNo', { number: s.registrationNumber })}</p>}
         </div>
         <div className="sm:text-right print:text-right">
           <p className="text-2xl font-semibold uppercase tracking-wide text-brand-dark">{t('invoices.doc.invoice')}</p>
           <p className="mt-1 text-base font-medium tabular-nums">{i.number}</p>
-          <dl className="mt-3 grid grid-cols-[auto_auto] gap-x-4 gap-y-0.5 text-ink/70 sm:justify-end print:justify-end">
+          <dl className="mt-3 grid grid-cols-[auto_auto] gap-x-4 gap-y-0.5 text-muted sm:justify-end print:justify-end">
             {i.issueDate && (
               <>
                 <dt>{t('invoices.doc.issued')}</dt>
@@ -173,15 +173,15 @@ function PlacementInvoiceView({ invoice: i }: { invoice: PlacementInvoice }) {
       </header>
 
       <section className="py-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('invoices.doc.billTo')}</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('invoices.doc.billTo')}</p>
         <p className="mt-1 font-semibold">{i.billToName}</p>
-        {i.billToAddress && <p className="whitespace-pre-line text-ink/70">{i.billToAddress}</p>}
-        <p className="text-ink/70">{[i.billToCountry ? countries.name(i.billToCountry) : null, i.billToEmail].filter(Boolean).join(' · ')}</p>
+        {i.billToAddress && <p className="whitespace-pre-line text-muted">{i.billToAddress}</p>}
+        <p className="text-muted">{[i.billToCountry ? countries.name(i.billToCountry) : null, i.billToEmail].filter(Boolean).join(' · ')}</p>
       </section>
 
       <table className="w-full border-collapse">
         <thead>
-          <tr className="border-b border-ink/20 text-left text-xs uppercase tracking-wide text-ink/50">
+          <tr className="border-b border-ink/20 text-left text-xs uppercase tracking-wide text-muted">
             <th className="py-2 font-semibold">{t('invoices.doc.description')}</th>
             <th className="py-2 text-right font-semibold">{t('invoices.doc.amount')}</th>
           </tr>
@@ -199,8 +199,8 @@ function PlacementInvoiceView({ invoice: i }: { invoice: PlacementInvoice }) {
           </tr>
           {Number(i.amountPaid) !== 0 && (
             <tr>
-              <td className="pt-1 text-right text-ink/70">{t('invoices.doc.paid')}</td>
-              <td className="pt-1 text-right tabular-nums text-ink/70">{money(i.amountPaid)}</td>
+              <td className="pt-1 text-right text-muted">{t('invoices.doc.paid')}</td>
+              <td className="pt-1 text-right tabular-nums text-muted">{money(i.amountPaid)}</td>
             </tr>
           )}
           {i.status !== 'VOID' && (
@@ -215,8 +215,8 @@ function PlacementInvoiceView({ invoice: i }: { invoice: PlacementInvoice }) {
       {i.status === 'PAID' && <p className="mt-6 rounded bg-brand-light px-3 py-2 text-center font-medium text-brand-dark">{t('invoices.doc.paidInFull')}</p>}
       {i.payments.length > 0 && (
         <section className="mt-6">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('invoices.doc.payments')}</p>
-          <ul className="mt-2 space-y-1 text-ink/70">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('invoices.doc.payments')}</p>
+          <ul className="mt-2 space-y-1 text-muted">
             {i.payments.map((p) => (
               <li key={p.id} className="flex justify-between gap-3 tabular-nums">
                 <span>
@@ -230,8 +230,8 @@ function PlacementInvoiceView({ invoice: i }: { invoice: PlacementInvoice }) {
         </section>
       )}
       {i.notes && <p className="mt-6 whitespace-pre-line text-ink/80">{i.notes}</p>}
-      <p className="mt-6 text-xs text-ink/60">{t('employer.invoices.feeTerms')}</p>
-      {i.footer && <p className="mt-6 whitespace-pre-line border-t border-border pt-4 text-xs text-ink/60">{i.footer}</p>}
+      <p className="mt-6 text-xs text-muted">{t('employer.invoices.feeTerms')}</p>
+      {i.footer && <p className="mt-6 whitespace-pre-line border-t border-border pt-4 text-xs text-muted">{i.footer}</p>}
     </article>
   );
 }

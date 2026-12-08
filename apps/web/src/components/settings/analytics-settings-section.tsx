@@ -43,7 +43,7 @@ export function AnalyticsSettingsSection() {
   }, [settings, draft]);
 
   if (authLoading || !user || user.role !== 'ADMIN' || isLoading || !draft || !settings) {
-    return <div className="py-10 text-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="py-10 text-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) => {
@@ -77,11 +77,11 @@ export function AnalyticsSettingsSection() {
   return (
     <section id="analytics" className="max-w-3xl scroll-mt-6">
       <h2 className="mb-1 text-lg font-semibold text-ink">{t('analyticsAdmin.title')}</h2>
-      <p className="mb-4 text-sm text-ink/60">{t('analyticsAdmin.subtitle')}</p>
+      <p className="mb-4 text-sm text-muted">{t('analyticsAdmin.subtitle')}</p>
 
       <div
         role="status"
-        className={`mb-6 rounded-md border px-4 py-3 text-sm ${live ? 'border-brand/30 bg-brand-light/40 text-brand-dark' : 'border-border bg-paper text-ink/70'}`}
+        className={`mb-6 rounded-md border px-4 py-3 text-sm ${live ? 'border-brand/30 bg-brand-light/40 text-brand-dark' : 'border-border bg-paper text-muted'}`}
       >
         {live ? t('analyticsAdmin.statusLive') : t('analyticsAdmin.statusOff')}
       </div>
@@ -107,7 +107,7 @@ export function AnalyticsSettingsSection() {
                 onBlur={() => measurementId && measurementId !== draft.measurementId && set('measurementId', measurementId)}
                 className="max-w-sm"
               />
-              <p className={`mt-1 text-xs ${idBad ? 'text-danger' : 'text-ink/50'}`}>
+              <p className={`mt-1 text-xs ${idBad ? 'text-danger' : 'text-muted'}`}>
                 {idBad ? t('analyticsAdmin.measurementIdInvalid') : t('analyticsAdmin.measurementIdHint')}
               </p>
             </div>
@@ -122,7 +122,7 @@ export function AnalyticsSettingsSection() {
               />
               <span>
                 <span className="font-medium text-ink">{t('analyticsAdmin.enabled')}</span>
-                <span className="block text-xs text-ink/50">{t('analyticsAdmin.enabledHint')}</span>
+                <span className="block text-xs text-muted">{t('analyticsAdmin.enabledHint')}</span>
               </span>
             </label>
             {draft.enabled && !measurementId && <p className="text-xs text-danger">{t('analyticsAdmin.enabledNeedsId')}</p>}
@@ -134,8 +134,8 @@ export function AnalyticsSettingsSection() {
             <CardTitle>{t('analyticsAdmin.setupTitle')}</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="mb-2 text-sm text-ink/60">{t('analyticsAdmin.setupIntro')}</p>
-            <ul className="list-inside list-disc space-y-1 text-sm text-ink/70">
+            <p className="mb-2 text-sm text-muted">{t('analyticsAdmin.setupIntro')}</p>
+            <ul className="list-inside list-disc space-y-1 text-sm text-muted">
               <li>{t('analyticsAdmin.setupHistory')}</li>
               <li>{t('analyticsAdmin.setupSiteSearch')}</li>
               <li>{t('analyticsAdmin.setupCheck')}</li>
@@ -148,7 +148,7 @@ export function AnalyticsSettingsSection() {
             <CardTitle>{t('analyticsAdmin.whereTitle')}</CardTitle>
           </CardHeader>
           <CardContent>
-            <ul className="list-inside list-disc space-y-1 text-sm text-ink/70">
+            <ul className="list-inside list-disc space-y-1 text-sm text-muted">
               <li>{t('analyticsAdmin.whereShown')}</li>
               <li>{t('analyticsAdmin.whereNever')}</li>
               <li>{t('analyticsAdmin.whereQuery')}</li>

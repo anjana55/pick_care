@@ -48,7 +48,7 @@ export function CaregiverRatesCard({ caregiverId, canEdit }: { caregiverId: stri
     <Card>
       <CardHeader>
         <CardTitle>{t('pricing.card.title')}</CardTitle>
-        <p className="mt-1 text-xs text-ink/60">{anyEnabled ? t('pricing.card.hint') : t('pricing.card.allOffice')}</p>
+        <p className="mt-1 text-xs text-muted">{anyEnabled ? t('pricing.card.hint') : t('pricing.card.allOffice')}</p>
       </CardHeader>
       {anyEnabled && (
         <CardContent>
@@ -63,10 +63,10 @@ export function CaregiverRatesCard({ caregiverId, canEdit }: { caregiverId: stri
                 <li key={l.careType} className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border py-2 first:border-t-0">
                   <label htmlFor={inputId} className="min-w-0 flex-1 basis-56 text-sm text-ink">
                     {t(`careTypes.${l.careType}`)}
-                    {!l.offered && <span className="block text-xs text-ink/50">{t('pricing.card.notOffered')}</span>}
+                    {!l.offered && <span className="block text-xs text-muted">{t('pricing.card.notOffered')}</span>}
                   </label>
                   {!l.pricing.enabled ? (
-                    <span className="text-sm text-ink/50">{t('pricing.card.office')}</span>
+                    <span className="text-sm text-muted">{t('pricing.card.office')}</span>
                   ) : (
                     <>
                       <span className="w-32">
@@ -86,7 +86,7 @@ export function CaregiverRatesCard({ caregiverId, canEdit }: { caregiverId: stri
                           <span className="text-sm tabular-nums text-ink">{l.amount === null ? t('pricing.card.notSet') : `LKR ${money(l.amount)}`}</span>
                         )}
                       </span>
-                      <span id={`${inputId}-hint`} className="basis-64 text-xs text-ink/60">
+                      <span id={`${inputId}-hint`} className="basis-64 text-xs text-muted">
                         {t('pricing.card.band', { min: money(l.pricing.minRate), max: money(l.pricing.maxRate), unit })}
                         {problem === 'TOO_LOW' && <span className="block text-danger">{t('pricing.card.tooLow')}</span>}
                         {problem === 'TOO_HIGH' && <span className="block text-danger">{t('pricing.card.tooHigh')}</span>}

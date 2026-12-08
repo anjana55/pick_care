@@ -7,12 +7,12 @@ import { cn } from '@/lib/utils';
 import { PresenceStrip } from './presence-strip';
 
 const TONE: Record<VisitState, string> = {
-  UPCOMING: 'bg-ink/5 text-ink/60',
+  UPCOMING: 'bg-ink/5 text-muted',
   DUE: 'bg-accent-light text-accent',
   LATE: 'bg-danger-light text-danger',
   IN: 'bg-brand text-white',
   OUT: 'bg-brand-light text-brand-dark',
-  NOT_RECORDED: 'bg-ink/10 text-ink/60',
+  NOT_RECORDED: 'bg-ink/10 text-muted',
 };
 
 /**
@@ -69,7 +69,7 @@ export function VisitNotes({ checkIn, shiftId, withMap = false }: { checkIn: Sta
   else if (!checkIn.checkedInAt && checkIn.wrongCodes > 0) lines.push({ text: t('visits.note.wrongCodes', { n: checkIn.wrongCodes }) });
   if (!lines.length && !checkIn.inLocation && !checkIn.presence) return null;
   return (
-    <ul className="mt-1 space-y-0.5 text-xs text-ink/60">
+    <ul className="mt-1 space-y-0.5 text-xs text-muted">
       {lines.map((line) => (
         <li key={line.text} className={line.warn ? 'text-danger' : undefined}>
           {line.text}

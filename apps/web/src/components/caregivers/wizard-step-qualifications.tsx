@@ -37,21 +37,21 @@ export function QualificationsStep({ caregiverId, onNext, onBack }: { caregiverI
   return (
     <div className="space-y-6">
       <div className="space-y-3">
-        {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
+        {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
         {qualifications?.map((q) => (
           <div key={q.id} className="flex items-center justify-between rounded border border-border px-4 py-3">
             <div>
               <div className="text-sm font-medium text-ink">{q.name}</div>
-              <div className="text-xs text-ink/50">
+              <div className="text-xs text-muted">
                 {q.type.replace('_', ' ')} · {q.institution}
               </div>
             </div>
-            <button onClick={() => removeMutation.mutate(q.id)} className="text-ink/40 hover:text-danger">
+            <button onClick={() => removeMutation.mutate(q.id)} className="text-muted hover:text-danger">
               <Trash2 size={16} />
             </button>
           </div>
         ))}
-        {qualifications?.length === 0 && <p className="text-sm text-ink/40">{t('caregivers.me.qualifications.noQualificationsYet')}</p>}
+        {qualifications?.length === 0 && <p className="text-sm text-muted">{t('caregivers.me.qualifications.noQualificationsYet')}</p>}
       </div>
 
       <div className="rounded border border-dashed border-border p-4">

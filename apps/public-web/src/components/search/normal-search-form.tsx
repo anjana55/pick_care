@@ -66,7 +66,7 @@ function ChipToggle({ options, selected, onToggle }: { options: { id: string; la
             aria-pressed={active}
             className={cn(
               'rounded-full border px-3 py-1.5 text-sm transition-colors',
-              active ? 'border-brand bg-brand text-white' : 'border-border bg-white text-ink/70 hover:border-brand',
+              active ? 'border-brand bg-brand text-white' : 'border-border bg-white text-muted hover:border-brand',
             )}
           >
             {opt.label}
@@ -284,7 +284,7 @@ export function NormalSearchForm({ onSubmit, initialValues, submitLabel, compact
               {medicalConditions.map((c) => (
                 <span key={c} className="flex items-center gap-1 rounded-full bg-accent-light px-3 py-1 text-xs text-ink">
                   {c}
-                  <button type="button" onClick={() => removeCondition(c)} aria-label={`Remove ${c}`} className="text-ink/50 hover:text-ink">
+                  <button type="button" onClick={() => removeCondition(c)} aria-label={`Remove ${c}`} className="text-muted hover:text-ink">
                     ×
                   </button>
                 </span>
@@ -395,7 +395,7 @@ export function NormalSearchForm({ onSubmit, initialValues, submitLabel, compact
         <legend className="text-sm font-semibold text-ink/80">{t('normalSearch.careSection')}</legend>
 
         <div>
-          <p className="mb-1 text-xs font-medium text-ink/60">{t('normalSearch.mandatorySkills')}</p>
+          <p className="mb-1 text-xs font-medium text-muted">{t('normalSearch.mandatorySkills')}</p>
           <ChipToggle
             options={skills.map((s) => ({ id: s.id, label: s.name }))}
             selected={mandatorySkillIds}
@@ -404,7 +404,7 @@ export function NormalSearchForm({ onSubmit, initialValues, submitLabel, compact
         </div>
 
         <div>
-          <p className="mb-1 text-xs font-medium text-ink/60">{t('normalSearch.optionalSkills')}</p>
+          <p className="mb-1 text-xs font-medium text-muted">{t('normalSearch.optionalSkills')}</p>
           <ChipToggle
             options={skills.map((s) => ({ id: s.id, label: s.name }))}
             selected={optionalSkillIds}
@@ -434,7 +434,7 @@ export function NormalSearchForm({ onSubmit, initialValues, submitLabel, compact
         </div>
 
         <div>
-          <p className="mb-1 text-xs font-medium text-ink/60">{t('normalSearch.languages')}</p>
+          <p className="mb-1 text-xs font-medium text-muted">{t('normalSearch.languages')}</p>
           <ChipToggle
             options={languages.map((l) => ({ id: l.id, label: l.name }))}
             selected={languageIds}
@@ -464,7 +464,7 @@ export function NormalSearchForm({ onSubmit, initialValues, submitLabel, compact
                 {startDateError}
               </p>
             )}
-            <p id="start-date-hint" className="mt-1 text-xs text-ink/50">
+            <p id="start-date-hint" className="mt-1 text-xs text-muted">
               {t('normalSearch.startDateHint')}
             </p>
           </div>
@@ -482,7 +482,7 @@ export function NormalSearchForm({ onSubmit, initialValues, submitLabel, compact
         <button
           type="button"
           onClick={() => reset({ page: 1, pageSize: 20, desiredStartDate: colomboToday() })}
-          className="rounded-DEFAULT border border-border px-6 py-2.5 text-sm font-medium text-ink/70 hover:bg-paper"
+          className="rounded-DEFAULT border border-border px-6 py-2.5 text-sm font-medium text-muted hover:bg-paper"
         >
           {t('normalSearch.reset')}
         </button>

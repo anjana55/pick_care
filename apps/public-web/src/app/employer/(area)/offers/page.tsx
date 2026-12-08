@@ -19,14 +19,14 @@ export default function EmployerOffersPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-xl font-bold text-ink">{t('employer.offers.title')}</h1>
-        <p className="mt-1 text-sm text-ink/60">{t('employer.offers.intro')}</p>
+        <p className="mt-1 text-sm text-muted">{t('employer.offers.intro')}</p>
       </div>
       {isLoading && <div className="h-32 animate-pulse rounded-lg bg-white" aria-hidden />}
       {isError && <p className="text-sm text-danger">{t('portal.loadError')}</p>}
       {!isLoading && data.length === 0 && (
         <div className="rounded-lg border border-dashed border-border bg-white p-8 text-center">
-          <FileSignature className="mx-auto h-8 w-8 text-ink/30" aria-hidden />
-          <p className="mt-2 text-sm text-ink/60">{t('employer.offers.empty')}</p>
+          <FileSignature className="mx-auto h-8 w-8 text-muted" aria-hidden />
+          <p className="mt-2 text-sm text-muted">{t('employer.offers.empty')}</p>
           <Link href="/employer" className="mt-3 inline-block text-sm font-semibold text-brand hover:text-brand-dark">
             {t('employer.offers.emptyCta')}
           </Link>
@@ -41,7 +41,7 @@ export default function EmployerOffersPage() {
                   <p className="font-semibold text-ink">
                     {o.talentFirstName} · {o.jobTitle}
                   </p>
-                  <p className="text-xs text-ink/60">
+                  <p className="text-xs text-muted">
                     {o.reference} · {o.enquiryReference} · {[o.city, countries.name(o.country)].filter(Boolean).join(', ')} ·{' '}
                     {t(`vacancies.per.${o.salaryPeriod}`, { amount: formatMoney(o.salaryAmount, o.salaryCurrency, locale) })}
                   </p>

@@ -25,7 +25,7 @@ export function TodaysCare() {
   if (isLoading || isError || !data) {
     if (isError) {
       return (
-        <section className="mb-6 rounded-lg border border-border bg-white p-4 text-sm text-ink/60">
+        <section className="mb-6 rounded-lg border border-border bg-white p-4 text-sm text-muted">
           {t('carePlan.loadError')}{' '}
           <button type="button" className="font-medium text-brand hover:underline" onClick={() => refetch()}>
             {t('carePlan.retry')}
@@ -49,7 +49,7 @@ export function TodaysCare() {
         <div className="flex items-center gap-1">
           <button
             type="button"
-            className="rounded p-1.5 text-ink/60 hover:bg-paper"
+            className="rounded p-1.5 text-muted hover:bg-paper"
             aria-label={t('carePlan.previousDay')}
             onClick={() => setDate(addDays(day, -1))}
           >
@@ -60,17 +60,12 @@ export function TodaysCare() {
               {t('carePlan.today')}
             </button>
           )}
-          <button
-            type="button"
-            className="rounded p-1.5 text-ink/60 hover:bg-paper"
-            aria-label={t('carePlan.nextDay')}
-            onClick={() => setDate(addDays(day, 1))}
-          >
+          <button type="button" className="rounded p-1.5 text-muted hover:bg-paper" aria-label={t('carePlan.nextDay')} onClick={() => setDate(addDays(day, 1))}>
             <ChevronRight size={16} />
           </button>
         </div>
       </div>
-      <p className="mt-1 text-sm text-ink/60">{t('carePlan.intro')}</p>
+      <p className="mt-1 text-sm text-muted">{t('carePlan.intro')}</p>
 
       {open > 0 && (
         <p role="status" className="mt-3 rounded bg-amber-50 px-3 py-2 text-sm text-amber-800">
@@ -78,7 +73,7 @@ export function TodaysCare() {
         </p>
       )}
 
-      {data.shifts.length === 0 && <p className="mt-4 text-sm text-ink/50">{t('carePlan.nothingThisDay')}</p>}
+      {data.shifts.length === 0 && <p className="mt-4 text-sm text-muted">{t('carePlan.nothingThisDay')}</p>}
       <div className="mt-4 space-y-4">
         {data.shifts.map((s) => (
           <ShiftChecklist key={s.shiftId} shift={s} date={date} />
@@ -95,7 +90,7 @@ export function TodaysCare() {
         />
         <span>
           {t('carePlan.reminders')}
-          <span className="block text-xs text-ink/50">{t('carePlan.remindersHint')}</span>
+          <span className="block text-xs text-muted">{t('carePlan.remindersHint')}</span>
         </span>
       </label>
     </section>
@@ -110,9 +105,9 @@ function ShiftChecklist({ shift: s, date }: { shift: CareChecklistShift; date: s
         <span className="font-medium tabular-nums text-ink">
           {fmtTime(s.startsAt, locale)}–{fmtTime(s.endsAt, locale)}
         </span>
-        <span className="text-xs text-ink/50">{s.bookingReference}</span>
+        <span className="text-xs text-muted">{s.bookingReference}</span>
         {s.isCover && <span className="text-xs text-amber-700">{t('account.bookings.cover')}</span>}
-        <span className="ml-auto text-xs text-ink/50">
+        <span className="ml-auto text-xs text-muted">
           {s.locked
             ? t('carePlan.closed')
             : s.canMark
@@ -122,7 +117,7 @@ function ShiftChecklist({ shift: s, date }: { shift: CareChecklistShift; date: s
       </div>
       {s.planNotes && <p className="whitespace-pre-wrap border-b border-border px-3 py-2 text-sm text-ink/80">{s.planNotes}</p>}
       {s.items.length === 0 ? (
-        <p className="px-3 py-2 text-sm text-ink/50">{t('carePlan.nothingDue')}</p>
+        <p className="px-3 py-2 text-sm text-muted">{t('carePlan.nothingDue')}</p>
       ) : (
         <ul className="divide-y divide-border">
           {s.items.map((i) => (
@@ -150,7 +145,7 @@ function ChecklistItem({ shift, item: i, date }: { shift: CareChecklistShift; it
   return (
     <li className="px-3 py-2.5">
       <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
-        <span className="w-16 shrink-0 pt-0.5 text-xs tabular-nums text-ink/50">{when}</span>
+        <span className="w-16 shrink-0 pt-0.5 text-xs tabular-nums text-muted">{when}</span>
         {/* A minimum width so on a phone the buttons drop below the title instead of squeezing it. */}
         <div className="min-w-[10rem] flex-1">
           <p className="text-sm font-medium text-ink">
@@ -162,8 +157,8 @@ function ChecklistItem({ shift, item: i, date }: { shift: CareChecklistShift; it
               </span>
             )}
           </p>
-          {i.instructions && <p className="mt-0.5 whitespace-pre-wrap text-xs text-ink/60">{i.instructions}</p>}
-          {i.status === 'NOT_DONE' && i.reason && !reasonOpen && <p className="mt-0.5 text-xs text-ink/60">“{i.reason}”</p>}
+          {i.instructions && <p className="mt-0.5 whitespace-pre-wrap text-xs text-muted">{i.instructions}</p>}
+          {i.status === 'NOT_DONE' && i.reason && !reasonOpen && <p className="mt-0.5 text-xs text-muted">“{i.reason}”</p>}
         </div>
         {shift.canMark ? (
           <div className="ml-auto flex shrink-0 gap-1.5" role="group" aria-label={i.title}>
@@ -231,11 +226,11 @@ function ChecklistItem({ shift, item: i, date }: { shift: CareChecklistShift; it
 
 function Outcome({ item: i }: { item: CareChecklistItem }) {
   const { t } = useTranslation();
-  if (!i.status) return <span className="shrink-0 rounded-full bg-paper px-2.5 py-0.5 text-xs text-ink/50">{t('carePlan.outcome.open')}</span>;
+  if (!i.status) return <span className="shrink-0 rounded-full bg-paper px-2.5 py-0.5 text-xs text-muted">{t('carePlan.outcome.open')}</span>;
   const key = i.status === 'NOT_DONE' ? 'notDone' : i.source === 'AUTO' ? 'auto' : i.source === 'STAFF' ? 'staff' : 'done';
   const tone = {
     done: 'bg-brand-light text-brand-dark',
-    auto: 'bg-paper text-ink/50',
+    auto: 'bg-paper text-muted',
     staff: 'bg-brand-light text-brand-dark',
     notDone: 'bg-red-100 text-red-800',
   }[key];

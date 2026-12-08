@@ -19,10 +19,10 @@ import { BookingReviews, PendingReviewsBanner } from '@/components/reviews/booki
 import { useMarkPathsRead } from '@/lib/hooks/use-notifications';
 
 const TONE: Record<BookingStatus, string> = {
-  DRAFT: 'bg-paper text-ink/60',
+  DRAFT: 'bg-paper text-muted',
   CONFIRMED: 'bg-brand-light text-brand-dark',
-  COMPLETED: 'bg-paper text-ink/60',
-  CANCELLED: 'bg-paper text-ink/60',
+  COMPLETED: 'bg-paper text-muted',
+  CANCELLED: 'bg-paper text-muted',
 };
 
 /**
@@ -41,7 +41,7 @@ export default function MyBookingsPage() {
   return (
     <div>
       <h1 className="text-xl font-semibold text-ink">{t('account.bookings.title')}</h1>
-      <p className="mt-1 text-sm text-ink/60">{t('account.bookings.subtitle')}</p>
+      <p className="mt-1 text-sm text-muted">{t('account.bookings.subtitle')}</p>
       <div className="mt-6">
         {/* Caregivers waiting for a rating, then the care-plan checklist for today. */}
         {/* First, anything waiting for the client's answer: a booking we drafted for them to check. */}
@@ -55,7 +55,7 @@ export default function MyBookingsPage() {
         {/* "No bookings yet" would contradict a booking waiting above for the client's answer. */}
         {data && data.length === 0 && !proposals?.length && (
           <div className="rounded-lg border border-dashed border-border bg-white px-6 py-12 text-center">
-            <p className="text-sm text-ink/60">{t('account.bookings.empty')}</p>
+            <p className="text-sm text-muted">{t('account.bookings.empty')}</p>
             <Link href="/account/requests" className="mt-4 inline-block text-sm font-medium text-brand hover:underline">
               {t('care.viewRequests')}
             </Link>
@@ -73,18 +73,18 @@ export default function MyBookingsPage() {
                 </div>
                 <dl className="mt-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-3">
                   <div>
-                    <dt className="text-xs text-ink/50">{t('account.bookings.reference')}</dt>
+                    <dt className="text-xs text-muted">{t('account.bookings.reference')}</dt>
                     <dd className="font-medium tabular-nums text-ink">{b.reference}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-ink/50">{t('account.bookings.dates')}</dt>
+                    <dt className="text-xs text-muted">{t('account.bookings.dates')}</dt>
                     <dd className="text-ink">
                       {fmtDate(b.startDate, locale)} – {fmtDate(b.endDate, locale)}
                     </dd>
                   </div>
                   {b.rateType && b.rateAmount && (
                     <div>
-                      <dt className="text-xs text-ink/50">{t('account.bookings.rate')}</dt>
+                      <dt className="text-xs text-muted">{t('account.bookings.rate')}</dt>
                       <dd className="text-ink">
                         LKR {Number(b.rateAmount).toLocaleString('en-LK', { minimumFractionDigits: 2 })} {t(`account.bookings.rateUnit.${b.rateType}`)}
                       </dd>
@@ -98,9 +98,9 @@ export default function MyBookingsPage() {
                   </div>
                 )}
                 <div className="mt-3 border-t border-border pt-2">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('account.bookings.shifts')}</p>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('account.bookings.shifts')}</p>
                   {b.shifts.length === 0 ? (
-                    <p className="py-2 text-sm text-ink/50">{t('account.bookings.noShifts')}</p>
+                    <p className="py-2 text-sm text-muted">{t('account.bookings.noShifts')}</p>
                   ) : (
                     <ShiftList
                       shifts={b.shifts}
@@ -136,7 +136,7 @@ function BookingIssues({ booking, reports }: { booking: ClientBooking; reports: 
     <div className="mt-3 border-t border-border pt-3">
       {reports.length > 0 && (
         <div className="mb-3">
-          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-ink/50">{t('issues.yourReports')}</p>
+          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted">{t('issues.yourReports')}</p>
           <IssueReportList reports={reports} />
         </div>
       )}

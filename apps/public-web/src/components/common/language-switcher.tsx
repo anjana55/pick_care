@@ -20,7 +20,7 @@ export function LanguageSwitcher() {
           aria-pressed={locale === code}
           className={cn(
             'rounded-DEFAULT px-2.5 py-1 text-sm font-medium transition-colors',
-            locale === code ? 'bg-brand text-white' : 'text-ink/70 hover:bg-brand-light',
+            locale === code ? 'bg-brand text-white' : 'text-muted hover:bg-brand-light',
           )}
         >
           {LABELS[code]}

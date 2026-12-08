@@ -66,13 +66,13 @@ function WhatsappLoginInner() {
       <div className="flex flex-1 items-center justify-center px-4 py-10">
         <div className="w-full max-w-sm rounded-lg border border-border bg-white p-8">
           <h1 className="text-lg font-semibold text-ink">{recovering ? t('whatsapp.recover.title') : t('whatsapp.login.title')}</h1>
-          <p className="mt-1 text-sm text-ink/60">{recovering ? t('whatsapp.recover.subtitle') : t('whatsapp.login.subtitle')}</p>
+          <p className="mt-1 text-sm text-muted">{recovering ? t('whatsapp.recover.subtitle') : t('whatsapp.login.subtitle')}</p>
 
           <div className="mt-6">
             {isLoading ? (
-              <p className="text-sm text-ink/50">…</p>
+              <p className="text-sm text-muted">…</p>
             ) : !available ? (
-              <p className="text-sm text-ink/70">{t('whatsapp.unavailable')}</p>
+              <p className="text-sm text-muted">{t('whatsapp.unavailable')}</p>
             ) : step === 'phone' ? (
               <form onSubmit={requestCode} className="space-y-4">
                 <div>
@@ -86,7 +86,7 @@ function WhatsappLoginInner() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                   />
-                  <p className="mt-1 text-xs text-ink/50">{t('whatsapp.login.phoneHint')}</p>
+                  <p className="mt-1 text-xs text-muted">{t('whatsapp.login.phoneHint')}</p>
                 </div>
                 {error && (
                   <p role="alert" className="text-sm text-danger">
@@ -115,7 +115,7 @@ function WhatsappLoginInner() {
             )}
           </div>
 
-          <div className="mt-6 space-y-2 text-center text-sm text-ink/60">
+          <div className="mt-6 space-y-2 text-center text-sm text-muted">
             {recovering ? (
               <p>
                 <Link href="/login/whatsapp" className="font-medium text-brand-dark hover:underline">

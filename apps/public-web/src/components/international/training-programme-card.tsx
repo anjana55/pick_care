@@ -21,11 +21,11 @@ export function TrainingProgrammeCard({ programme, children }: { programme: Publ
         <span className="rounded-full bg-accent-light px-2.5 py-0.5 text-xs font-semibold text-accent-dark">
           {t(`workAbroad.categories.${programme.category}`)}
         </span>
-        <span className="rounded-full bg-paper px-2.5 py-0.5 text-xs font-semibold text-ink/70">{fee}</span>
+        <span className="rounded-full bg-paper px-2.5 py-0.5 text-xs font-semibold text-muted">{fee}</span>
       </div>
       <h3 className="mt-3 text-base font-semibold text-ink">{programme.title}</h3>
-      <p className="mt-1 flex-1 whitespace-pre-line text-sm text-ink/70">{programme.description}</p>
-      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink/60">
+      <p className="mt-1 flex-1 whitespace-pre-line text-sm text-muted">{programme.description}</p>
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
         <li className="flex items-center gap-1">
           <MonitorSmartphone className="h-3.5 w-3.5" aria-hidden />
           {t(`workAbroad.formats.${programme.format}`)}

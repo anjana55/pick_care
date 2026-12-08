@@ -10,8 +10,8 @@ import { useStaffReviews } from '@/lib/hooks/use-reviews';
 import { Input } from '@/components/ui/input';
 import { ListPagination } from '@/components/ui/list-pagination';
 import { StaffReviewCard } from '@/components/reviews/review-card';
-import { cn } from '@/lib/utils';
 import { HelpHint } from '@/components/help/help-button';
+import { tabClass, tabStripClass } from '@/components/ui/tabs';
 
 /**
  * Reviews (ADMIN + STAFF): written reviews waiting for approval, low ratings
@@ -52,11 +52,11 @@ export default function ReviewsPage() {
           <h1 className="text-xl font-semibold text-ink">{t('reviews.title')}</h1>
           <HelpHint topic="moderate-reviews" />
         </div>
-        <p className="mt-1 max-w-3xl text-sm text-ink/60">{t('reviews.subtitle')}</p>
+        <p className="mt-1 max-w-3xl text-sm text-muted">{t('reviews.subtitle')}</p>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="tablist" aria-label={t('reviews.title')} className="flex flex-wrap gap-1">
+        <div role="tablist" aria-label={t('reviews.title')} className={tabStripClass}>
           {STAFF_REVIEW_FILTERS.map((f) => {
             const n = count(f);
             return (
@@ -68,10 +68,7 @@ export default function ReviewsPage() {
                   setFilter(f);
                   setPage(1);
                 }}
-                className={cn(
-                  'flex items-center gap-2 rounded px-3 py-1.5 text-sm font-medium',
-                  filter === f ? 'bg-brand-light text-brand-dark' : 'text-ink/70 hover:bg-paper hover:text-ink',
-                )}
+                className={tabClass(filter === f)}
               >
                 {t(`reviews.tabs.${f}`)}
                 {n ? (
@@ -91,14 +88,14 @@ export default function ReviewsPage() {
         />
       </div>
 
-      {isLoading && <p className="text-sm text-ink/60">{t('common.loading')}</p>}
+      {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
       {isError && (
         <p role="alert" className="text-sm text-danger">
           {t('common.actionFailed')}
         </p>
       )}
       {data && data.items.length === 0 && (
-        <p className="rounded-lg border border-dashed border-border bg-white p-8 text-center text-sm text-ink/60">{t(`reviews.empty.${filter}`)}</p>
+        <p className="rounded-lg border border-dashed border-border bg-white p-8 text-center text-sm text-muted">{t(`reviews.empty.${filter}`)}</p>
       )}
       {data && data.items.length > 0 && (
         <div className="space-y-3">

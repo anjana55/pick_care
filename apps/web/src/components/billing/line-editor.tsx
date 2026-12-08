@@ -150,7 +150,7 @@ export function LineEditor({
     <div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[960px] text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-ink/50">
+          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="w-36 px-3 py-2 font-medium">{t('billing.lines.date')}</th>
               <th className="min-w-[16rem] px-3 py-2 font-medium">{t('billing.lines.description')}</th>
@@ -166,7 +166,7 @@ export function LineEditor({
           <tbody className="divide-y divide-border">
             {rows.length === 0 && (
               <tr>
-                <td colSpan={9} className="px-3 py-6 text-center text-ink/50">
+                <td colSpan={9} className="px-3 py-6 text-center text-muted">
                   {t('billing.lines.empty')}
                 </td>
               </tr>
@@ -177,7 +177,7 @@ export function LineEditor({
               const unpriced = r.kind === 'SHIFT' && Number(r.unitPrice) === 0;
               return (
                 <tr key={r.key} className={cn('align-top', problem && 'bg-danger-light/30', unpriced && !problem && 'bg-accent-light/40')}>
-                  <td className="whitespace-nowrap px-3 py-2 text-ink/70">
+                  <td className="whitespace-nowrap px-3 py-2 text-muted">
                     {r.kind === 'SHIFT' || readOnly ? (
                       r.serviceDate ? (
                         fmtDate(r.serviceDate, locale)
@@ -202,13 +202,13 @@ export function LineEditor({
                     <div className="mb-1 flex items-center gap-2">
                       <span
                         className={cn(
-                          'rounded px-1.5 text-[11px] font-medium uppercase tracking-wide',
-                          r.kind === 'SHIFT' ? 'bg-paper text-ink/50' : r.kind === 'ITEM' ? 'bg-brand-light text-brand-dark' : 'bg-accent-light text-accent',
+                          'rounded px-1.5 text-xs font-medium uppercase tracking-wide',
+                          r.kind === 'SHIFT' ? 'bg-paper text-muted' : r.kind === 'ITEM' ? 'bg-brand-light text-brand-dark' : 'bg-accent-light text-accent',
                         )}
                       >
                         {t(`billing.kind.${mode}.${r.kind}`)}
                       </span>
-                      {r.bookingReference && <span className="text-xs tabular-nums text-ink/40">{r.bookingReference}</span>}
+                      {r.bookingReference && <span className="text-xs tabular-nums text-muted">{r.bookingReference}</span>}
                     </div>
                     {readOnly ? (
                       <span className="text-ink">{r.description}</span>
@@ -239,7 +239,7 @@ export function LineEditor({
                   </td>
                   <td className="px-3 py-2">
                     {readOnly || r.kind === 'SHIFT' ? (
-                      <span className="text-ink/70">{t(`billing.unit.${r.unit}`)}</span>
+                      <span className="text-muted">{t(`billing.unit.${r.unit}`)}</span>
                     ) : (
                       <Select
                         className="h-8 px-2"
@@ -272,12 +272,12 @@ export function LineEditor({
                   <td className="px-3 py-2">
                     {readOnly ? (
                       line && Number(line.discount) > 0 ? (
-                        <span className="text-ink/70">
+                        <span className="text-muted">
                           −{formatLkr(line.discount).replace('LKR ', '')}
-                          {r.discountType === 'PERCENT' && <span className="ml-1 text-xs text-ink/50">({Number(r.discountValue)}%)</span>}
+                          {r.discountType === 'PERCENT' && <span className="ml-1 text-xs text-muted">({Number(r.discountValue)}%)</span>}
                         </span>
                       ) : (
-                        <span className="text-ink/30">—</span>
+                        <span className="text-muted">—</span>
                       )
                     ) : (
                       <div className="flex gap-1">
@@ -323,7 +323,7 @@ export function LineEditor({
                       <button
                         type="button"
                         onClick={() => onChange(rows.filter((x) => x.key !== r.key))}
-                        className="rounded p-1.5 text-ink/40 hover:bg-danger-light hover:text-danger"
+                        className="rounded p-1.5 text-muted hover:bg-danger-light hover:text-danger"
                         aria-label={t('billing.lines.remove')}
                         title={t('billing.lines.remove')}
                       >
@@ -370,7 +370,7 @@ export function TotalsBlock({
   const { t } = useTranslation();
   const row = (label: string, value: string, strong = false) => (
     <div className={cn('flex justify-between gap-6 py-1', strong && 'border-t border-border pt-2 text-base font-semibold text-ink')}>
-      <dt className={strong ? '' : 'text-ink/60'}>{label}</dt>
+      <dt className={strong ? '' : 'text-muted'}>{label}</dt>
       <dd className="whitespace-nowrap tabular-nums">{value}</dd>
     </div>
   );

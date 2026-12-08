@@ -90,7 +90,7 @@ export default function BillingSettingsPage() {
   }, [settings]);
 
   if (authLoading || !user || user.role !== 'ADMIN' || isLoading || !draft || !settings) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) => {
@@ -123,7 +123,7 @@ export default function BillingSettingsPage() {
           <CardTitle>{t('billingAdmin.businessTitle')}</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-2">
-          <p className="text-sm text-ink/60 sm:col-span-2">{t('billingAdmin.businessHint')}</p>
+          <p className="text-sm text-muted sm:col-span-2">{t('billingAdmin.businessHint')}</p>
           <div>
             <Label htmlFor="bName" required>
               {t('billingAdmin.businessName')}
@@ -190,7 +190,7 @@ export default function BillingSettingsPage() {
               onChange={(e) => set('paymentTermsDays', Number(e.target.value))}
             />
           </div>
-          <p className="text-xs text-ink/50 sm:col-span-3">{t('billingAdmin.numberingHint', { example: exampleNumber })}</p>
+          <p className="text-xs text-muted sm:col-span-3">{t('billingAdmin.numberingHint', { example: exampleNumber })}</p>
           <div className="sm:col-span-3">
             <Label htmlFor="defaultTiming">{t('billingAdmin.defaultTiming')}</Label>
             <Select
@@ -206,7 +206,7 @@ export default function BillingSettingsPage() {
                 </option>
               ))}
             </Select>
-            <p id="defaultTimingHint" className="mt-1 text-xs text-ink/50">
+            <p id="defaultTimingHint" className="mt-1 text-xs text-muted">
               {t(`bookings.billingTiming.hint.${draft.defaultBillingTiming}`, { days: draft.advanceLeadDays })} {t('billingAdmin.defaultTimingHint')}
             </p>
           </div>
@@ -222,7 +222,7 @@ export default function BillingSettingsPage() {
               aria-describedby="leadDaysHint"
               onChange={(e) => set('advanceLeadDays', Number(e.target.value))}
             />
-            <p id="leadDaysHint" className="mt-1 text-xs text-ink/50">
+            <p id="leadDaysHint" className="mt-1 text-xs text-muted">
               {t('billingAdmin.leadDaysHint', { days: draft.advanceLeadDays, terms: draft.paymentTermsDays })}
             </p>
           </div>
@@ -249,7 +249,7 @@ export default function BillingSettingsPage() {
             <input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand" checked={draft.taxEnabled} onChange={(e) => set('taxEnabled', e.target.checked)} />
             <span>
               <span className="font-medium text-ink">{t('billingAdmin.taxEnabled')}</span>
-              <span className="block text-xs text-ink/50">{t('billingAdmin.taxHint')}</span>
+              <span className="block text-xs text-muted">{t('billingAdmin.taxHint')}</span>
             </span>
           </label>
           <div className="grid gap-3 sm:grid-cols-3">
@@ -272,12 +272,12 @@ export default function BillingSettingsPage() {
       <Card>
         <CardHeader className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle>{t('billingAdmin.payhereTitle')}</CardTitle>
-          <span className={`rounded px-2 py-0.5 text-xs font-medium ${settings.payhereUsable ? 'bg-brand text-white' : 'bg-paper text-ink/60'}`}>
+          <span className={`rounded px-2 py-0.5 text-xs font-medium ${settings.payhereUsable ? 'bg-brand text-white' : 'bg-paper text-muted'}`}>
             {settings.payhereUsable ? t('billingAdmin.payhereOn', { mode: t(`billingAdmin.mode.${settings.payhereMode}`) }) : t('billingAdmin.payhereOff')}
           </span>
         </CardHeader>
         <CardContent className="space-y-3">
-          <p className="text-sm text-ink/60">{t('billingAdmin.payhereHint')}</p>
+          <p className="text-sm text-muted">{t('billingAdmin.payhereHint')}</p>
           <label className="flex items-center gap-3 text-sm">
             <input type="checkbox" className="h-4 w-4 accent-brand" checked={draft.payhereEnabled} onChange={(e) => set('payhereEnabled', e.target.checked)} />
             <span className="font-medium text-ink">{t('billingAdmin.payhereEnabled')}</span>
@@ -316,7 +316,7 @@ export default function BillingSettingsPage() {
                 }
               />
               {settings.payhereMerchantSecretSet && (
-                <label className="mt-1 flex items-center gap-2 text-xs text-ink/60">
+                <label className="mt-1 flex items-center gap-2 text-xs text-muted">
                   <input
                     type="checkbox"
                     className="accent-brand"
@@ -326,7 +326,7 @@ export default function BillingSettingsPage() {
                   {t('billingAdmin.clearSecret')}
                 </label>
               )}
-              <p className="mt-1 text-xs text-ink/50">{t('billingAdmin.secretHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('billingAdmin.secretHint')}</p>
             </div>
             <div className="sm:col-span-2">
               <Label htmlFor="phNotify">{t('billingAdmin.notifyBase')}</Label>
@@ -337,7 +337,7 @@ export default function BillingSettingsPage() {
                 onChange={(e) => set('payhereNotifyBaseUrl', e.target.value)}
                 placeholder="https://pickcare.lk/api"
               />
-              <div className="mt-1 flex items-center gap-2 text-xs text-ink/50">
+              <div className="mt-1 flex items-center gap-2 text-xs text-muted">
                 <span>
                   {t('billingAdmin.notifyUrl')} <code className="rounded bg-paper px-1">{settings.payhereNotifyUrl}</code>
                 </span>

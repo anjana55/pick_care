@@ -29,7 +29,7 @@ export function EnquiriesTab() {
       {adding && <NewEnquiryForm onCancel={() => setAdding(false)} />}
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
+          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           <Input
             placeholder={t('international.enquiries.search')}
             className="pl-9"
@@ -64,8 +64,8 @@ export function EnquiriesTab() {
       </div>
 
       <div className="overflow-x-auto rounded-lg border border-border bg-white">
-        <table className="w-full min-w-[760px] text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-ink/50">
+        <table className="table-stack w-full min-w-[760px] text-left text-sm">
+          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('international.enquiries.reference')}</th>
               <th className="px-4 py-3 font-medium">{t('international.enquiries.employer')}</th>
@@ -78,14 +78,14 @@ export function EnquiriesTab() {
           <tbody>
             {isLoading && (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={6} className="px-4 py-8 text-center text-muted">
                   {t('common.loading')}
                 </td>
               </tr>
             )}
             {!isLoading && data?.items.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={6} className="px-4 py-8 text-center text-muted">
                   {t('international.enquiries.empty')}
                 </td>
               </tr>
@@ -99,7 +99,7 @@ export function EnquiriesTab() {
                 </td>
                 <td className="px-4 py-3">
                   <div className="font-medium text-ink">{e.organisationName}</div>
-                  <div className="text-xs text-ink/60">
+                  <div className="text-xs text-muted">
                     {t(`international.employerTypes.${e.organisationType}`)} · {e.contactName}
                   </div>
                   {e.caregiver && (
@@ -114,7 +114,7 @@ export function EnquiriesTab() {
                 <td className="px-4 py-3">
                   <EnquiryStatusBadge status={e.status} />
                 </td>
-                <td className="px-4 py-3 text-ink/70">{new Date(e.createdAt).toLocaleString()}</td>
+                <td className="px-4 py-3 text-muted">{new Date(e.createdAt).toLocaleString()}</td>
               </tr>
             ))}
           </tbody>
@@ -122,7 +122,7 @@ export function EnquiriesTab() {
       </div>
 
       {data && totalPages > 1 && (
-        <div className="mt-4 flex items-center justify-between text-sm text-ink/60">
+        <div className="mt-4 flex items-center justify-between text-sm text-muted">
           <span>{t('requests.pageOf', { page, totalPages })}</span>
           <div className="flex gap-2">
             <Button variant="secondary" size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>

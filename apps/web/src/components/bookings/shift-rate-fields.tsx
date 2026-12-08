@@ -84,9 +84,9 @@ export function ShiftRateFields({
     lockedText: string,
   ) => (
     <fieldset className="min-w-0">
-      <legend className="mb-1 text-xs font-medium text-ink/60">{title}</legend>
+      <legend className="mb-1 text-xs font-medium text-muted">{title}</legend>
       {locked ? (
-        <p className="flex items-start gap-1.5 rounded bg-ink/5 px-2 py-1.5 text-xs text-ink/60">
+        <p className="flex items-start gap-1.5 rounded bg-ink/5 px-2 py-1.5 text-xs text-muted">
           <Lock size={12} className="mt-0.5 shrink-0" aria-hidden />
           {lockedText}
         </p>
@@ -210,7 +210,7 @@ export function ShiftRateChips({ shift }: { shift: BookingShift }) {
         const cls =
           c.tone === 'rate'
             ? 'rounded bg-brand-light px-1.5 py-0.5 text-xs font-medium tabular-nums text-brand-dark'
-            : 'rounded border border-border px-1.5 py-0.5 text-xs tabular-nums text-ink/60 hover:text-ink';
+            : 'rounded border border-border px-1.5 py-0.5 text-xs tabular-nums text-muted hover:text-ink';
         return c.href ? (
           <Link key={c.key} href={c.href} className={cls}>
             {c.text}

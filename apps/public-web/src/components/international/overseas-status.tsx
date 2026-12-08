@@ -51,12 +51,12 @@ export function MyPlacementCard() {
           .filter(([, d]) => d)
           .map(([key, d]) => (
             <div key={key} className="flex justify-between gap-3 border-b border-white pb-1">
-              <dt className="text-ink/60">{t(`portal.workAbroad.placement.${key}`)}</dt>
+              <dt className="text-muted">{t(`portal.workAbroad.placement.${key}`)}</dt>
               <dd className="tabular-nums text-ink">{fmtDate(d!, locale)}</dd>
             </div>
           ))}
       </dl>
-      <p className="mt-4 text-sm text-ink/70">{t('portal.workAbroad.placement.help')}</p>
+      <p className="mt-4 text-sm text-muted">{t('portal.workAbroad.placement.help')}</p>
     </section>
   );
 }
@@ -75,7 +75,7 @@ export function MyApplicationsCard() {
           <h2 id="applications-title" className="text-lg font-semibold text-ink">
             {t('portal.workAbroad.applications.title')}
           </h2>
-          <p className="mt-1 text-sm text-ink/60">{t('portal.workAbroad.applications.intro')}</p>
+          <p className="mt-1 text-sm text-muted">{t('portal.workAbroad.applications.intro')}</p>
         </div>
         <Link
           href="/work-abroad/vacancies"
@@ -86,7 +86,7 @@ export function MyApplicationsCard() {
         </Link>
       </div>
       {isLoading && <div className="mt-4 h-16 animate-pulse rounded bg-paper" aria-hidden />}
-      {!isLoading && data.length === 0 && <p className="mt-4 text-sm text-ink/60">{t('portal.workAbroad.applications.none')}</p>}
+      {!isLoading && data.length === 0 && <p className="mt-4 text-sm text-muted">{t('portal.workAbroad.applications.none')}</p>}
       {data.length > 0 && (
         <ul className="mt-4 divide-y divide-border rounded border border-border">
           {data.map((a) => (
@@ -95,7 +95,7 @@ export function MyApplicationsCard() {
                 <Link href={`/work-abroad/vacancies/${a.vacancy.reference}`} className="text-sm font-medium text-ink hover:text-brand-dark hover:underline">
                   {a.vacancy.title}
                 </Link>
-                <p className="text-xs text-ink/60">
+                <p className="text-xs text-muted">
                   {[a.vacancy.city, countries.name(a.vacancy.country)].filter(Boolean).join(', ')} ·{' '}
                   {t('vacancies.apply.sentOn', { date: fmtDate(a.createdAt.slice(0, 10), locale) })}
                 </p>
@@ -107,7 +107,7 @@ export function MyApplicationsCard() {
                     a.status === 'PUT_FORWARD'
                       ? 'bg-brand text-white'
                       : a.status === 'NOT_SUCCESSFUL'
-                        ? 'bg-ink/10 text-ink/60'
+                        ? 'bg-ink/10 text-muted'
                         : 'bg-accent-light text-accent-dark',
                   )}
                 >
@@ -151,13 +151,13 @@ export function DatedDocumentsCard() {
         {urgent ? <AlertTriangle className="h-5 w-5 text-amber-600" aria-hidden /> : <FileClock className="h-5 w-5 text-brand" aria-hidden />}
         {t('portal.workAbroad.dated.title')}
       </h2>
-      <p className="mt-1 text-sm text-ink/70">{t('portal.workAbroad.dated.intro')}</p>
+      <p className="mt-1 text-sm text-muted">{t('portal.workAbroad.dated.intro')}</p>
       <ul className="mt-4 space-y-2">
         {data.map((d) => (
           <li key={d.key} className="flex flex-wrap items-center justify-between gap-3 rounded bg-white px-4 py-2.5 text-sm">
             <span className="font-medium text-ink">{t(`portal.documents.types.${d.documentType}`)}</span>
             <span className="flex items-center gap-2">
-              <span className="tabular-nums text-ink/70">{fmtDate(d.expiresOn, locale)}</span>
+              <span className="tabular-nums text-muted">{fmtDate(d.expiresOn, locale)}</span>
               <span className={cn('rounded-full px-2 py-0.5 text-xs font-semibold', STATE_STYLE[d.state])}>
                 {d.state === 'EXPIRED'
                   ? t('portal.workAbroad.dated.expired')

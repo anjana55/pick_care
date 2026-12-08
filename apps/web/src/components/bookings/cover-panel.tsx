@@ -15,8 +15,8 @@ const STATUS_STYLES: Record<CareOfferStatus, string> = {
   OFFERED: 'bg-accent-light text-accent',
   ACCEPTED: 'bg-brand-light text-brand-dark',
   DECLINED: 'bg-danger-light text-danger',
-  EXPIRED: 'bg-ink/10 text-ink/70',
-  WITHDRAWN: 'bg-ink/10 text-ink/70',
+  EXPIRED: 'bg-ink/10 text-muted',
+  WITHDRAWN: 'bg-ink/10 text-muted',
 };
 /** Ticked to begin with: the same number the agent would ask at once. */
 const PRESELECTED = 3;
@@ -43,7 +43,7 @@ export function CoverPanel({ shiftId, onClose }: { shiftId: string; onClose: () 
   }, [data, picked]);
 
   const message = (err: unknown) => (err instanceof ApiError && err.message ? err.message : t('visits.coverPanel.error'));
-  if (isLoading || !data) return <p className="mt-3 border-t border-border pt-3 text-sm text-ink/50">{t('common.loading')}</p>;
+  if (isLoading || !data) return <p className="mt-3 border-t border-border pt-3 text-sm text-muted">{t('common.loading')}</p>;
 
   const chosen = data.suggestions.filter((s) => picked?.has(s.caregiverId));
   const accepted = data.offers.find((o) => o.status === 'ACCEPTED' && o.caregiver.id === data.caregiver.id);
@@ -61,7 +61,7 @@ export function CoverPanel({ shiftId, onClose }: { shiftId: string; onClose: () 
     <section aria-label={t('visits.coverPanel.title')} className="mt-3 space-y-3 border-t border-border pt-3" data-testid={`cover-${shiftId}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-sm font-semibold text-ink">{t('visits.coverPanel.title')}</h3>
-        <p className="text-xs text-ink/60">
+        <p className="text-xs text-muted">
           {data.pay
             ? t('visits.coverPanel.pay', { amount: money(data.pay.amount), unit: t(`pricing.units.${data.pay.rateType}`) })
             : t('visits.coverPanel.payOpen')}
@@ -71,12 +71,12 @@ export function CoverPanel({ shiftId, onClose }: { shiftId: string; onClose: () 
       {accepted && (
         <p className="rounded bg-brand-light px-3 py-2 text-sm text-brand-dark">{t('visits.coverPanel.accepted', { name: accepted.caregiver.fullName })}</p>
       )}
-      {data.blocked && !accepted && <p className="text-sm text-ink/70">{t(`visits.coverPanel.blocked.${data.blocked}`)}</p>}
-      {data.billedOn && !data.blocked && !accepted && <p className="text-xs text-ink/60">{t('visits.coverPanel.billed', { doc: data.billedOn })}</p>}
+      {data.blocked && !accepted && <p className="text-sm text-muted">{t(`visits.coverPanel.blocked.${data.blocked}`)}</p>}
+      {data.billedOn && !data.blocked && !accepted && <p className="text-xs text-muted">{t('visits.coverPanel.billed', { doc: data.billedOn })}</p>}
 
       {data.offers.length > 0 && (
         <div>
-          <h4 className="text-xs font-medium uppercase tracking-wide text-ink/50">{t('visits.coverPanel.asked')}</h4>
+          <h4 className="text-xs font-medium uppercase tracking-wide text-muted">{t('visits.coverPanel.asked')}</h4>
           <ul>
             {data.offers.map((o) => (
               <li key={o.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border py-2 first:border-t-0">
@@ -84,8 +84,8 @@ export function CoverPanel({ shiftId, onClose }: { shiftId: string; onClose: () 
                   <Link href={`/caregivers/${o.caregiver.id}`} className="font-medium text-ink hover:underline">
                     {o.caregiver.fullName}
                   </Link>
-                  <span className="ml-2 text-xs text-ink/50">{o.caregiver.registrationNumber}</span>
-                  <p className="text-xs text-ink/50">
+                  <span className="ml-2 text-xs text-muted">{o.caregiver.registrationNumber}</span>
+                  <p className="text-xs text-muted">
                     {o.status === 'OFFERED'
                       ? t('careOffers.until', { when: fmtTime(o.expiresAt, locale) })
                       : o.respondedAt
@@ -116,12 +116,12 @@ export function CoverPanel({ shiftId, onClose }: { shiftId: string; onClose: () 
 
       {showSuggestions && (
         <div>
-          <h4 className="text-xs font-medium uppercase tracking-wide text-ink/50">{t('visits.coverPanel.suggested')}</h4>
+          <h4 className="text-xs font-medium uppercase tracking-wide text-muted">{t('visits.coverPanel.suggested')}</h4>
           {data.suggestions.length === 0 ? (
-            <p className="mt-1 text-sm text-ink/70">{waiting ? t('visits.coverPanel.noneLeft') : t('visits.coverPanel.none')}</p>
+            <p className="mt-1 text-sm text-muted">{waiting ? t('visits.coverPanel.noneLeft') : t('visits.coverPanel.none')}</p>
           ) : (
             <>
-              <p id={`cover-hint-${shiftId}`} className="mt-1 text-xs text-ink/60">
+              <p id={`cover-hint-${shiftId}`} className="mt-1 text-xs text-muted">
                 {t('visits.coverPanel.suggestedHint', { minutes: data.offerMinutes })}
               </p>
               <ul aria-describedby={`cover-hint-${shiftId}`}>
@@ -131,8 +131,8 @@ export function CoverPanel({ shiftId, onClose }: { shiftId: string; onClose: () 
                       <input type="checkbox" className="mt-1" checked={picked?.has(s.caregiverId) ?? false} onChange={() => toggle(s.caregiverId)} />
                       <span className="min-w-0 flex-1">
                         <span className="font-medium text-ink">{s.fullName}</span>
-                        <span className="ml-2 text-xs text-ink/50">{s.registrationNumber}</span>
-                        <span className="block text-xs text-ink/60">{s.reasons.join(' · ')}</span>
+                        <span className="ml-2 text-xs text-muted">{s.registrationNumber}</span>
+                        <span className="block text-xs text-muted">{s.reasons.join(' · ')}</span>
                       </span>
                     </label>
                     {s.phone && (

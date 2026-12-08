@@ -5,8 +5,8 @@ const STYLES: Record<CareRequestStatus, string> = {
   NEW: 'bg-accent-light text-accent',
   IN_PROGRESS: 'bg-brand-light text-brand-dark',
   INTRODUCED: 'bg-brand text-white',
-  CLOSED: 'bg-ink/10 text-ink/60',
-  CANCELLED: 'bg-ink/10 text-ink/60',
+  CLOSED: 'bg-ink/10 text-muted',
+  CANCELLED: 'bg-ink/10 text-muted',
 };
 
 export function RequestStatusBadge({ status, label }: { status: CareRequestStatus; label: string }) {

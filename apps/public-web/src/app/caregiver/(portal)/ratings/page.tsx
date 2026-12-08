@@ -12,7 +12,7 @@ export default function CaregiverRatingsPage() {
   const { t } = useTranslation();
   return (
     <>
-      <Link href="/caregiver/profile" className="mb-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink/60 hover:text-brand">
+      <Link href="/caregiver/profile" className="mb-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted hover:text-brand">
         <ArrowLeft className="h-4 w-4" aria-hidden />
         {t('portal.nav.profile')}
       </Link>
@@ -20,7 +20,7 @@ export default function CaregiverRatingsPage() {
         <h1 id="ratings-title" className="text-base font-semibold text-ink">
           {t('reviews.caregiver.title')}
         </h1>
-        <p className="mt-1 text-sm text-ink/60">{t('reviews.caregiver.subtitle')}</p>
+        <p className="mt-1 text-sm text-muted">{t('reviews.caregiver.subtitle')}</p>
         <div className="mt-4">
           <MyRatings />
         </div>

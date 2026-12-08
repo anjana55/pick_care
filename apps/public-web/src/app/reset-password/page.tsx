@@ -70,13 +70,13 @@ function ResetPasswordInner() {
       <SiteHeader maxWidth="sm" />
       <div className="flex flex-1 items-center justify-center px-4 py-10">
         <div className="w-full max-w-sm rounded-lg border border-border bg-white p-8">
-          {state.status === 'checking' && <p className="text-center text-sm text-ink/60">{t('common.loading')}</p>}
+          {state.status === 'checking' && <p className="text-center text-sm text-muted">{t('common.loading')}</p>}
 
           {state.status === 'invalid' && (
             <div className="text-center">
               <XCircle size={40} className="mx-auto mb-4 text-danger" aria-hidden />
               <h1 className="mb-2 text-lg font-semibold text-ink">{t('passwordReset.invalidTitle')}</h1>
-              <p className="text-sm text-ink/60">{t('passwordReset.invalidBody')}</p>
+              <p className="text-sm text-muted">{t('passwordReset.invalidBody')}</p>
               <Link href="/forgot-password" className="mt-6 inline-block text-sm font-medium text-brand-dark hover:underline">
                 {t('passwordReset.askAgain')}
               </Link>
@@ -87,7 +87,7 @@ function ResetPasswordInner() {
             <div className="text-center">
               <CheckCircle2 size={40} className="mx-auto mb-4 text-brand" aria-hidden />
               <h1 className="mb-2 text-lg font-semibold text-ink">{t('passwordReset.doneTitle')}</h1>
-              <p className="text-sm text-ink/60">{t('passwordReset.doneBody')}</p>
+              <p className="text-sm text-muted">{t('passwordReset.doneBody')}</p>
               <Link
                 href={loginPathFor(state.role)}
                 className="mt-6 inline-flex rounded-DEFAULT bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark"
@@ -100,7 +100,7 @@ function ResetPasswordInner() {
           {state.status === 'ready' && (
             <>
               <h1 className="text-lg font-semibold text-ink">{state.firstPassword ? t('passwordReset.setTitle') : t('passwordReset.resetTitle')}</h1>
-              <p className="mt-1 text-sm text-ink/60">{state.email ? t('passwordReset.forAccount', { email: state.email }) : t('passwordReset.chooseBody')}</p>
+              <p className="mt-1 text-sm text-muted">{state.email ? t('passwordReset.forAccount', { email: state.email }) : t('passwordReset.chooseBody')}</p>
               <form
                 className="mt-6 space-y-4"
                 onSubmit={(e) => {
@@ -120,7 +120,7 @@ function ResetPasswordInner() {
                     maxLength={128}
                     required
                   />
-                  <p className={`mt-1 text-xs ${tooShort ? 'text-danger' : 'text-ink/50'}`}>{t('passwordReset.rule', { n: MIN_LENGTH })}</p>
+                  <p className={`mt-1 text-xs ${tooShort ? 'text-danger' : 'text-muted'}`}>{t('passwordReset.rule', { n: MIN_LENGTH })}</p>
                 </div>
                 <div>
                   <Label htmlFor="confirm-password">{t('passwordReset.confirmPassword')}</Label>
@@ -142,7 +142,7 @@ function ResetPasswordInner() {
                 <Button type="submit" className="w-full" disabled={!canSubmit}>
                   {pending ? t('common.loading') : t('passwordReset.save')}
                 </Button>
-                <p className="text-center text-xs text-ink/50">{t('passwordReset.signOutNote')}</p>
+                <p className="text-center text-xs text-muted">{t('passwordReset.signOutNote')}</p>
               </form>
             </>
           )}

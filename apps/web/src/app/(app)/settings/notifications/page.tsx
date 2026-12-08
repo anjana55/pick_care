@@ -46,7 +46,7 @@ export default function NotificationSettingsPage() {
   }, [settings, draft]);
 
   if (authLoading || !user || user.role !== 'ADMIN' || isLoading || !draft) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   const bad = {
@@ -101,7 +101,7 @@ export default function NotificationSettingsPage() {
         onChange={(e) => change({ [key]: e.target.value } as Partial<Draft>)}
         className="max-w-[8rem]"
       />
-      <p id={`${key}-hint`} className={`mt-1 text-xs ${bad[key] ? 'text-danger' : 'text-ink/50'}`}>
+      <p id={`${key}-hint`} className={`mt-1 text-xs ${bad[key] ? 'text-danger' : 'text-muted'}`}>
         {hint}
       </p>
     </div>
@@ -110,19 +110,19 @@ export default function NotificationSettingsPage() {
   return (
     <div className="max-w-3xl">
       <h2 className="mb-1 text-lg font-semibold text-ink">{t('notificationsAdmin.title')}</h2>
-      <p className="mb-4 text-sm text-ink/60">{t('notificationsAdmin.subtitle')}</p>
+      <p className="mb-4 text-sm text-muted">{t('notificationsAdmin.subtitle')}</p>
       <Card>
         <CardContent className="space-y-5 pt-5">
           <label className="flex items-start gap-3">
             <input type="checkbox" className="mt-1 h-4 w-4" checked={draft.remindersEnabled} onChange={(e) => change({ remindersEnabled: e.target.checked })} />
             <span>
               <span className="block text-sm font-medium text-ink">{t('notificationsAdmin.remindersEnabled')}</span>
-              <span className="block text-xs text-ink/50">{t('notificationsAdmin.remindersEnabledHint')}</span>
+              <span className="block text-xs text-muted">{t('notificationsAdmin.remindersEnabledHint')}</span>
             </span>
           </label>
           <fieldset>
             <legend className="mb-1 text-sm font-medium text-ink">{t('notificationsAdmin.quietHours')}</legend>
-            <p className="mb-2 text-xs text-ink/50">{t('notificationsAdmin.quietHoursHint')}</p>
+            <p className="mb-2 text-xs text-muted">{t('notificationsAdmin.quietHoursHint')}</p>
             <div className="flex flex-wrap gap-4">
               {hour('quietStartHour', t('notificationsAdmin.from'))}
               {hour('quietEndHour', t('notificationsAdmin.until'))}

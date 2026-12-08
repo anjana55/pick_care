@@ -122,8 +122,8 @@ export default function CaregiverSignupPage() {
       <CaregiverRegisterShell narrow>
         <div className="rounded-lg border border-border bg-white p-6 text-center">
           <h1 className="mb-1 text-lg font-semibold text-ink">{t('signup.checkEmailTitle')}</h1>
-          <p className="mb-2 text-sm text-ink/60">{t('signup.checkEmailBody', { email: emailResult.email })}</p>
-          {emailResult.registrationNumber && <p className="mb-4 text-xs text-ink/50">{t('signup.regNumber', { number: emailResult.registrationNumber })}</p>}
+          <p className="mb-2 text-sm text-muted">{t('signup.checkEmailBody', { email: emailResult.email })}</p>
+          {emailResult.registrationNumber && <p className="mb-4 text-xs text-muted">{t('signup.regNumber', { number: emailResult.registrationNumber })}</p>}
           {emailResult.devVerificationUrl && (
             <div className="mb-4 rounded border border-dashed border-accent bg-accent-light p-3 text-left">
               <p className="mb-2 text-xs font-medium text-accent">{t('signup.devLink')}</p>
@@ -146,7 +146,7 @@ export default function CaregiverSignupPage() {
         <CaregiverRegisterHeader title={t('signup.join.title')} subtitle={t('signup.join.subtitle')} />
         <div className="space-y-5">
           <div className="rounded-lg border border-border bg-white p-6">
-            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-ink/50">{t('signup.stepOf', { step: 1, total: 2 })}</p>
+            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">{t('signup.stepOf', { step: 1, total: 2 })}</p>
             {serverError && (
               <p role="alert" className="mb-4 text-sm text-danger">
                 {serverError}
@@ -173,7 +173,7 @@ export default function CaregiverSignupPage() {
               {t('caregiverSignup.phone')}
             </Label>
             <Input id="phone" type="tel" inputMode="tel" placeholder="0771234567" {...register('phone')} />
-            <p className="mt-1 text-xs text-ink/50">{t('caregiverSignup.phoneHint')}</p>
+            <p className="mt-1 text-xs text-muted">{t('caregiverSignup.phoneHint')}</p>
             <FieldError message={errors.phone?.message as string | undefined} />
           </div>
         )}

@@ -54,14 +54,14 @@ export function CaregiverRef({
 
   if (!detailed) {
     return (
-      <span className={`font-mono text-xs text-ink/50 ${className}`} title={t('caregivers.publicRef.hint')}>
+      <span className={`font-mono text-xs text-muted ${className}`} title={t('caregivers.publicRef.hint')}>
         {t('caregivers.publicRef.short', { id: ref })}
       </span>
     );
   }
 
   return (
-    <span className={`inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/60 ${className}`}>
+    <span className={`inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted ${className}`}>
       <span title={t('caregivers.publicRef.hint')}>
         {showLabel && `${t('caregivers.publicRef.label')}: `}
         <span className="font-mono font-medium text-ink">{ref}</span>
@@ -69,7 +69,7 @@ export function CaregiverRef({
       <button
         type="button"
         onClick={copy}
-        className="rounded p-1 text-ink/50 hover:bg-paper hover:text-ink print:hidden"
+        className="rounded p-1 text-muted hover:bg-paper hover:text-ink print:hidden"
         aria-label={t('caregivers.publicRef.copy')}
         title={t('caregivers.publicRef.copy')}
       >

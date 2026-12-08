@@ -25,8 +25,8 @@ export function CatalogPicker({ kind, selectedIds }: { kind: 'skills' | 'languag
   return (
     <fieldset>
       <legend className="mb-2 text-sm font-semibold text-ink">{t(`portal.profile.${kind}`)}</legend>
-      <p className="mb-3 text-xs text-ink/60">{t(`portal.profile.${kind}Hint`)}</p>
-      {isLoading && <p className="text-sm text-ink/60">{t('common.loading')}</p>}
+      <p className="mb-3 text-xs text-muted">{t(`portal.profile.${kind}Hint`)}</p>
+      {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
       {isError && (
         <p role="alert" className="text-sm text-danger">
           {t('portal.loadError')}
@@ -39,7 +39,7 @@ export function CatalogPicker({ kind, selectedIds }: { kind: 'skills' | 'languag
             <label
               key={item.id}
               className={`flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors ${
-                on ? 'border-brand bg-brand-light text-brand-dark' : 'border-border text-ink/70 hover:border-brand'
+                on ? 'border-brand bg-brand-light text-brand-dark' : 'border-border text-muted hover:border-brand'
               }`}
             >
               <input type="checkbox" className="sr-only" checked={on} disabled={toggle.isPending} onChange={() => onToggle(item.id)} />

@@ -18,8 +18,8 @@ const CONTROL_CLASS =
   'w-full rounded-DEFAULT border border-border bg-white px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand';
 
 /** Exported for the few places that still need a raw <input>/<textarea>. */
-export const INPUT_CLASS = `${CONTROL_CLASS} placeholder:text-ink/40`;
-export const LABEL_CLASS = 'mb-1 block text-xs font-medium text-ink/60';
+export const INPUT_CLASS = `${CONTROL_CLASS} placeholder:text-subtle`;
+export const LABEL_CLASS = 'mb-1 block text-xs font-medium text-muted';
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(({ className, ...props }, ref) => (
   <input ref={ref} className={cn(INPUT_CLASS, className)} {...props} />
@@ -58,7 +58,7 @@ export function Label({ className, required, children, ...props }: LabelHTMLAttr
 /** Explains the `*` marker once per form. Pair with Label's `required`. */
 export function RequiredLegend({ label }: { label: string }) {
   return (
-    <p className="mb-3 text-xs text-ink/50">
+    <p className="mb-3 text-xs text-muted">
       <span aria-hidden="true" className="text-danger">
         *
       </span>{' '}

@@ -10,7 +10,6 @@ import { CheckCircle2, MessageCircle, Heart, Send } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
-import { HeroBanner } from '@/components/register/hero-banner';
 import { api, ApiError } from '@/lib/api/client';
 import { useAuth } from '@/lib/api/auth-context';
 import { hardNavigate } from '@/lib/navigation';
@@ -150,152 +149,141 @@ export default function RegisterPage() {
 
       <main className="flex-1">
         {!focused && (
-          <>
-            {/* Hero - a full banner, headline and a direct CTA down to the signup, per the one-page brief. */}
-            <section className="mx-auto grid max-w-5xl items-center gap-8 px-4 py-10 sm:grid-cols-2 sm:py-16">
-              <div className="text-center sm:text-left">
-                <h1 className="text-3xl font-bold text-ink sm:text-4xl">{t('register.heroTitle')}</h1>
-                <p className="mx-auto mt-3 max-w-md text-ink/60 sm:mx-0">{t('register.heroSubtitle')}</p>
-                <button
-                  type="button"
-                  onClick={() => formRef.current?.scrollIntoView?.({ behavior: 'smooth' })}
-                  className="mt-6 inline-flex items-center rounded-DEFAULT bg-brand px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark"
-                >
-                  {t('register.heroCta')}
-                </button>
-              </div>
-              <HeroBanner alt={t('register.heroImageAlt')} />
-            </section>
-
-            <section className="bg-brand-light/40 py-10">
-              <div className="mx-auto grid max-w-4xl gap-6 px-4 sm:grid-cols-3">
-                <Benefit
-                  icon={<MessageCircle className="mx-auto mb-2 h-7 w-7 text-brand" aria-hidden />}
-                  title={t('register.benefit1Title')}
-                  body={t('register.benefit1Body')}
-                />
-                <Benefit
-                  icon={<Heart className="mx-auto mb-2 h-7 w-7 text-brand" aria-hidden />}
-                  title={t('register.benefit2Title')}
-                  body={t('register.benefit2Body')}
-                />
-                <Benefit
-                  icon={<Send className="mx-auto mb-2 h-7 w-7 text-brand" aria-hidden />}
-                  title={t('register.benefit3Title')}
-                  body={t('register.benefit3Body')}
-                />
-              </div>
-            </section>
-          </>
+          <section className="mx-auto max-w-5xl px-4 pb-2 pt-8 sm:pt-12">
+            <h1 className="max-w-2xl text-3xl font-bold text-ink sm:text-4xl">{t('register.heroTitle')}</h1>
+            <p className="mt-3 max-w-xl text-muted">{t('register.heroSubtitle')}</p>
+          </section>
         )}
 
-        <section ref={formRef} className={focused ? 'mx-auto max-w-xl px-4 py-8' : 'mx-auto max-w-xl px-4 py-12'}>
-          {emailResult ? (
-            <div className="rounded-lg border border-border bg-white p-8 text-center">
-              <CheckCircle2 size={40} className="mx-auto mb-4 text-brand" />
-              <h2 className="mb-2 text-lg font-semibold text-ink">{t('signup.checkEmailTitle')}</h2>
-              <p className="mb-4 text-sm text-ink/60">{t('signup.checkEmailBody', { email: emailResult.email })}</p>
-              {carried.pendingCaregiver && <p className="mb-4 text-sm text-ink/70">{t('careIntent.verifyThenBack')}</p>}
-              {emailResult.devVerificationUrl && (
-                <div className="mb-4 rounded border border-dashed border-accent bg-accent-light p-3 text-left">
-                  <p className="mb-2 text-xs font-medium text-accent">{t('signup.devLink')}</p>
-                  <Link href={emailResult.devVerificationUrl.replace(/^https?:\/\/[^/]+/, '')} className="break-all text-xs text-brand-dark underline">
-                    {emailResult.devVerificationUrl}
-                  </Link>
-                </div>
-              )}
-              <Link href="/" className="text-sm font-medium text-brand-dark hover:underline">
-                {t('register.backHome')}
-              </Link>
-            </div>
-          ) : (
-            <div className="rounded-lg border border-border bg-white p-6 sm:p-8">
-              <PendingContactBanner publicId={carried.pendingCaregiver} />
-              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-ink/50">{t('signup.stepOf', { step: chosen ? 2 : 1, total: 2 })}</p>
+        {/* The visitor has already chosen to create an account, so the form is the first thing
+            under the heading; what an account gives them sits beside it on wide screens. */}
+        <div
+          className={focused ? 'mx-auto max-w-xl px-4 py-8' : 'mx-auto grid max-w-5xl gap-8 px-4 pb-12 pt-6 lg:grid-cols-[minmax(0,36rem)_1fr] lg:items-start'}
+        >
+          <section ref={formRef}>
+            {emailResult ? (
+              <div className="rounded-lg border border-border bg-white p-8 text-center">
+                <CheckCircle2 size={40} className="mx-auto mb-4 text-brand" />
+                <h2 className="mb-2 text-lg font-semibold text-ink">{t('signup.checkEmailTitle')}</h2>
+                <p className="mb-4 text-sm text-muted">{t('signup.checkEmailBody', { email: emailResult.email })}</p>
+                {carried.pendingCaregiver && <p className="mb-4 text-sm text-muted">{t('careIntent.verifyThenBack')}</p>}
+                {emailResult.devVerificationUrl && (
+                  <div className="mb-4 rounded border border-dashed border-accent bg-accent-light p-3 text-left">
+                    <p className="mb-2 text-xs font-medium text-accent">{t('signup.devLink')}</p>
+                    <Link href={emailResult.devVerificationUrl.replace(/^https?:\/\/[^/]+/, '')} className="break-all text-xs text-brand-dark underline">
+                      {emailResult.devVerificationUrl}
+                    </Link>
+                  </div>
+                )}
+                <Link href="/" className="text-sm font-medium text-brand-dark hover:underline">
+                  {t('register.backHome')}
+                </Link>
+              </div>
+            ) : (
+              <div className="rounded-lg border border-border bg-white p-6 sm:p-8">
+                <PendingContactBanner publicId={carried.pendingCaregiver} />
+                <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">{t('signup.stepOf', { step: chosen ? 2 : 1, total: 2 })}</p>
 
-              {!chosen ? (
-                <>
-                  {serverError && (
-                    <p role="alert" className="mb-4 text-sm text-danger">
-                      {serverError}
-                    </p>
-                  )}
-                  <SignInMethodStep side="client" onChosen={choose} />
-                </>
-              ) : (
-                <>
-                  <ChosenSignInSummary chosen={chosen} onChange={startOver} />
-                  <h2 className="text-lg font-semibold text-ink">{t('signup.detailsTitleClient')}</h2>
-                  <p className="mt-1 text-sm text-ink/60">{carried.carried ? t('signup.detailsSubtitle') : t('register.formSubtitle')}</p>
-
-                  <form onSubmit={handleSubmit(onSubmit, carried.onInvalid)} className="mt-6 space-y-4">
-                    <RequiredLegend label={t('common.requiredField')} />
-                    <div>
-                      <Label htmlFor="fullName" required>
-                        {t('register.fullName')}
-                      </Label>
-                      <Input id="fullName" autoComplete="name" {...register('fullName')} />
-                      <FieldError message={errors.fullName?.message} />
-                    </div>
-
-                    {askPhone && (
-                      <div>
-                        <Label htmlFor="phone" required>
-                          {t('register.phone')}
-                        </Label>
-                        <Input id="phone" type="tel" autoComplete="tel" {...register('phone')} />
-                        <p className="mt-1 text-xs text-ink/50">{t('patientIntake.phoneHint')}</p>
-                        <FieldError message={errors.phone?.message} />
-                      </div>
-                    )}
-
-                    <PatientIntakeFields
-                      register={register}
-                      control={control}
-                      setValue={setValue}
-                      errors={errors}
-                      locationTree={locationTree}
-                      locationsUnavailable={locationsUnavailable}
-                      allowEmailContact={hasEmail}
-                      hiddenSections={carried.folded}
-                      hiddenFields={carried.answered}
-                    />
-
-                    <CarriedOverSummary control={control} folded={carried.folded} answered={carried.answered} onEdit={carried.unfold} />
-
-                    <div className="space-y-3 border-t border-border pt-5">
-                      <label className="flex items-start gap-2 text-sm text-ink">
-                        <input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-border text-brand focus:ring-brand" {...register('consentAccepted')} />
-                        <span>{t('register.consentLabel')}</span>
-                      </label>
-                      <FieldError message={errors.consentAccepted?.message} />
-                      <AgreementCheckbox
-                        side="client"
-                        checked={Boolean(watch('agreementAccepted'))}
-                        onChange={(v) => setValue('agreementAccepted', v, { shouldValidate: true })}
-                        error={errors.agreementAccepted?.message}
-                      />
-                    </div>
-
+                {!chosen ? (
+                  <>
                     {serverError && (
-                      <p role="alert" className="text-sm text-danger">
+                      <p role="alert" className="mb-4 text-sm text-danger">
                         {serverError}
                       </p>
                     )}
+                    <SignInMethodStep side="client" onChosen={choose} />
+                  </>
+                ) : (
+                  <>
+                    <ChosenSignInSummary chosen={chosen} onChange={startOver} />
+                    <h2 className="text-lg font-semibold text-ink">{t('signup.detailsTitleClient')}</h2>
+                    <p className="mt-1 text-sm text-muted">{carried.carried ? t('signup.detailsSubtitle') : t('register.formSubtitle')}</p>
 
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full rounded-DEFAULT bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
-                    >
-                      {isSubmitting ? t('signup.creating') : t('signup.submit')}
-                    </button>
-                  </form>
-                </>
-              )}
-            </div>
+                    <form onSubmit={handleSubmit(onSubmit, carried.onInvalid)} className="mt-6 space-y-4">
+                      <RequiredLegend label={t('common.requiredField')} />
+                      <div>
+                        <Label htmlFor="fullName" required>
+                          {t('register.fullName')}
+                        </Label>
+                        <Input id="fullName" autoComplete="name" {...register('fullName')} />
+                        <FieldError message={errors.fullName?.message} />
+                      </div>
+
+                      {askPhone && (
+                        <div>
+                          <Label htmlFor="phone" required>
+                            {t('register.phone')}
+                          </Label>
+                          <Input id="phone" type="tel" autoComplete="tel" {...register('phone')} />
+                          <p className="mt-1 text-xs text-muted">{t('patientIntake.phoneHint')}</p>
+                          <FieldError message={errors.phone?.message} />
+                        </div>
+                      )}
+
+                      <PatientIntakeFields
+                        register={register}
+                        control={control}
+                        setValue={setValue}
+                        errors={errors}
+                        locationTree={locationTree}
+                        locationsUnavailable={locationsUnavailable}
+                        allowEmailContact={hasEmail}
+                        hiddenSections={carried.folded}
+                        hiddenFields={carried.answered}
+                      />
+
+                      <CarriedOverSummary control={control} folded={carried.folded} answered={carried.answered} onEdit={carried.unfold} />
+
+                      <div className="space-y-3 border-t border-border pt-5">
+                        <label className="flex items-start gap-2 text-sm text-ink">
+                          <input
+                            type="checkbox"
+                            className="mt-0.5 h-4 w-4 rounded border-border text-brand focus:ring-brand"
+                            {...register('consentAccepted')}
+                          />
+                          <span>{t('register.consentLabel')}</span>
+                        </label>
+                        <FieldError message={errors.consentAccepted?.message} />
+                        <AgreementCheckbox
+                          side="client"
+                          checked={Boolean(watch('agreementAccepted'))}
+                          onChange={(v) => setValue('agreementAccepted', v, { shouldValidate: true })}
+                          error={errors.agreementAccepted?.message}
+                        />
+                      </div>
+
+                      {serverError && (
+                        <p role="alert" className="text-sm text-danger">
+                          {serverError}
+                        </p>
+                      )}
+
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="w-full rounded-DEFAULT bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
+                      >
+                        {isSubmitting ? t('signup.creating') : t('signup.submit')}
+                      </button>
+                    </form>
+                  </>
+                )}
+              </div>
+            )}
+          </section>
+
+          {!focused && (
+            <aside className="space-y-5 lg:pt-2">
+              <Benefit
+                icon={<MessageCircle className="h-5 w-5 text-brand" aria-hidden />}
+                title={t('register.benefit1Title')}
+                body={t('register.benefit1Body')}
+              />
+              <Benefit icon={<Heart className="h-5 w-5 text-brand" aria-hidden />} title={t('register.benefit2Title')} body={t('register.benefit2Body')} />
+              <Benefit icon={<Send className="h-5 w-5 text-brand" aria-hidden />} title={t('register.benefit3Title')} body={t('register.benefit3Body')} />
+            </aside>
           )}
-        </section>
+        </div>
       </main>
 
       <SiteFooter />
@@ -305,10 +293,12 @@ export default function RegisterPage() {
 
 function Benefit({ icon, title, body }: { icon: React.ReactNode; title: string; body: string }) {
   return (
-    <div className="text-center">
-      {icon}
-      <h3 className="text-sm font-semibold text-ink">{title}</h3>
-      <p className="mt-1 text-sm text-ink/60">{body}</p>
+    <div className="flex gap-3">
+      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-light">{icon}</span>
+      <div>
+        <h2 className="text-sm font-semibold text-ink">{title}</h2>
+        <p className="mt-1 text-sm text-muted">{body}</p>
+      </div>
     </div>
   );
 }

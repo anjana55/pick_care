@@ -110,7 +110,7 @@ export function ActivityEditor({
     <div className="space-y-3">
       {availableLocales.length > 1 && (
         <div className="flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-ink/60">{t('carePlans.editor.textIn')}</span>
+          <span className="text-muted">{t('carePlans.editor.textIn')}</span>
           <div role="tablist" className="flex gap-1">
             {availableLocales.map((l) => (
               <button
@@ -119,18 +119,18 @@ export function ActivityEditor({
                 role="tab"
                 aria-selected={textLocale === l}
                 onClick={() => onTextLocaleChange(l)}
-                className={cn('rounded px-2.5 py-1 text-xs font-medium', textLocale === l ? 'bg-brand-light text-brand-dark' : 'text-ink/60 hover:bg-paper')}
+                className={cn('rounded px-2.5 py-1 text-xs font-medium', textLocale === l ? 'bg-brand-light text-brand-dark' : 'text-muted hover:bg-paper')}
               >
                 {t(`carePlans.editor.language.${l}`)}
               </button>
             ))}
           </div>
-          <span className="text-xs text-ink/50">{t('carePlans.editor.textHint')}</span>
+          <span className="text-xs text-muted">{t('carePlans.editor.textHint')}</span>
         </div>
       )}
 
       {value.length === 0 && (
-        <p className="rounded border border-dashed border-border px-4 py-6 text-center text-sm text-ink/50">{t('carePlans.editor.empty')}</p>
+        <p className="rounded border border-dashed border-border px-4 py-6 text-center text-sm text-muted">{t('carePlans.editor.empty')}</p>
       )}
 
       <ol className="space-y-3">
@@ -143,7 +143,7 @@ export function ActivityEditor({
               className={cn('rounded-lg border bg-white p-3', problem ? 'border-danger/50' : 'border-border', d.isCritical && 'border-l-4 border-l-accent')}
             >
               <div className="flex flex-wrap items-start gap-2">
-                <span className="mt-2 w-6 shrink-0 text-right text-xs tabular-nums text-ink/40">{i + 1}.</span>
+                <span className="mt-2 w-6 shrink-0 text-right text-xs tabular-nums text-muted">{i + 1}.</span>
                 <div className="min-w-[12rem] flex-1">
                   <Input
                     aria-label={t('carePlans.editor.title')}
@@ -284,7 +284,7 @@ export function ActivityEditor({
                   onClick={() => set(d.key, { daysOfWeek: null })}
                   className={cn(
                     'rounded-full border px-2.5 py-0.5 text-xs',
-                    !d.daysOfWeek ? 'border-brand bg-brand-light text-brand-dark' : 'border-border text-ink/60',
+                    !d.daysOfWeek ? 'border-brand bg-brand-light text-brand-dark' : 'border-border text-muted',
                   )}
                 >
                   {t('carePlans.editor.everyShift')}
@@ -303,7 +303,7 @@ export function ActivityEditor({
                       }}
                       className={cn(
                         'rounded-full border px-2.5 py-0.5 text-xs',
-                        on ? 'border-brand bg-brand-light text-brand-dark' : 'border-border text-ink/60',
+                        on ? 'border-brand bg-brand-light text-brand-dark' : 'border-border text-muted',
                       )}
                     >
                       {fmtWeekday(wd, locale)}

@@ -22,7 +22,7 @@ export default function TrainingPage() {
     if (!loading && user && !allowed) router.replace('/dashboard');
   }, [loading, user, allowed, router]);
 
-  if (loading || !allowed) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+  if (loading || !allowed) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
 
   return (
     <div>

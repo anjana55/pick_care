@@ -18,7 +18,7 @@ export function HowItWorksSection() {
           <div key={step.title} className="text-center">
             <div className="mx-auto mb-2 flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">{i + 1}</div>
             <h3 className="text-sm font-semibold text-ink">{step.title}</h3>
-            <p className="mt-1 text-sm text-ink/60">{step.body}</p>
+            <p className="mt-1 text-sm text-muted">{step.body}</p>
           </div>
         ))}
       </div>
@@ -35,14 +35,14 @@ export function TrustSection() {
           <CheckCircle2 className="h-6 w-6 flex-shrink-0 text-brand" aria-hidden />
           <div>
             <h3 className="text-sm font-semibold text-ink">{t('sections.verifiedTitle')}</h3>
-            <p className="mt-1 text-sm text-ink/60">{t('sections.verifiedBody')}</p>
+            <p className="mt-1 text-sm text-muted">{t('sections.verifiedBody')}</p>
           </div>
         </div>
         <div className="flex gap-3">
           <ShieldCheck className="h-6 w-6 flex-shrink-0 text-brand" aria-hidden />
           <div>
             <h3 className="text-sm font-semibold text-ink">{t('sections.safetyTitle')}</h3>
-            <p className="mt-1 text-sm text-ink/60">{t('sections.safetyBody')}</p>
+            <p className="mt-1 text-sm text-muted">{t('sections.safetyBody')}</p>
           </div>
         </div>
       </div>
@@ -54,8 +54,8 @@ export function MultilingualSection() {
   const { t } = useTranslation();
   return (
     <section className="mx-auto flex max-w-4xl items-center justify-center gap-3 px-4 py-8 text-center">
-      <Globe2 className="h-5 w-5 text-ink/40" aria-hidden />
-      <p className="text-sm text-ink/60">
+      <Globe2 className="h-5 w-5 text-muted" aria-hidden />
+      <p className="text-sm text-muted">
         <span className="font-medium text-ink">{t('sections.multilingualTitle')}.</span> {t('sections.multilingualBody')}
       </p>
     </section>

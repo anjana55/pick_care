@@ -35,7 +35,7 @@ export function BookingCarePlan({ bookingId, editable }: { bookingId: string; ed
             <HelpHint topic="care-plan" />
           </CardTitle>
         </CardHeader>
-        <CardContent className="text-sm text-ink/50">{t('common.loading')}</CardContent>
+        <CardContent className="text-sm text-muted">{t('common.loading')}</CardContent>
       </Card>
     );
   }
@@ -64,14 +64,14 @@ export function BookingCarePlan({ bookingId, editable }: { bookingId: string; ed
           editable ? (
             <StartPlan bookingId={bookingId} careType={data.careType} copyable={data.copyableBookings} />
           ) : (
-            <p className="text-sm text-ink/50">{t('carePlans.plan.none')}</p>
+            <p className="text-sm text-muted">{t('carePlans.plan.none')}</p>
           )
         ) : editing ? (
           <EditPlan bookingId={bookingId} response={data} onDone={() => setEditing(false)} />
         ) : (
           <div className="space-y-3">
             {data.plan.sourceTemplate && (
-              <p className="text-xs text-ink/50">
+              <p className="text-xs text-muted">
                 {t('carePlans.plan.fromTemplate')}{' '}
                 <Link href={`/settings/care-plans/${data.plan.sourceTemplate.id}`} className="text-brand-dark hover:underline">
                   {data.plan.sourceTemplate.name}
@@ -87,8 +87,8 @@ export function BookingCarePlan({ bookingId, editable }: { bookingId: string; ed
             <ActivityList activities={data.plan.activities} locale={locale} />
             {data.plan.history.length > 0 && (
               <details className="text-sm">
-                <summary className="cursor-pointer text-ink/60">{t('carePlans.plan.history', { count: data.plan.history.length })}</summary>
-                <ul className="mt-2 space-y-1 text-xs text-ink/60">
+                <summary className="cursor-pointer text-muted">{t('carePlans.plan.history', { count: data.plan.history.length })}</summary>
+                <ul className="mt-2 space-y-1 text-xs text-muted">
                   {data.plan.history.map((a) => (
                     <li key={a.id}>
                       {pickText(a.title, locale)} —{' '}
@@ -107,7 +107,7 @@ export function BookingCarePlan({ bookingId, editable }: { bookingId: string; ed
 
 function ActivityList({ activities, locale }: { activities: CarePlanActivityView[]; locale: Locale }) {
   const { t } = useTranslation();
-  if (!activities.length) return <p className="text-sm text-ink/50">{t('carePlans.plan.noActivities')}</p>;
+  if (!activities.length) return <p className="text-sm text-muted">{t('carePlans.plan.noActivities')}</p>;
   return (
     <ol className="divide-y divide-border">
       {activities.map((a) => (
@@ -120,10 +120,10 @@ function ActivityList({ activities, locale }: { activities: CarePlanActivityView
                 {t('carePlans.critical')}
               </span>
             )}
-            <span className="text-xs text-ink/50">{t(`carePlans.category.${a.category}`)}</span>
+            <span className="text-xs text-muted">{t(`carePlans.category.${a.category}`)}</span>
           </div>
-          <p className="text-xs text-ink/60">{whenText(a, t, locale)}</p>
-          {pickText(a.instructions, locale) && <p className="mt-0.5 whitespace-pre-wrap text-sm text-ink/70">{pickText(a.instructions, locale)}</p>}
+          <p className="text-xs text-muted">{whenText(a, t, locale)}</p>
+          {pickText(a.instructions, locale) && <p className="mt-0.5 whitespace-pre-wrap text-sm text-muted">{pickText(a.instructions, locale)}</p>}
         </li>
       ))}
     </ol>
@@ -159,7 +159,7 @@ function StartPlan({
 
   return (
     <div className="space-y-3 text-sm">
-      <p className="text-ink/60">{t('carePlans.plan.startHint')}</p>
+      <p className="text-muted">{t('carePlans.plan.startHint')}</p>
       <div className="flex flex-wrap items-end gap-2">
         <div className="min-w-[16rem] flex-1">
           <Label htmlFor="planSource">{t('carePlans.plan.startFrom')}</Label>
@@ -190,7 +190,7 @@ function StartPlan({
         </Button>
       </div>
       {templates && templates.length === 0 && (
-        <p className="text-xs text-ink/50">
+        <p className="text-xs text-muted">
           {t('carePlans.plan.noTemplates')}{' '}
           <Link href="/settings/care-plans/new" className="text-brand-dark hover:underline">
             {t('carePlans.templates.new')}
@@ -239,7 +239,7 @@ function EditPlan({
           </Label>
           <Input id="effFrom" type="date" min={response.minEffectiveFrom} value={from} onChange={(e) => setFrom(e.target.value)} />
         </div>
-        <p className="self-end text-xs text-ink/60">{t('carePlans.plan.effectiveHint', { min: fmtDate(response.minEffectiveFrom, locale) })}</p>
+        <p className="self-end text-xs text-muted">{t('carePlans.plan.effectiveHint', { min: fmtDate(response.minEffectiveFrom, locale) })}</p>
       </div>
       <div>
         <Label htmlFor="planNotes">{t('carePlans.plan.notes')}</Label>
@@ -251,7 +251,7 @@ function EditPlan({
           onChange={(e) => setNotes(e.target.value)}
           placeholder={t('carePlans.plan.notesPlaceholder')}
         />
-        <p className="mt-1 text-xs text-ink/50">{t('carePlans.plan.notesHint')}</p>
+        <p className="mt-1 text-xs text-muted">{t('carePlans.plan.notesHint')}</p>
       </div>
       <ActivityEditor
         value={activities}

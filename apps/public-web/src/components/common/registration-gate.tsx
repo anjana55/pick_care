@@ -75,11 +75,11 @@ export function RegistrationGate({ open, onClose, reason, caregiverPublicId, ret
             <h2 id="registration-gate-title" className="text-lg font-semibold text-ink">
               {t('registrationGate.sessionEndedTitle')}
             </h2>
-            <button type="button" onClick={onClose} aria-label={t('registrationGate.cancel')} className="rounded p-1 text-ink/50 hover:bg-paper hover:text-ink">
+            <button type="button" onClick={onClose} aria-label={t('registrationGate.cancel')} className="rounded p-1 text-muted hover:bg-paper hover:text-ink">
               <X className="h-5 w-5" aria-hidden />
             </button>
           </div>
-          <p className="mt-2 text-sm text-ink/70">{t('registrationGate.sessionEndedBody')}</p>
+          <p className="mt-2 text-sm text-muted">{t('registrationGate.sessionEndedBody')}</p>
           <div className="mt-5 space-y-2">
             <Link href="/login" onClick={leave} className={primary}>
               <Mail className="h-4 w-4" aria-hidden />
@@ -110,22 +110,22 @@ export function RegistrationGate({ open, onClose, reason, caregiverPublicId, ret
           <h2 id="registration-gate-title" className="text-lg font-semibold text-ink">
             {t('registrationGate.title')}
           </h2>
-          <button type="button" onClick={onClose} aria-label={t('registrationGate.cancel')} className="rounded p-1 text-ink/50 hover:bg-paper hover:text-ink">
+          <button type="button" onClick={onClose} aria-label={t('registrationGate.cancel')} className="rounded p-1 text-muted hover:bg-paper hover:text-ink">
             <X className="h-5 w-5" aria-hidden />
           </button>
         </div>
-        <p className="mt-2 text-sm text-ink/70">{t(reason === 'find' ? 'registrationGate.bodyFind' : 'registrationGate.body')}</p>
+        <p className="mt-2 text-sm text-muted">{t(reason === 'find' ? 'registrationGate.bodyFind' : 'registrationGate.body')}</p>
 
         {lines.length > 0 && (
           <div className="mt-4">
             <CareNeedSummary title={t('careIntent.fromSearch')} lines={lines} />
-            <p className="mt-2 text-xs text-ink/50">{t('registrationGate.reuseNote')}</p>
+            <p className="mt-2 text-xs text-muted">{t('registrationGate.reuseNote')}</p>
           </div>
         )}
 
         {/* Two plainly different paths: new here, or already registered. How to sign in is chosen on the next page. */}
         <div className="mt-5 space-y-2">
-          <p className="text-xs font-medium uppercase tracking-wide text-ink/50">{t('signup.newHere')}</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-muted">{t('signup.newHere')}</p>
           <Link href="/register" onClick={leave} className={primary}>
             <UserPlus className="h-4 w-4" aria-hidden />
             {t('signup.createAccount')}
@@ -133,7 +133,7 @@ export function RegistrationGate({ open, onClose, reason, caregiverPublicId, ret
         </div>
 
         <div className="mt-5 space-y-2 border-t border-border pt-4">
-          <p className="text-xs font-medium uppercase tracking-wide text-ink/50">{t('registrationGate.haveAccount')}</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-muted">{t('registrationGate.haveAccount')}</p>
           <Link href="/login" onClick={leave} className={secondary}>
             <LogIn className="h-4 w-4" aria-hidden />
             {t('registrationGate.signIn')}

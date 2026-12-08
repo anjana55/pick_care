@@ -36,7 +36,7 @@ export default function TodayVisitsPage() {
   const { data, isLoading } = useTodayVisits(allowed);
 
   if (authLoading || !allowed || isLoading || !data)
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
 
   const late = data.visits.filter((v) => v.minutesLate !== null);
   const rest = data.visits.filter((v) => v.minutesLate === null);
@@ -44,7 +44,7 @@ export default function TodayVisitsPage() {
 
   return (
     <div>
-      <Link href="/bookings" className="mb-3 inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink">
+      <Link href="/bookings" className="mb-3 inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
         <ArrowLeft size={14} aria-hidden />
         {t('visits.back')}
       </Link>
@@ -52,7 +52,7 @@ export default function TodayVisitsPage() {
         <h1 className="text-xl font-semibold text-ink">{t('visits.title')}</h1>
         <HelpHint topic="todays-visits" />
       </div>
-      <p className="mb-4 text-sm text-ink/60">
+      <p className="mb-4 text-sm text-muted">
         {fmtDate(data.date, locale)} · {t('visits.summary', { total: data.visits.length, here, late: late.length })}
       </p>
       {!data.settings.enabled && (
@@ -73,7 +73,7 @@ export default function TodayVisitsPage() {
         </p>
       )}
       {data.visits.length === 0 ? (
-        <p className="rounded border border-dashed border-border bg-white px-4 py-10 text-center text-sm text-ink/50">{t('visits.none')}</p>
+        <p className="rounded border border-dashed border-border bg-white px-4 py-10 text-center text-sm text-muted">{t('visits.none')}</p>
       ) : (
         <>
           {late.length > 0 && (
@@ -136,9 +136,9 @@ function VisitRow({ visit: v, date, on }: { visit: TodayVisit; date: string; on:
           <Link href={`/bookings/${v.bookingId}`} className="font-medium text-brand-dark hover:underline">
             {v.client.fullName}
           </Link>
-          <span className="text-ink/50"> · {v.bookingReference}</span>
-          {v.client.recipientName && <p className="text-xs text-ink/60">{t('visits.careFor', { name: v.client.recipientName })}</p>}
-          {v.client.area && <p className="text-xs text-ink/50">{v.client.area}</p>}
+          <span className="text-muted"> · {v.bookingReference}</span>
+          {v.client.recipientName && <p className="text-xs text-muted">{t('visits.careFor', { name: v.client.recipientName })}</p>}
+          {v.client.area && <p className="text-xs text-muted">{v.client.area}</p>}
         </div>
         <div className="min-w-[12rem] flex-1 text-sm">
           <Link href={`/caregivers/${v.caregiver.id}`} className="text-ink hover:underline">
@@ -148,7 +148,7 @@ function VisitRow({ visit: v, date, on }: { visit: TodayVisit; date: string; on:
           {v.paused && <p className="text-xs font-medium text-danger">{t('visits.paused')}</p>}
           {v.cantMake && <CantMakeNote visit={v} />}
           {v.coverWaiting > 0 && <p className="text-xs font-medium text-accent">{t('visits.coverPanel.waiting', { n: v.coverWaiting })}</p>}
-          <p className="text-xs text-ink/50">{v.caregiver.registrationNumber}</p>
+          <p className="text-xs text-muted">{v.caregiver.registrationNumber}</p>
           {v.caregiver.phone && (
             <p className="text-xs">
               <PhoneLink phone={v.caregiver.phone} whatsapp />
@@ -166,7 +166,7 @@ function VisitRow({ visit: v, date, on }: { visit: TodayVisit; date: string; on:
           {on && live && <VisitNotes checkIn={v.checkIn} shiftId={v.shiftId} />}
           {/* The code matters only while the caregiver can still use it. */}
           {on && live && !v.checkIn.checkedInAt && v.checkIn.state !== 'NOT_RECORDED' && (
-            <p className="mt-1 text-xs text-ink/50">
+            <p className="mt-1 text-xs text-muted">
               {t('visits.code')} <span className="font-medium tabular-nums text-ink">{v.checkIn.arrivalCode}</span>
             </p>
           )}
@@ -231,7 +231,7 @@ function RecordForm({ shiftId, what, date, onDone }: { shiftId: string; what: 'c
       <Button type="button" variant="secondary" size="sm" onClick={onDone}>
         {t('common.cancel')}
       </Button>
-      <p id={`${id}-hint`} className="w-full text-xs text-ink/50">
+      <p id={`${id}-hint`} className="w-full text-xs text-muted">
         {t('visits.timeHint')}
       </p>
       {error && (

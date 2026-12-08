@@ -320,8 +320,8 @@ export function CaregiverMap({
     <ul
       className={
         legend === 'overlay'
-          ? 'pointer-events-none absolute bottom-9 right-2 z-[1] flex flex-col gap-1 rounded-DEFAULT bg-white/90 px-2.5 py-1.5 text-xs text-ink/70 shadow-sm backdrop-blur'
-          : 'mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink/70'
+          ? 'pointer-events-none absolute bottom-9 right-2 z-[1] flex flex-col gap-1 rounded-DEFAULT bg-white/90 px-2.5 py-1.5 text-xs text-muted shadow-sm backdrop-blur'
+          : 'mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted'
       }
     >
       {origin && (
@@ -352,7 +352,7 @@ export function CaregiverMap({
             .maplibregl-map to position: relative, which would collapse it to 0 px. */}
         <div ref={container} className="h-full w-full" role="region" aria-label={labels.map} />
         {failed && (
-          <p role="status" className="absolute inset-0 flex items-center justify-center p-4 text-center text-sm text-ink/60">
+          <p role="status" className="absolute inset-0 flex items-center justify-center p-4 text-center text-sm text-muted">
             {labels.failed}
           </p>
         )}

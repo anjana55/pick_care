@@ -97,7 +97,7 @@ export default function BrandingSettingsPage() {
   }, [settings, draft]);
 
   if (authLoading || !user || user.role !== 'ADMIN' || isLoading || !draft || !settings) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) => {
@@ -149,7 +149,7 @@ export default function BrandingSettingsPage() {
             </CardTitle>
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_8rem]">
-            <p className="text-sm text-ink/60 sm:col-span-2">{t('brandingAdmin.companyHint')}</p>
+            <p className="text-sm text-muted sm:col-span-2">{t('brandingAdmin.companyHint')}</p>
             <div>
               <Label htmlFor="companyName" required>
                 {t('brandingAdmin.companyName')}
@@ -166,7 +166,7 @@ export default function BrandingSettingsPage() {
                 placeholder={initialsOf(draft.companyName)}
               />
             </div>
-            <p className="-mt-1 text-xs text-ink/50 sm:col-span-2">{t('brandingAdmin.shortNameHint')}</p>
+            <p className="-mt-1 text-xs text-muted sm:col-span-2">{t('brandingAdmin.shortNameHint')}</p>
             <div className="sm:col-span-2">
               <Label htmlFor="tagline">{t('brandingAdmin.tagline')}</Label>
               <Input
@@ -176,7 +176,7 @@ export default function BrandingSettingsPage() {
                 onChange={(e) => set('tagline', e.target.value)}
                 placeholder={t('brandingAdmin.taglinePlaceholder')}
               />
-              <p className="mt-1 text-xs text-ink/50">{t('brandingAdmin.taglineHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('brandingAdmin.taglineHint')}</p>
             </div>
             <div className="sm:col-span-2">
               <Label htmlFor="officePhone">{t('brandingAdmin.officePhone')}</Label>
@@ -189,7 +189,7 @@ export default function BrandingSettingsPage() {
                 onChange={(e) => set('officePhone', e.target.value)}
                 placeholder="011 234 5678"
               />
-              <p className="mt-1 text-xs text-ink/50">{t('brandingAdmin.officePhoneHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('brandingAdmin.officePhoneHint')}</p>
             </div>
           </CardContent>
         </Card>
@@ -199,7 +199,7 @@ export default function BrandingSettingsPage() {
             <CardTitle>{t('brandingAdmin.artworkTitle')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <p className="text-sm text-ink/60">{t('brandingAdmin.artworkHint')}</p>
+            <p className="text-sm text-muted">{t('brandingAdmin.artworkHint')}</p>
             {BRAND_ASSETS.map((asset) => (
               <BrandAssetSlot
                 key={asset}
@@ -230,7 +230,7 @@ export default function BrandingSettingsPage() {
             {(draft.primaryColor !== DEFAULT_PRIMARY_COLOR || draft.accentColor !== DEFAULT_ACCENT_COLOR) && (
               <button
                 type="button"
-                className="inline-flex items-center gap-1 text-xs font-medium text-ink/60 hover:text-brand"
+                className="inline-flex items-center gap-1 text-xs font-medium text-muted hover:text-brand"
                 onClick={() => {
                   setSaved(false);
                   setDraft({ ...draft, primaryColor: DEFAULT_PRIMARY_COLOR, accentColor: DEFAULT_ACCENT_COLOR });
@@ -242,7 +242,7 @@ export default function BrandingSettingsPage() {
             )}
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-sm text-ink/60">{t('brandingAdmin.colorsHint')}</p>
+            <p className="text-sm text-muted">{t('brandingAdmin.colorsHint')}</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <ColorField
                 id="primaryColor"
@@ -267,7 +267,7 @@ export default function BrandingSettingsPage() {
             <CardTitle>{t('brandingAdmin.languagesTitle')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <p className="text-sm text-ink/60">{t('brandingAdmin.languagesHint')}</p>
+            <p className="text-sm text-muted">{t('brandingAdmin.languagesHint')}</p>
             <fieldset className="flex flex-wrap gap-2">
               <legend className="sr-only">{t('brandingAdmin.languagesOffered')}</legend>
               {LOCALES.map((code) => {
@@ -278,7 +278,7 @@ export default function BrandingSettingsPage() {
                     key={code}
                     className={cn(
                       'flex cursor-pointer items-center gap-2 rounded border px-3 py-2 text-sm transition-colors',
-                      on ? 'border-brand bg-brand-light/40 text-ink' : 'border-border bg-white text-ink/60',
+                      on ? 'border-brand bg-brand-light/40 text-ink' : 'border-border bg-white text-muted',
                       last && 'cursor-not-allowed',
                     )}
                     title={last ? t('brandingAdmin.lastLanguage') : undefined}
@@ -304,12 +304,12 @@ export default function BrandingSettingsPage() {
                   </option>
                 ))}
               </Select>
-              <p className="mt-1 text-xs text-ink/50">{t('brandingAdmin.defaultLanguageHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('brandingAdmin.defaultLanguageHint')}</p>
             </div>
             {/* Sinhala and Tamil need more room than English at the same size. */}
             <div className="space-y-2">
               <p className="text-sm font-medium text-ink">{t('brandingAdmin.textSize')}</p>
-              <p className="text-xs text-ink/50">{t('brandingAdmin.textSizeHint')}</p>
+              <p className="text-xs text-muted">{t('brandingAdmin.textSizeHint')}</p>
               <div className="grid gap-2">
                 {draft.enabledLocales.map((code) => (
                   <div key={code} className="grid items-center gap-3 sm:grid-cols-[7rem_7rem_minmax(0,1fr)]">
@@ -337,7 +337,7 @@ export default function BrandingSettingsPage() {
                 ))}
               </div>
             </div>
-            <p className="text-xs text-ink/50">{t('brandingAdmin.regionalNote')}</p>
+            <p className="text-xs text-muted">{t('brandingAdmin.regionalNote')}</p>
           </CardContent>
         </Card>
 
@@ -399,7 +399,7 @@ function ColorField({ id, label, hint, value, onChange }: { id: string; label: s
           aria-invalid={!isHexColor(text)}
         />
       </div>
-      <p className="mt-1 text-xs text-ink/50">{hint}</p>
+      <p className="mt-1 text-xs text-muted">{hint}</p>
       {valid && (
         <div className={cn('mt-2 flex flex-wrap items-center gap-2 text-xs', passes ? 'text-brand-dark' : 'text-danger')} aria-live="polite">
           {passes ? <Check size={13} aria-hidden /> : <TriangleAlert size={13} aria-hidden />}
@@ -430,7 +430,7 @@ function BrandPreview({ draft, shortName, logoUrl }: { draft: Draft; shortName: 
 
   return (
     <aside className="lg:sticky lg:top-20" aria-label={t('brandingAdmin.previewTitle')}>
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink/50">{t('brandingAdmin.previewTitle')}</p>
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{t('brandingAdmin.previewTitle')}</p>
       <div className="overflow-hidden rounded-lg border shadow-sm" style={{ borderColor: p.border, backgroundColor: p.paper }}>
         <div className="flex items-center gap-2 border-b bg-white px-3 py-2.5" style={{ borderColor: p.border }}>
           {logoUrl ? (
@@ -446,7 +446,7 @@ function BrandPreview({ draft, shortName, logoUrl }: { draft: Draft; shortName: 
         <div className="space-y-3 p-4">
           <div>
             <p className="text-base font-semibold leading-snug text-ink">{draft.tagline.trim() || t('brandingAdmin.previewHeadline')}</p>
-            <p className="mt-1 text-xs text-ink/60">{t('brandingAdmin.previewBody', { brand: name })}</p>
+            <p className="mt-1 text-xs text-muted">{t('brandingAdmin.previewBody', { brand: name })}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded px-3 py-1.5 text-xs font-semibold text-white" style={{ backgroundColor: p.brand }}>
@@ -459,7 +459,7 @@ function BrandPreview({ draft, shortName, logoUrl }: { draft: Draft; shortName: 
           <div className="rounded-lg border bg-white p-3" style={{ borderColor: p.border }}>
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-medium text-ink">{t('brandingAdmin.previewCard')}</span>
-              <span className="rounded px-2 py-0.5 text-[11px] font-semibold text-white" style={{ backgroundColor: p.accent }}>
+              <span className="rounded px-2 py-0.5 text-xs font-semibold text-white" style={{ backgroundColor: p.accent }}>
                 {t('brandingAdmin.previewBadge')}
               </span>
             </div>
@@ -472,7 +472,7 @@ function BrandPreview({ draft, shortName, logoUrl }: { draft: Draft; shortName: 
           </div>
         </div>
       </div>
-      <p className="mt-2 text-xs text-ink/50">{t('brandingAdmin.previewNote')}</p>
+      <p className="mt-2 text-xs text-muted">{t('brandingAdmin.previewNote')}</p>
     </aside>
   );
 }

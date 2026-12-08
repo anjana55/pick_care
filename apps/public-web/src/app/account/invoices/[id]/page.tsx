@@ -85,7 +85,7 @@ function InvoicePage() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <Link href="/account/invoices" className="inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink">
+        <Link href="/account/invoices" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
           <ChevronLeft size={16} aria-hidden />
           {t('invoices.back')}
         </Link>
@@ -102,7 +102,7 @@ function InvoicePage() {
       {payment === 'return' && (
         <p
           role="status"
-          className={`mb-4 flex items-center gap-2 rounded-lg px-4 py-3 text-sm print:hidden ${invoice.status === 'PAID' ? 'bg-brand-light text-brand-dark' : 'bg-white text-ink/70'}`}
+          className={`mb-4 flex items-center gap-2 rounded-lg px-4 py-3 text-sm print:hidden ${invoice.status === 'PAID' ? 'bg-brand-light text-brand-dark' : 'bg-white text-muted'}`}
         >
           {invoice.status === 'PAID' ? (
             t('invoices.pay.thanks')
@@ -115,7 +115,7 @@ function InvoicePage() {
         </p>
       )}
       {payment === 'cancelled' && invoice.status === 'ISSUED' && (
-        <p className="mb-4 rounded-lg bg-white px-4 py-3 text-sm text-ink/70 print:hidden">{t('invoices.pay.cancelled')}</p>
+        <p className="mb-4 rounded-lg bg-white px-4 py-3 text-sm text-muted print:hidden">{t('invoices.pay.cancelled')}</p>
       )}
 
       {invoice.canPayOnline && (
@@ -125,7 +125,7 @@ function InvoicePage() {
               <h2 id="pay-online" className="text-base font-semibold text-ink">
                 {t('invoices.pay.title', { amount: formatLkr(invoice.balance) })}
               </h2>
-              <p className="text-sm text-ink/60">{t('invoices.pay.hint')}</p>
+              <p className="text-sm text-muted">{t('invoices.pay.hint')}</p>
             </div>
             <button
               type="button"
@@ -150,7 +150,7 @@ function InvoicePage() {
                 onChange={(e) => setEmail(e.target.value)}
                 className="h-10 w-full rounded border border-border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
               />
-              <p className="mt-1 text-xs text-ink/50">{t('invoices.pay.emailHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('invoices.pay.emailHint')}</p>
             </div>
           )}
           {start.isError && (
@@ -161,7 +161,7 @@ function InvoicePage() {
         </section>
       )}
       {invoice.status === 'ISSUED' && !invoice.canPayOnline && (
-        <p className="mb-4 rounded-lg bg-white px-4 py-3 text-sm text-ink/70 print:hidden">{t('invoices.pay.offline')}</p>
+        <p className="mb-4 rounded-lg bg-white px-4 py-3 text-sm text-muted print:hidden">{t('invoices.pay.offline')}</p>
       )}
 
       <InvoiceView invoice={invoice} />

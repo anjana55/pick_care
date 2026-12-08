@@ -23,7 +23,7 @@ export function AgreementBody({ side, headingLevel = 'h3' }: { side: SignupSide;
           <p className="mt-0.5">{section.body}</p>
         </section>
       ))}
-      <p className="text-xs text-ink/50">{t('signup.agreement.version', { version: agreementVersion(side) })}</p>
+      <p className="text-xs text-muted">{t('signup.agreement.version', { version: agreementVersion(side) })}</p>
     </div>
   );
 }
@@ -56,7 +56,7 @@ export function AgreementCheckbox({
         <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="font-medium text-brand-dark hover:underline">
           {open ? t('signup.agreement.hide') : t('signup.agreement.read')}
         </button>
-        <Link href={`/agreements/${side}`} target="_blank" className="text-ink/60 underline hover:text-ink">
+        <Link href={`/agreements/${side}`} target="_blank" className="text-muted underline hover:text-ink">
           {t('signup.agreement.openPage')}
         </Link>
       </div>
@@ -100,7 +100,7 @@ export function CallOfficeCard({ compact = false }: { compact?: boolean }) {
       {!compact && (
         <>
           <h2 className="text-base font-semibold text-ink">{t('signup.callOffice.title')}</h2>
-          <p className="mt-1 text-sm text-ink/70">{t('signup.callOffice.body')}</p>
+          <p className="mt-1 text-sm text-muted">{t('signup.callOffice.body')}</p>
         </>
       )}
       <a

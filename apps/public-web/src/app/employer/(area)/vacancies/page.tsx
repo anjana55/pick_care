@@ -15,7 +15,7 @@ const STATUS_STYLE: Record<VacancyStatus, string> = {
   PENDING_REVIEW: 'bg-accent-light text-accent-dark',
   PUBLISHED: 'bg-brand text-white',
   REJECTED: 'bg-red-100 text-red-800',
-  CLOSED: 'bg-ink/10 text-ink/60',
+  CLOSED: 'bg-ink/10 text-muted',
   FILLED: 'bg-brand-dark text-white',
 };
 
@@ -35,7 +35,7 @@ export default function EmployerVacanciesPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-ink">{t('employer.vacancies.title')}</h1>
-          <p className="mt-1 max-w-2xl text-sm text-ink/60">{t('employer.vacancies.intro')}</p>
+          <p className="mt-1 max-w-2xl text-sm text-muted">{t('employer.vacancies.intro')}</p>
         </div>
         {verified && (
           <Link
@@ -47,12 +47,12 @@ export default function EmployerVacanciesPage() {
           </Link>
         )}
       </div>
-      {account && !verified && <p className="rounded-lg border border-border bg-white p-4 text-sm text-ink/70">{t('employer.vacancies.verifyFirst')}</p>}
+      {account && !verified && <p className="rounded-lg border border-border bg-white p-4 text-sm text-muted">{t('employer.vacancies.verifyFirst')}</p>}
       {isLoading && <div className="h-40 animate-pulse rounded-lg bg-white" aria-hidden />}
       {isError && <p className="text-sm text-danger">{t('portal.loadError')}</p>}
       {!isLoading && verified && data.length === 0 && (
         <div className="rounded-lg border border-dashed border-border bg-white p-8 text-center">
-          <p className="text-sm text-ink/60">{t('employer.vacancies.empty')}</p>
+          <p className="text-sm text-muted">{t('employer.vacancies.empty')}</p>
           <Link href="/employer/vacancies/new" className="mt-3 inline-block text-sm font-semibold text-brand hover:text-brand-dark">
             {t('employer.vacancies.emptyCta')}
           </Link>
@@ -79,11 +79,11 @@ function VacancyRow({ vacancy: v }: { vacancy: Vacancy }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="font-semibold text-ink">{v.title}</h2>
-          <p className="mt-0.5 text-sm text-ink/60">
+          <p className="mt-0.5 text-sm text-muted">
             {[v.city, countries.name(v.country)].filter(Boolean).join(', ')} · {t(`careTypes.${v.careSetting}`)} ·{' '}
             {t('vacancies.roles', { count: v.rolesCount })}
           </p>
-          <p className="mt-0.5 text-xs tabular-nums text-ink/50">
+          <p className="mt-0.5 text-xs tabular-nums text-muted">
             {v.reference} · {t('employer.vacancies.enquiry', { reference: v.enquiryReference })}
             {v.closesOn && ` · ${t('vacancies.closes', { date: fmtDate(v.closesOn, locale) })}`}
           </p>
@@ -96,8 +96,8 @@ function VacancyRow({ vacancy: v }: { vacancy: Vacancy }) {
         </p>
       )}
       <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-border pt-3 text-sm">
-        <span className="inline-flex items-center gap-1.5 text-ink/70">
-          <Users className="h-4 w-4 text-ink/40" aria-hidden />
+        <span className="inline-flex items-center gap-1.5 text-muted">
+          <Users className="h-4 w-4 text-muted" aria-hidden />
           {t('employer.vacancies.applications', { count: v.applicationCount })}
         </span>
         {v.status === 'PUBLISHED' && (

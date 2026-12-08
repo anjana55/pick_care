@@ -95,10 +95,10 @@ export default function BookingPage() {
     if (!authLoading && user && user.role !== 'ADMIN' && user.role !== 'STAFF') router.replace('/dashboard');
   }, [authLoading, user, router]);
 
-  if (authLoading || isLoading) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+  if (authLoading || isLoading) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   if (isError || !booking) {
     return (
-      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-sm text-ink/60">
+      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-sm text-muted">
         <span>{t('bookings.notFound')}</span>
         <Link href="/bookings" className="text-brand-dark hover:underline">
           {t('bookings.back')}
@@ -111,7 +111,7 @@ export default function BookingPage() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <Link href="/bookings" className="inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink">
+        <Link href="/bookings" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
           <ChevronLeft size={16} />
           {t('bookings.back')}
         </Link>
@@ -128,14 +128,14 @@ export default function BookingPage() {
             </h1>
             <HelpHint topic="manage-booking" />
           </div>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-muted">
             {t(`bookings.scheduleType.${booking.scheduleType}`)} · {booking.daysOfWeek.map((d) => fmtWeekday(d, locale)).join(' ')} · {booking.shiftStartTime}–
             {booking.shiftEndTime}
             {booking.shiftEndTime <= booking.shiftStartTime && ` (${t('bookings.detail.nextDay')})`} · {fmtDate(booking.startDate, locale)} –{' '}
             {fmtDate(booking.endDate, locale)}
           </p>
           {booking.careRequest && (
-            <p className="mt-1 text-sm text-ink/60">
+            <p className="mt-1 text-sm text-muted">
               {t('bookings.detail.fromRequest')}{' '}
               <Link href={`/requests/${booking.careRequest.id}`} className="font-medium text-brand-dark hover:underline">
                 {booking.careRequest.reference}
@@ -184,7 +184,7 @@ export default function BookingPage() {
       {booking.advancePayment.required && <PaymentHold booking={booking} />}
       {booking.paymentHold && <VisitsPaused booking={booking} />}
       {booking.status === 'CANCELLED' && booking.cancelReason && (
-        <p className="mb-4 rounded bg-ink/5 px-3 py-2 text-sm text-ink/70">{t('bookings.detail.cancelledBecause', { reason: booking.cancelReason })}</p>
+        <p className="mb-4 rounded bg-ink/5 px-3 py-2 text-sm text-muted">{t('bookings.detail.cancelledBecause', { reason: booking.cancelReason })}</p>
       )}
 
       <div className="grid gap-4 lg:grid-cols-3">
@@ -200,9 +200,9 @@ export default function BookingPage() {
           </CardHeader>
           <CardContent className="space-y-1 text-sm">
             <p className="font-semibold text-ink">{booking.client?.fullName}</p>
-            {booking.client?.recipientName && <p className="text-ink/60">{t('requests.forRecipient', { name: booking.client.recipientName })}</p>}
+            {booking.client?.recipientName && <p className="text-muted">{t('requests.forRecipient', { name: booking.client.recipientName })}</p>}
             {booking.client?.phone && <PhoneLink phone={booking.client.phone} />}
-            <p className="text-ink/60">{[booking.client?.careAddress, booking.client?.city, booking.client?.district].filter(Boolean).join(', ') || '—'}</p>
+            <p className="text-muted">{[booking.client?.careAddress, booking.client?.city, booking.client?.district].filter(Boolean).join(', ') || '—'}</p>
             {booking.client && <BookingCareLocationPanel bookingId={booking.id} patientId={booking.client.id} />}
           </CardContent>
         </Card>
@@ -218,7 +218,7 @@ export default function BookingPage() {
           </CardHeader>
           <CardContent className="space-y-1 text-sm">
             <p className="font-semibold text-ink">{booking.caregiver?.fullName}</p>
-            <p className="tabular-nums text-ink/60">{booking.caregiver?.registrationNumber}</p>
+            <p className="tabular-nums text-muted">{booking.caregiver?.registrationNumber}</p>
             {booking.caregiver?.primaryPhone && <PhoneLink phone={booking.caregiver.primaryPhone} whatsapp />}
           </CardContent>
         </Card>
@@ -273,7 +273,7 @@ function VisitsPaused({ booking }: { booking: BookingDetail }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 text-sm">
           <p className="font-medium text-danger">{t('bookings.paused.title', { number: h.invoiceNumber ?? '' })}</p>
-          <p className="mt-0.5 text-xs text-ink/70">{t('bookings.paused.hint', { due: h.dueDate ?? '', balance: formatLkr(h.balance) })}</p>
+          <p className="mt-0.5 text-xs text-muted">{t('bookings.paused.hint', { due: h.dueDate ?? '', balance: formatLkr(h.balance) })}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link href={`/invoices/${h.invoiceId}`} className="self-center text-sm text-brand-dark hover:underline">
@@ -335,7 +335,7 @@ function PaymentHold({ booking }: { booking: BookingDetail }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 text-sm">
           <p className="font-medium text-ink">{t(`bookings.payFirst.${state}`, { number: invoice?.number ?? '' })}</p>
-          <p className="mt-0.5 text-xs text-ink/60">
+          <p className="mt-0.5 text-xs text-muted">
             {t(`bookings.payFirst.hint.${state}`)}
             {state === 'UNPAID' && invoice?.dueDate && ` ${t('bookings.payFirst.due', { date: invoice.dueDate })}`}
           </p>
@@ -410,7 +410,7 @@ function ClientCheck({ booking }: { booking: BookingDetail }) {
         {status === 'CHANGES_REQUESTED' && booking.clientReviewNote && (
           <p className="mt-0.5 whitespace-pre-wrap text-ink/80">&ldquo;{booking.clientReviewNote}&rdquo;</p>
         )}
-        <p className="mt-0.5 text-xs text-ink/60">
+        <p className="mt-0.5 text-xs text-muted">
           {status === 'ASKED' && booking.clientAskedAt
             ? t('bookings.clientCheck.askedAt', { when: new Date(booking.clientAskedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) })
             : status && booking.clientAnsweredAt
@@ -503,7 +503,7 @@ function BookingActions({
           {t('bookings.detail.cancel')}
         </Button>
       </div>
-      {booking.status === 'DRAFT' && <p className="text-xs text-ink/50">{t('bookings.detail.confirmHint')}</p>}
+      {booking.status === 'DRAFT' && <p className="text-xs text-muted">{t('bookings.detail.confirmHint')}</p>}
       {mode === 'extend' && (
         <div className="flex w-full items-end gap-2 rounded border border-border bg-paper p-2">
           <div className="flex-1">
@@ -534,7 +534,7 @@ function BookingActions({
               {t('common.cancel')}
             </Button>
           </div>
-          <p className="mt-1 text-xs text-ink/50">{t('bookings.detail.cancelHint')}</p>
+          <p className="mt-1 text-xs text-muted">{t('bookings.detail.cancelHint')}</p>
         </div>
       )}
       {err && (
@@ -600,9 +600,9 @@ function RateCard({ booking, editable }: { booking: BookingDetail; editable: boo
       <CardContent className="space-y-2 text-sm">
         {editing ? (
           <>
-            <p className="text-xs font-medium text-ink/60">{t('bookings.new.rateTitle')}</p>
+            <p className="text-xs font-medium text-muted">{t('bookings.new.rateTitle')}</p>
             {picker('rateTypeEdit', rateType, setRateType, rateAmount, setRateAmount, t('bookings.new.noRate'), t('bookings.new.rateType'))}
-            <p className="text-xs font-medium text-ink/60">{t('bookings.new.payRateType')}</p>
+            <p className="text-xs font-medium text-muted">{t('bookings.new.payRateType')}</p>
             {picker(
               'payRateTypeEdit',
               payRateType,
@@ -618,7 +618,7 @@ function RateCard({ booking, editable }: { booking: BookingDetail; editable: boo
             {payRateType === 'MONTHLY' && booking.payRateType !== 'MONTHLY' && payOwnBooked > 0 && (
               <p className="text-xs text-accent">{t('bookings.detail.monthlyPayClears', { count: payOwnBooked })}</p>
             )}
-            <label htmlFor="billingTimingEdit" className="block text-xs font-medium text-ink/60">
+            <label htmlFor="billingTimingEdit" className="block text-xs font-medium text-muted">
               {t('bookings.billingTiming.label')}
             </label>
             <Select
@@ -633,7 +633,7 @@ function RateCard({ booking, editable }: { booking: BookingDetail; editable: boo
                 </option>
               ))}
             </Select>
-            <p id="billingTimingEditHint" className="text-xs text-ink/60">
+            <p id="billingTimingEditHint" className="text-xs text-muted">
               {t(`bookings.billingTiming.hint.${billingTiming}`, { days: defaults?.advanceLeadDays ?? 5 })}
               {billingTiming !== booking.billingTiming && ` ${t('bookings.billingTiming.changeNote')}`}
             </p>
@@ -665,20 +665,20 @@ function RateCard({ booking, editable }: { booking: BookingDetail; editable: boo
         ) : (
           <dl className="space-y-1">
             <div className="flex justify-between gap-3">
-              <dt className="text-ink/60">{t('bookings.detail.clientRate')}</dt>
+              <dt className="text-muted">{t('bookings.detail.clientRate')}</dt>
               <dd className="text-right text-ink">{rate(booking.rateType, booking.rateAmount, t('bookings.new.noRate'))}</dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-ink/60">{t('bookings.detail.payRate')}</dt>
+              <dt className="text-muted">{t('bookings.detail.payRate')}</dt>
               <dd className="text-right text-ink">{rate(booking.payRateType, booking.payRateAmount, t('bookings.new.noPayRate'))}</dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-ink/60">{t('bookings.billingTiming.label')}</dt>
+              <dt className="text-muted">{t('bookings.billingTiming.label')}</dt>
               <dd className="text-right text-ink">{t(`bookings.billingTiming.${booking.billingTiming}`)}</dd>
             </div>
           </dl>
         )}
-        <p className="text-ink/60">{t('bookings.detail.totals', { shifts: e.shifts, hours: e.hours })}</p>
+        <p className="text-muted">{t('bookings.detail.totals', { shifts: e.shifts, hours: e.hours })}</p>
         {(e.ownRateShifts > 0 || pay.ownRateShifts > 0) && (
           <ul className="space-y-0.5 text-xs text-brand-dark">
             {e.ownRateShifts > 0 && <li>{t('bookings.detail.ownRateShifts', { count: e.ownRateShifts })}</li>}
@@ -693,27 +693,27 @@ function RateCard({ booking, editable }: { booking: BookingDetail; editable: boo
         <dl className="space-y-1 border-t border-border pt-2">
           {e.total && (
             <div className="flex justify-between gap-3">
-              <dt className="text-ink/60">{t('bookings.detail.estimateCharge')}</dt>
+              <dt className="text-muted">{t('bookings.detail.estimateCharge')}</dt>
               <dd className="tabular-nums font-semibold text-ink">{formatLkr(e.total)}</dd>
             </div>
           )}
           {pay.total && (
             <div className="flex justify-between gap-3">
-              <dt className="text-ink/60">{t('bookings.detail.estimatePay')}</dt>
+              <dt className="text-muted">{t('bookings.detail.estimatePay')}</dt>
               <dd className="tabular-nums text-ink">{formatLkr(pay.total)}</dd>
             </div>
           )}
           {margin !== null && (
             <div className="flex justify-between gap-3">
-              <dt className="text-ink/60">{t('bookings.detail.estimateMargin')}</dt>
+              <dt className="text-muted">{t('bookings.detail.estimateMargin')}</dt>
               <dd className={cn('tabular-nums font-medium', margin < 0 ? 'text-danger' : 'text-brand-dark')}>
                 {formatLkr(margin.toFixed(2))}
-                {Number(e.total) > 0 && <span className="ml-1 text-xs text-ink/50">({Math.round((margin / Number(e.total)) * 100)}%)</span>}
+                {Number(e.total) > 0 && <span className="ml-1 text-xs text-muted">({Math.round((margin / Number(e.total)) * 100)}%)</span>}
               </dd>
             </div>
           )}
         </dl>
-        <p className="text-xs text-ink/40">{t('bookings.detail.estimateHint')}</p>
+        <p className="text-xs text-muted">{t('bookings.detail.estimateHint')}</p>
       </CardContent>
     </Card>
   );
@@ -743,7 +743,7 @@ function Roster({ booking }: { booking: BookingDetail }) {
     <Card className="mt-4">
       <CardHeader className="flex flex-wrap items-center justify-between gap-2">
         <CardTitle>
-          {t('bookings.detail.roster')} <span className="font-normal text-ink/50">({booking.shifts.length})</span>
+          {t('bookings.detail.roster')} <span className="font-normal text-muted">({booking.shifts.length})</span>
         </CardTitle>
         {past.length > 0 && (
           <button type="button" className="text-xs text-brand-dark hover:underline" onClick={() => setShowPast((v) => !v)}>
@@ -758,10 +758,10 @@ function Roster({ booking }: { booking: BookingDetail }) {
             {t('bookings.detail.conflictsBanner', { count: booking.blockingConflicts })}
           </p>
         )}
-        {visible.length === 0 && <p className="px-5 py-6 text-sm text-ink/50">{t('bookings.detail.noUpcoming')}</p>}
+        {visible.length === 0 && <p className="px-5 py-6 text-sm text-muted">{t('bookings.detail.noUpcoming')}</p>}
         {weeks.map((w) => (
           <div key={w.key}>
-            <p className="border-b border-t border-border bg-paper px-5 py-1.5 text-xs font-medium uppercase tracking-wide text-ink/50">
+            <p className="border-b border-t border-border bg-paper px-5 py-1.5 text-xs font-medium uppercase tracking-wide text-muted">
               {t('bookings.detail.weekOf', { date: fmtDate(w.key, locale) })}
             </p>
             <ul className="divide-y divide-border">
@@ -813,7 +813,7 @@ function ShiftRow({ booking, shift }: { booking: BookingDetail; shift: BookingSh
               onChange={(e) => setStart(e.target.value)}
               aria-label={t('bookings.new.startTime')}
             />
-            <span className="text-ink/40">→</span>
+            <span className="text-muted">→</span>
             <Input
               type="datetime-local"
               step={900}
@@ -833,8 +833,8 @@ function ShiftRow({ booking, shift }: { booking: BookingDetail; shift: BookingSh
         ) : (
           <div className="w-40 shrink-0 text-sm tabular-nums text-ink">
             {fmtTime(shift.startsAt, locale)}–{fmtTime(shift.endsAt, locale)}
-            {nextDay && <span className="text-ink/50"> +1</span>}
-            <span className="ml-2 text-xs text-ink/50">{t('bookings.detail.hours', { hours: shift.hours })}</span>
+            {nextDay && <span className="text-muted"> +1</span>}
+            <span className="ml-2 text-xs text-muted">{t('bookings.detail.hours', { hours: shift.hours })}</span>
           </div>
         )}
         {!editing && (
@@ -846,9 +846,9 @@ function ShiftRow({ booking, shift }: { booking: BookingDetail; shift: BookingSh
                   {t('bookings.detail.coveredBy', { name: shift.caregiver?.fullName ?? '—' })}
                 </span>
               ) : (
-                <span className="text-ink/60">{shift.caregiver?.fullName}</span>
+                <span className="text-muted">{shift.caregiver?.fullName}</span>
               )}
-              {shift.note && <span className="ml-2 text-xs text-ink/50">· {shift.note}</span>}
+              {shift.note && <span className="ml-2 text-xs text-muted">· {shift.note}</span>}
             </div>
             {/* Check-in, once there is something to say: due, late, there, gone, or never recorded. */}
             {shift.checkIn && shift.checkIn.state !== 'UPCOMING' && (shift.status === 'SCHEDULED' || shift.status === 'COMPLETED') && (
@@ -859,7 +859,7 @@ function ShiftRow({ booking, shift }: { booking: BookingDetail; shift: BookingSh
             {open && (
               <div className="flex items-center gap-1">
                 {billed && (
-                  <span className="p-1.5 text-ink/40" title={t('bookings.correct.billedLocked')} aria-label={t('bookings.correct.billedLocked')}>
+                  <span className="p-1.5 text-muted" title={t('bookings.correct.billedLocked')} aria-label={t('bookings.correct.billedLocked')}>
                     <Lock size={14} />
                   </span>
                 )}
@@ -867,7 +867,7 @@ function ShiftRow({ booking, shift }: { booking: BookingDetail; shift: BookingSh
                   <button
                     type="button"
                     onClick={() => setEditing(true)}
-                    className="rounded p-1.5 text-ink/50 hover:bg-paper hover:text-ink"
+                    className="rounded p-1.5 text-muted hover:bg-paper hover:text-ink"
                     aria-label={t('bookings.detail.editTimes')}
                     title={t('bookings.detail.editTimes')}
                   >
@@ -879,7 +879,7 @@ function ShiftRow({ booking, shift }: { booking: BookingDetail; shift: BookingSh
                     type="button"
                     onClick={() => setPricing((v) => !v)}
                     aria-expanded={pricing}
-                    className={cn('rounded p-1.5 hover:bg-paper hover:text-ink', shift.rateType || shift.payRateType ? 'text-brand-dark' : 'text-ink/50')}
+                    className={cn('rounded p-1.5 hover:bg-paper hover:text-ink', shift.rateType || shift.payRateType ? 'text-brand-dark' : 'text-muted')}
                     aria-label={t('bookings.detail.editRates')}
                     title={t('bookings.detail.editRates')}
                   >
@@ -890,7 +890,7 @@ function ShiftRow({ booking, shift }: { booking: BookingDetail; shift: BookingSh
                   <button
                     type="button"
                     onClick={() => setCovering((v) => !v)}
-                    className="rounded p-1.5 text-ink/50 hover:bg-paper hover:text-ink"
+                    className="rounded p-1.5 text-muted hover:bg-paper hover:text-ink"
                     aria-label={t('bookings.detail.cover')}
                     title={t('bookings.detail.cover')}
                   >
@@ -918,7 +918,7 @@ function ShiftRow({ booking, shift }: { booking: BookingDetail; shift: BookingSh
                     type="button"
                     disabled={remove.isPending}
                     onClick={() => remove.mutate(shift.id)}
-                    className="rounded p-1.5 text-ink/50 hover:bg-danger-light hover:text-danger"
+                    className="rounded p-1.5 text-muted hover:bg-danger-light hover:text-danger"
                     aria-label={t('bookings.detail.removeShift')}
                     title={t('bookings.detail.removeShift')}
                   >
@@ -1003,7 +1003,7 @@ function AddShiftCard({ booking }: { booking: BookingDetail }) {
           onChange={(e) => setNote(e.target.value)}
           aria-label={t('bookings.detail.shiftNote')}
         />
-        <label className="flex items-center gap-2 text-sm text-ink/70">
+        <label className="flex items-center gap-2 text-sm text-muted">
           <input type="checkbox" checked={ownRate} onChange={(e) => setOwnRate(e.target.checked)} className="h-4 w-4 rounded border-border" />
           {t('bookings.shiftRate.different')}
         </label>
@@ -1028,7 +1028,7 @@ function AddShiftCard({ booking }: { booking: BookingDetail }) {
           <Plus size={14} aria-hidden />
           {t('bookings.detail.addShift')}
         </Button>
-        <p className="text-xs text-ink/50">{booking.status === 'DRAFT' ? t('bookings.detail.addShiftDraftHint') : t('bookings.detail.addShiftHint')}</p>
+        <p className="text-xs text-muted">{booking.status === 'DRAFT' ? t('bookings.detail.addShiftDraftHint') : t('bookings.detail.addShiftHint')}</p>
         {add.isError && (
           <p role="alert" className="text-sm text-danger">
             {errorText(add.error, t('requests.detail.saveFailed'))}
@@ -1073,8 +1073,8 @@ function BookingHistory({ booking }: { booking: BookingDetail }) {
           {[...booking.events].reverse().map((e) => (
             <li key={e.id} className="border-l-2 border-border pl-3">
               <p className="text-sm text-ink">{t(`bookings.event.${e.type}`)}</p>
-              {e.note && <p className="mt-0.5 whitespace-pre-wrap text-sm text-ink/70">{e.note}</p>}
-              <p className="mt-0.5 text-xs text-ink/50">
+              {e.note && <p className="mt-0.5 whitespace-pre-wrap text-sm text-muted">{e.note}</p>}
+              <p className="mt-0.5 text-xs text-muted">
                 {fmtDateTime(e.createdAt, locale)}
                 {e.actor && ` · ${t('requests.detail.by', { name: e.actor.fullName })}`}
               </p>

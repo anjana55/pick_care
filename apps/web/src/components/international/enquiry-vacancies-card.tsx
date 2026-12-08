@@ -27,7 +27,7 @@ export function EnquiryVacanciesCard({ enquiry }: { enquiry: EmployerEnquiry }) 
         <CardTitle>{t('international.vacancies.onEnquiry')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {data.length === 0 && !posting && <p className="text-sm text-ink/50">{t('international.vacancies.noneOnEnquiry')}</p>}
+        {data.length === 0 && !posting && <p className="text-sm text-muted">{t('international.vacancies.noneOnEnquiry')}</p>}
         {data.map((v) => (
           <VacancyCard key={v.id} vacancy={v} compact />
         ))}

@@ -46,7 +46,7 @@ function Toggle({
       />
       <span>
         <span className="font-medium text-ink">{label}</span>
-        {hint && <span className="block text-xs text-ink/50">{hint}</span>}
+        {hint && <span className="block text-xs text-muted">{hint}</span>}
       </span>
     </label>
   );
@@ -108,7 +108,7 @@ export default function WhatsappSettingsPage() {
   });
 
   if (authLoading || !user || user.role !== 'ADMIN' || isLoading || !draft || !settings) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) => {
@@ -122,7 +122,7 @@ export default function WhatsappSettingsPage() {
   return (
     <div className="max-w-3xl">
       <h2 className="mb-1 text-lg font-semibold text-ink">{t('whatsappAdmin.title')}</h2>
-      <p className="mb-6 text-sm text-ink/60">{t('whatsappAdmin.subtitle')}</p>
+      <p className="mb-6 text-sm text-muted">{t('whatsappAdmin.subtitle')}</p>
 
       <div className="space-y-5">
         <Card>
@@ -189,7 +189,7 @@ export default function WhatsappSettingsPage() {
                 <option value="META_CLOUD">{t('whatsappAdmin.providerMeta')}</option>
                 <option value="CONSOLE">{t('whatsappAdmin.providerConsole')}</option>
               </Select>
-              {!meta && <p className="mt-1 text-xs text-ink/50">{t('whatsappAdmin.consoleHint')}</p>}
+              {!meta && <p className="mt-1 text-xs text-muted">{t('whatsappAdmin.consoleHint')}</p>}
             </div>
             {meta && (
               <>
@@ -215,9 +215,9 @@ export default function WhatsappSettingsPage() {
                     value={draft.accessToken}
                     onChange={(e) => setDraft({ ...draft, accessToken: e.target.value, clearAccessToken: false })}
                   />
-                  <p className="mt-1 text-xs text-ink/50">{t('whatsappAdmin.tokenHint')}</p>
+                  <p className="mt-1 text-xs text-muted">{t('whatsappAdmin.tokenHint')}</p>
                   {settings.accessTokenSet && (
-                    <label className="mt-2 flex items-center gap-2 text-xs text-ink/70">
+                    <label className="mt-2 flex items-center gap-2 text-xs text-muted">
                       <input
                         type="checkbox"
                         checked={draft.clearAccessToken}
@@ -284,7 +284,7 @@ export default function WhatsappSettingsPage() {
               <Label htmlFor="notificationTemplateName">{t('whatsappAdmin.updatesTemplate')}</Label>
               <Input id="notificationTemplateName" value={draft.notificationTemplateName} onChange={(e) => set('notificationTemplateName', e.target.value)} />
             </div>
-            <p className="self-end text-xs text-ink/50 sm:col-span-2">{t('whatsappAdmin.updatesTemplateHint')}</p>
+            <p className="self-end text-xs text-muted sm:col-span-2">{t('whatsappAdmin.updatesTemplateHint')}</p>
           </CardContent>
         </Card>
 
@@ -323,7 +323,7 @@ export default function WhatsappSettingsPage() {
             <div>
               <Label htmlFor="defaultCountryCode">{t('whatsappAdmin.countryCode')}</Label>
               <Input id="defaultCountryCode" value={draft.defaultCountryCode} onChange={(e) => set('defaultCountryCode', e.target.value)} />
-              <p className="mt-1 text-xs text-ink/50">{t('whatsappAdmin.countryCodeHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('whatsappAdmin.countryCodeHint')}</p>
             </div>
           </CardContent>
         </Card>
@@ -341,7 +341,7 @@ export default function WhatsappSettingsPage() {
             <CardTitle>{t('whatsappAdmin.testTitle')}</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="mb-3 text-xs text-ink/50">{t('whatsappAdmin.testHint')}</p>
+            <p className="mb-3 text-xs text-muted">{t('whatsappAdmin.testHint')}</p>
             <div className="flex items-end gap-3">
               <div className="flex-1">
                 <Label htmlFor="testPhone">{t('whatsappAdmin.testPhone')}</Label>
@@ -358,7 +358,7 @@ export default function WhatsappSettingsPage() {
                 {test.isPending ? t('common.loading') : t('whatsappAdmin.testSend')}
               </Button>
             </div>
-            {dirty && <p className="mt-2 text-xs text-ink/50">{t('whatsappAdmin.testSaveFirst')}</p>}
+            {dirty && <p className="mt-2 text-xs text-muted">{t('whatsappAdmin.testSaveFirst')}</p>}
             {testResult && <p className={`mt-3 text-sm ${testResult.ok ? 'text-brand-dark' : 'text-danger'}`}>{testResult.message}</p>}
           </CardContent>
         </Card>

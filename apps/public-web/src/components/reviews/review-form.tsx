@@ -38,7 +38,7 @@ function ChipGroup<T extends string>({
   return (
     <fieldset>
       <legend className="text-sm font-semibold text-ink">{label}</legend>
-      <p className="text-xs text-ink/60">{hint}</p>
+      <p className="text-xs text-muted">{hint}</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {options.map((o) => {
           const on = chosen.includes(o);
@@ -159,7 +159,7 @@ export function ReviewForm({
         <label htmlFor="review-comment" className="text-sm font-semibold text-ink">
           {t('reviews.form.commentLabel')}
         </label>
-        <p id="review-comment-hint" className="text-xs text-ink/60">
+        <p id="review-comment-hint" className="text-xs text-muted">
           {t('reviews.form.commentHint')}
         </p>
         <textarea
@@ -177,7 +177,7 @@ export function ReviewForm({
           <span id="review-comment-error" role={tried && problems.comment ? 'alert' : undefined} className="text-danger">
             {tried ? problems.comment : ''}
           </span>
-          <span className="tabular-nums text-ink/50">{t('reviews.form.characters', { count: comment.length, max: MAX_REVIEW_COMMENT })}</span>
+          <span className="tabular-nums text-muted">{t('reviews.form.characters', { count: comment.length, max: MAX_REVIEW_COMMENT })}</span>
         </div>
       </div>
 
@@ -185,7 +185,7 @@ export function ReviewForm({
         <label htmlFor="review-note" className="text-sm font-semibold text-ink">
           {t('reviews.form.privateNoteLabel')}
         </label>
-        <p className="text-xs text-ink/60">{t('reviews.form.privateHint')}</p>
+        <p className="text-xs text-muted">{t('reviews.form.privateHint')}</p>
         <textarea
           id="review-note"
           rows={2}

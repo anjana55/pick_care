@@ -5,7 +5,7 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
   <input
     ref={ref}
     className={cn(
-      'h-10 w-full rounded border border-border bg-white px-3 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-brand',
+      'h-10 w-full rounded border border-border bg-white px-3 text-sm text-ink placeholder:text-subtle focus:outline-none focus:ring-2 focus:ring-brand',
       className,
     )}
     {...props}
@@ -17,7 +17,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
   <textarea
     ref={ref}
     className={cn(
-      'w-full rounded border border-border bg-white px-3 py-2 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-brand',
+      'w-full rounded border border-border bg-white px-3 py-2 text-sm text-ink placeholder:text-subtle focus:outline-none focus:ring-2 focus:ring-brand',
       className,
     )}
     {...props}
@@ -56,7 +56,7 @@ export function Label({ className, required, children, ...props }: LabelHTMLAttr
 /** Explains the `*` marker once per form. Pair with Label's `required`. */
 export function RequiredLegend({ label }: { label: string }) {
   return (
-    <p className="mb-3 text-xs text-ink/50">
+    <p className="mb-3 text-xs text-muted">
       <span aria-hidden="true" className="text-danger">
         *
       </span>{' '}

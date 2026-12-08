@@ -57,7 +57,7 @@ export function RequestDetailsForm({ request }: { request: ClientCareRequest }) 
   return (
     <form onSubmit={submit} className="mt-3 rounded-DEFAULT border border-accent/30 bg-accent-light p-3" data-testid="request-details">
       <p className="text-sm font-medium text-ink">{t('account.requests.details.title')}</p>
-      <p className="mt-0.5 text-xs text-ink/60">{t('account.requests.details.why')}</p>
+      <p className="mt-0.5 text-xs text-muted">{t('account.requests.details.why')}</p>
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {needs('CARE_TYPE') && (
           <div>

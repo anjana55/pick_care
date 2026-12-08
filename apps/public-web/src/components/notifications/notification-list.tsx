@@ -50,7 +50,7 @@ function OwnLink({ href, label }: { href: string; label: string }) {
 export function NotificationList({ items, role, onOpen }: { items: NotificationItem[]; role: string; onOpen?: () => void }) {
   const { t, locale } = useTranslation();
   const markRead = useMarkRead();
-  if (!items.length) return <p className="py-2 text-sm text-ink/60">{t('notifications.empty')}</p>;
+  if (!items.length) return <p className="py-2 text-sm text-muted">{t('notifications.empty')}</p>;
 
   return (
     <ul className="divide-y divide-border rounded-lg border border-border bg-white">
@@ -67,7 +67,7 @@ export function NotificationList({ items, role, onOpen }: { items: NotificationI
             <span
               className={cn(
                 'mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full',
-                unread ? 'bg-brand-light text-brand-dark' : 'bg-paper text-ink/50',
+                unread ? 'bg-brand-light text-brand-dark' : 'bg-paper text-muted',
               )}
             >
               <Icon className="h-4 w-4" aria-hidden />
@@ -76,12 +76,12 @@ export function NotificationList({ items, role, onOpen }: { items: NotificationI
               <span className="flex flex-wrap items-center gap-2">
                 <span className={cn('text-sm text-ink', unread ? 'font-semibold' : 'font-medium')}>{item.title}</span>
                 {item.important && unread && (
-                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">{t('notifications.important')}</span>
+                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">{t('notifications.important')}</span>
                 )}
                 {unread && <span className="sr-only">{t('notifications.new')}</span>}
               </span>
-              <span className="mt-0.5 block whitespace-pre-line text-sm text-ink/70">{item.body}</span>
-              <span className="mt-1 block text-xs text-ink/50">{fmtDateTime(item.createdAt, locale)}</span>
+              <span className="mt-0.5 block whitespace-pre-line text-sm text-muted">{item.body}</span>
+              <span className="mt-1 block text-xs text-muted">{fmtDateTime(item.createdAt, locale)}</span>
             </span>
             {unread && <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-brand" aria-hidden />}
           </>

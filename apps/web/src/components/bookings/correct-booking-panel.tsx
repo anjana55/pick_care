@@ -225,7 +225,7 @@ export function CorrectBookingPanel({
         />
       </div>
     ) : (
-      <p className="text-sm text-ink/70 sm:col-span-2">
+      <p className="text-sm text-muted sm:col-span-2">
         {t('bookings.correct.workedBy', { name: person.fullName })}{' '}
         <button type="button" className="text-xs text-brand-dark hover:underline" onClick={() => set({ picking: true })}>
           {t('bookings.correct.changeCaregiver')}
@@ -243,9 +243,9 @@ export function CorrectBookingPanel({
             </h2>
             <HelpHint topic="correct-booking" />
           </div>
-          <p className="mt-1 max-w-3xl text-sm text-ink/60">{close ? t('bookings.correct.closeIntro') : t('bookings.correct.intro')}</p>
+          <p className="mt-1 max-w-3xl text-sm text-muted">{close ? t('bookings.correct.closeIntro') : t('bookings.correct.intro')}</p>
         </div>
-        <button type="button" onClick={onClose} className="rounded p-1 text-ink/50 hover:bg-paper hover:text-ink" aria-label={t('common.cancel')}>
+        <button type="button" onClick={onClose} className="rounded p-1 text-muted hover:bg-paper hover:text-ink" aria-label={t('common.cancel')}>
           <X size={16} />
         </button>
       </div>
@@ -277,7 +277,7 @@ export function CorrectBookingPanel({
                   <button
                     type="button"
                     onClick={() => setEdits((l) => l.filter((x) => x.shiftId !== e.shiftId))}
-                    className="rounded p-0.5 text-ink/40 hover:text-danger"
+                    className="rounded p-0.5 text-muted hover:text-danger"
                     aria-label={t('bookings.correct.remove')}
                     title={t('bookings.correct.remove')}
                   >
@@ -325,7 +325,7 @@ export function CorrectBookingPanel({
                   </div>
                   {pickerRow(e.caregiver, e.picking, (v) => patchEdit(e.shiftId, v))}
                 </div>
-                <label className="mt-3 flex items-center gap-2 text-sm text-ink/70">
+                <label className="mt-3 flex items-center gap-2 text-sm text-muted">
                   <input
                     type="checkbox"
                     checked={e.ownRate}
@@ -356,7 +356,7 @@ export function CorrectBookingPanel({
                 <button
                   type="button"
                   onClick={() => setAdded((l) => l.filter((x) => x.key !== a.key))}
-                  className="rounded p-0.5 text-ink/40 hover:text-danger"
+                  className="rounded p-0.5 text-muted hover:text-danger"
                   aria-label={t('bookings.correct.remove')}
                   title={t('bookings.correct.remove')}
                 >
@@ -381,7 +381,7 @@ export function CorrectBookingPanel({
                 </div>
                 {pickerRow(a.caregiver, a.picking, (v) => patchAdded(a.key, v))}
               </div>
-              <label className="mt-3 flex items-center gap-2 text-sm text-ink/70">
+              <label className="mt-3 flex items-center gap-2 text-sm text-muted">
                 <input
                   type="checkbox"
                   checked={a.ownRate}
@@ -401,7 +401,7 @@ export function CorrectBookingPanel({
                   />
                 </div>
               )}
-              <p className="mt-2 text-xs text-ink/50">{t('bookings.correct.missingHint')}</p>
+              <p className="mt-2 text-xs text-muted">{t('bookings.correct.missingHint')}</p>
             </fieldset>
           ))}
 
@@ -454,7 +454,7 @@ export function CorrectBookingPanel({
         {/* The agreed rate */}
         {(booking.rateType || booking.payRateType) && (
           <div>
-            <label className="flex items-center gap-2 text-sm text-ink/70">
+            <label className="flex items-center gap-2 text-sm text-muted">
               <input type="checkbox" checked={rateWrong} onChange={(e) => setRateWrong(e.target.checked)} className="h-4 w-4 rounded border-border" />
               {t('bookings.correct.rateWrong')}
             </label>
@@ -488,7 +488,7 @@ export function CorrectBookingPanel({
                     />
                   </div>
                 )}
-                <p className="text-xs text-ink/50 sm:col-span-2">{t('bookings.correct.rateHint')}</p>
+                <p className="text-xs text-muted sm:col-span-2">{t('bookings.correct.rateHint')}</p>
               </div>
             )}
           </div>
@@ -510,7 +510,7 @@ export function CorrectBookingPanel({
                     />
                     <span>
                       <span className="font-medium">{t(`bookings.issues.role.${r.reporterRole}`)}</span>
-                      {r.shiftStartsAt && <span className="text-ink/50"> · {fmtDay(r.shiftStartsAt, locale)}</span>} ·{' '}
+                      {r.shiftStartsAt && <span className="text-muted"> · {fmtDay(r.shiftStartsAt, locale)}</span>} ·{' '}
                       {t(`bookings.issues.category.${r.category}`)}: {r.message}
                     </span>
                   </label>
@@ -597,7 +597,7 @@ function PreviewView({
       <div>
         <h3 className="mb-1 text-sm font-semibold text-ink">{t('bookings.correct.documentsTitle')}</h3>
         {preview.documents.length === 0 ? (
-          <p className="text-sm text-ink/60">{t('bookings.correct.noDocuments')}</p>
+          <p className="text-sm text-muted">{t('bookings.correct.noDocuments')}</p>
         ) : (
           <ul className="space-y-2">
             {preview.documents.map((d) => (
@@ -615,8 +615,8 @@ function PreviewView({
               <li key={i} className="flex flex-wrap justify-between gap-2">
                 <span className="text-ink/80">
                   {t(a.side === 'CLIENT' ? 'bookings.correct.adjustmentClient' : 'bookings.correct.adjustmentCaregiver', { name: a.partyName ?? '—' })}
-                  <span className="ml-1 text-xs text-ink/50">{a.description}</span>
-                  {a.taxable && <span className="ml-1 text-xs text-ink/50">· {t('bookings.correct.plusTax')}</span>}
+                  <span className="ml-1 text-xs text-muted">{a.description}</span>
+                  {a.taxable && <span className="ml-1 text-xs text-muted">· {t('bookings.correct.plusTax')}</span>}
                 </span>
                 <span className={cn('tabular-nums font-medium', a.amount.startsWith('-') ? 'text-danger' : 'text-brand-dark')}>{formatLkr(a.amount)}</span>
               </li>
@@ -626,7 +626,7 @@ function PreviewView({
       )}
 
       {(preview.unbilled.client.length > 0 || preview.unbilled.pay.length > 0) && (
-        <div className="space-y-1 text-sm text-ink/70">
+        <div className="space-y-1 text-sm text-muted">
           <h3 className="text-sm font-semibold text-ink">{t('bookings.correct.unbilledTitle')}</h3>
           {preview.unbilled.client.length > 0 && <p>{t('bookings.correct.unbilledClient', { shifts: preview.unbilled.client.join(', ') })}</p>}
           {preview.unbilled.pay.length > 0 && <p>{t('bookings.correct.unbilledPay', { shifts: preview.unbilled.pay.join(', ') })}</p>}
@@ -673,15 +673,15 @@ function DocumentImpact({
           <Link href={href} className="font-medium text-brand-dark hover:underline">
             {title}
           </Link>
-          <span className="ml-2 text-xs text-ink/50">
+          <span className="ml-2 text-xs text-muted">
             {status}
             {doc.partyName ? ` · ${doc.partyName}` : ''}
           </span>
         </div>
         <div className="text-right text-sm tabular-nums">
-          <span className="text-ink/50">{formatLkr(doc.before)} → </span>
+          <span className="text-muted">{formatLkr(doc.before)} → </span>
           <span className="text-ink">{formatLkr(doc.after)}</span>
-          <span className={cn('ml-2 font-medium', diff < 0 ? 'text-danger' : diff > 0 ? 'text-brand-dark' : 'text-ink/50')}>
+          <span className={cn('ml-2 font-medium', diff < 0 ? 'text-danger' : diff > 0 ? 'text-brand-dark' : 'text-muted')}>
             ({diff > 0 ? '+' : ''}
             {formatLkr(doc.difference)})
           </span>
@@ -697,9 +697,9 @@ function DocumentImpact({
           ))}
         </div>
       ) : (
-        <p className="mt-1 text-sm text-ink/70">{t(`bookings.correct.action.${doc.action}`)}</p>
+        <p className="mt-1 text-sm text-muted">{t(`bookings.correct.action.${doc.action}`)}</p>
       )}
-      <ul className="mt-1 space-y-0.5 text-xs text-ink/60">
+      <ul className="mt-1 space-y-0.5 text-xs text-muted">
         {doc.lines.map((l) => (
           <li key={l.lineId} className="flex justify-between gap-2">
             <span className="truncate">

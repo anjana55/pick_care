@@ -42,7 +42,7 @@ function Card({ id, title, intro, children }: { id: string; title: string; intro
       <h2 id={`${id}-title`} className="text-lg font-semibold text-ink">
         {title}
       </h2>
-      {intro && <p className="mt-1 text-sm text-ink/60">{intro}</p>}
+      {intro && <p className="mt-1 text-sm text-muted">{intro}</p>}
       <div className="mt-5">{children}</div>
     </section>
   );
@@ -62,7 +62,7 @@ export default function WorkAbroadSectionPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-xl font-bold text-ink">{t('portal.workAbroad.title')}</h1>
-        <p className="mt-1 text-sm text-ink/60">{t('portal.workAbroad.intro')}</p>
+        <p className="mt-1 text-sm text-muted">{t('portal.workAbroad.intro')}</p>
       </div>
       <MyOffersCard />
       <MyInterviewsCard />
@@ -128,7 +128,7 @@ function ReadinessCard() {
           />
           <span>
             <span className="block text-sm font-semibold text-ink">{t('portal.workAbroad.readiness.open')}</span>
-            <span className="block text-xs text-ink/60">{t('portal.workAbroad.readiness.openHint')}</span>
+            <span className="block text-xs text-muted">{t('portal.workAbroad.readiness.openHint')}</span>
           </span>
         </label>
 
@@ -144,7 +144,7 @@ function ReadinessCard() {
                     type="button"
                     onClick={() => set({ targetCountries: form.targetCountries.filter((c) => c !== code) })}
                     aria-label={t('portal.workAbroad.readiness.removeCountry', { country: countries.name(code) })}
-                    className="rounded-full p-0.5 text-ink/50 hover:bg-white hover:text-ink"
+                    className="rounded-full p-0.5 text-muted hover:bg-white hover:text-ink"
                   >
                     <X className="h-3.5 w-3.5" aria-hidden />
                   </button>
@@ -196,7 +196,7 @@ function ReadinessCard() {
             <Input id="wa-available" type="date" value={form.availableFrom ?? ''} onChange={(e) => set({ availableFrom: e.target.value || null })} />
           </div>
         </div>
-        <p className="text-xs text-ink/50">{t('portal.workAbroad.readiness.passportNote')}</p>
+        <p className="text-xs text-muted">{t('portal.workAbroad.readiness.passportNote')}</p>
 
         {save.isError && (
           <p role="alert" className="text-sm text-danger">
@@ -232,7 +232,7 @@ function TrainingCard() {
   return (
     <Card id="training" title={t('portal.workAbroad.training.title')} intro={t('portal.workAbroad.training.intro')}>
       {isLoading && <div className="h-24 animate-pulse rounded bg-paper" />}
-      {!isLoading && programmes.length === 0 && <p className="text-sm text-ink/60">{t('workAbroad.training.empty')}</p>}
+      {!isLoading && programmes.length === 0 && <p className="text-sm text-muted">{t('workAbroad.training.empty')}</p>}
       {interest.isError && (
         <p role="alert" className="mb-3 text-sm text-danger">
           {errorText(interest.error, t('portal.saveError'))}
@@ -269,7 +269,7 @@ function TrainingCard() {
                   </Button>
                 )}
               </div>
-              {status === 'INTERESTED' && <p className="mt-2 text-xs text-ink/60">{t('portal.workAbroad.training.interestedHint')}</p>}
+              {status === 'INTERESTED' && <p className="mt-2 text-xs text-muted">{t('portal.workAbroad.training.interestedHint')}</p>}
               <EnrolmentProgress enrolment={enrolmentOf(p.id)} />
             </TrainingProgrammeCard>
           );
@@ -297,10 +297,10 @@ function EnrolmentProgress({ enrolment: e }: { enrolment: CaregiverTrainingEnrol
           >
             <div className="h-full rounded-full bg-brand" style={{ width: `${e.progressPercent}%` }} />
           </div>
-          <span className="text-xs tabular-nums text-ink/60">{t('portal.workAbroad.training.progress', { n: e.progressPercent })}</span>
+          <span className="text-xs tabular-nums text-muted">{t('portal.workAbroad.training.progress', { n: e.progressPercent })}</span>
         </div>
       )}
-      {e.status === 'COMPLETED' && e.score !== null && <p className="text-xs text-ink/70">{t('portal.workAbroad.training.score', { n: e.score })}</p>}
+      {e.status === 'COMPLETED' && e.score !== null && <p className="text-xs text-muted">{t('portal.workAbroad.training.score', { n: e.score })}</p>}
       {e.status === 'COMPLETED' && e.certificate && !e.certificate.revoked && (
         <Link
           href={`/caregiver/work-abroad/certificates/${e.id}`}
@@ -345,9 +345,9 @@ function StatusBanner({ settings }: { settings: SharedProfileSettings }) {
     live: 'border-brand/30 bg-brand-light/50 text-brand-dark',
     pending: 'border-accent/30 bg-accent/5 text-accent-dark',
     rejected: 'border-danger/30 bg-danger/5 text-danger',
-    paused: 'border-border bg-paper text-ink/70',
-    notListed: 'border-border bg-paper text-ink/70',
-    draft: 'border-border bg-paper text-ink/70',
+    paused: 'border-border bg-paper text-muted',
+    notListed: 'border-border bg-paper text-muted',
+    draft: 'border-border bg-paper text-muted',
   }[state];
   return (
     <div role="status" className={cn('rounded-DEFAULT border px-4 py-3 text-sm', tone)}>
@@ -422,7 +422,7 @@ function SharedProfileCard() {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={photo} alt={t('portal.workAbroad.share.photoAlt')} className="h-28 w-28 rounded-full object-cover" />
             ) : (
-              <span className="flex h-28 w-28 items-center justify-center rounded-full bg-paper text-ink/30">
+              <span className="flex h-28 w-28 items-center justify-center rounded-full bg-paper text-muted">
                 <ImagePlus className="h-8 w-8" aria-hidden />
               </span>
             )}
@@ -438,7 +438,7 @@ function SharedProfileCard() {
               {settings.hasPhoto ? t('portal.workAbroad.share.changePhoto') : t('portal.workAbroad.share.addPhoto')}
             </label>
             {settings.hasPhoto && (
-              <button type="button" onClick={() => run({ kind: 'deletePhoto' })} className="text-xs text-ink/50 hover:text-danger">
+              <button type="button" onClick={() => run({ kind: 'deletePhoto' })} className="text-xs text-muted hover:text-danger">
                 {t('portal.workAbroad.share.removePhoto')}
               </button>
             )}
@@ -456,7 +456,7 @@ function SharedProfileCard() {
                 {t('portal.workAbroad.share.firstName')}
               </Label>
               <Input id="wa-first" value={firstName} onChange={(e) => setFirstName(e.target.value)} maxLength={SHARED_PROFILE_LIMITS.firstName} required />
-              <p className="mt-1 text-xs text-ink/50">{t('portal.workAbroad.share.firstNameHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('portal.workAbroad.share.firstNameHint')}</p>
             </div>
             <div>
               <Label htmlFor="wa-headline">{t('portal.workAbroad.share.headline')}</Label>
@@ -478,7 +478,7 @@ function SharedProfileCard() {
                 maxLength={SHARED_PROFILE_LIMITS.bio}
                 placeholder={t('portal.workAbroad.share.bioPlaceholder')}
               />
-              <p className="mt-1 flex justify-between gap-3 text-xs text-ink/50">
+              <p className="mt-1 flex justify-between gap-3 text-xs text-muted">
                 <span>{t('portal.workAbroad.share.bioHint')}</span>
                 <span>
                   {bio.length}/{SHARED_PROFILE_LIMITS.bio}
@@ -511,7 +511,7 @@ function SharedProfileCard() {
               {!hasConsent && (
                 <>
                   <h3 className="text-sm font-semibold text-ink">{t('portal.workAbroad.share.consentTitle')}</h3>
-                  <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-ink/70">
+                  <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-muted">
                     {[1, 2, 3, 4, 5].map((n) => (
                       <li key={n}>{t(`portal.workAbroad.share.consent${n}`)}</li>
                     ))}
@@ -535,13 +535,13 @@ function SharedProfileCard() {
               >
                 {settings.status === 'APPROVED' ? t('portal.workAbroad.share.resume') : t('portal.workAbroad.share.share')}
               </Button>
-              {dirty && <p className="mt-2 text-xs text-ink/50">{t('portal.workAbroad.share.saveFirst')}</p>}
+              {dirty && <p className="mt-2 text-xs text-muted">{t('portal.workAbroad.share.saveFirst')}</p>}
             </>
           ) : (
             <div className="space-y-3">
               {link && (
                 <div>
-                  <p className="text-xs font-medium text-ink/60">{t('portal.workAbroad.share.yourLink')}</p>
+                  <p className="text-xs font-medium text-muted">{t('portal.workAbroad.share.yourLink')}</p>
                   <div className="mt-1 flex flex-wrap items-center gap-2">
                     <code className="min-w-0 flex-1 truncate rounded bg-paper px-3 py-2 text-sm text-ink">{link}</code>
                     <Button
@@ -572,7 +572,7 @@ function SharedProfileCard() {
                       </Link>
                     )}
                   </div>
-                  {!settings.isLive && <p className="mt-1 text-xs text-ink/50">{t('portal.workAbroad.share.linkNotLive')}</p>}
+                  {!settings.isLive && <p className="mt-1 text-xs text-muted">{t('portal.workAbroad.share.linkNotLive')}</p>}
                 </div>
               )}
               <div className="flex flex-wrap gap-2">
@@ -610,7 +610,7 @@ function SharedProfileCard() {
                 onClick={() =>
                   window.confirm(t('portal.workAbroad.share.withdrawConfirm')) && run({ kind: 'withdrawConsent' }, t('portal.workAbroad.share.withdrawnNotice'))
                 }
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-ink/60 hover:text-danger"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-danger"
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden />
                 {t('portal.workAbroad.share.withdraw')}

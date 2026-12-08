@@ -15,12 +15,12 @@ export function StepIndicator({ steps, currentIndex }: { steps: string[]; curren
                 'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-medium',
                 state === 'done' && 'bg-brand text-white',
                 state === 'current' && 'border-2 border-brand text-brand-dark',
-                state === 'upcoming' && 'border border-border text-ink/40',
+                state === 'upcoming' && 'border border-border text-muted',
               )}
             >
               {state === 'done' ? <Check size={13} /> : i + 1}
             </span>
-            <span className={cn('text-sm', state === 'current' ? 'font-medium text-ink' : 'text-ink/60')}>{label}</span>
+            <span className={cn('text-sm', state === 'current' ? 'font-medium text-ink' : 'text-muted')}>{label}</span>
           </li>
         );
       })}

@@ -77,7 +77,7 @@ export default function ScheduleBoardPage() {
   const win = boardWindow(data?.from ?? from, data ? spanDays(view, data.from) : days);
   const today = colomboToday(new Date(now));
 
-  if (authLoading || !allowed) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+  if (authLoading || !allowed) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
 
   const changeView = (v: ScheduleView) => {
     setView(v);
@@ -99,7 +99,7 @@ export default function ScheduleBoardPage() {
 
   return (
     <div>
-      <Link href="/bookings" className="mb-3 inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink">
+      <Link href="/bookings" className="mb-3 inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
         <ArrowLeft size={14} aria-hidden />
         {t('schedule.back')}
       </Link>
@@ -107,7 +107,7 @@ export default function ScheduleBoardPage() {
         <h1 className="text-xl font-semibold text-ink">{t('schedule.title')}</h1>
         <HelpHint topic="schedule-board" />
       </div>
-      <p className="mb-4 text-sm text-ink/60">{t('schedule.subtitle')}</p>
+      <p className="mb-4 text-sm text-muted">{t('schedule.subtitle')}</p>
 
       {/* Controls: which stretch, how rows are grouped, and what is shown. */}
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -144,11 +144,11 @@ export default function ScheduleBoardPage() {
         />
         <span className="text-sm font-medium text-ink" aria-live="polite">
           {rangeLabel}
-          {isFetching && <span className="ml-2 text-xs font-normal text-ink/50">{t('common.loading')}</span>}
+          {isFetching && <span className="ml-2 text-xs font-normal text-muted">{t('common.loading')}</span>}
         </span>
       </div>
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <label className="flex items-center gap-2 text-sm text-ink/70">
+        <label className="flex items-center gap-2 text-sm text-muted">
           {t('schedule.groupBy')}
           <Select className="h-9 w-40" value={group} onChange={(e) => setGroup(e.target.value as ScheduleGroup)}>
             {SCHEDULE_GROUPS.map((g) => (
@@ -166,7 +166,7 @@ export default function ScheduleBoardPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <label className="flex items-center gap-2 text-sm text-ink/70">
+        <label className="flex items-center gap-2 text-sm text-muted">
           <input type="checkbox" checked={drafts} onChange={(e) => setDrafts(e.target.checked)} />
           {t('schedule.showDrafts')}
         </label>
@@ -187,7 +187,7 @@ export default function ScheduleBoardPage() {
           ] as const
         ).map(([k, n, alert]) => (
           <div key={k} className={cn('rounded border px-3 py-2', alert ? 'border-accent/40 bg-accent-light' : 'border-border bg-white')}>
-            <dt className="text-xs text-ink/60">{t(`schedule.totals.${k}`)}</dt>
+            <dt className="text-xs text-muted">{t(`schedule.totals.${k}`)}</dt>
             <dd className={cn('text-lg font-semibold tabular-nums', alert ? 'text-accent-dark' : 'text-ink')}>{n}</dd>
           </div>
         ))}
@@ -201,14 +201,14 @@ export default function ScheduleBoardPage() {
           <div className="sticky top-0 z-20 flex border-b border-border bg-paper">
             <div
               style={{ width: LABEL_WIDTH }}
-              className="sticky left-0 z-30 shrink-0 border-r border-border bg-paper px-3 py-2 text-xs font-semibold text-ink/60"
+              className="sticky left-0 z-30 shrink-0 border-r border-border bg-paper px-3 py-2 text-xs font-semibold text-muted"
             >
               {t(`schedule.groups.${group}`)} · {rows.length}
             </div>
             <div className="relative flex" style={{ width: boardWidth }}>
               {view === 'day'
                 ? hourTicks.map((h) => (
-                    <div key={h} className="shrink-0 border-r border-border/60 px-1 py-2 text-xs tabular-nums text-ink/60" style={{ width: boardWidth / 24 }}>
+                    <div key={h} className="shrink-0 border-r border-border/60 px-1 py-2 text-xs tabular-nums text-muted" style={{ width: boardWidth / 24 }}>
                       {String(h).padStart(2, '0')}:00
                     </div>
                   ))
@@ -219,7 +219,7 @@ export default function ScheduleBoardPage() {
                         key={d}
                         className={cn(
                           'shrink-0 truncate border-r border-border/60 px-1.5 py-2 text-xs',
-                          d === today ? 'font-semibold text-brand-dark' : wd === 0 || wd === 6 ? 'text-ink/50' : 'text-ink/70',
+                          d === today ? 'font-semibold text-brand-dark' : wd === 0 || wd === 6 ? 'text-muted' : 'text-muted',
                         )}
                         style={{ width: DAY_WIDTH[view] }}
                       >
@@ -231,9 +231,9 @@ export default function ScheduleBoardPage() {
           </div>
 
           {isLoading && !data ? (
-            <p className="px-4 py-10 text-center text-sm text-ink/50">{t('common.loading')}</p>
+            <p className="px-4 py-10 text-center text-sm text-muted">{t('common.loading')}</p>
           ) : rows.length === 0 ? (
-            <p className="px-4 py-10 text-center text-sm text-ink/50">{t('schedule.empty')}</p>
+            <p className="px-4 py-10 text-center text-sm text-muted">{t('schedule.empty')}</p>
           ) : (
             <div className="relative">
               {/* Grid lines, weekend shading and today's column, behind the rows. */}
@@ -266,7 +266,7 @@ export default function ScheduleBoardPage() {
       </div>
 
       {/* Legend */}
-      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink/70">
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
         {(
           [
             ['scheduled', 'bg-brand'],
@@ -314,13 +314,11 @@ function ScheduleRow({
         <Link href={row.href} className="block truncate text-sm font-medium text-ink hover:text-brand-dark hover:underline" title={row.title}>
           {row.title}
         </Link>
-        <p className="truncate text-xs text-ink/55" title={row.subtitle ?? undefined}>
+        <p className="truncate text-xs text-muted" title={row.subtitle ?? undefined}>
           {row.subtitle ?? t('schedule.rowCounts', { shifts: row.shifts.length, hours: Math.round(row.hours) })}
         </p>
         {b && (b.status === 'DRAFT' || b.paused) && (
-          <span className="mt-0.5 inline-block rounded bg-paper px-1.5 text-[11px] text-ink/70">
-            {b.paused ? t('schedule.paused') : t('schedule.draftBooking')}
-          </span>
+          <span className="mt-0.5 inline-block rounded bg-paper px-1.5 text-xs text-muted">{b.paused ? t('schedule.paused') : t('schedule.draftBooking')}</span>
         )}
       </div>
       <div className="relative" style={{ width: boardWidth }}>

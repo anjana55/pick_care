@@ -18,7 +18,7 @@ const STATUS_STYLES: Record<VacancyStatus, string> = {
   PENDING_REVIEW: 'bg-accent text-white',
   PUBLISHED: 'bg-brand-light text-brand-dark',
   REJECTED: 'bg-danger-light text-danger',
-  CLOSED: 'bg-ink/10 text-ink/60',
+  CLOSED: 'bg-ink/10 text-muted',
   FILLED: 'bg-brand text-white',
 };
 
@@ -36,7 +36,7 @@ export function VacanciesTab() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-2xl text-sm text-ink/60">{t('international.vacancies.hint')}</p>
+        <p className="max-w-2xl text-sm text-muted">{t('international.vacancies.hint')}</p>
         <Select
           className="sm:w-56"
           value={filter}
@@ -50,9 +50,9 @@ export function VacanciesTab() {
           ))}
         </Select>
       </div>
-      {isLoading && <p className="py-8 text-center text-sm text-ink/50">{t('common.loading')}</p>}
+      {isLoading && <p className="py-8 text-center text-sm text-muted">{t('common.loading')}</p>}
       {!isLoading && data.length === 0 && (
-        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-ink/50">{t('international.vacancies.empty')}</p>
+        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-muted">{t('international.vacancies.empty')}</p>
       )}
       <div className="space-y-4">
         {data.map((v) => (
@@ -90,7 +90,7 @@ export function VacancyCard({ vacancy: v, compact = false }: { vacancy: StaffVac
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
             <h3 className="font-semibold text-ink">{v.title}</h3>
-            <p className="text-xs text-ink/60">
+            <p className="text-xs text-muted">
               {v.reference} ·{' '}
               <Link href={`/international/${v.enquiryId}`} className="text-brand-dark hover:underline">
                 {v.enquiryReference}
@@ -109,14 +109,14 @@ export function VacancyCard({ vacancy: v, compact = false }: { vacancy: StaffVac
             />
           </span>
         </div>
-        <p className="mt-2 text-sm text-ink/70">
+        <p className="mt-2 text-sm text-muted">
           {[v.city, countryName(v.country, locale)].filter(Boolean).join(', ')} · {t(`careTypes.${v.careSetting}`)} ·{' '}
           {t('international.vacancies.roles', { count: v.rolesCount })}
           {salary && ` · ${salary}`}
           {v.contractMonths && ` · ${t('international.vacancies.contract', { months: v.contractMonths })}`}
         </p>
         {!compact && <p className="mt-2 line-clamp-3 whitespace-pre-line text-sm text-ink/80">{v.description}</p>}
-        {v.reviewNote && <p className="mt-2 text-xs text-ink/60">{t('international.profiles.lastNote', { note: v.reviewNote })}</p>}
+        {v.reviewNote && <p className="mt-2 text-xs text-muted">{t('international.profiles.lastNote', { note: v.reviewNote })}</p>}
 
         {editing ? (
           <div className="mt-4">
@@ -193,8 +193,8 @@ export function VacancyCard({ vacancy: v, compact = false }: { vacancy: StaffVac
 function Applications({ vacancyId }: { vacancyId: string }) {
   const { t } = useTranslation();
   const { data = [], isLoading } = useVacancyApplications(vacancyId);
-  if (isLoading) return <p className="px-5 py-4 text-sm text-ink/50">{t('common.loading')}</p>;
-  if (!data.length) return <p className="px-5 py-4 text-sm text-ink/50">{t('international.vacancies.noApplications')}</p>;
+  if (isLoading) return <p className="px-5 py-4 text-sm text-muted">{t('common.loading')}</p>;
+  if (!data.length) return <p className="px-5 py-4 text-sm text-muted">{t('international.vacancies.noApplications')}</p>;
   return (
     <ul className="divide-y divide-border">
       {data.map((a) => (
@@ -217,7 +217,7 @@ function ApplicationRow({ vacancyId, application: a }: { vacancyId: string; appl
           <Link href={`/caregivers/${a.caregiverId}`} className="font-medium text-brand-dark hover:underline">
             {a.fullName}
           </Link>
-          <span className="ml-2 text-xs tabular-nums text-ink/50">{a.registrationNumber}</span>
+          <span className="ml-2 text-xs tabular-nums text-muted">{a.registrationNumber}</span>
           <div className="mt-1 flex flex-wrap items-center gap-3 text-xs">
             <ReadinessBar report={a.readiness} />
             {a.profileLive ? (
@@ -225,10 +225,10 @@ function ApplicationRow({ vacancyId, application: a }: { vacancyId: string; appl
             ) : (
               <span className="text-danger">{t('international.candidates.notLive')}</span>
             )}
-            <span className="text-ink/50">{new Date(a.createdAt).toLocaleDateString()}</span>
+            <span className="text-muted">{new Date(a.createdAt).toLocaleDateString()}</span>
           </div>
         </div>
-        <span className="rounded bg-paper px-2 py-0.5 text-xs font-medium text-ink/70">{t(`international.vacancies.appStatus.${a.status}`)}</span>
+        <span className="rounded bg-paper px-2 py-0.5 text-xs font-medium text-muted">{t(`international.vacancies.appStatus.${a.status}`)}</span>
       </div>
       {a.message && <p className="mt-2 rounded bg-paper px-3 py-2 text-sm text-ink/80">{a.message}</p>}
       {!decided && (
@@ -252,7 +252,7 @@ function ApplicationRow({ vacancyId, application: a }: { vacancyId: string; appl
               {t('international.vacancies.notSuccessful')}
             </Button>
           </div>
-          {!a.profileLive && <p className="text-xs text-ink/50">{t('international.vacancies.needsLiveProfile')}</p>}
+          {!a.profileLive && <p className="text-xs text-muted">{t('international.vacancies.needsLiveProfile')}</p>}
         </div>
       )}
       {update.isError && <p className="mt-2 text-xs text-danger">{update.error instanceof Error ? update.error.message : t('common.actionFailed')}</p>}

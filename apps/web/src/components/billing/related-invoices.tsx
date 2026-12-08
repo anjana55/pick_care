@@ -27,8 +27,8 @@ export function RelatedInvoices({ bookingId, patientId, canCreate = true }: { bo
         )}
       </CardHeader>
       <CardContent>
-        {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
-        {data && data.items.length === 0 && <p className="text-sm text-ink/50">{t('billing.related.empty')}</p>}
+        {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
+        {data && data.items.length === 0 && <p className="text-sm text-muted">{t('billing.related.empty')}</p>}
         {data && data.items.length > 0 && (
           <ul className="divide-y divide-border">
             {data.items.map((inv) => (
@@ -37,12 +37,12 @@ export function RelatedInvoices({ bookingId, patientId, canCreate = true }: { bo
                   <Link href={`/invoices/${inv.id}`} className="font-medium tabular-nums text-brand-dark hover:underline">
                     {inv.number ?? t('billing.invoices.draftNumber')}
                   </Link>
-                  <span className="ml-2 text-xs text-ink/50">
+                  <span className="ml-2 text-xs text-muted">
                     {inv.periodStart && inv.periodEnd ? `${fmtDate(inv.periodStart, locale)} – ${fmtDate(inv.periodEnd, locale)}` : ''}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm tabular-nums text-ink/70">{formatLkr(inv.total)}</span>
+                  <span className="text-sm tabular-nums text-muted">{formatLkr(inv.total)}</span>
                   <InvoiceStatusBadge status={inv.status} label={t(`billing.invoiceStatus.${inv.status}`)} />
                   {inv.overdue && <OverdueBadge label={t('billing.overdue')} />}
                 </div>

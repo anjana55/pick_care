@@ -101,7 +101,7 @@ function ProviderCard({ settings }: { settings: SocialProviderSettings }) {
   const statusStyle = {
     live: 'bg-brand-light text-brand-dark',
     incomplete: 'bg-amber-100 text-amber-800',
-    off: 'bg-paper text-ink/60',
+    off: 'bg-paper text-muted',
   }[status];
 
   return (
@@ -121,19 +121,19 @@ function ProviderCard({ settings }: { settings: SocialProviderSettings }) {
           />
           <span>
             <span className="font-medium text-ink">{t('socialAdmin.enabled')}</span>
-            <span className="block text-xs text-ink/50">{t('socialAdmin.enabledHint')}</span>
+            <span className="block text-xs text-muted">{t('socialAdmin.enabledHint')}</span>
           </span>
         </label>
 
         <div className="rounded border border-border bg-paper p-3">
-          <p className="mb-1 text-xs font-medium text-ink/70">{t('socialAdmin.redirectUri')}</p>
+          <p className="mb-1 text-xs font-medium text-muted">{t('socialAdmin.redirectUri')}</p>
           <div className="flex items-center gap-2">
             <code className="min-w-0 flex-1 break-all text-xs text-ink">{settings.redirectUri}</code>
             <Button type="button" variant="secondary" size="sm" onClick={copy}>
               {copied ? t('socialAdmin.copied') : t('socialAdmin.copy')}
             </Button>
           </div>
-          <p className="mt-2 text-xs text-ink/50">
+          <p className="mt-2 text-xs text-muted">
             {t('socialAdmin.redirectUriHint')}{' '}
             <a href={CONSOLES[name]} target="_blank" rel="noreferrer" className="text-brand-dark underline">
               {t('socialAdmin.openConsole')}
@@ -157,9 +157,9 @@ function ProviderCard({ settings }: { settings: SocialProviderSettings }) {
               value={draft.clientSecret}
               onChange={(e) => setDraft((d) => ({ ...d, clientSecret: e.target.value, clearClientSecret: false }))}
             />
-            <p className="mt-1 text-xs text-ink/50">{t('socialAdmin.secretHint')}</p>
+            <p className="mt-1 text-xs text-muted">{t('socialAdmin.secretHint')}</p>
             {settings.clientSecretSet && (
-              <label className="mt-2 flex items-center gap-2 text-xs text-ink/70">
+              <label className="mt-2 flex items-center gap-2 text-xs text-muted">
                 <input
                   type="checkbox"
                   checked={draft.clearClientSecret}
@@ -175,7 +175,7 @@ function ProviderCard({ settings }: { settings: SocialProviderSettings }) {
             <div className="sm:col-span-2">
               <Label htmlFor="microsoft-tenant">{t('socialAdmin.tenant')}</Label>
               <Input id="microsoft-tenant" value={draft.tenant} onChange={(e) => set('tenant', e.target.value)} />
-              <p className="mt-1 text-xs text-ink/50">{t('socialAdmin.tenantHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('socialAdmin.tenantHint')}</p>
             </div>
           )}
           {name === 'FACEBOOK' && (
@@ -208,7 +208,7 @@ function ProviderCard({ settings }: { settings: SocialProviderSettings }) {
           </Button>
           {saved && <span className="text-sm text-brand-dark">{t('socialAdmin.saved')}</span>}
         </div>
-        {dirty && settings.clientSecretSet && <p className="text-xs text-ink/50">{t('socialAdmin.testSaveFirst')}</p>}
+        {dirty && settings.clientSecretSet && <p className="text-xs text-muted">{t('socialAdmin.testSaveFirst')}</p>}
         {check && (
           <p role="status" className={`text-sm ${check.ok ? 'text-brand-dark' : 'text-danger'}`}>
             {check.message}
@@ -225,7 +225,7 @@ export default function SocialAuthSettingsPage() {
   const { data, isLoading, isError } = useSocialAuthSettings();
 
   if (!user || user.role !== 'ADMIN' || isLoading) {
-    return <div className="flex min-h-[30vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[30vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
   if (isError || !data) {
     return <p className="text-sm text-danger">{t('socialAdmin.loadError')}</p>;
@@ -234,7 +234,7 @@ export default function SocialAuthSettingsPage() {
   return (
     <div className="max-w-3xl">
       <h2 className="mb-1 text-lg font-semibold text-ink">{t('socialAdmin.title')}</h2>
-      <p className="mb-6 text-sm text-ink/60">{t('socialAdmin.subtitle')}</p>
+      <p className="mb-6 text-sm text-muted">{t('socialAdmin.subtitle')}</p>
       <div className="space-y-5">
         {data.map((p) => (
           <ProviderCard key={p.provider} settings={p} />

@@ -43,7 +43,7 @@ export function ResultCard({
           <CaregiverAvatar photoUrl={caregiver.photoUrl} alt={t('profile.photoAlt')} className="h-14 w-14" />
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-xs font-medium uppercase tracking-wide text-ink/40">{t('profile.anonymousId', { id: caregiver.publicId.slice(0, 8) })}</p>
+              <p className="text-xs font-medium uppercase tracking-wide text-muted">{t('profile.anonymousId', { id: caregiver.publicId.slice(0, 8) })}</p>
               {caregiver.verified && <VerifiedBadge />}
             </div>
             <h3 className="mt-0.5 text-base font-semibold text-ink">
@@ -69,8 +69,8 @@ export function ResultCard({
         </div>
       )}
 
-      <p className="mt-2 flex flex-wrap items-center gap-x-1.5 text-sm text-ink/70">
-        <MapPin className="h-4 w-4 text-ink/40" aria-hidden />
+      <p className="mt-2 flex flex-wrap items-center gap-x-1.5 text-sm text-muted">
+        <MapPin className="h-4 w-4 text-muted" aria-hidden />
         {[caregiver.city, caregiver.district].filter(Boolean).join(', ') || '—'}
         {caregiver.distanceKm !== null && caregiver.distanceKm !== undefined && (
           <span className="font-medium text-ink">· {t('map.kmAway', { km: caregiver.distanceKm })}</span>
@@ -84,8 +84,8 @@ export function ResultCard({
       )}
 
       {caregiver.languages.length > 0 && (
-        <p className="mt-1 flex items-center gap-1.5 text-sm text-ink/70">
-          <LanguagesIcon className="h-4 w-4 text-ink/40" aria-hidden />
+        <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
+          <LanguagesIcon className="h-4 w-4 text-muted" aria-hidden />
           {caregiver.languages.map((l) => l.name).join(' · ')}
         </p>
       )}
@@ -93,7 +93,7 @@ export function ResultCard({
       {caregiver.skills.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-2">
           {caregiver.skills.slice(0, 6).map((s) => (
-            <li key={s.id} className="rounded-full bg-paper px-2.5 py-1 text-xs text-ink/70">
+            <li key={s.id} className="rounded-full bg-paper px-2.5 py-1 text-xs text-muted">
               ✓ {s.name}
             </li>
           ))}
@@ -116,8 +116,8 @@ export function ResultCard({
 
       {caregiver.matchReasons && caregiver.matchReasons.length > 0 && (
         <div className="mt-4 rounded-DEFAULT bg-paper p-3">
-          <p className="text-xs font-semibold text-ink/60">{t('results.whyThisMatches')}</p>
-          <ul className="mt-1 space-y-0.5 text-sm text-ink/70">
+          <p className="text-xs font-semibold text-muted">{t('results.whyThisMatches')}</p>
+          <ul className="mt-1 space-y-0.5 text-sm text-muted">
             {caregiver.matchReasons.map((reason, i) => (
               <li key={i}>• {reason}</li>
             ))}

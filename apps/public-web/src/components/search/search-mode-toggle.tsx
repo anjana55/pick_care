@@ -37,7 +37,7 @@ export function SearchModeToggle({ mode, onChange, aiEnabled, fullWidth = false 
             onClick={() => onChange(tab.id)}
             className={cn(
               'rounded-DEFAULT px-4 py-2 text-sm font-semibold transition-colors',
-              mode === tab.id ? 'bg-brand text-white shadow-sm' : 'text-ink/70 hover:bg-brand-light',
+              mode === tab.id ? 'bg-brand text-white shadow-sm' : 'text-muted hover:bg-brand-light',
               tab.disabled && 'cursor-not-allowed opacity-40 hover:bg-transparent',
             )}
           >
@@ -45,7 +45,7 @@ export function SearchModeToggle({ mode, onChange, aiEnabled, fullWidth = false 
           </button>
         ))}
       </div>
-      {!aiEnabled && <p className="mt-2 text-xs text-ink/50">{t('searchMode.aiUnavailable')}</p>}
+      {!aiEnabled && <p className="mt-2 text-xs text-muted">{t('searchMode.aiUnavailable')}</p>}
     </div>
   );
 }

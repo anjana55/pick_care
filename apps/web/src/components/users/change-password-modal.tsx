@@ -39,7 +39,7 @@ export function ChangePasswordModal({ onClose }: { onClose: () => void }) {
         <h3 className="mb-4 text-base font-semibold text-ink">{t('changePassword.title')}</h3>
         {success ? (
           <>
-            <p className="mb-5 text-sm text-ink/70">{t('changePassword.success')}</p>
+            <p className="mb-5 text-sm text-muted">{t('changePassword.success')}</p>
             <div className="flex justify-end">
               <Button size="sm" onClick={onClose}>
                 {t('common.confirm')}

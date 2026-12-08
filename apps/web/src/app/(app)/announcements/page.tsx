@@ -137,7 +137,7 @@ export default function AnnouncementsPage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-xl font-semibold text-ink">{t('announcements.title')}</h1>
-        <p className="mt-1 max-w-3xl text-sm text-ink/60">{t('announcements.subtitle')}</p>
+        <p className="mt-1 max-w-3xl text-sm text-muted">{t('announcements.subtitle')}</p>
       </div>
 
       <Card>
@@ -171,13 +171,13 @@ export default function AnnouncementsPage() {
                   role="tab"
                   aria-selected={tab === l}
                   onClick={() => setTab(l)}
-                  className={`rounded px-3 py-1.5 text-sm font-medium ${tab === l ? 'bg-brand-light text-brand-dark' : 'text-ink/70 hover:bg-paper'}`}
+                  className={`rounded px-3 py-1.5 text-sm font-medium ${tab === l ? 'bg-brand-light text-brand-dark' : 'text-muted hover:bg-paper'}`}
                 >
                   {t(`announcements.languages.${l}`)}
                 </button>
               ))}
             </div>
-            {tab !== 'en' && <p className="mb-2 text-xs text-ink/50">{t('announcements.fallbackHint')}</p>}
+            {tab !== 'en' && <p className="mb-2 text-xs text-muted">{t('announcements.fallbackHint')}</p>}
             <div className="space-y-3">
               <div>
                 <Label htmlFor={`title-${tab}`} required={tab === 'en'}>
@@ -217,7 +217,7 @@ export default function AnnouncementsPage() {
               className="max-w-md"
               aria-describedby="link-hint"
             />
-            <p id="link-hint" className="mt-1 text-xs text-ink/50">
+            <p id="link-hint" className="mt-1 text-xs text-muted">
               {t('announcements.linkHint')}
             </p>
           </div>
@@ -234,7 +234,7 @@ export default function AnnouncementsPage() {
                 <input type="checkbox" className="mt-1 h-4 w-4" checked={draft[key]} onChange={(e) => setDraft({ ...draft, [key]: e.target.checked })} />
                 <span>
                   <span className="block text-sm font-medium text-ink">{t(label)}</span>
-                  <span className="block text-xs text-ink/50">{t(hint)}</span>
+                  <span className="block text-xs text-muted">{t(hint)}</span>
                 </span>
               </label>
             ))}
@@ -268,11 +268,11 @@ export default function AnnouncementsPage() {
           {t('announcements.listTitle')}
         </h2>
         {isLoading ? (
-          <p className="text-sm text-ink/50">{t('common.loading')}</p>
+          <p className="text-sm text-muted">{t('common.loading')}</p>
         ) : isError ? (
           <p className="text-sm text-danger">{t('announcements.loadError')}</p>
         ) : !data?.length ? (
-          <p className="text-sm text-ink/50">{t('announcements.empty')}</p>
+          <p className="text-sm text-muted">{t('announcements.empty')}</p>
         ) : (
           <ul className="space-y-3">
             {data.map((a) => (
@@ -284,23 +284,23 @@ export default function AnnouncementsPage() {
                         <Megaphone className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />
                         <div className="min-w-0">
                           <p className="font-medium text-ink">{a.text.en.title}</p>
-                          <p className="whitespace-pre-line text-sm text-ink/70">{a.text.en.body}</p>
+                          <p className="whitespace-pre-line text-sm text-muted">{a.text.en.body}</p>
                         </div>
                       </div>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${a.publishedAt ? 'bg-brand-light text-brand-dark' : 'bg-paper text-ink/60'}`}
+                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${a.publishedAt ? 'bg-brand-light text-brand-dark' : 'bg-paper text-muted'}`}
                       >
                         {a.publishedAt ? t('announcements.published') : t('announcements.draft')}
                       </span>
                     </div>
-                    <p className="text-xs text-ink/50">
+                    <p className="text-xs text-muted">
                       {t(`announcements.audiences.${a.audience}`)}
                       {a.important ? ` · ${t('announcements.important')}` : ''}
                       {a.sendPush ? ` · ${t('announcements.push')}` : ''}
                       {a.sendWhatsapp ? ` · WhatsApp` : ''}
                       {a.link ? ` · ${a.link}` : ''}
                     </p>
-                    <p className="text-xs text-ink/50">
+                    <p className="text-xs text-muted">
                       {a.publishedAt
                         ? t('announcements.publishedLine', { date: fmt(a.publishedAt), recipients: a.recipients, read: a.readCount })
                         : t('announcements.createdLine', { date: fmt(a.createdAt), name: a.createdByName ?? '—' })}

@@ -35,7 +35,7 @@ const Round = ({ src, alt, size, dashed }: { src?: string; alt: string; size: st
       // eslint-disable-next-line @next/next/no-img-element -- a blob: URL from the signed-in API
       <img src={src} alt={alt} className="h-full w-full object-cover" />
     ) : (
-      <div className="flex h-full w-full items-center justify-center text-ink/30" aria-label={alt}>
+      <div className="flex h-full w-full items-center justify-center text-muted" aria-label={alt}>
         <UserRound size={28} aria-hidden />
       </div>
     )}
@@ -126,13 +126,13 @@ export function CaregiverPhoto({ caregiverId, name, canEdit }: { caregiverId: st
                 type="button"
                 disabled={busy}
                 onClick={() => remove.mutate()}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-ink/50 hover:text-danger disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-danger disabled:opacity-50"
               >
                 <Trash2 size={13} aria-hidden />
                 {t('caregiverPhoto.remove')}
               </button>
             )}
-            {!info?.pending && <p className="max-w-[16rem] text-xs text-ink/40">{t('caregiverPhoto.hint')}</p>}
+            {!info?.pending && <p className="max-w-[16rem] text-xs text-muted">{t('caregiverPhoto.hint')}</p>}
           </div>
         )}
       </div>
@@ -142,7 +142,7 @@ export function CaregiverPhoto({ caregiverId, name, canEdit }: { caregiverId: st
           <Round src={pendingSrc} alt={t('caregiverPhoto.pendingAlt', { name })} size="h-16 w-16" dashed />
           <div className="max-w-[18rem] space-y-2">
             <p className="text-xs font-semibold text-ink">{t('caregiverPhoto.pendingTitle')}</p>
-            <p className="text-xs text-ink/60">{info.hasPhoto ? t('caregiverPhoto.pendingReplaces') : t('caregiverPhoto.pendingFirst')}</p>
+            <p className="text-xs text-muted">{info.hasPhoto ? t('caregiverPhoto.pendingReplaces') : t('caregiverPhoto.pendingFirst')}</p>
             {canEdit && !rejecting && (
               <div className="flex flex-wrap gap-2">
                 <button
@@ -158,7 +158,7 @@ export function CaregiverPhoto({ caregiverId, name, canEdit }: { caregiverId: st
                   type="button"
                   disabled={busy}
                   onClick={() => setRejecting(true)}
-                  className="inline-flex items-center gap-1 rounded border border-border bg-white px-2.5 py-1 text-xs font-medium text-ink/70 hover:text-danger disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded border border-border bg-white px-2.5 py-1 text-xs font-medium text-muted hover:text-danger disabled:opacity-50"
                 >
                   <X size={13} aria-hidden />
                   {t('caregiverPhoto.reject')}
@@ -167,7 +167,7 @@ export function CaregiverPhoto({ caregiverId, name, canEdit }: { caregiverId: st
             )}
             {canEdit && rejecting && (
               <div className="space-y-2">
-                <label htmlFor={`reject-${caregiverId}`} className="block text-xs text-ink/70">
+                <label htmlFor={`reject-${caregiverId}`} className="block text-xs text-muted">
                   {t('caregiverPhoto.rejectReason')}
                 </label>
                 <input
@@ -187,7 +187,7 @@ export function CaregiverPhoto({ caregiverId, name, canEdit }: { caregiverId: st
                   >
                     {t('caregiverPhoto.confirmReject')}
                   </button>
-                  <button type="button" onClick={() => setRejecting(false)} className="px-1 text-xs text-ink/50 hover:text-ink">
+                  <button type="button" onClick={() => setRejecting(false)} className="px-1 text-xs text-muted hover:text-ink">
                     {t('common.cancel')}
                   </button>
                 </div>

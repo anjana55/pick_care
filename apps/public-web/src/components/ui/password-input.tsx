@@ -29,7 +29,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, Omit<InputHTMLAttribut
         aria-label={label}
         aria-pressed={visible}
         title={label}
-        className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-DEFAULT text-ink/50 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+        className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-DEFAULT text-muted hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
         {visible ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
       </button>

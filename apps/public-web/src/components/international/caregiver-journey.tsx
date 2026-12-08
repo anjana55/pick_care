@@ -73,7 +73,7 @@ function Section({
         {icon}
         {title}
       </h2>
-      {intro && <p className="mt-1 text-sm text-ink/70">{intro}</p>}
+      {intro && <p className="mt-1 text-sm text-muted">{intro}</p>}
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -125,7 +125,7 @@ function OfferItem({ offer: o }: { offer: CaregiverJobOffer }) {
           <h3 id={`offer-${o.id}`} className="font-semibold text-ink">
             {o.jobTitle}
           </h3>
-          <p className="text-sm text-ink/60">
+          <p className="text-sm text-muted">
             {t('portal.workAbroad.interest.who', { type: t(`international.employerTypes.${o.organisationType}`), country: countries.name(o.country) })} ·{' '}
             {o.reference}
           </p>
@@ -143,7 +143,7 @@ function OfferItem({ offer: o }: { offer: CaregiverJobOffer }) {
         <SignatureLine label={t('overseas.yourSignature')} signature={o.caregiverSignature} />
       </div>
       {o.status === 'DECLINED' && o.declineReason && (
-        <p className="mt-2 text-sm text-ink/60">{t('portal.workAbroad.offers.yourReason', { reason: o.declineReason })}</p>
+        <p className="mt-2 text-sm text-muted">{t('portal.workAbroad.offers.yourReason', { reason: o.declineReason })}</p>
       )}
 
       {open && mode === 'idle' && (
@@ -154,7 +154,7 @@ function OfferItem({ offer: o }: { offer: CaregiverJobOffer }) {
           <Button size="sm" variant="ghost" onClick={() => setMode('decline')}>
             {t('portal.workAbroad.offers.decline')}
           </Button>
-          <p className="w-full text-xs text-ink/60">{t('portal.workAbroad.offers.talkFirst')}</p>
+          <p className="w-full text-xs text-muted">{t('portal.workAbroad.offers.talkFirst')}</p>
         </div>
       )}
 
@@ -183,7 +183,7 @@ function OfferItem({ offer: o }: { offer: CaregiverJobOffer }) {
               autoComplete="name"
               className="max-w-sm font-serif text-lg italic"
             />
-            <p className="mt-1 text-xs text-ink/50">{t('portal.workAbroad.offers.signHint')}</p>
+            <p className="mt-1 text-xs text-muted">{t('portal.workAbroad.offers.signHint')}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button type="submit" size="sm" disabled={!read || name.trim().length < 2 || respond.isPending}>
@@ -247,7 +247,7 @@ export function MyInterviewsCard() {
         {upcoming.map((i) => (
           <li key={i.id} className="rounded-lg border border-border bg-white p-4">
             <p className="font-semibold text-ink">{fmtInterview(i.scheduledAt, locale)}</p>
-            <p className="mt-0.5 text-sm text-ink/60">
+            <p className="mt-0.5 text-sm text-muted">
               {t('portal.workAbroad.interest.who', { type: t(`international.employerTypes.${i.organisationType}`), country: countries.name(i.country) })} ·{' '}
               {t(`overseas.interviewMode.${i.mode}`)} · {t('overseas.minutes', { n: i.durationMinutes })} · {t('overseas.round', { n: i.round })}
             </p>
@@ -267,7 +267,7 @@ export function MyInterviewsCard() {
             <button
               type="button"
               onClick={() => downloadIcs(i, t('overseas.icsSummaryCaregiver', { country: countries.name(i.country) }))}
-              className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-ink/70 hover:text-brand-dark"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-brand-dark"
             >
               <CalendarPlus className="h-4 w-4" aria-hidden />
               {t('overseas.addToCalendar')}
@@ -305,7 +305,7 @@ export function DepartureCard() {
             >
               <div className="h-full rounded-full bg-brand" style={{ width: `${(done / checklist.length) * 100}%` }} />
             </div>
-            <span className="text-sm tabular-nums text-ink/70">{t('portal.workAbroad.departure.progress', { done, total: checklist.length })}</span>
+            <span className="text-sm tabular-nums text-muted">{t('portal.workAbroad.departure.progress', { done, total: checklist.length })}</span>
           </div>
           <ol className="mt-4 space-y-2">
             {checklist.map((c) => (
@@ -313,18 +313,18 @@ export function DepartureCard() {
                 {c.done ? (
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />
                 ) : (
-                  <Circle className="mt-0.5 h-4 w-4 shrink-0 text-ink/30" aria-hidden />
+                  <Circle className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden />
                 )}
                 <span className="min-w-0">
                   <span className={cn('font-medium', c.done ? 'text-ink' : 'text-ink/80')}>{t(`overseas.departure.${c.item}`)}</span>
                   <span className="sr-only">: {c.done ? t('portal.workAbroad.departure.done') : t('portal.workAbroad.departure.todo')}</span>
-                  {c.done && c.doneOn && <span className="ml-2 text-xs text-ink/50">{fmtDate(c.doneOn, locale)}</span>}
+                  {c.done && c.doneOn && <span className="ml-2 text-xs text-muted">{fmtDate(c.doneOn, locale)}</span>}
                   {!c.done && c.dueOn && (
                     <span className="ml-2 text-xs font-medium text-accent-dark">
                       {t('portal.workAbroad.departure.due', { date: fmtDate(c.dueOn, locale) })}
                     </span>
                   )}
-                  {c.note && <span className="block text-xs text-ink/60">{c.note}</span>}
+                  {c.note && <span className="block text-xs text-muted">{c.note}</span>}
                 </span>
               </li>
             ))}
@@ -361,7 +361,7 @@ function ContactAbroadForm({ placement }: { placement: CaregiverPlacement }) {
     >
       <div>
         <h3 className="text-sm font-semibold text-ink">{t('portal.workAbroad.departure.contactTitle')}</h3>
-        <p className="text-xs text-ink/60">{t('portal.workAbroad.departure.contactIntro')}</p>
+        <p className="text-xs text-muted">{t('portal.workAbroad.departure.contactIntro')}</p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
@@ -482,7 +482,7 @@ export function WelfareCard() {
                 </div>
               </div>
             )}
-            <p className="mt-2 text-xs text-ink/60">{t('portal.workAbroad.welfare.sosHint')}</p>
+            <p className="mt-2 text-xs text-muted">{t('portal.workAbroad.welfare.sosHint')}</p>
           </div>
         </div>
       )}
@@ -528,7 +528,7 @@ export function WelfareCard() {
             {t('portal.workAbroad.welfare.message')}
           </Label>
           <Textarea id="w-msg" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={WELFARE_LIMITS.message} rows={3} />
-          <p className="mt-1 text-xs text-ink/50">{t('portal.workAbroad.welfare.private')}</p>
+          <p className="mt-1 text-xs text-muted">{t('portal.workAbroad.welfare.private')}</p>
         </div>
         <Button type="submit" size="sm" disabled={message.trim().length < 5 || report.isPending}>
           {t('portal.workAbroad.welfare.send')}
@@ -563,16 +563,16 @@ function ReportThread({ report: r }: { report: WelfareReport }) {
         <span
           className={cn(
             'rounded-full px-2 py-0.5 text-xs font-semibold',
-            r.severity === 'SOS' || r.severity === 'URGENT' ? 'bg-red-100 text-red-800' : 'bg-paper text-ink/70',
+            r.severity === 'SOS' || r.severity === 'URGENT' ? 'bg-red-100 text-red-800' : 'bg-paper text-muted',
           )}
         >
           {t(`overseas.welfareSeverity.${r.severity}`)}
         </span>
         <span className="font-medium text-ink">{t(`overseas.welfareCategory.${r.category}`)}</span>
-        <span className="text-xs text-ink/50">
+        <span className="text-xs text-muted">
           {r.reference} · {fmtDateTime(r.createdAt, locale)}
         </span>
-        <span className="ml-auto text-xs font-semibold text-ink/60">{t(`overseas.welfareStatus.${r.status}`)}</span>
+        <span className="ml-auto text-xs font-semibold text-muted">{t(`overseas.welfareStatus.${r.status}`)}</span>
       </summary>
       <div className="space-y-2 border-t border-border px-4 py-3">
         {r.messages.map((m) => (
@@ -580,11 +580,11 @@ function ReportThread({ report: r }: { report: WelfareReport }) {
             key={m.id}
             className={cn('max-w-[85%] rounded-lg px-3 py-2 text-sm', m.from === 'STAFF' ? 'bg-brand-light text-ink' : 'ml-auto bg-paper text-ink')}
           >
-            <p className="text-xs font-semibold text-ink/60">
+            <p className="text-xs font-semibold text-muted">
               {m.from === 'STAFF' ? t('portal.workAbroad.welfare.ourTeam') : t('portal.workAbroad.welfare.you')}
             </p>
             <p className="whitespace-pre-line">{m.body}</p>
-            <p className="mt-0.5 text-[11px] text-ink/40">{fmtDateTime(m.createdAt, locale)}</p>
+            <p className="mt-0.5 text-xs text-muted">{fmtDateTime(m.createdAt, locale)}</p>
           </div>
         ))}
         <form
@@ -633,7 +633,7 @@ export function MyResultsCard() {
 
   return (
     <Section id="results" title={t('portal.workAbroad.results.title')} intro={t('portal.workAbroad.results.intro')}>
-      {data.length === 0 && !adding && <p className="text-sm text-ink/60">{t('portal.workAbroad.results.none')}</p>}
+      {data.length === 0 && !adding && <p className="text-sm text-muted">{t('portal.workAbroad.results.none')}</p>}
       {data.length > 0 && (
         <ul className="divide-y divide-border rounded border border-border">
           {data.map((a) => (
@@ -641,10 +641,10 @@ export function MyResultsCard() {
               <div className="min-w-0">
                 <p className="text-sm font-medium text-ink">
                   {a.title}
-                  {a.score && <span className="ml-2 tabular-nums text-ink/70">{a.score}</span>}
-                  {a.cefrLevel && <span className="ml-2 rounded bg-paper px-1.5 py-0.5 text-xs font-semibold text-ink/70">{a.cefrLevel}</span>}
+                  {a.score && <span className="ml-2 tabular-nums text-muted">{a.score}</span>}
+                  {a.cefrLevel && <span className="ml-2 rounded bg-paper px-1.5 py-0.5 text-xs font-semibold text-muted">{a.cefrLevel}</span>}
                 </p>
-                <p className="text-xs text-ink/50">
+                <p className="text-xs text-muted">
                   {t(`overseas.provider.${a.provider}`)} · {fmtDate(a.takenOn, locale)}
                   {a.validUntil && ` · ${t('portal.workAbroad.results.validUntil', { date: fmtDate(a.validUntil, locale) })}`}
                 </p>
@@ -658,7 +658,7 @@ export function MyResultsCard() {
                     type="button"
                     onClick={() => remove.mutate(a.id)}
                     disabled={remove.isPending}
-                    className="rounded p-1 text-ink/40 hover:text-danger"
+                    className="rounded p-1 text-muted hover:text-danger"
                     aria-label={t('portal.workAbroad.results.remove', { title: a.title })}
                   >
                     <Trash2 className="h-4 w-4" aria-hidden />
@@ -758,7 +758,7 @@ export function MyResultsCard() {
               <Input id="r-valid" type="date" value={form.validUntil ?? ''} onChange={(e) => set('validUntil', e.target.value)} />
             </div>
           </div>
-          <p className="text-xs text-ink/60">{t('portal.workAbroad.results.bringOriginal')}</p>
+          <p className="text-xs text-muted">{t('portal.workAbroad.results.bringOriginal')}</p>
           <div className="flex gap-2">
             <Button type="submit" size="sm" disabled={add.isPending || !form.title.trim() || !form.takenOn}>
               {t('portal.workAbroad.results.save')}

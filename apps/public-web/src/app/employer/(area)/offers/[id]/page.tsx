@@ -34,11 +34,11 @@ export default function EmployerOfferPage() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <Link href="/employer/offers" className="inline-flex items-center gap-1 text-sm text-ink/60 hover:text-brand-dark">
+        <Link href="/employer/offers" className="inline-flex items-center gap-1 text-sm text-muted hover:text-brand-dark">
           <ChevronLeft className="h-4 w-4" aria-hidden />
           {t('employer.offers.title')}
         </Link>
-        <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 text-sm font-medium text-ink/70 hover:text-brand-dark">
+        <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-brand-dark">
           <Printer className="h-4 w-4" aria-hidden />
           {t('employer.offers.print')}
         </button>
@@ -54,11 +54,11 @@ export default function EmployerOfferPage() {
       <article className="rounded-lg border border-border bg-white p-5 sm:p-6 print:border-0 print:p-0">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('employer.offers.letter')}</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('employer.offers.letter')}</p>
             <h1 className="mt-1 text-xl font-bold text-ink">
               {o.talentFirstName} · {o.jobTitle}
             </h1>
-            <p className="text-sm text-ink/60">
+            <p className="text-sm text-muted">
               {account?.organisationName} · {o.reference} · {o.enquiryReference}
             </p>
           </div>
@@ -68,7 +68,7 @@ export default function EmployerOfferPage() {
           <p className="mt-2 text-sm text-brand-dark">{t('employer.offers.answerBy', { date: fmtDate(o.expiresOn, locale) })}</p>
         )}
         {o.status === 'DECLINED' && o.declineReason && (
-          <p className="mt-2 text-sm text-ink/70">{t('employer.offers.declinedBecause', { reason: o.declineReason })}</p>
+          <p className="mt-2 text-sm text-muted">{t('employer.offers.declinedBecause', { reason: o.declineReason })}</p>
         )}
 
         {editing && account ? (
@@ -93,8 +93,8 @@ export default function EmployerOfferPage() {
               <SignatureLine label={t('overseas.employerSignature')} signature={o.employerSignature} />
               <SignatureLine label={t('overseas.caregiverSignature')} signature={o.caregiverSignature} />
             </div>
-            <p className="mt-4 text-xs text-ink/50">{t('employer.offers.inPrinciple')}</p>
-            <p className="mt-1 break-all font-mono text-[10px] text-ink/30">{t('employer.offers.fingerprint', { hash: o.termsHash })}</p>
+            <p className="mt-4 text-xs text-muted">{t('employer.offers.inPrinciple')}</p>
+            <p className="mt-1 break-all font-mono text-xs text-muted">{t('employer.offers.fingerprint', { hash: o.termsHash })}</p>
           </>
         )}
       </article>

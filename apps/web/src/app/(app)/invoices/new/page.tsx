@@ -83,7 +83,7 @@ function NewInvoice() {
 
   return (
     <div className="max-w-3xl">
-      <Link href="/invoices" className="mb-4 inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink">
+      <Link href="/invoices" className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
         <ChevronLeft size={16} />
         {t('billing.invoices.back')}
       </Link>
@@ -91,7 +91,7 @@ function NewInvoice() {
         <h1 className="text-xl font-semibold text-ink">{t('billing.newInvoice.title')}</h1>
         <HelpHint topic="create-invoice" />
       </div>
-      <p className="mb-6 mt-1 text-sm text-ink/60">{t('billing.newInvoice.subtitle')}</p>
+      <p className="mb-6 mt-1 text-sm text-muted">{t('billing.newInvoice.subtitle')}</p>
 
       <div className="space-y-4">
         <Card>
@@ -106,7 +106,7 @@ function NewInvoice() {
                   role="tab"
                   aria-selected={scope === s}
                   onClick={() => setScope(s)}
-                  className={cn('flex-1 rounded px-3 py-1.5 font-medium', scope === s ? 'bg-white text-ink shadow-sm' : 'text-ink/60 hover:text-ink')}
+                  className={cn('flex-1 rounded px-3 py-1.5 font-medium', scope === s ? 'bg-white text-ink shadow-sm' : 'text-muted hover:text-ink')}
                 >
                   {t(`billing.newInvoice.scope.${s}`)}
                 </button>
@@ -120,10 +120,10 @@ function NewInvoice() {
                       {booking.reference}
                       <BookingStatusBadge status={booking.status} label={t(`bookings.status.${booking.status}`)} />
                     </p>
-                    <p className="text-ink/60">
+                    <p className="text-muted">
                       {booking.client?.fullName} · {booking.caregiver?.fullName}
                     </p>
-                    <p className="text-xs text-ink/50">
+                    <p className="text-xs text-muted">
                       {fmtDate(booking.startDate, locale)} – {fmtDate(booking.endDate, locale)} ·{' '}
                       {booking.rateType && booking.rateAmount
                         ? `LKR ${booking.rateAmount} ${t(`bookings.rateUnit.${booking.rateType}`)}`
@@ -132,7 +132,7 @@ function NewInvoice() {
                   </div>
                   <button
                     type="button"
-                    className="rounded p-1 text-ink/50 hover:bg-paper hover:text-ink"
+                    className="rounded p-1 text-muted hover:bg-paper hover:text-ink"
                     onClick={() => setBookingId('')}
                     aria-label={t('billing.newInvoice.change')}
                   >
@@ -146,11 +146,11 @@ function NewInvoice() {
               <div className="flex items-start justify-between gap-3 rounded border border-border px-3 py-2 text-sm">
                 <div>
                   <p className="font-medium text-ink">{client.fullName}</p>
-                  <p className="text-xs text-ink/50">{t('billing.newInvoice.allBookingsHint')}</p>
+                  <p className="text-xs text-muted">{t('billing.newInvoice.allBookingsHint')}</p>
                 </div>
                 <button
                   type="button"
-                  className="rounded p-1 text-ink/50 hover:bg-paper hover:text-ink"
+                  className="rounded p-1 text-muted hover:bg-paper hover:text-ink"
                   onClick={() => setPatientId('')}
                   aria-label={t('billing.newInvoice.change')}
                 >
@@ -179,7 +179,7 @@ function NewInvoice() {
                 <input type="radio" name="basis" className="mt-1 accent-brand" checked={basis === b} onChange={() => setBasis(b)} />
                 <span>
                   <span className="block text-sm font-medium text-ink">{t(`billing.basis.${b}.title`)}</span>
-                  <span className="block text-xs text-ink/60">{t(`billing.basis.${b}.hint`)}</span>
+                  <span className="block text-xs text-muted">{t(`billing.basis.${b}.hint`)}</span>
                 </span>
               </label>
             ))}
@@ -231,7 +231,7 @@ function NewInvoice() {
                 </Select>
               </div>
             </div>
-            <p className="text-xs text-ink/50">{t('billing.newInvoice.periodHint')}</p>
+            <p className="text-xs text-muted">{t('billing.newInvoice.periodHint')}</p>
           </CardContent>
         </Card>
 
@@ -239,7 +239,7 @@ function NewInvoice() {
           <Button disabled={!ready} onClick={submit}>
             {t('billing.newInvoice.submit')}
           </Button>
-          <span className="text-xs text-ink/50">{t('billing.newInvoice.draftHint')}</span>
+          <span className="text-xs text-muted">{t('billing.newInvoice.draftHint')}</span>
         </div>
         {create.isError && (
           <p role="alert" className="text-sm text-danger">
@@ -260,7 +260,7 @@ function BookingPicker({ onPick }: { onPick: (id: string) => void }) {
   return (
     <div>
       <div className="relative">
-        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
+        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
         <Input
           autoFocus
           className="pl-9"
@@ -271,17 +271,17 @@ function BookingPicker({ onPick }: { onPick: (id: string) => void }) {
         />
       </div>
       <ul className="mt-2 divide-y divide-border rounded border border-border">
-        {isFetching && !data && <li className="px-3 py-2 text-sm text-ink/50">{t('common.loading')}</li>}
-        {data && items.length === 0 && <li className="px-3 py-2 text-sm text-ink/50">{t('billing.newInvoice.noBookings')}</li>}
+        {isFetching && !data && <li className="px-3 py-2 text-sm text-muted">{t('common.loading')}</li>}
+        {data && items.length === 0 && <li className="px-3 py-2 text-sm text-muted">{t('billing.newInvoice.noBookings')}</li>}
         {items.map((b) => (
           <li key={b.id}>
             <button type="button" onClick={() => onPick(b.id)} className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left hover:bg-paper">
               <span className="min-w-0 text-sm">
                 <span className="font-medium tabular-nums text-ink">{b.reference}</span>
-                <span className="ml-2 text-ink/60">
+                <span className="ml-2 text-muted">
                   {b.clientName} · {b.caregiverName}
                 </span>
-                <span className="block text-xs text-ink/50">
+                <span className="block text-xs text-muted">
                   {fmtDate(b.startDate, locale)} – {fmtDate(b.endDate, locale)}
                 </span>
               </span>

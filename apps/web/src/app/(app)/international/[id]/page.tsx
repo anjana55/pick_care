@@ -20,7 +20,7 @@ import { DeleteRecordButton } from '@/components/overseas-admin/delete-record-bu
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="grid grid-cols-[10rem_1fr] gap-3 py-1.5 text-sm">
-      <dt className="text-ink/50">{label}</dt>
+      <dt className="text-muted">{label}</dt>
       <dd className="text-ink">{children}</dd>
     </div>
   );
@@ -59,7 +59,7 @@ export default function EmployerEnquiryPage() {
     setCurrency(enquiry.placementFeeCurrency ?? 'USD');
   }, [enquiry]);
 
-  if (isLoading || loading) return <p className="py-10 text-center text-sm text-ink/50">{t('common.loading')}</p>;
+  if (isLoading || loading) return <p className="py-10 text-center text-sm text-muted">{t('common.loading')}</p>;
   if (isError || !enquiry) return <p className="py-10 text-center text-sm text-danger">{t('international.detail.notFound')}</p>;
 
   const save = () => {
@@ -79,7 +79,7 @@ export default function EmployerEnquiryPage() {
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/international" className="inline-flex items-center gap-1 text-sm text-ink/60 hover:text-brand-dark">
+        <Link href="/international" className="inline-flex items-center gap-1 text-sm text-muted hover:text-brand-dark">
           <ChevronLeft size={16} aria-hidden />
           {t('international.detail.back')}
         </Link>
@@ -103,7 +103,7 @@ export default function EmployerEnquiryPage() {
             </div>
           )}
         </div>
-        <p className="mt-1 text-sm text-ink/60">{t('international.detail.received', { date: new Date(enquiry.createdAt).toLocaleString() })}</p>
+        <p className="mt-1 text-sm text-muted">{t('international.detail.received', { date: new Date(enquiry.createdAt).toLocaleString() })}</p>
       </div>
 
       {editing ? (
@@ -156,7 +156,7 @@ export default function EmployerEnquiryPage() {
                       {enquiry.employer.organisationName} · {t(`international.employers.status.${enquiry.employer.status}`)}
                     </span>
                   ) : (
-                    <span className="text-ink/50">{t('international.detail.noAccount')}</span>
+                    <span className="text-muted">{t('international.detail.noAccount')}</span>
                   )}
                 </Row>
               </dl>
@@ -184,7 +184,7 @@ export default function EmployerEnquiryPage() {
                     {enquiry.caregiver.fullName} ({enquiry.caregiver.registrationNumber})
                   </Link>
                   {enquiry.caregiver.talentSlug && (
-                    <a href={`/talent/${enquiry.caregiver.talentSlug}`} target="_blank" rel="noreferrer" className="text-xs text-ink/60 hover:underline">
+                    <a href={`/talent/${enquiry.caregiver.talentSlug}`} target="_blank" rel="noreferrer" className="text-xs text-muted hover:underline">
                       {t('international.detail.sharedProfile')}
                     </a>
                   )}
@@ -227,7 +227,7 @@ export default function EmployerEnquiryPage() {
               </>
             )}
           </div>
-          {status === 'PLACED' && <p className="text-xs text-ink/50">{t('international.detail.feeHint')}</p>}
+          {status === 'PLACED' && <p className="text-xs text-muted">{t('international.detail.feeHint')}</p>}
           <div>
             <Label htmlFor="enq-note">{t('international.detail.note')}</Label>
             <Textarea

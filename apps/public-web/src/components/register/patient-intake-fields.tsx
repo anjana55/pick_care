@@ -252,7 +252,7 @@ export function PatientIntakeFields<T extends PatientIntakeValues>({
             />
             <FieldError message={err('cityId')} />
             {selectedCity?.postcode && (
-              <p className="mt-1 text-xs text-ink/60" aria-live="polite">
+              <p className="mt-1 text-xs text-muted" aria-live="polite">
                 {selectedCity.postcode}
               </p>
             )}

@@ -5,7 +5,7 @@ const BOOKING: Record<BookingStatus, string> = {
   DRAFT: 'bg-accent-light text-accent',
   CONFIRMED: 'bg-brand text-white',
   COMPLETED: 'bg-brand-light text-brand-dark',
-  CANCELLED: 'bg-ink/10 text-ink/60',
+  CANCELLED: 'bg-ink/10 text-muted',
 };
 
 const SHIFT: Record<ShiftStatus, string> = {
@@ -13,7 +13,7 @@ const SHIFT: Record<ShiftStatus, string> = {
   SCHEDULED: 'bg-brand-light text-brand-dark',
   COMPLETED: 'bg-brand text-white',
   MISSED: 'bg-danger-light text-danger',
-  CANCELLED: 'bg-ink/10 text-ink/50 line-through',
+  CANCELLED: 'bg-ink/10 text-muted line-through',
 };
 
 export function BookingStatusBadge({ status, label }: { status: BookingStatus; label: string }) {

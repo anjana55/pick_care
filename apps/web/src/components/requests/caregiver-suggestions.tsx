@@ -33,7 +33,7 @@ function NearbyMap({ data, shown, onRadiusChange }: { data: StaffSuggestionsResp
     () => (highlightedItem ? { home: highlightedItem.homeLocation, serviceArea: highlightedItem.serviceArea } : null),
     [highlightedItem],
   );
-  if (!origin) return <p className="mb-3 rounded bg-paper px-3 py-2 text-xs text-ink/60">{t('suggestions.map.noLocation')}</p>;
+  if (!origin) return <p className="mb-3 rounded bg-paper px-3 py-2 text-xs text-muted">{t('suggestions.map.noLocation')}</p>;
 
   const labels: CaregiverMapLabels = {
     map: t('suggestions.map.mapLabel'),
@@ -62,7 +62,7 @@ function NearbyMap({ data, shown, onRadiusChange }: { data: StaffSuggestionsResp
     <div className="mb-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm font-medium text-ink">{summary}</p>
-        <label className="flex items-center gap-1.5 text-xs text-ink/70">
+        <label className="flex items-center gap-1.5 text-xs text-muted">
           {t('suggestions.map.radius')}
           <select
             value={origin.radiusKm}
@@ -79,9 +79,9 @@ function NearbyMap({ data, shown, onRadiusChange }: { data: StaffSuggestionsResp
           </select>
         </label>
       </div>
-      <p className="mt-0.5 text-xs text-ink/60">{t(`suggestions.map.source.${origin.source}`, { place })}</p>
+      <p className="mt-0.5 text-xs text-muted">{t(`suggestions.map.source.${origin.source}`, { place })}</p>
       {count === 0 && wider && (
-        <p className="mt-2 text-xs text-ink/70">
+        <p className="mt-2 text-xs text-muted">
           {t('suggestions.map.noneWithin', { radius: origin.radiusKm })}{' '}
           <button type="button" onClick={() => onRadiusChange(wider)} className="font-medium text-brand hover:underline">
             {t('suggestions.map.widen', { km: wider })}
@@ -124,13 +124,13 @@ export function CaregiverSuggestions({ request }: { request: CareRequestDetail }
       <CardContent>
         {!asked && (
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-ink/60">{t('suggestions.hint')}</p>
+            <p className="text-sm text-muted">{t('suggestions.hint')}</p>
             <Button variant="secondary" size="sm" onClick={() => setAsked(true)}>
               {t('suggestions.find')}
             </Button>
           </div>
         )}
-        {asked && isFetching && <p className="text-sm text-ink/50">{t('suggestions.loading')}</p>}
+        {asked && isFetching && <p className="text-sm text-muted">{t('suggestions.loading')}</p>}
         {asked && isError && (
           <p role="alert" className="text-sm text-danger">
             {error instanceof ApiError ? error.message : t('suggestions.failed')}
@@ -138,10 +138,10 @@ export function CaregiverSuggestions({ request }: { request: CareRequestDetail }
         )}
         {asked && data && !isFetching && (
           <>
-            <div className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-ink/60">
+            <div className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-muted">
               <span>{data.aiRanked ? t('suggestions.aiRanked') : t('suggestions.ruleRanked')}</span>
               {data.criteria.map((c) => (
-                <span key={c} className="rounded-full bg-paper px-2 py-0.5 text-ink/70">
+                <span key={c} className="rounded-full bg-paper px-2 py-0.5 text-muted">
                   {c}
                 </span>
               ))}
@@ -156,7 +156,7 @@ export function CaregiverSuggestions({ request }: { request: CareRequestDetail }
               }}
             />
             {data.items.length === 0 ? (
-              <p className="text-sm text-ink/60">{t('suggestions.none')}</p>
+              <p className="text-sm text-muted">{t('suggestions.none')}</p>
             ) : (
               <ul className="divide-y divide-border">
                 {data.items.map((c) => {
@@ -175,7 +175,7 @@ export function CaregiverSuggestions({ request }: { request: CareRequestDetail }
                           <Link href={`/caregivers/${c.caregiverId}`} className="font-medium text-ink hover:underline">
                             {c.fullName}
                           </Link>
-                          <span className="text-xs tabular-nums text-ink/50">{c.registrationNumber}</span>
+                          <span className="text-xs tabular-nums text-muted">{c.registrationNumber}</span>
                           {c.hasVerifiedQualification && (
                             <span className="inline-flex items-center gap-1 text-xs text-brand-dark">
                               <BadgeCheck size={13} aria-hidden />
@@ -183,7 +183,7 @@ export function CaregiverSuggestions({ request }: { request: CareRequestDetail }
                             </span>
                           )}
                         </div>
-                        <p className="mt-0.5 text-xs text-ink/60">
+                        <p className="mt-0.5 text-xs text-muted">
                           {[
                             [c.city, c.district].filter(Boolean).join(', '),
                             c.distanceKm !== null ? t('suggestions.map.kmAway', { km: c.distanceKm }) : null,
@@ -199,11 +199,11 @@ export function CaregiverSuggestions({ request }: { request: CareRequestDetail }
                             {t('suggestions.map.travelsHere', { place: nearestServiceCity.name, km: nearestServiceCity.distanceKm! })}
                           </p>
                         )}
-                        {c.skills.length > 0 && <p className="mt-1 text-xs text-ink/70">{c.skills.slice(0, 6).join(', ')}</p>}
+                        {c.skills.length > 0 && <p className="mt-1 text-xs text-muted">{c.skills.slice(0, 6).join(', ')}</p>}
                         {c.aiReason ? (
                           <p className="mt-1 text-sm text-ink">{c.aiReason}</p>
                         ) : (
-                          c.reasons.length > 0 && <p className="mt-1 text-xs text-ink/60">{c.reasons.slice(0, 3).join('; ')}</p>
+                          c.reasons.length > 0 && <p className="mt-1 text-xs text-muted">{c.reasons.slice(0, 3).join('; ')}</p>
                         )}
                       </div>
                       <div className="flex flex-wrap items-center gap-2">

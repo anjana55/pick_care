@@ -86,7 +86,7 @@ export function CheckInForm({ shift, onDone }: { shift: CaregiverShift; onDone: 
         aria-describedby={`${id}-hint`}
         className="mt-1 w-32 rounded border border-border bg-white px-3 py-2 text-center text-2xl tabular-nums tracking-[0.3em] text-ink"
       />
-      <p id={`${id}-hint`} className="mt-1 text-xs text-ink/60">
+      <p id={`${id}-hint`} className="mt-1 text-xs text-muted">
         {t('checkIn.caregiver.codeHint')}
       </p>
       {error && (

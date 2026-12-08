@@ -27,13 +27,13 @@ export default function DataTransferPage() {
     if (!loading && user && user.role !== 'ADMIN') router.replace('/settings');
   }, [loading, user, router]);
 
-  if (loading || user?.role !== 'ADMIN') return <p className="py-10 text-center text-sm text-ink/50">{t('common.loading')}</p>;
+  if (loading || user?.role !== 'ADMIN') return <p className="py-10 text-center text-sm text-muted">{t('common.loading')}</p>;
 
   return (
     <div className="space-y-6">
       <div>
         <h2 className="mb-1 text-lg font-semibold text-ink">{t('dataTransfer.title')}</h2>
-        <p className="text-sm text-ink/60">{t('dataTransfer.subtitle')}</p>
+        <p className="text-sm text-muted">{t('dataTransfer.subtitle')}</p>
       </div>
       <div role="tablist" className="flex gap-1 border-b border-border">
         {KINDS.map((k) => (
@@ -45,7 +45,7 @@ export default function DataTransferPage() {
             onClick={() => setKind(k)}
             className={cn(
               '-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors',
-              kind === k ? 'border-brand text-brand-dark' : 'border-transparent text-ink/60 hover:text-ink',
+              kind === k ? 'border-brand text-brand-dark' : 'border-transparent text-muted hover:text-ink',
             )}
           >
             {t(`dataTransfer.tabs.${k}`)}

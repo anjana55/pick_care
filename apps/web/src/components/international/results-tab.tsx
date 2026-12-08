@@ -25,7 +25,7 @@ export function ResultsTab() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-2xl text-sm text-ink/60">{t('international.results.hint')}</p>
+        <p className="max-w-2xl text-sm text-muted">{t('international.results.hint')}</p>
         <Select
           className="sm:w-48"
           value={filter}
@@ -39,9 +39,9 @@ export function ResultsTab() {
           ))}
         </Select>
       </div>
-      {isLoading && <p className="py-8 text-center text-sm text-ink/50">{t('common.loading')}</p>}
+      {isLoading && <p className="py-8 text-center text-sm text-muted">{t('common.loading')}</p>}
       {!isLoading && data.length === 0 && (
-        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-ink/50">{t('international.results.empty')}</p>
+        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-muted">{t('international.results.empty')}</p>
       )}
       {data.length > 0 && (
         <ul className="divide-y divide-border rounded-lg border border-border bg-white">
@@ -66,7 +66,7 @@ export function ResultRow({ result: a, showCaregiver = true }: { result: StaffAs
             <Link href={`/caregivers/${a.caregiverId}`} className="font-medium text-brand-dark hover:underline">
               {a.fullName}
             </Link>
-            <span className="ml-2 text-xs tabular-nums text-ink/50">{a.registrationNumber}</span>
+            <span className="ml-2 text-xs tabular-nums text-muted">{a.registrationNumber}</span>
           </p>
         )}
         <p className="text-ink">
@@ -74,12 +74,12 @@ export function ResultRow({ result: a, showCaregiver = true }: { result: StaffAs
           {a.score && <span className="ml-2 tabular-nums">{a.score}</span>}
           {a.cefrLevel && <span className="ml-2 rounded bg-paper px-1.5 text-xs font-semibold">{a.cefrLevel}</span>}
         </p>
-        <p className="text-xs text-ink/50">
+        <p className="text-xs text-muted">
           {t(`international.results.provider.${a.provider}`)} · {t(`international.results.kind.${a.kind}`)} ·{' '}
           {t('international.results.taken', { date: day(a.takenOn, locale) })}
           {a.validUntil && ` · ${t('international.results.until', { date: day(a.validUntil, locale) })}`} · {t(`international.results.addedBy.${a.addedBy}`)}
         </p>
-        {a.note && <p className="text-xs text-ink/60">{a.note}</p>}
+        {a.note && <p className="text-xs text-muted">{a.note}</p>}
       </div>
       <span
         className={

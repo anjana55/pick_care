@@ -67,7 +67,7 @@ export function AdsSettingsSection() {
   }, [settings, draft]);
 
   if (authLoading || !user || user.role !== 'ADMIN' || isLoading || !draft || !settings) {
-    return <div className="py-10 text-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="py-10 text-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) => {
@@ -121,11 +121,11 @@ export function AdsSettingsSection() {
   return (
     <section id="ads" className="max-w-3xl scroll-mt-6">
       <h2 className="mb-1 text-lg font-semibold text-ink">{t('adsAdmin.title')}</h2>
-      <p className="mb-4 text-sm text-ink/60">{t('adsAdmin.subtitle')}</p>
+      <p className="mb-4 text-sm text-muted">{t('adsAdmin.subtitle')}</p>
 
       <div
         role="status"
-        className={`mb-6 rounded-md border px-4 py-3 text-sm ${live ? 'border-brand/30 bg-brand-light/40 text-brand-dark' : 'border-border bg-paper text-ink/70'}`}
+        className={`mb-6 rounded-md border px-4 py-3 text-sm ${live ? 'border-brand/30 bg-brand-light/40 text-brand-dark' : 'border-border bg-paper text-muted'}`}
       >
         {live ? t('adsAdmin.statusLive') : t('adsAdmin.statusOff')}
       </div>
@@ -150,7 +150,7 @@ export function AdsSettingsSection() {
                 onChange={(e) => set('publisherId', e.target.value)}
                 onBlur={() => publisherId && publisherId !== draft.publisherId && set('publisherId', publisherId)}
               />
-              <p className={`mt-1 text-xs ${publisherBad ? 'text-danger' : 'text-ink/50'}`}>
+              <p className={`mt-1 text-xs ${publisherBad ? 'text-danger' : 'text-muted'}`}>
                 {publisherBad ? t('adsAdmin.publisherIdInvalid') : t('adsAdmin.publisherIdHint')}
               </p>
             </div>
@@ -165,7 +165,7 @@ export function AdsSettingsSection() {
               />
               <span>
                 <span className="font-medium text-ink">{t('adsAdmin.enabled')}</span>
-                <span className="block text-xs text-ink/50">{t('adsAdmin.enabledHint')}</span>
+                <span className="block text-xs text-muted">{t('adsAdmin.enabledHint')}</span>
               </span>
             </label>
             {draft.enabled && !publisherId && <p className="text-xs text-danger">{t('adsAdmin.enabledNeedsId')}</p>}
@@ -177,7 +177,7 @@ export function AdsSettingsSection() {
             <CardTitle>{t('adsAdmin.unitsTitle')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-sm text-ink/60">{t('adsAdmin.unitsHint')}</p>
+            <p className="text-sm text-muted">{t('adsAdmin.unitsHint')}</p>
             {SLOTS.map(({ field, placement }) => (
               <div key={field}>
                 <Label htmlFor={field}>{t(`adsAdmin.slot.${placement}`)}</Label>
@@ -191,7 +191,7 @@ export function AdsSettingsSection() {
                   onChange={(e) => set(field, e.target.value)}
                   className="max-w-xs"
                 />
-                <p className={`mt-1 text-xs ${slotBad(draft[field]) ? 'text-danger' : 'text-ink/50'}`}>
+                <p className={`mt-1 text-xs ${slotBad(draft[field]) ? 'text-danger' : 'text-muted'}`}>
                   {slotBad(draft[field]) ? t('adsAdmin.slotInvalid') : t(`adsAdmin.slotHint.${placement}`)}
                 </p>
               </div>
@@ -204,7 +204,7 @@ export function AdsSettingsSection() {
             <CardTitle>{t('adsAdmin.adsTxtTitle')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <p className="text-sm text-ink/60">{t('adsAdmin.adsTxtHint', { url: `${PUBLIC_SITE}/ads.txt` })}</p>
+            <p className="text-sm text-muted">{t('adsAdmin.adsTxtHint', { url: `${PUBLIC_SITE}/ads.txt` })}</p>
             {adsTxt ? (
               <div className="flex items-center gap-2">
                 <code className="flex-1 select-all overflow-x-auto whitespace-nowrap rounded-md border border-border bg-paper px-3 py-2 text-xs text-ink">
@@ -215,7 +215,7 @@ export function AdsSettingsSection() {
                 </Button>
               </div>
             ) : (
-              <p className="text-xs text-ink/50">{t('adsAdmin.adsTxtEmpty')}</p>
+              <p className="text-xs text-muted">{t('adsAdmin.adsTxtEmpty')}</p>
             )}
           </CardContent>
         </Card>
@@ -225,7 +225,7 @@ export function AdsSettingsSection() {
             <CardTitle>{t('adsAdmin.whereTitle')}</CardTitle>
           </CardHeader>
           <CardContent>
-            <ul className="list-inside list-disc space-y-1 text-sm text-ink/70">
+            <ul className="list-inside list-disc space-y-1 text-sm text-muted">
               <li>{t('adsAdmin.whereShown')}</li>
               <li>{t('adsAdmin.whereNever')}</li>
               <li>{t('adsAdmin.whereConsent')}</li>

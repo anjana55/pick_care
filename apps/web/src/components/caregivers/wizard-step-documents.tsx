@@ -67,17 +67,17 @@ export function DocumentsStep({
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
+        {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
         {documents?.map((d) => (
           <div key={d.id} className="flex items-center justify-between rounded border border-border px-4 py-2.5">
             <div className="flex items-center gap-2 text-sm text-ink">
               <FileCheck size={15} className="text-brand" />
-              {d.documentType.replace('_', ' ')} <span className="text-ink/40">· {d.originalFilename}</span>
+              {d.documentType.replace('_', ' ')} <span className="text-muted">· {d.originalFilename}</span>
             </div>
-            <span className="text-xs text-ink/50">{d.verificationStatus}</span>
+            <span className="text-xs text-muted">{d.verificationStatus}</span>
           </div>
         ))}
-        {documents?.length === 0 && <p className="text-sm text-ink/40">{t('caregivers.me.documents.noDocumentsYet')}</p>}
+        {documents?.length === 0 && <p className="text-sm text-muted">{t('caregivers.me.documents.noDocumentsYet')}</p>}
       </div>
 
       <div className="rounded border border-dashed border-border p-4">
@@ -102,11 +102,11 @@ export function DocumentsStep({
                 const file = e.target.files?.[0];
                 if (file) uploadMutation.mutate(file);
               }}
-              className="text-sm text-ink/70 file:mr-3 file:rounded file:border-0 file:bg-brand-light file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-brand-dark"
+              className="text-sm text-muted file:mr-3 file:rounded file:border-0 file:bg-brand-light file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-brand-dark"
             />
           </div>
           {uploadMutation.isPending && (
-            <span className="flex items-center gap-1 text-xs text-ink/50">
+            <span className="flex items-center gap-1 text-xs text-muted">
               <Upload size={13} /> {t('caregivers.me.documents.uploading')}
             </span>
           )}

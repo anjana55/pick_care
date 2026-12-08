@@ -152,14 +152,14 @@ export function AssistantLauncher() {
             </div>
             <div className="min-w-0 flex-1">
               <h2 className="text-sm font-semibold text-ink">{t('assistant.title')}</h2>
-              <p className="truncate text-xs text-ink/55">{record ? t(`assistant.floating.context.${record}`) : t('assistant.floating.context.page')}</p>
+              <p className="truncate text-xs text-muted">{record ? t(`assistant.floating.context.${record}`) : t('assistant.floating.context.page')}</p>
             </div>
             <div className="flex shrink-0 items-center gap-0.5">
               <button
                 onClick={startOver}
                 title={t('assistant.new')}
                 aria-label={t('assistant.new')}
-                className="flex h-8 w-8 items-center justify-center rounded text-ink/55 hover:bg-paper hover:text-ink"
+                className="flex h-8 w-8 items-center justify-center rounded text-muted hover:bg-paper hover:text-ink"
               >
                 <Plus size={16} />
               </button>
@@ -168,7 +168,7 @@ export function AssistantLauncher() {
                 onClick={() => setOpen(false)}
                 title={t('assistant.floating.openFull')}
                 aria-label={t('assistant.floating.openFull')}
-                className="flex h-8 w-8 items-center justify-center rounded text-ink/55 hover:bg-paper hover:text-ink"
+                className="flex h-8 w-8 items-center justify-center rounded text-muted hover:bg-paper hover:text-ink"
               >
                 <Maximize2 size={15} />
               </Link>
@@ -176,7 +176,7 @@ export function AssistantLauncher() {
                 onClick={close}
                 title={t('assistant.floating.close')}
                 aria-label={t('assistant.floating.close')}
-                className="flex h-8 w-8 items-center justify-center rounded text-ink/55 hover:bg-paper hover:text-ink"
+                className="flex h-8 w-8 items-center justify-center rounded text-muted hover:bg-paper hover:text-ink"
               >
                 <X size={17} />
               </button>
@@ -186,7 +186,7 @@ export function AssistantLauncher() {
           <div className="flex-1 overflow-y-auto px-4 py-4" aria-live="polite">
             {empty ? (
               <div className="pt-2">
-                <p className="text-sm text-ink/70">{t('assistant.intro')}</p>
+                <p className="text-sm text-muted">{t('assistant.intro')}</p>
                 <div className="mt-4 space-y-2">
                   {starters.map((key) => (
                     <button
@@ -212,7 +212,7 @@ export function AssistantLauncher() {
                 {pendingText && (
                   <>
                     <MessageView message={{ id: 'pending', role: 'user', content: pendingText, actions: [], links: [], createdAt: new Date().toISOString() }} />
-                    <p className="text-sm italic text-ink/50">{t('assistant.thinking')}</p>
+                    <p className="text-sm italic text-muted">{t('assistant.thinking')}</p>
                   </>
                 )}
                 {decide.isError && (
@@ -252,13 +252,13 @@ export function AssistantLauncher() {
                 maxLength={4000}
                 placeholder={t('assistant.floating.placeholder')}
                 aria-label={t('assistant.floating.placeholder')}
-                className="min-h-[2.75rem] flex-1 resize-none rounded border border-border bg-white px-3 py-2 text-sm text-ink placeholder:text-ink/40 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                className="min-h-[2.75rem] flex-1 resize-none rounded border border-border bg-white px-3 py-2 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
               />
               <Button type="submit" disabled={!draft.trim() || send.isPending} aria-label={t('assistant.send')}>
                 <Send size={16} aria-hidden />
               </Button>
             </div>
-            <p className="mt-1.5 text-xs text-ink/40">{t('assistant.disclaimer')}</p>
+            <p className="mt-1.5 text-xs text-muted">{t('assistant.disclaimer')}</p>
           </form>
         </section>
       )}

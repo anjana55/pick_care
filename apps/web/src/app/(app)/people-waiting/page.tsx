@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Input, Label } from '@/components/ui/input';
 import { PhoneLink } from '@/components/clients/contact-links';
 import { HelpHint } from '@/components/help/help-button';
+import { tabClass, tabStripClass } from '@/components/ui/tabs';
 
 /**
  * People waiting: clients and caregivers who asked to talk to a person. The
@@ -23,28 +24,22 @@ export default function PeopleWaitingPage() {
   const { data, isLoading } = useQuery({ queryKey: ['talk-requests', tab], queryFn: () => api.get<StaffTalkRequest[]>(`/talk-requests?status=${tab}`) });
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="max-w-4xl">
       <div className="flex items-center gap-1.5">
         <h1 className="text-xl font-semibold text-ink">{t('peopleWaiting.title')}</h1>
         <HelpHint topic="people-waiting" />
       </div>
-      <p className="mt-1 text-sm text-ink/60">{t('peopleWaiting.subtitle')}</p>
-      <div className="mt-4 flex gap-2" role="tablist">
+      <p className="mt-1 text-sm text-muted">{t('peopleWaiting.subtitle')}</p>
+      <div className={`mt-4 ${tabStripClass}`} role="tablist">
         {(['OPEN', 'HANDLED'] as const).map((k) => (
-          <button
-            key={k}
-            role="tab"
-            aria-selected={tab === k}
-            className={`rounded-DEFAULT px-3 py-1.5 text-sm font-medium ${tab === k ? 'bg-brand text-white' : 'bg-white text-ink/70 ring-1 ring-border'}`}
-            onClick={() => setTab(k)}
-          >
+          <button key={k} role="tab" aria-selected={tab === k} className={tabClass(tab === k)} onClick={() => setTab(k)}>
             {t(k === 'OPEN' ? 'peopleWaiting.openTab' : 'peopleWaiting.handledTab')}
           </button>
         ))}
       </div>
       <div className="mt-4 space-y-3">
-        {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
-        {data && data.length === 0 && <p className="text-sm text-ink/50">{t('peopleWaiting.none')}</p>}
+        {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
+        {data && data.length === 0 && <p className="text-sm text-muted">{t('peopleWaiting.none')}</p>}
         {data?.map((r) => (
           <Row key={r.id} r={r} />
         ))}
@@ -79,9 +74,9 @@ function Row({ r }: { r: StaffTalkRequest }) {
           ) : (
             <span className="font-medium">{r.person.name}</span>
           )}
-          <span className="text-ink/50"> · {t(r.role === 'CLIENT' ? 'peopleWaiting.client' : 'peopleWaiting.caregiver')}</span>
+          <span className="text-muted"> · {t(r.role === 'CLIENT' ? 'peopleWaiting.client' : 'peopleWaiting.caregiver')}</span>
           {r.about && (
-            <span className="text-ink/50">
+            <span className="text-muted">
               {' · '}
               {aboutHref ? (
                 <Link href={aboutHref} className="hover:underline">
@@ -93,7 +88,7 @@ function Row({ r }: { r: StaffTalkRequest }) {
             </span>
           )}
         </p>
-        <p className="text-xs text-ink/50">{t('peopleWaiting.waitingSince', { when: fmtDateTime(r.createdAt, locale) })}</p>
+        <p className="text-xs text-muted">{t('peopleWaiting.waitingSince', { when: fmtDateTime(r.createdAt, locale) })}</p>
       </div>
       <p className="mt-2 whitespace-pre-line text-sm text-ink">{r.message}</p>
       <p className="mt-2 flex flex-wrap items-center gap-3 text-sm">
@@ -127,7 +122,7 @@ function Row({ r }: { r: StaffTalkRequest }) {
           )}
         </form>
       ) : (
-        <p className="mt-2 text-xs text-ink/60">
+        <p className="mt-2 text-xs text-muted">
           {t('peopleWaiting.handledBy', { name: r.handledByName ?? '-', when: r.handledAt ? fmtDateTime(r.handledAt, locale) : '' })}
           {r.staffNote && <span className="block text-ink/80">“{r.staffNote}”</span>}
         </p>

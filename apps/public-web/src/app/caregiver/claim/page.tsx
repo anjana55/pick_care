@@ -135,7 +135,7 @@ export default function CaregiverClaimPage() {
 
         {step === 'number' && (
           <form onSubmit={onNumber} noValidate>
-            <p className="mb-5 text-sm text-ink/60">{t('caregiverClaim.intro')}</p>
+            <p className="mb-5 text-sm text-muted">{t('caregiverClaim.intro')}</p>
             <Label htmlFor="registrationNumber" required>
               {t('caregiverClaim.numberLabel')}
             </Label>
@@ -150,7 +150,7 @@ export default function CaregiverClaimPage() {
               aria-invalid={error ? true : undefined}
               aria-describedby="registrationNumberHint"
             />
-            <p id="registrationNumberHint" className="mt-1 text-xs text-ink/40">
+            <p id="registrationNumberHint" className="mt-1 text-xs text-muted">
               {t('caregiverClaim.numberHint')}
             </p>
             {error && (
@@ -169,12 +169,12 @@ export default function CaregiverClaimPage() {
 
         {step === 'code' && (
           <form onSubmit={onCode} noValidate>
-            <p className="mb-1 text-sm text-ink/60">{started ? t('caregiverClaim.codeSentBody') : t('caregiverClaim.staffCodeBody')}</p>
-            <p className="mb-5 text-xs text-ink/40">
+            <p className="mb-1 text-sm text-muted">{started ? t('caregiverClaim.codeSentBody') : t('caregiverClaim.staffCodeBody')}</p>
+            <p className="mb-5 text-xs text-muted">
               {t('caregiverClaim.forNumber')} {registrationNumber}
             </p>
             {started?.devCode && (
-              <p className="mb-4 rounded border border-border bg-paper p-3 text-xs text-ink/60">
+              <p className="mb-4 rounded border border-border bg-paper p-3 text-xs text-muted">
                 {t('caregiverClaim.devCode')} <span className="font-semibold text-ink">{started.devCode}</span>
               </p>
             )}
@@ -195,22 +195,22 @@ export default function CaregiverClaimPage() {
                 type="button"
                 onClick={() => void requestCode()}
                 disabled={busy || cooldown > 0}
-                className="font-medium text-brand-dark hover:underline disabled:cursor-not-allowed disabled:text-ink/40 disabled:no-underline"
+                className="font-medium text-brand-dark hover:underline disabled:cursor-not-allowed disabled:text-subtle disabled:no-underline"
               >
                 {cooldown > 0 ? `${t('caregiverClaim.resendIn')} ${cooldown}s` : started ? t('caregiverClaim.resend') : t('caregiverClaim.sendCodeInstead')}
               </button>
-              <button type="button" onClick={startOver} className="text-ink/60 underline hover:text-ink">
+              <button type="button" onClick={startOver} className="text-muted underline hover:text-ink">
                 {t('caregiverClaim.differentNumber')}
               </button>
             </div>
-            <p className="mt-5 border-t border-border pt-4 text-xs text-ink/50">{t('caregiverClaim.noAccessHint')}</p>
+            <p className="mt-5 border-t border-border pt-4 text-xs text-muted">{t('caregiverClaim.noAccessHint')}</p>
           </form>
         )}
 
         {step === 'providers' && result && (
           <div>
-            <p className="mb-1 text-sm text-ink/60">{t('caregiverClaim.verifiedBody')}</p>
-            <p className="mb-5 text-xs text-ink/40">
+            <p className="mb-1 text-sm text-muted">{t('caregiverClaim.verifiedBody')}</p>
+            <p className="mb-5 text-xs text-muted">
               {t('caregiverSignup.regNumber')} {result.registrationNumber}
             </p>
             <ProviderChoices
@@ -219,14 +219,14 @@ export default function CaregiverClaimPage() {
               expiresInSeconds={result.pendingTokenExpiresInSeconds}
               expiredMessage={t('caregiverClaim.linkExpired')}
             />
-            <button type="button" onClick={startOver} className="mt-5 text-sm text-ink/60 underline hover:text-ink">
+            <button type="button" onClick={startOver} className="mt-5 text-sm text-muted underline hover:text-ink">
               {t('caregiverClaim.startOver')}
             </button>
           </div>
         )}
       </div>
 
-      <p className="mt-4 text-center text-sm text-ink/60">
+      <p className="mt-4 text-center text-sm text-muted">
         <Link href="/caregiver/login" className="font-medium text-brand-dark hover:underline">
           {t('caregiverSignup.backToLogin')}
         </Link>

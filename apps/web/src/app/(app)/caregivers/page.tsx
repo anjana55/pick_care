@@ -61,12 +61,12 @@ export default function CaregiversListPage() {
 
   return (
     <div>
-      <div className="mb-2 flex items-center justify-between">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1.5">
           <h1 className="text-xl font-semibold text-ink">{t('caregivers.title')}</h1>
           <HelpHint topic="verify-caregiver" />
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {user?.role === 'ADMIN' && (
             <Link href="/settings/import-export">
               <Button variant="secondary">
@@ -83,11 +83,11 @@ export default function CaregiversListPage() {
           </Link>
         </div>
       </div>
-      <p className="mb-6 text-sm text-ink/60">{t('caregivers.subtitle')}</p>
+      <p className="mb-6 text-sm text-muted">{t('caregivers.subtitle')}</p>
 
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
+          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           <Input
             placeholder={t('caregivers.search')}
             className="pl-9"
@@ -119,8 +119,8 @@ export default function CaregiversListPage() {
       <CaregiverFilterBar filters={advanced} onChange={updateAdvanced} />
 
       <div className="overflow-hidden rounded-lg border border-border bg-white">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-ink/50">
+        <table className="table-stack w-full text-left text-sm">
+          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('caregivers.table.registrationNumber')}</th>
               <th className="px-4 py-3 font-medium">{t('caregivers.table.name')}</th>
@@ -135,14 +135,14 @@ export default function CaregiversListPage() {
           <tbody>
             {isLoading && (
               <tr>
-                <td colSpan={isAdminOrStaff ? 8 : 7} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={isAdminOrStaff ? 8 : 7} className="px-4 py-8 text-center text-muted">
                   {t('common.loading')}
                 </td>
               </tr>
             )}
             {!isLoading && data?.items.length === 0 && (
               <tr>
-                <td colSpan={isAdminOrStaff ? 8 : 7} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={isAdminOrStaff ? 8 : 7} className="px-4 py-8 text-center text-muted">
                   {t('caregivers.empty')}
                 </td>
               </tr>
@@ -156,10 +156,10 @@ export default function CaregiversListPage() {
                   <CaregiverRef publicId={c.publicId} className="block" />
                 </td>
                 <td className="px-4 py-3 text-ink">{c.fullName}</td>
-                <td className="px-4 py-3 tabular-nums text-ink/70">{c.primaryPhone}</td>
-                <td className="px-4 py-3 text-ink/70">{c.skills.slice(0, 2).join(', ') || '—'}</td>
-                <td className="px-4 py-3 text-ink/70">{c.languages.join(', ') || '—'}</td>
-                <td className="px-4 py-3 text-ink/70">{c.locations.join(', ') || '—'}</td>
+                <td className="px-4 py-3 tabular-nums text-muted">{c.primaryPhone}</td>
+                <td className="px-4 py-3 text-muted">{c.skills.slice(0, 2).join(', ') || '—'}</td>
+                <td className="px-4 py-3 text-muted">{c.languages.join(', ') || '—'}</td>
+                <td className="px-4 py-3 text-muted">{c.locations.join(', ') || '—'}</td>
                 <td className="px-4 py-3">
                   <StatusBadge status={c.status} label={t(`caregivers.status.${c.status}`)} />
                 </td>

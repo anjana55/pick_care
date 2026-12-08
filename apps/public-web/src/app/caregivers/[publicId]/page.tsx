@@ -29,7 +29,7 @@ export default function CaregiverProfilePage() {
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
         {isLoading && <LoadingState label={t('loading.searching')} />}
-        {isError && isNotFound && <p className="py-16 text-center text-sm text-ink/60">{t('profile.notFound')}</p>}
+        {isError && isNotFound && <p className="py-16 text-center text-sm text-muted">{t('profile.notFound')}</p>}
         {isError && !isNotFound && <ErrorState onRetry={() => refetch()} />}
 
         {caregiver && (
@@ -38,13 +38,13 @@ export default function CaregiverProfilePage() {
               <CaregiverAvatar photoUrl={caregiver.photoUrl} alt={t('profile.photoAlt')} className="h-28 w-28" />
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-xs font-medium uppercase tracking-wide text-ink/40">{t('profile.anonymousId', { id: caregiver.publicId.slice(0, 8) })}</p>
+                  <p className="text-xs font-medium uppercase tracking-wide text-muted">{t('profile.anonymousId', { id: caregiver.publicId.slice(0, 8) })}</p>
                   {caregiver.verified && <VerifiedBadge size="md" />}
                 </div>
                 <h1 className="mt-1 text-2xl font-bold text-ink">
                   {caregiver.gender === 'FEMALE' ? '♀' : caregiver.gender === 'MALE' ? '♂' : ''} {t('results.approxAge', { age: caregiver.approxAge })}
                 </h1>
-                <p className="mt-1 text-sm text-ink/60">{t('results.yearsExperience', { years: caregiver.yearsExperience })}</p>
+                <p className="mt-1 text-sm text-muted">{t('results.yearsExperience', { years: caregiver.yearsExperience })}</p>
               </div>
             </div>
             {caregiver.rating && (
@@ -62,10 +62,10 @@ export default function CaregiverProfilePage() {
 
             {caregiver.careTypes?.length > 0 && (
               <div className="mt-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('profile.careTypes')}</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('profile.careTypes')}</p>
                 <ul className="mt-1.5 flex flex-wrap gap-2">
                   {caregiver.careTypes.map((type) => (
-                    <li key={type} className="rounded-full bg-paper px-2.5 py-1 text-xs text-ink/70">
+                    <li key={type} className="rounded-full bg-paper px-2.5 py-1 text-xs text-muted">
                       {t(`careTypes.${type}`)}
                     </li>
                   ))}
@@ -75,7 +75,7 @@ export default function CaregiverProfilePage() {
 
             <dl className="mt-6 grid gap-5 sm:grid-cols-2">
               <div>
-                <dt className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink/50">
+                <dt className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted">
                   <MapPin className="h-3.5 w-3.5" aria-hidden />
                   {t('profile.district')} / {t('profile.city')}
                 </dt>
@@ -84,14 +84,14 @@ export default function CaregiverProfilePage() {
 
               {caregiver.preferredLocations.length > 0 && (
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('profile.preferredLocations')}</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-muted">{t('profile.preferredLocations')}</dt>
                   <dd className="mt-1 text-sm text-ink/80">{caregiver.preferredLocations.join(', ')}</dd>
                 </div>
               )}
 
               {caregiver.languages.length > 0 && (
                 <div>
-                  <dt className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink/50">
+                  <dt className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted">
                     <LanguagesIcon className="h-3.5 w-3.5" aria-hidden />
                     {t('profile.languages')}
                   </dt>
@@ -100,7 +100,7 @@ export default function CaregiverProfilePage() {
               )}
 
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('profile.availability')}</dt>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-muted">{t('profile.availability')}</dt>
                 <dd className="mt-1 text-sm text-ink/80">
                   {[
                     caregiver.availability.dayDuty && t('profile.availabilityDay'),
@@ -115,10 +115,10 @@ export default function CaregiverProfilePage() {
 
             {caregiver.skills.length > 0 && (
               <div className="mt-6">
-                <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('profile.skills')}</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('profile.skills')}</p>
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {caregiver.skills.map((s) => (
-                    <li key={s.id} className="rounded-full bg-paper px-3 py-1 text-sm text-ink/70">
+                    <li key={s.id} className="rounded-full bg-paper px-3 py-1 text-sm text-muted">
                       ✓ {s.name}
                     </li>
                   ))}
@@ -128,8 +128,8 @@ export default function CaregiverProfilePage() {
 
             {caregiver.relevantExperienceSummary.length > 0 && (
               <div className="mt-6">
-                <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('profile.relevantExperience')}</p>
-                <ul className="mt-2 list-inside list-disc text-sm text-ink/70">
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('profile.relevantExperience')}</p>
+                <ul className="mt-2 list-inside list-disc text-sm text-muted">
                   {caregiver.relevantExperienceSummary.map((e) => (
                     <li key={e}>{e}</li>
                   ))}
@@ -139,8 +139,8 @@ export default function CaregiverProfilePage() {
 
             {caregiver.qualificationSummary.length > 0 && (
               <div className="mt-6">
-                <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('profile.qualifications')}</p>
-                <ul className="mt-2 list-inside list-disc text-sm text-ink/70">
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('profile.qualifications')}</p>
+                <ul className="mt-2 list-inside list-disc text-sm text-muted">
                   {caregiver.qualificationSummary.map((q) => (
                     <li key={q}>{q}</li>
                   ))}

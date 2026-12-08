@@ -17,7 +17,7 @@ interface SiteHeaderProps {
    * Content width. The finder is a full-width map, the auth pages are narrow
    * centred cards - the shell matches whichever is being rendered.
    */
-  maxWidth?: 'sm' | '3xl' | '5xl' | 'full';
+  maxWidth?: 'sm' | '3xl' | '4xl' | '5xl' | 'full';
   /**
    * The landing page at "/" links nowhere useful, so it hides its own back link.
    */
@@ -35,6 +35,7 @@ interface SiteHeaderProps {
 const WIDTH: Record<NonNullable<SiteHeaderProps['maxWidth']>, string> = {
   sm: 'max-w-sm',
   '3xl': 'max-w-3xl',
+  '4xl': 'max-w-4xl',
   '5xl': 'max-w-5xl',
   // The map-first finder runs edge to edge, so its header does too.
   full: 'max-w-none lg:px-6',
@@ -57,7 +58,7 @@ export function SiteHeader({ maxWidth = '5xl', showBackLink = true, backLabel, b
     <header className={cn('sticky top-0 z-20 border-b border-border bg-white/90 backdrop-blur', className)}>
       <div className={cn('mx-auto flex items-center gap-3 px-4 py-3', WIDTH[maxWidth])}>
         {showBackLink ? (
-          <Link href={backHref} className="flex min-w-0 items-center gap-1.5 text-sm font-medium text-ink/60 transition-colors hover:text-brand">
+          <Link href={backHref} className="flex min-w-0 items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-brand">
             <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden />
             <span className="truncate">{backLabel ?? t('nav.backHome')}</span>
           </Link>
@@ -87,7 +88,7 @@ export function SiteHeader({ maxWidth = '5xl', showBackLink = true, backLabel, b
           <LanguageSwitcher />
           {!user && (
             <>
-              <Link href="/login" className="whitespace-nowrap text-sm font-medium text-ink/60 transition-colors hover:text-ink">
+              <Link href="/login" className="whitespace-nowrap text-sm font-medium text-muted transition-colors hover:text-ink">
                 {t('nav.signIn')}
               </Link>
               {/* Registering is its own path, next to signing in rather than behind it. */}
@@ -112,7 +113,7 @@ export function SiteHeader({ maxWidth = '5xl', showBackLink = true, backLabel, b
               >
                 {t('nav.myAccount')}
               </Link>
-              <button type="button" onClick={signOut} className="whitespace-nowrap text-sm font-medium text-ink/60 transition-colors hover:text-ink">
+              <button type="button" onClick={signOut} className="whitespace-nowrap text-sm font-medium text-muted transition-colors hover:text-ink">
                 {t('nav.signOut')}
               </button>
             </div>
@@ -163,7 +164,7 @@ function PhoneMenu({ accountHref, onSignOut }: { accountHref: string; onSignOut:
         aria-expanded={open}
         aria-controls="site-phone-menu"
         aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')}
-        className="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-white text-ink/70 hover:bg-paper hover:text-ink"
+        className="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-white text-muted hover:bg-paper hover:text-ink"
       >
         {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
       </button>
@@ -181,7 +182,7 @@ function PhoneMenu({ accountHref, onSignOut }: { accountHref: string; onSignOut:
             <span className="text-base font-medium text-ink">{t('common.language')}</span>
             <LanguageSwitcher />
           </div>
-          <button type="button" onClick={onSignOut} className={cn(ROW, 'mt-1 border-t border-border pt-1 text-ink/70')}>
+          <button type="button" onClick={onSignOut} className={cn(ROW, 'mt-1 border-t border-border pt-1 text-muted')}>
             <LogOut className="h-5 w-5" aria-hidden />
             {t('nav.signOut')}
           </button>

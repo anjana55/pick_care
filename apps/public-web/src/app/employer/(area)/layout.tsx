@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import Link from 'next/link';
+import { ScrollTabs } from '@/components/ui/scroll-tabs';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/api/auth-context';
 import { useTranslation } from '@/lib/i18n';
@@ -44,7 +45,7 @@ export default function EmployerAreaLayout({ children }: { children: React.React
   if (loading || !user || user.role !== 'EMPLOYER') {
     return (
       <div className="flex min-h-screen items-center justify-center bg-paper">
-        <p className="text-sm text-ink/60">{t('common.loading')}</p>
+        <p className="text-sm text-muted">{t('common.loading')}</p>
       </div>
     );
   }
@@ -58,7 +59,7 @@ export default function EmployerAreaLayout({ children }: { children: React.React
           </Link>
           <div className="flex items-center gap-3">
             <LanguageSwitcher />
-            <span className="hidden text-xs text-ink/50 lg:inline">{user.email}</span>
+            <span className="hidden text-xs text-muted lg:inline">{user.email}</span>
             <Button
               variant="secondary"
               size="sm"
@@ -71,7 +72,7 @@ export default function EmployerAreaLayout({ children }: { children: React.React
             </Button>
           </div>
         </div>
-        <nav aria-label={t('employer.nav.label')} className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4">
+        <ScrollTabs label={t('employer.nav.label')} className="mx-auto max-w-5xl">
           {SECTIONS.map((section) => {
             const active =
               section.href === '/employer'
@@ -84,14 +85,14 @@ export default function EmployerAreaLayout({ children }: { children: React.React
                 href={section.href}
                 aria-current={active ? 'page' : undefined}
                 className={`-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
-                  active ? 'border-brand text-brand-dark' : 'border-transparent text-ink/60 hover:text-ink'
+                  active ? 'border-brand text-brand-dark' : 'border-transparent text-muted hover:text-ink'
                 }`}
               >
                 {t(section.key)}
               </Link>
             );
           })}
-        </nav>
+        </ScrollTabs>
       </header>
       <main className="mx-auto max-w-5xl px-4 py-6 print:max-w-none print:p-0">{children}</main>
     </div>

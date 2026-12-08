@@ -86,7 +86,7 @@ function Block({ block, ctx }: { block: HelpBlock; ctx: Ctx }) {
     case 'text':
       return (
         <Marked callout={block.callout} className="space-y-1">
-          {block.text ? <Words text={block.text} ctx={ctx} className="text-[11px] text-ink/60" /> : null}
+          {block.text ? <Words text={block.text} ctx={ctx} className="text-[11px] text-muted" /> : null}
           {Array.from({ length: block.lines ?? (block.text ? 0 : 2) }, (_, i) => (
             <span key={i} aria-hidden className={cn('block h-1.5 rounded bg-ink/10', i % 2 ? 'w-2/3' : 'w-full')} />
           ))}
@@ -115,8 +115,8 @@ function Block({ block, ctx }: { block: HelpBlock; ctx: Ctx }) {
     case 'field':
       return (
         <Marked callout={block.callout}>
-          <Words text={block.text} ctx={ctx} className="mb-0.5 block text-[10px] font-medium text-ink/70" />
-          <span className="flex h-6 items-center justify-between rounded border border-border bg-white px-1.5 text-[11px] text-ink/70">
+          <Words text={block.text} ctx={ctx} className="mb-0.5 block text-[10px] font-medium text-muted" />
+          <span className="flex h-6 items-center justify-between rounded border border-border bg-white px-1.5 text-[11px] text-muted">
             {block.value ? <Words text={block.value} ctx={ctx} /> : <span aria-hidden className="h-1.5 w-16 rounded bg-ink/10" />}
             {block.select ? <span aria-hidden>▾</span> : null}
           </span>
@@ -125,7 +125,7 @@ function Block({ block, ctx }: { block: HelpBlock; ctx: Ctx }) {
     case 'search':
       return (
         <Marked callout={block.callout}>
-          <span className="flex h-6 items-center gap-1 rounded border border-border bg-white px-1.5 text-[11px] text-ink/50">
+          <span className="flex h-6 items-center gap-1 rounded border border-border bg-white px-1.5 text-[11px] text-muted">
             <span aria-hidden>⌕</span>
             <Words text={block.text} ctx={ctx} className="truncate" />
           </span>
@@ -135,7 +135,7 @@ function Block({ block, ctx }: { block: HelpBlock; ctx: Ctx }) {
       return (
         <Marked callout={block.callout} className="flex flex-wrap gap-x-3 gap-y-1 border-b border-border text-[11px]">
           {block.items.map((t, i) => (
-            <span key={i} className={cn('-mb-px pb-1', i === (block.active ?? 0) ? 'border-b-2 border-brand font-semibold text-brand-dark' : 'text-ink/60')}>
+            <span key={i} className={cn('-mb-px pb-1', i === (block.active ?? 0) ? 'border-b-2 border-brand font-semibold text-brand-dark' : 'text-muted')}>
               <Words text={t} ctx={ctx} />
             </span>
           ))}
@@ -145,7 +145,7 @@ function Block({ block, ctx }: { block: HelpBlock; ctx: Ctx }) {
       return (
         <Marked callout={block.callout} className="overflow-hidden rounded border border-border bg-white">
           {block.columns?.length ? (
-            <div className="flex gap-2 border-b border-border bg-paper px-2 py-1 text-[10px] font-medium text-ink/60">
+            <div className="flex gap-2 border-b border-border bg-paper px-2 py-1 text-[10px] font-medium text-muted">
               {block.columns.map((c, i) => (
                 <Words key={i} text={c} ctx={ctx} className="flex-1 truncate" />
               ))}
@@ -213,7 +213,7 @@ function Block({ block, ctx }: { block: HelpBlock; ctx: Ctx }) {
           <span
             className={cn(
               'rounded px-1.5 py-0.5 text-[10px] font-medium',
-              block.tone === 'accent' ? 'bg-accent-light text-accent-dark' : block.tone === 'muted' ? 'bg-paper text-ink/60' : 'bg-brand-light text-brand-dark',
+              block.tone === 'accent' ? 'bg-accent-light text-accent-dark' : block.tone === 'muted' ? 'bg-paper text-muted' : 'bg-brand-light text-brand-dark',
             )}
           >
             <Words text={block.text} ctx={ctx} />
@@ -263,7 +263,7 @@ export function HelpDiagramView({ def, sources, locale }: { def: HelpTopicDef; s
             {STAFF_MENU.map((key) => (
               <span
                 key={key}
-                className={cn('block truncate rounded px-1 py-0.5 text-[9px]', key === d.nav ? 'bg-brand font-semibold text-white' : 'text-ink/60')}
+                className={cn('block truncate rounded px-1 py-0.5 text-[9px]', key === d.nav ? 'bg-brand font-semibold text-white' : 'text-muted')}
               >
                 {helpUi(sources, locale, key)}
               </span>

@@ -51,7 +51,7 @@ export function BrandMark({ size = 'sm', showName = true, className }: { size?: 
 /** A "back to the public site" link. Anchor, not next/link - see above. */
 export function PublicSiteLink({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
-    <a href={PUBLIC_SITE_URL} className={cn('inline-flex items-center gap-1.5 text-sm font-medium text-ink/60 transition-colors hover:text-brand', className)}>
+    <a href={PUBLIC_SITE_URL} className={cn('inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-brand', className)}>
       {children}
     </a>
   );

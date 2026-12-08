@@ -128,7 +128,7 @@ export function ContactDialog({ open, caregiverPublicId, onClose }: ContactDialo
             <h2 id="contact-dialog-title" className="mt-3 text-lg font-semibold text-ink">
               {t(`${prefix}.successTitle`)}
             </h2>
-            <p className="mt-2 text-sm text-ink/70">{t(`${prefix}.successBody`, { reference: sent.reference })}</p>
+            <p className="mt-2 text-sm text-muted">{t(`${prefix}.successBody`, { reference: sent.reference })}</p>
             <div className="mt-6 flex flex-col gap-2 sm:flex-row">
               <Link
                 href="/account/requests"
@@ -154,11 +154,11 @@ export function ContactDialog({ open, caregiverPublicId, onClose }: ContactDialo
               <h2 id="contact-dialog-title" className="text-lg font-semibold text-ink">
                 {t(`${prefix}.title`)}
               </h2>
-              <button type="button" onClick={onClose} aria-label={t('care.dialog.close')} className="rounded p-1 text-ink/50 hover:bg-paper hover:text-ink">
+              <button type="button" onClick={onClose} aria-label={t('care.dialog.close')} className="rounded p-1 text-muted hover:bg-paper hover:text-ink">
                 <X className="h-5 w-5" aria-hidden />
               </button>
             </div>
-            <p className="mt-2 text-sm text-ink/70">{t(`${prefix}.intro`)}</p>
+            <p className="mt-2 text-sm text-muted">{t(`${prefix}.intro`)}</p>
 
             {findForMe && (
               <div className="mt-5 space-y-4">
@@ -246,7 +246,7 @@ export function ContactDialog({ open, caregiverPublicId, onClose }: ContactDialo
                 placeholder={t(`${prefix}.messagePlaceholder`)}
                 aria-describedby="contact-message-count"
               />
-              <p id="contact-message-count" className="mt-1 text-right text-xs text-ink/40">
+              <p id="contact-message-count" className="mt-1 text-right text-xs text-muted">
                 {t('care.dialog.charsLeft', { count: remaining })}
               </p>
             </div>

@@ -33,17 +33,17 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceDetail }) {
       <header className="flex flex-wrap items-start justify-between gap-6 border-b border-border pb-6">
         <div className="max-w-xs">
           <p className="text-lg font-semibold">{s.name}</p>
-          {s.address && <p className="whitespace-pre-line text-ink/70">{s.address}</p>}
-          <p className="text-ink/70">{[s.phone, s.email].filter(Boolean).join(' · ')}</p>
-          {s.registrationNumber && <p className="text-ink/60">{t('billing.doc.regNo', { number: s.registrationNumber })}</p>}
+          {s.address && <p className="whitespace-pre-line text-muted">{s.address}</p>}
+          <p className="text-muted">{[s.phone, s.email].filter(Boolean).join(' · ')}</p>
+          {s.registrationNumber && <p className="text-muted">{t('billing.doc.regNo', { number: s.registrationNumber })}</p>}
           {taxed && s.taxRegistrationNumber && (
-            <p className="text-ink/60">{t('billing.doc.taxRegNo', { name: invoice.taxName ?? '', number: s.taxRegistrationNumber })}</p>
+            <p className="text-muted">{t('billing.doc.taxRegNo', { name: invoice.taxName ?? '', number: s.taxRegistrationNumber })}</p>
           )}
         </div>
         <div className="text-right">
           <p className="text-2xl font-semibold uppercase tracking-wide text-brand-dark">{taxed ? t('billing.doc.taxInvoice') : t('billing.doc.invoice')}</p>
           <p className="mt-1 text-base font-medium tabular-nums">{invoice.number ?? t('billing.doc.notNumbered')}</p>
-          <dl className="mt-3 grid grid-cols-[auto_auto] justify-end gap-x-4 gap-y-0.5 text-ink/70">
+          <dl className="mt-3 grid grid-cols-[auto_auto] justify-end gap-x-4 gap-y-0.5 text-muted">
             <dt>{t('billing.doc.issued')}</dt>
             <dd className="tabular-nums">{invoice.issueDate ? fmtDate(invoice.issueDate, locale) : '—'}</dd>
             <dt>{t('billing.doc.due')}</dt>
@@ -67,14 +67,14 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceDetail }) {
       </header>
 
       <section className="py-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('billing.doc.billTo')}</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('billing.doc.billTo')}</p>
         <p className="mt-1 font-semibold">{invoice.billToName}</p>
-        {invoice.billToAddress && <p className="whitespace-pre-line text-ink/70">{invoice.billToAddress}</p>}
-        <p className="text-ink/70">{[invoice.billToPhone, invoice.billToEmail].filter(Boolean).join(' · ')}</p>
+        {invoice.billToAddress && <p className="whitespace-pre-line text-muted">{invoice.billToAddress}</p>}
+        <p className="text-muted">{[invoice.billToPhone, invoice.billToEmail].filter(Boolean).join(' · ')}</p>
       </section>
 
       <table className="w-full text-left">
-        <thead className="border-b-2 border-ink/20 text-xs uppercase tracking-wide text-ink/50">
+        <thead className="border-b-2 border-ink/20 text-xs uppercase tracking-wide text-muted">
           <tr>
             <th className="py-2 pr-3 font-medium">{t('billing.lines.date')}</th>
             <th className="py-2 pr-3 font-medium">{t('billing.lines.description')}</th>
@@ -86,16 +86,16 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceDetail }) {
         <tbody className="divide-y divide-border">
           {invoice.lines.map((l) => (
             <tr key={l.id} className="break-inside-avoid align-top">
-              <td className="whitespace-nowrap py-2 pr-3 tabular-nums text-ink/70">{l.serviceDate ? fmtDate(l.serviceDate, locale) : ''}</td>
+              <td className="whitespace-nowrap py-2 pr-3 tabular-nums text-muted">{l.serviceDate ? fmtDate(l.serviceDate, locale) : ''}</td>
               <td className="py-2 pr-3">
                 {l.description}
                 {Number(l.discount) > 0 && (
-                  <span className="block text-xs text-ink/50">
+                  <span className="block text-xs text-muted">
                     {t('billing.doc.lineDiscount', { amount: formatLkr(l.discount) })}
                     {l.discountType === 'PERCENT' && ` (${Number(l.discountValue)}%)`}
                   </span>
                 )}
-                {taxed && l.taxable === false && <span className="block text-xs text-ink/50">{t('billing.doc.noTax')}</span>}
+                {taxed && l.taxable === false && <span className="block text-xs text-muted">{t('billing.doc.noTax')}</span>}
               </td>
               <td className="whitespace-nowrap py-2 pr-3 text-right tabular-nums">
                 {Number(l.quantity)} {t(`billing.unitShort.${l.unit}`)}
@@ -121,7 +121,7 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceDetail }) {
         <p className="mt-4 text-right text-base font-semibold uppercase tracking-wide text-brand-dark">{t('billing.doc.paidInFull')}</p>
       )}
       {invoice.notes && <p className="mt-8 whitespace-pre-line text-ink/80">{invoice.notes}</p>}
-      {invoice.footer && <footer className="mt-8 whitespace-pre-line border-t border-border pt-4 text-xs text-ink/60">{invoice.footer}</footer>}
+      {invoice.footer && <footer className="mt-8 whitespace-pre-line border-t border-border pt-4 text-xs text-muted">{invoice.footer}</footer>}
     </article>
   );
 }

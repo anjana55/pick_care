@@ -47,10 +47,10 @@ export default function PayoutPage() {
     if (!authLoading && user && user.role !== 'ADMIN' && user.role !== 'STAFF') router.replace('/dashboard');
   }, [authLoading, user, router]);
 
-  if (authLoading || isLoading) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+  if (authLoading || isLoading) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   if (isError || !payout) {
     return (
-      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-sm text-ink/60">
+      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-sm text-muted">
         <span>{t('billing.payout.notFound')}</span>
         <Link href="/payouts" className="text-brand-dark hover:underline">
           {t('billing.payouts.back')}
@@ -62,7 +62,7 @@ export default function PayoutPage() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <Link href="/payouts" className="inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink">
+        <Link href="/payouts" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
           <ChevronLeft size={16} />
           {t('billing.payouts.back')}
         </Link>
@@ -71,7 +71,7 @@ export default function PayoutPage() {
       <CaseAutomationPanel caseType="PAYOUT" caseId={id} />
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="hidden text-xs uppercase tracking-wide text-ink/50 print:block">{t('billing.payout.printTitle')}</p>
+          <p className="hidden text-xs uppercase tracking-wide text-muted print:block">{t('billing.payout.printTitle')}</p>
           <div className="flex items-center gap-1.5">
             <h1 className="flex items-center gap-3 text-xl font-semibold tabular-nums text-ink">
               {payout.reference}
@@ -79,7 +79,7 @@ export default function PayoutPage() {
             </h1>
             <HelpHint topic="pay-caregivers" />
           </div>
-          <p className="mt-1 flex flex-wrap gap-x-3 text-sm text-ink/60">
+          <p className="mt-1 flex flex-wrap gap-x-3 text-sm text-muted">
             {payout.caregiver && (
               <Link href={`/caregivers/${payout.caregiver.id}`} className="inline-flex items-center gap-1 hover:text-ink hover:underline">
                 {payout.caregiver.fullName} · {payout.caregiver.registrationNumber}
@@ -99,7 +99,7 @@ export default function PayoutPage() {
         )}
       </div>
       {payout.status === 'VOID' && payout.voidReason && (
-        <p className="mb-4 rounded bg-ink/5 px-3 py-2 text-sm text-ink/70">{t('billing.invoice.voidedBecause', { reason: payout.voidReason })}</p>
+        <p className="mb-4 rounded bg-ink/5 px-3 py-2 text-sm text-muted">{t('billing.invoice.voidedBecause', { reason: payout.voidReason })}</p>
       )}
       {payout.status === 'PAID' && (
         <p className="mb-4 rounded bg-brand-light px-3 py-2 text-sm text-brand-dark">
@@ -165,7 +165,7 @@ function PayoutEditor({ payout }: { payout: PayoutDetail }) {
       <Card>
         <CardHeader className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle>
-            {t('billing.invoice.lines')} <span className="font-normal text-ink/50">({rows.length})</span>
+            {t('billing.invoice.lines')} <span className="font-normal text-muted">({rows.length})</span>
           </CardTitle>
           {draft && (
             <Button
@@ -195,7 +195,7 @@ function PayoutEditor({ payout }: { payout: PayoutDetail }) {
         </CardHeader>
         <CardContent>
           {payout.status === 'VOID' ? (
-            <p className="whitespace-pre-wrap text-sm text-ink/70">{payout.notes || '—'}</p>
+            <p className="whitespace-pre-wrap text-sm text-muted">{payout.notes || '—'}</p>
           ) : (
             <Textarea rows={2} maxLength={2000} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t('billing.payout.notesPlaceholder')} />
           )}

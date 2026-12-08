@@ -7,11 +7,11 @@ import { fmtDay, fmtTime } from '@/lib/colombo-time';
 import { cn } from '@/lib/utils';
 
 const TONE: Record<ShiftStatus, string> = {
-  DRAFT: 'bg-paper text-ink/60',
+  DRAFT: 'bg-paper text-muted',
   SCHEDULED: 'bg-brand-light text-brand-dark',
-  COMPLETED: 'bg-paper text-ink/60',
+  COMPLETED: 'bg-paper text-muted',
   MISSED: 'bg-red-100 text-red-800',
-  CANCELLED: 'bg-paper text-ink/40 line-through',
+  CANCELLED: 'bg-paper text-muted line-through',
 };
 
 /**
@@ -49,10 +49,10 @@ export function ShiftList<T extends PortalShift>({
             <span className="w-32 text-sm font-medium text-ink">{fmtDay(s.startsAt, locale)}</span>
             <span className="text-sm tabular-nums text-ink/80">
               {fmtTime(s.startsAt, locale)}–{fmtTime(s.endsAt, locale)}
-              {nextDay && <span className="text-ink/50"> (+1)</span>}
+              {nextDay && <span className="text-muted"> (+1)</span>}
             </span>
             {/* On a phone the detail gets a line of its own instead of being squeezed beside the time. */}
-            <span className={cn('min-w-0 flex-1 text-xs text-ink/50', hasDetail && 'basis-full sm:basis-0')}>
+            <span className={cn('min-w-0 flex-1 text-xs text-muted', hasDetail && 'basis-full sm:basis-0')}>
               {detail}
               {s.isCover && coverLabel && <span className="ml-1 text-amber-700">{coverLabel}</span>}
             </span>

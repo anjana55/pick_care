@@ -122,7 +122,7 @@ export function CaregiverFilterBar({ filters, onChange }: { filters: AdvancedFil
         {...common}
       />
       {active > 0 && (
-        <button type="button" onClick={() => onChange(EMPTY_ADVANCED_FILTERS)} className="px-1 text-xs font-medium text-ink/50 hover:text-danger">
+        <button type="button" onClick={() => onChange(EMPTY_ADVANCED_FILTERS)} className="px-1 text-xs font-medium text-muted hover:text-danger">
           {t('filters.clearAll')}
         </button>
       )}

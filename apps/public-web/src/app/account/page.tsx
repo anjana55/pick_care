@@ -48,7 +48,7 @@ export default function AccountHomePage() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="text-sm text-ink/60">{t('clientHome.welcomeBack')}</p>
+        <p className="text-sm text-muted">{t('clientHome.welcomeBack')}</p>
         {/* Their own name once the server sends it; a plain heading until then. */}
         <h1 className="text-2xl font-semibold text-ink">{data?.firstName || t('nav.myAccount')}</h1>
       </div>
@@ -58,13 +58,13 @@ export default function AccountHomePage() {
           {t('clientHome.nextForYou')}
         </h2>
         {isLoading ? (
-          <p className="text-sm text-ink/60">{t('common.loading')}</p>
+          <p className="text-sm text-muted">{t('common.loading')}</p>
         ) : todos.length && user ? (
           <TodoList items={todos} role={user.role} />
         ) : (
           <div className="flex items-center gap-3 rounded-lg border border-border bg-white p-4">
             <CheckCircle2 className="h-6 w-6 shrink-0 text-brand" aria-hidden />
-            <p className="text-sm text-ink/70">{t('notifications.todoEmpty')}</p>
+            <p className="text-sm text-muted">{t('notifications.todoEmpty')}</p>
           </div>
         )}
       </section>
@@ -87,7 +87,7 @@ export default function AccountHomePage() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-base font-semibold text-ink">{t(tile.label)}</span>
-                    <span className="block text-sm text-ink/60">{t(`clientHome.hints.${tile.key}`)}</span>
+                    <span className="block text-sm text-muted">{t(`clientHome.hints.${tile.key}`)}</span>
                   </span>
                   {count > 0 ? (
                     <span
@@ -97,7 +97,7 @@ export default function AccountHomePage() {
                       {count}
                     </span>
                   ) : (
-                    <ChevronRight className="h-5 w-5 shrink-0 text-ink/40" aria-hidden />
+                    <ChevronRight className="h-5 w-5 shrink-0 text-muted" aria-hidden />
                   )}
                 </Link>
               </li>

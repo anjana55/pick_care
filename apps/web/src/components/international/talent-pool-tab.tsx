@@ -28,10 +28,10 @@ export function TalentPoolTab() {
 
   return (
     <div>
-      <p className="mb-4 max-w-3xl text-sm text-ink/60">{t('international.pool.hint')}</p>
+      <p className="mb-4 max-w-3xl text-sm text-muted">{t('international.pool.hint')}</p>
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
+          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           <Input placeholder={t('international.pool.search')} className="pl-9" value={search} onChange={(e) => setSearch(e.target.value)} />
         </div>
         <Select className="sm:w-56" value={country} onChange={(e) => setCountry(e.target.value)} aria-label={t('international.pool.country')}>
@@ -56,8 +56,8 @@ export function TalentPoolTab() {
         </Select>
       </div>
       <div className="overflow-x-auto rounded-lg border border-border bg-white">
-        <table className="w-full min-w-[760px] text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-ink/50">
+        <table className="table-stack w-full min-w-[760px] text-left text-sm">
+          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('international.pool.caregiver')}</th>
               <th className="px-4 py-3 font-medium">{t('international.pool.countries')}</th>
@@ -69,14 +69,14 @@ export function TalentPoolTab() {
           <tbody>
             {isLoading && (
               <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={5} className="px-4 py-8 text-center text-muted">
                   {t('common.loading')}
                 </td>
               </tr>
             )}
             {!isLoading && data.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={5} className="px-4 py-8 text-center text-muted">
                   {t('international.pool.empty')}
                 </td>
               </tr>
@@ -87,13 +87,13 @@ export function TalentPoolTab() {
                   <Link href={`/caregivers/${r.caregiverId}`} className="font-medium text-brand-dark hover:underline">
                     {r.fullName}
                   </Link>
-                  <div className="text-xs tabular-nums text-ink/50">
+                  <div className="text-xs tabular-nums text-muted">
                     {r.registrationNumber}
                     {r.city && ` · ${r.city}`}
                   </div>
                 </td>
                 <td className="px-4 py-3 text-ink/80">{r.targetCountries.map((c) => countryName(c, locale)).join(', ') || '—'}</td>
-                <td className="px-4 py-3 text-ink/70">{r.availableFrom ?? '—'}</td>
+                <td className="px-4 py-3 text-muted">{r.availableFrom ?? '—'}</td>
                 <td className="px-4 py-3">
                   <ReadinessBar report={r.readiness} />
                 </td>
@@ -103,7 +103,7 @@ export function TalentPoolTab() {
                       {t('international.pool.live')}
                     </a>
                   ) : (
-                    <span className="text-xs text-ink/40">{t('international.pool.notShared')}</span>
+                    <span className="text-xs text-muted">{t('international.pool.notShared')}</span>
                   )}
                 </td>
               </tr>

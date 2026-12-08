@@ -44,7 +44,7 @@ export default function RateCaregiverPage() {
       return (
         <div className="space-y-4">
           {back}
-          <p className="rounded-lg border border-border bg-white p-6 text-sm text-ink/70">{t('reviews.form.notFound')}</p>
+          <p className="rounded-lg border border-border bg-white p-6 text-sm text-muted">{t('reviews.form.notFound')}</p>
         </div>
       );
     }
@@ -62,10 +62,10 @@ export default function RateCaregiverPage() {
       {back}
       <div className="rounded-lg border border-border bg-white p-5 sm:p-6">
         <h1 className="text-xl font-semibold text-ink">{t('reviews.form.title')}</h1>
-        <p className="mt-1 text-sm text-ink/60">{t('reviews.form.intro')}</p>
+        <p className="mt-1 text-sm text-muted">{t('reviews.form.intro')}</p>
         <div className="mt-4 rounded-DEFAULT bg-paper p-3">
           <CaregiverSummary publicId={data.caregiverPublicId} caregiver={data.caregiver} unavailableText={t('account.requests.notOnline')} />
-          <p className="mt-2 text-xs text-ink/50">
+          <p className="mt-2 text-xs text-muted">
             {t('reviews.form.bookingLabel', { reference: data.bookingReference })}
             {data.isCover && ` · ${t('reviews.cover')}`}
           </p>
@@ -76,8 +76,8 @@ export default function RateCaregiverPage() {
             {done === 'saved' ? t('reviews.form.thanks') : t('reviews.form.deleted')}
           </p>
         )}
-        {!data.canReview && !review && <p className="mt-4 text-sm text-ink/70">{t('reviews.form.closedNote')}</p>}
-        {review?.hidden && <p className="mt-4 text-sm text-ink/70">{t('reviews.form.hiddenNote')}</p>}
+        {!data.canReview && !review && <p className="mt-4 text-sm text-muted">{t('reviews.form.closedNote')}</p>}
+        {review?.hidden && <p className="mt-4 text-sm text-muted">{t('reviews.form.hiddenNote')}</p>}
 
         {review && !editing && done !== 'deleted' && (
           <div className="mt-5 space-y-3">
@@ -92,10 +92,10 @@ export default function RateCaregiverPage() {
             )}
             {review.comment && <p className="whitespace-pre-line text-sm text-ink/80">{review.comment}</p>}
             {review.comment && review.commentStatus !== 'NONE' && (
-              <p className="text-xs text-ink/60">{t(`reviews.commentStatus.${review.commentStatus}`, { reason: review.commentRejectReason ?? '' })}</p>
+              <p className="text-xs text-muted">{t(`reviews.commentStatus.${review.commentStatus}`, { reason: review.commentRejectReason ?? '' })}</p>
             )}
             {data.canReview && !review.hidden && (
-              <p className="text-xs text-ink/50">{t('reviews.until', { date: fmtDate(data.reviewUntil.slice(0, 10), locale) })}</p>
+              <p className="text-xs text-muted">{t('reviews.until', { date: fmtDate(data.reviewUntil.slice(0, 10), locale) })}</p>
             )}
             <div className="flex flex-wrap gap-3 pt-1">
               {data.canReview && !review.hidden && (

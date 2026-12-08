@@ -31,7 +31,7 @@ export default function CarePlanTemplatesPage() {
   useEffect(() => {
     if (!loading && user && !allowed) router.replace('/dashboard');
   }, [loading, user, allowed, router]);
-  if (loading || !allowed) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+  if (loading || !allowed) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
 
   return (
     <div>
@@ -48,7 +48,7 @@ export default function CarePlanTemplatesPage() {
           {t('carePlans.templates.new')}
         </Link>
       </div>
-      <p className="mb-6 max-w-3xl text-sm text-ink/60">{t('carePlans.templates.subtitle')}</p>
+      <p className="mb-6 max-w-3xl text-sm text-muted">{t('carePlans.templates.subtitle')}</p>
 
       <div className="mb-4 flex gap-1 border-b border-border" role="tablist">
         {TABS.map((k) => (
@@ -59,7 +59,7 @@ export default function CarePlanTemplatesPage() {
             onClick={() => setTab(k)}
             className={cn(
               '-mb-px border-b-2 px-3 py-2 text-sm font-medium',
-              tab === k ? 'border-brand text-brand-dark' : 'border-transparent text-ink/60 hover:text-ink',
+              tab === k ? 'border-brand text-brand-dark' : 'border-transparent text-muted hover:text-ink',
             )}
           >
             {t(`carePlans.templates.tabs.${k}`)}
@@ -67,9 +67,9 @@ export default function CarePlanTemplatesPage() {
         ))}
       </div>
 
-      {isLoading && <p className="py-8 text-center text-sm text-ink/50">{t('common.loading')}</p>}
+      {isLoading && <p className="py-8 text-center text-sm text-muted">{t('common.loading')}</p>}
       {data && data.length === 0 && (
-        <div className="rounded-lg border border-dashed border-border bg-white px-6 py-10 text-center text-sm text-ink/60">
+        <div className="rounded-lg border border-dashed border-border bg-white px-6 py-10 text-center text-sm text-muted">
           {tab === 'ACTIVE' ? t('carePlans.templates.empty') : t('carePlans.templates.emptyArchived')}
         </div>
       )}
@@ -80,22 +80,22 @@ export default function CarePlanTemplatesPage() {
               <Link href={`/settings/care-plans/${tpl.id}`} className="font-semibold text-brand-dark hover:underline">
                 {tpl.name}
               </Link>
-              {tpl.description && <p className="mt-1 line-clamp-2 text-sm text-ink/60">{tpl.description}</p>}
-              <p className="mt-2 text-xs text-ink/60">
+              {tpl.description && <p className="mt-1 line-clamp-2 text-sm text-muted">{tpl.description}</p>}
+              <p className="mt-2 text-xs text-muted">
                 {t('carePlans.templates.activityCount', { count: tpl.activityCount })}
                 {tpl.criticalCount > 0 && <span className="text-accent"> · {t('carePlans.templates.criticalCount', { count: tpl.criticalCount })}</span>}
               </p>
               {tpl.careTypes.length > 0 && (
                 <div className="mt-2 flex flex-wrap gap-1">
                   {tpl.careTypes.map((ct) => (
-                    <span key={ct} className="rounded-full bg-paper px-2 py-0.5 text-xs text-ink/60">
+                    <span key={ct} className="rounded-full bg-paper px-2 py-0.5 text-xs text-muted">
                       {t(`careTypes.${ct}`)}
                     </span>
                   ))}
                 </div>
               )}
               <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-                <span className="text-xs text-ink/40">{t('carePlans.templates.updated', { when: fmtDateTime(tpl.updatedAt, locale) })}</span>
+                <span className="text-xs text-muted">{t('carePlans.templates.updated', { when: fmtDateTime(tpl.updatedAt, locale) })}</span>
                 <Button
                   size="sm"
                   variant="ghost"

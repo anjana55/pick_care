@@ -24,6 +24,9 @@ import { Select } from '@/components/ui/input';
  * page: the employer pays a placement fee when a caregiver starts work, and
  * caregivers are never charged one.
  */
+/** The smallest count worth showing in the hero (see `stats` below). */
+const MIN_PUBLIC_STAT = 10;
+
 export function InternationalPage() {
   const { t, locale } = useTranslation();
   const params = useSearchParams();
@@ -64,12 +67,15 @@ export function InternationalPage() {
     { icon: HandCoins, key: 'ethical' },
   ] as const;
   const faqs = ['fee', 'workerFees', 'visas', 'contact', 'languages'] as const;
+  // A figure is shown only once it says something good: "0 caregivers open to
+  // working abroad" in the hero tells an employer the service is empty. Below the
+  // threshold the hero is the headline and buttons alone.
   const stats = summary
     ? [
         { value: summary.openToOverseas, label: t('international.stats.open'), icon: Users },
         { value: summary.sharedProfiles, label: t('international.stats.profiles'), icon: BadgeCheck },
         { value: summary.trainingCompletions, label: t('international.stats.training'), icon: Languages },
-      ]
+      ].filter((s) => s.value >= MIN_PUBLIC_STAT)
     : [];
 
   return (
@@ -80,7 +86,7 @@ export function InternationalPage() {
         {/* Hero */}
         <section className="relative overflow-hidden bg-brand-dark text-white">
           <div className="absolute inset-0 bg-gradient-to-br from-brand via-brand-dark to-accent opacity-90" aria-hidden />
-          <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:py-20 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
+          <div className={`relative mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:py-20 ${stats.length > 0 ? 'lg:grid-cols-[1.2fr_.8fr] lg:items-center' : ''}`}>
             <div>
               <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wide">{t('international.pill')}</span>
               <h1 className="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">{t('international.heroTitle')}</h1>
@@ -120,7 +126,7 @@ export function InternationalPage() {
               </p>
             </div>
             {stats.length > 0 && (
-              <dl className="grid grid-cols-3 gap-3 lg:grid-cols-1">
+              <dl className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
                 {stats.map((s) => (
                   <div key={s.label} className="rounded-lg bg-white/10 p-4 backdrop-blur">
                     <s.icon className="h-5 w-5 text-white/70" aria-hidden />
@@ -143,7 +149,7 @@ export function InternationalPage() {
                 <li key={step.title} className="rounded-lg border border-border bg-white p-5">
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">{i + 1}</span>
                   <h3 className="mt-3 text-sm font-semibold text-ink">{step.title}</h3>
-                  <p className="mt-1 text-sm text-ink/60">{step.body}</p>
+                  <p className="mt-1 text-sm text-muted">{step.body}</p>
                 </li>
               ))}
             </ol>
@@ -162,7 +168,7 @@ export function InternationalPage() {
                   </span>
                   <div>
                     <h3 className="text-sm font-semibold text-ink">{t(`international.why.${key}Title`)}</h3>
-                    <p className="mt-1 text-sm text-ink/60">{t(`international.why.${key}Body`)}</p>
+                    <p className="mt-1 text-sm text-muted">{t(`international.why.${key}Body`)}</p>
                   </div>
                 </div>
               ))}
@@ -176,9 +182,9 @@ export function InternationalPage() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t('international.talent.title')}</h2>
-                <p className="mt-2 max-w-2xl text-sm text-ink/60">{t('international.talent.body')}</p>
+                <p className="mt-2 max-w-2xl text-sm text-muted">{t('international.talent.body')}</p>
               </div>
-              <div className="flex flex-wrap items-end gap-3 text-sm text-ink/70">
+              <div className="flex flex-wrap items-end gap-3 text-sm text-muted">
                 <label className="flex flex-col gap-1">
                   <span className="text-xs">{t('international.talent.filterCountry')}</span>
                   <Select value={country} onChange={filter(setCountry)} className="w-44">
@@ -226,7 +232,7 @@ export function InternationalPage() {
 
             {talentLoading && <div className="mt-8 h-40 animate-pulse rounded-lg bg-paper" aria-hidden />}
             {talent && talent.items.length === 0 && (
-              <p className="mt-8 rounded-lg border border-dashed border-border bg-white p-8 text-center text-sm text-ink/60">
+              <p className="mt-8 rounded-lg border border-dashed border-border bg-white p-8 text-center text-sm text-muted">
                 {t('international.talent.empty')}
               </p>
             )}
@@ -247,7 +253,7 @@ export function InternationalPage() {
                     >
                       {t('international.talent.previous')}
                     </button>
-                    <span className="text-ink/60">{t('results.page', { page, totalPages: Math.ceil(talent.total / talent.pageSize) })}</span>
+                    <span className="text-muted">{t('results.page', { page, totalPages: Math.ceil(talent.total / talent.pageSize) })}</span>
                     <button
                       type="button"
                       disabled={page * talent.pageSize >= talent.total}
@@ -267,7 +273,7 @@ export function InternationalPage() {
         <section id="enquiry" ref={formRef} className="scroll-mt-20 border-t border-border bg-white py-16">
           <div className="mx-auto max-w-3xl px-4">
             <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t('international.form.title')}</h2>
-            <p className="mb-8 mt-2 text-sm text-ink/60">{t('international.form.body')}</p>
+            <p className="mb-8 mt-2 text-sm text-muted">{t('international.form.body')}</p>
             {employer ? (
               <p className="rounded-lg border border-brand/30 bg-brand-light/40 p-5 text-sm text-ink">
                 {t('international.account.signedIn')}{' '}
@@ -294,16 +300,16 @@ export function InternationalPage() {
                   <summary className="cursor-pointer list-none text-sm font-semibold text-ink marker:hidden">
                     <span className="flex items-center justify-between gap-4">
                       {t(`international.faq.${key}Q`)}
-                      <span aria-hidden className="text-ink/40 transition-transform group-open:rotate-45">
+                      <span aria-hidden className="text-muted transition-transform group-open:rotate-45">
                         +
                       </span>
                     </span>
                   </summary>
-                  <p className="mt-2 text-sm text-ink/70">{t(`international.faq.${key}A`)}</p>
+                  <p className="mt-2 text-sm text-muted">{t(`international.faq.${key}A`)}</p>
                 </details>
               ))}
             </div>
-            <p className="mt-8 text-center text-sm text-ink/60">
+            <p className="mt-8 text-center text-sm text-muted">
               {t('international.caregiverPrompt')}{' '}
               <Link href="/work-abroad" className="font-semibold text-brand hover:text-brand-dark">
                 {t('international.caregiverLink')}

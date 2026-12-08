@@ -100,7 +100,7 @@ export function ClientProfileFields({
           <Label htmlFor="phone">{t('clients.form.phone')}</Label>
           <Input id="phone" {...register('phone')} />
           <FieldError message={errors.phone?.message as string | undefined} />
-          <p className="mt-1 text-xs text-ink/60">{t('clients.form.phoneHint')}</p>
+          <p className="mt-1 text-xs text-muted">{t('clients.form.phoneHint')}</p>
         </div>
 
         <div>
@@ -219,7 +219,7 @@ export function ClientProfileFields({
           <FieldError message={errors.cityId?.message as string | undefined} />
           {/* Derived from the selected city by the API, so shown rather than
               submitted. A district with no city picked has nothing to show. */}
-          <p className="mt-1 text-xs text-ink/60" aria-live="polite">
+          <p className="mt-1 text-xs text-muted" aria-live="polite">
             {selectedCity?.postcode ? `${t('personalInfo.fields.postalCode')}: ${selectedCity.postcode}` : ''}
           </p>
         </div>

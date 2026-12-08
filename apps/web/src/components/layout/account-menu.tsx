@@ -65,9 +65,9 @@ export function AccountMenu() {
         {/* Name and role only where there is room: on a phone the circle is the button. */}
         <span className="hidden max-w-[14rem] text-left sm:block">
           <span className="block truncate text-sm font-medium text-ink">{name}</span>
-          <span className="block text-xs text-ink/55">{role}</span>
+          <span className="block text-xs text-muted">{role}</span>
         </span>
-        <ChevronDown size={15} aria-hidden className={cn('text-ink/45 transition-transform', open && 'rotate-180')} />
+        <ChevronDown size={15} aria-hidden className={cn('text-muted transition-transform', open && 'rotate-180')} />
       </button>
 
       {open && (
@@ -78,7 +78,7 @@ export function AccountMenu() {
         >
           <div className="border-b border-border px-3 pb-2.5 pt-1.5">
             <div className="truncate text-sm font-medium text-ink">{name}</div>
-            <div className="text-xs text-ink/55">{role}</div>
+            <div className="text-xs text-muted">{role}</div>
           </div>
           <div className="pt-1.5">
             {/* WhatsApp-only accounts have no password to change. */}
@@ -92,12 +92,12 @@ export function AccountMenu() {
                   setChangingPassword(true);
                 }}
               >
-                <KeyRound size={16} aria-hidden className="text-ink/50" />
+                <KeyRound size={16} aria-hidden className="text-muted" />
                 {t('changePassword.title')}
               </button>
             )}
             <button type="button" role="menuitem" className={ITEM} onClick={logout}>
-              <LogOut size={16} aria-hidden className="text-ink/50" />
+              <LogOut size={16} aria-hidden className="text-muted" />
               {t('nav.logout')}
             </button>
           </div>

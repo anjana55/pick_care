@@ -31,7 +31,7 @@ function ForwardToPublicSite() {
     <div className="flex min-h-screen flex-col bg-paper">
       <AuthHeader />
       <div className="flex flex-1 items-center justify-center px-4 py-10">
-        <p className="text-sm text-ink/60">{t('verifyEmail.verifying')}</p>
+        <p className="text-sm text-muted">{t('verifyEmail.verifying')}</p>
       </div>
     </div>
   );

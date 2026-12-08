@@ -25,7 +25,7 @@ export default function CaregiverDashboardPage() {
   const { data: availability, isSuccess: availabilityLoaded } = useAvailability();
   const submit = useSubmitRegistration();
 
-  if (isLoading) return <p className="text-sm text-ink/60">{t('common.loading')}</p>;
+  if (isLoading) return <p className="text-sm text-muted">{t('common.loading')}</p>;
   if (isError || !caregiver)
     return (
       <p role="alert" className="text-sm text-danger">
@@ -43,18 +43,19 @@ export default function CaregiverDashboardPage() {
 
   return (
     <div className="space-y-5">
-      <TodoCards />
       <section className="rounded-lg border border-border bg-white p-5">
-        <p className="text-xs text-ink/50">{t('portal.welcome')}</p>
+        <p className="text-xs text-muted">{t('portal.welcome')}</p>
         <h1 className="text-xl font-semibold text-ink">{caregiver.fullName}</h1>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <RegistrationStatusBadge status={caregiver.status} />
-          <span className="text-xs text-ink/50">
+          <span className="text-xs text-muted">
             {t('portal.registrationNumber')} {caregiver.registrationNumber}
           </span>
         </div>
-        <p className="mt-3 text-sm text-ink/70">{t(`portal.statusHelp.${caregiver.status}`)}</p>
+        <p className="mt-3 text-sm text-muted">{t(`portal.statusHelp.${caregiver.status}`)}</p>
       </section>
+
+      <TodoCards />
 
       <MyRatingsTile />
 
@@ -74,7 +75,7 @@ export default function CaregiverDashboardPage() {
                 </span>
                 <div>
                   <p className="text-sm font-medium text-ink">{t(`portal.checklist.${step.key}.title`)}</p>
-                  <p className="text-xs text-ink/60">{t(`portal.checklist.${step.key}.hint`)}</p>
+                  <p className="text-xs text-muted">{t(`portal.checklist.${step.key}.hint`)}</p>
                 </div>
               </div>
               <Link href={step.href} className="whitespace-nowrap text-sm font-medium text-brand-dark hover:underline">
@@ -87,15 +88,19 @@ export default function CaregiverDashboardPage() {
 
         {caregiver.status === 'DRAFT' && (
           <div className="mt-4 border-t border-border pt-4">
-            <p className="mb-3 text-sm text-ink/70">{complete ? t('portal.submit.ready') : t('portal.submit.notReady')}</p>
+            <p className="mb-3 text-sm text-muted">{complete ? t('portal.submit.ready') : t('portal.submit.notReady')}</p>
             {error && (
               <p role="alert" className="mb-3 text-sm text-danger">
                 {error}
               </p>
             )}
-            <Button onClick={() => submit.mutate()} disabled={!complete || submit.isPending}>
-              {submit.isPending ? t('common.loading') : t('portal.submit.button')}
-            </Button>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button onClick={() => submit.mutate()} disabled={!complete || submit.isPending}>
+                {submit.isPending ? t('common.loading') : t('portal.submit.button')}
+              </Button>
+              {/* Say why the button is not ready, next to it rather than in the line above. */}
+              {!complete && <span className="text-sm text-muted">{t('portal.submit.stepsLeft', { n: steps.filter((s) => !s.done).length })}</span>}
+            </div>
           </div>
         )}
       </section>

@@ -94,30 +94,30 @@ export function PersonalDetailsForm({ caregiver }: { caregiver: OwnCaregiver }) 
 
       <dl className="mb-4 mt-3 grid gap-3 rounded border border-border bg-paper p-3 text-sm sm:grid-cols-2">
         <div>
-          <dt className="text-xs text-ink/50">{t('portal.profile.loginPhone')}</dt>
+          <dt className="text-xs text-muted">{t('portal.profile.loginPhone')}</dt>
           <dd className="text-ink">{caregiver.primaryPhone}</dd>
-          <dd className="mt-0.5 text-xs text-ink/50">{t('portal.profile.loginPhoneHint')}</dd>
+          <dd className="mt-0.5 text-xs text-muted">{t('portal.profile.loginPhoneHint')}</dd>
         </div>
         {locked && (
           <>
             <div>
-              <dt className="text-xs text-ink/50">{t('personalInfo.fields.fullName')}</dt>
+              <dt className="text-xs text-muted">{t('personalInfo.fields.fullName')}</dt>
               <dd className="text-ink">{caregiver.fullName}</dd>
             </div>
             <div>
-              <dt className="text-xs text-ink/50">{t('personalInfo.fields.dateOfBirth')}</dt>
+              <dt className="text-xs text-muted">{t('personalInfo.fields.dateOfBirth')}</dt>
               <dd className="text-ink">{String(caregiver.dateOfBirth).slice(0, 10)}</dd>
             </div>
             {caregiver.nic && (
               <div>
-                <dt className="text-xs text-ink/50">{t('personalInfo.fields.nic')}</dt>
+                <dt className="text-xs text-muted">{t('personalInfo.fields.nic')}</dt>
                 <dd className="text-ink">{caregiver.nic}</dd>
               </div>
             )}
           </>
         )}
       </dl>
-      {locked && <p className="mb-4 text-xs text-ink/60">{t('portal.profile.identityLocked')}</p>}
+      {locked && <p className="mb-4 text-xs text-muted">{t('portal.profile.identityLocked')}</p>}
 
       <PersonalInfoFields
         register={register as any}

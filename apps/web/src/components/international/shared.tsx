@@ -9,7 +9,7 @@ const ENQUIRY_STYLES: Record<EmployerEnquiryStatus, string> = {
   IN_PROGRESS: 'bg-accent-light text-accent',
   INTRODUCED: 'bg-brand-light text-brand-dark',
   PLACED: 'bg-brand text-white',
-  CLOSED: 'bg-ink/10 text-ink/60',
+  CLOSED: 'bg-ink/10 text-muted',
 };
 
 export function EnquiryStatusBadge({ status }: { status: EmployerEnquiryStatus }) {

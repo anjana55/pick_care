@@ -49,15 +49,15 @@ export default function AssistantPage() {
   }, [conversation?.messages.length, pendingText]);
 
   if (loading || !user || !canUse || statusLoading) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   if (!status?.assistant) {
     return (
       <div className="mx-auto mt-16 max-w-md text-center">
-        <Bot className="mx-auto mb-3 text-ink/30" size={36} aria-hidden />
+        <Bot className="mx-auto mb-3 text-muted" size={36} aria-hidden />
         <h1 className="text-lg font-semibold text-ink">{t('assistant.title')}</h1>
-        <p className="mt-2 text-sm text-ink/60">{t('assistant.off')}</p>
+        <p className="mt-2 text-sm text-muted">{t('assistant.off')}</p>
         {user.role === 'ADMIN' && (
           <Link href="/settings/ai" className="mt-4 inline-block text-sm text-brand-dark hover:underline">
             {t('assistant.openSettings')}
@@ -110,7 +110,7 @@ export default function AssistantPage() {
               <button
                 onClick={() => setActiveId(c.id)}
                 aria-current={c.id === activeId ? 'page' : undefined}
-                className={cn('min-w-0 flex-1 truncate px-3 py-2 text-left text-sm', c.id === activeId ? 'font-medium text-brand-dark' : 'text-ink/70')}
+                className={cn('min-w-0 flex-1 truncate px-3 py-2 text-left text-sm', c.id === activeId ? 'font-medium text-brand-dark' : 'text-muted')}
               >
                 {c.title}
               </button>
@@ -121,7 +121,7 @@ export default function AssistantPage() {
                   if (c.id === activeId) setActiveId(null);
                 }}
                 aria-label={t('assistant.delete', { title: c.title })}
-                className="mr-1 hidden h-7 w-7 items-center justify-center rounded text-ink/40 hover:text-danger group-hover:flex"
+                className="mr-1 hidden h-7 w-7 items-center justify-center rounded text-muted hover:text-danger group-hover:flex"
               >
                 <Trash2 size={14} />
               </button>
@@ -151,7 +151,7 @@ export default function AssistantPage() {
             <div className="mx-auto mt-8 max-w-lg text-center">
               <Bot className="mx-auto mb-3 text-accent" size={32} aria-hidden />
               <h1 className="text-lg font-semibold text-ink">{t('assistant.title')}</h1>
-              <p className="mt-1 text-sm text-ink/60">{t('assistant.intro')}</p>
+              <p className="mt-1 text-sm text-muted">{t('assistant.intro')}</p>
               <div className="mt-5 grid gap-2 sm:grid-cols-2">
                 {STARTERS.map((key) => (
                   <button
@@ -177,7 +177,7 @@ export default function AssistantPage() {
               {pendingText && (
                 <>
                   <MessageView message={{ id: 'pending', role: 'user', content: pendingText, actions: [], links: [], createdAt: new Date().toISOString() }} />
-                  <p className="text-sm italic text-ink/50">{t('assistant.thinking')}</p>
+                  <p className="text-sm italic text-muted">{t('assistant.thinking')}</p>
                 </>
               )}
               {decide.isError && (
@@ -216,13 +216,13 @@ export default function AssistantPage() {
               maxLength={4000}
               placeholder={t('assistant.placeholder')}
               aria-label={t('assistant.placeholder')}
-              className="min-h-[2.75rem] flex-1 resize-none rounded border border-border bg-white px-3 py-2 text-sm text-ink placeholder:text-ink/40 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+              className="min-h-[2.75rem] flex-1 resize-none rounded border border-border bg-white px-3 py-2 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
             />
             <Button type="submit" disabled={!draft.trim() || send.isPending} aria-label={t('assistant.send')}>
               <Send size={16} aria-hidden />
             </Button>
           </div>
-          <p className="mx-auto mt-1.5 max-w-3xl text-xs text-ink/40">{t('assistant.disclaimer')}</p>
+          <p className="mx-auto mt-1.5 max-w-3xl text-xs text-muted">{t('assistant.disclaimer')}</p>
         </form>
       </section>
     </div>

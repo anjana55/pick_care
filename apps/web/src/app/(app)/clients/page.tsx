@@ -87,7 +87,7 @@ export default function ClientsListPage() {
 
   if (authLoading || !user || (user.role !== 'ADMIN' && user.role !== 'STAFF')) {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">
+      <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">
         <span>{t('common.loading')}</span>
       </div>
     );
@@ -102,7 +102,7 @@ export default function ClientsListPage() {
 
   return (
     <div>
-      <div className="mb-2 flex items-center justify-between">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1.5">
           <h1 className="text-xl font-semibold text-ink">{t('clients.title')}</h1>
           <HelpHint topic="manage-clients" />
@@ -140,11 +140,11 @@ export default function ClientsListPage() {
           )}
         </div>
       </div>
-      <p className="mb-6 text-sm text-ink/60">{t('clients.subtitle')}</p>
+      <p className="mb-6 text-sm text-muted">{t('clients.subtitle')}</p>
 
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
+          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           <Input
             placeholder={t('clients.search')}
             className="pl-9"
@@ -187,8 +187,8 @@ export default function ClientsListPage() {
       <ClientFilterChips filters={filters} districts={districts} onChange={updateFilters} />
 
       <div className="overflow-hidden rounded-lg border border-border bg-white">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-ink/50">
+        <table className="table-stack w-full text-left text-sm">
+          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('clients.table.name')}</th>
               <th className="px-4 py-3 font-medium">{t('clients.table.phone')}</th>
@@ -202,14 +202,14 @@ export default function ClientsListPage() {
           <tbody>
             {isLoading && (
               <tr>
-                <td colSpan={colSpan} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={colSpan} className="px-4 py-8 text-center text-muted">
                   {t('common.loading')}
                 </td>
               </tr>
             )}
             {!isLoading && data?.items.length === 0 && (
               <tr>
-                <td colSpan={colSpan} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={colSpan} className="px-4 py-8 text-center text-muted">
                   {t('clients.empty')}
                 </td>
               </tr>
@@ -223,27 +223,27 @@ export default function ClientsListPage() {
                   {/* A guardian registers under their own name but is arranging
                       care for someone else - show who it is for. */}
                   {c.registrantType === 'GUARDIAN' && c.recipientName && (
-                    <div className="text-xs text-ink/50">
+                    <div className="text-xs text-muted">
                       {t('clients.forRecipient')} {c.recipientName}
                     </div>
                   )}
                 </td>
                 <td className="px-4 py-3">
-                  <div className="tabular-nums text-ink/70">{c.phone || c.accountPhone || '—'}</div>
-                  {c.preferredContactMethod && <div className="text-xs text-ink/50">{t(`clients.options.contactMethod.${c.preferredContactMethod}`)}</div>}
+                  <div className="tabular-nums text-muted">{c.phone || c.accountPhone || '—'}</div>
+                  {c.preferredContactMethod && <div className="text-xs text-muted">{t(`clients.options.contactMethod.${c.preferredContactMethod}`)}</div>}
                 </td>
-                <td className="px-4 py-3 text-ink/70">{c.email || '—'}</td>
-                <td className="px-4 py-3 text-ink/70">
+                <td className="px-4 py-3 text-muted">{c.email || '—'}</td>
+                <td className="px-4 py-3 text-muted">
                   {c.careSchedule ? t(`clients.options.careSchedule.${c.careSchedule}`) : '—'}
-                  {c.careStart && <div className="text-xs text-ink/50">{t(`clients.options.careStart.${c.careStart}`)}</div>}
+                  {c.careStart && <div className="text-xs text-muted">{t(`clients.options.careStart.${c.careStart}`)}</div>}
                 </td>
                 <td className="px-4 py-3">
                   <StatusBadge status={c.status} label={t(`clients.status.${c.status}`)} />
                 </td>
-                <td className="px-4 py-3 text-ink/70">{new Date(c.createdAt).toLocaleDateString()}</td>
+                <td className="px-4 py-3 text-muted">{new Date(c.createdAt).toLocaleDateString()}</td>
                 {canEdit && (
                   <td className="px-4 py-3">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <Link href={`/clients/${c.id}?edit=1`} className="text-sm text-brand-dark hover:underline">
                         {t('common.edit')}
                       </Link>

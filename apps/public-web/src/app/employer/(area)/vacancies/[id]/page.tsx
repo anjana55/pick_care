@@ -19,14 +19,14 @@ export default function EditVacancyPage() {
 
   return (
     <div className="space-y-4">
-      <Link href="/employer/vacancies" className="inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink">
+      <Link href="/employer/vacancies" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
         <ChevronLeft className="h-4 w-4" aria-hidden />
         {t('employer.vacancies.title')}
       </Link>
       <h1 className="text-xl font-bold text-ink">{t('employer.vacancies.editTitle')}</h1>
       {isLoading && <div className="h-64 animate-pulse rounded-lg bg-white" aria-hidden />}
-      {!isLoading && !vacancy && <p className="text-sm text-ink/60">{t('vacancies.notFound')}</p>}
-      {vacancy && !editable && <p className="rounded-lg border border-border bg-white p-4 text-sm text-ink/70">{t('employer.vacancies.notEditable')}</p>}
+      {!isLoading && !vacancy && <p className="text-sm text-muted">{t('vacancies.notFound')}</p>}
+      {vacancy && !editable && <p className="rounded-lg border border-border bg-white p-4 text-sm text-muted">{t('employer.vacancies.notEditable')}</p>}
       {vacancy && editable && (
         <VacancyForm
           vacancy={vacancy}

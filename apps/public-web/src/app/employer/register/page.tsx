@@ -95,14 +95,14 @@ export default function EmployerRegisterPage() {
           <div role="status" className="rounded-lg border border-brand/30 bg-white p-8 text-center">
             <CheckCircle2 className="mx-auto h-10 w-10 text-brand" aria-hidden />
             <h1 className="mt-3 text-xl font-semibold text-ink">{t('employer.register.doneTitle')}</h1>
-            <p className="mx-auto mt-2 max-w-md text-sm text-ink/70">{t('employer.register.doneBody', { email: done })}</p>
+            <p className="mx-auto mt-2 max-w-md text-sm text-muted">{t('employer.register.doneBody', { email: done })}</p>
           </div>
         ) : (
           <div className="grid gap-8 lg:grid-cols-[1fr_18rem]">
             <form onSubmit={submit} noValidate className="space-y-5 rounded-lg border border-border bg-white p-6 sm:p-8">
               <div>
                 <h1 className="text-2xl font-bold tracking-tight text-ink">{t('employer.register.title')}</h1>
-                <p className="mt-1 text-sm text-ink/60">{t('employer.register.subtitle')}</p>
+                <p className="mt-1 text-sm text-muted">{t('employer.register.subtitle')}</p>
               </div>
 
               <fieldset className="space-y-4">
@@ -226,7 +226,7 @@ export default function EmployerRegisterPage() {
                 <Button type="submit" size="lg" disabled={pending}>
                   {pending ? t('international.form.sending') : t('employer.register.submit')}
                 </Button>
-                <p className="text-sm text-ink/60">
+                <p className="text-sm text-muted">
                   {t('employer.register.haveAccount')}{' '}
                   <Link href="/employer/login" className="font-medium text-brand-dark hover:underline">
                     {t('nav.signIn')}
@@ -240,12 +240,12 @@ export default function EmployerRegisterPage() {
                 <ShieldCheck className="h-5 w-5 text-accent" aria-hidden />
                 {t('employer.register.howTitle')}
               </h2>
-              <ol className="list-inside list-decimal space-y-2 text-ink/70">
+              <ol className="list-inside list-decimal space-y-2 text-muted">
                 {[1, 2, 3, 4].map((n) => (
                   <li key={n}>{t(`employer.register.how${n}`)}</li>
                 ))}
               </ol>
-              <p className="border-t border-border pt-3 text-xs text-ink/50">{t('employer.register.feeNote')}</p>
+              <p className="border-t border-border pt-3 text-xs text-muted">{t('employer.register.feeNote')}</p>
             </aside>
           </div>
         )}

@@ -21,8 +21,8 @@ export function RelatedRequests({ patientId, caregiverId }: { patientId?: string
         <CardTitle>{t('requests.related.title')}</CardTitle>
       </CardHeader>
       <CardContent>
-        {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
-        {data && data.items.length === 0 && <p className="text-sm text-ink/50">{t('requests.related.empty')}</p>}
+        {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
+        {data && data.items.length === 0 && <p className="text-sm text-muted">{t('requests.related.empty')}</p>}
         {data && data.items.length > 0 && (
           <ul className="divide-y divide-border">
             {data.items.map((r) => (
@@ -31,12 +31,12 @@ export function RelatedRequests({ patientId, caregiverId }: { patientId?: string
                   <Link href={`/requests/${r.id}`} className="font-medium tabular-nums text-brand-dark hover:underline">
                     {r.reference}
                   </Link>
-                  <span className="ml-2 text-sm text-ink/60">
+                  <span className="ml-2 text-sm text-muted">
                     {patientId ? (r.caregiverId ? `${r.caregiverName} (${r.caregiverRegistrationNumber})` : t('requests.notMatched')) : r.clientName}
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-xs text-ink/50">{new Date(r.createdAt).toLocaleDateString()}</span>
+                  <span className="text-xs text-muted">{new Date(r.createdAt).toLocaleDateString()}</span>
                   <RequestStatusBadge status={r.status} label={t(`requests.status.${r.status}`)} />
                 </div>
               </li>
@@ -44,7 +44,7 @@ export function RelatedRequests({ patientId, caregiverId }: { patientId?: string
           </ul>
         )}
         {data && data.total > data.items.length && (
-          <p className="mt-2 text-xs text-ink/50">{t('requests.related.more', { count: data.total - data.items.length })}</p>
+          <p className="mt-2 text-xs text-muted">{t('requests.related.more', { count: data.total - data.items.length })}</p>
         )}
       </CardContent>
     </Card>

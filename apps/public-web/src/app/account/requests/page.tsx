@@ -18,8 +18,8 @@ const TONE: Record<CareRequestStatus, string> = {
   NEW: 'bg-amber-100 text-amber-800',
   IN_PROGRESS: 'bg-sky-100 text-sky-800',
   INTRODUCED: 'bg-brand-light text-brand-dark',
-  CLOSED: 'bg-paper text-ink/60',
-  CANCELLED: 'bg-paper text-ink/60',
+  CLOSED: 'bg-paper text-muted',
+  CANCELLED: 'bg-paper text-muted',
 };
 
 // useSearchParams needs a Suspense boundary for the static build.
@@ -51,7 +51,7 @@ function MyRequests() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold text-ink">{t('account.requests.title')}</h1>
-          <p className="mt-1 text-sm text-ink/60">{t('account.requests.subtitle')}</p>
+          <p className="mt-1 text-sm text-muted">{t('account.requests.subtitle')}</p>
         </div>
         <Button onClick={() => setNewOpen(true)}>
           <Plus className="mr-1.5 h-4 w-4" aria-hidden />
@@ -65,7 +65,7 @@ function MyRequests() {
         {isError && <ErrorState onRetry={() => refetch()} />}
         {data && data.length === 0 && (
           <div className="rounded-lg border border-dashed border-border bg-white px-6 py-12 text-center">
-            <p className="text-sm text-ink/60">{t('account.requests.empty')}</p>
+            <p className="text-sm text-muted">{t('account.requests.empty')}</p>
             <Link href="/find" className="mt-4 inline-block rounded-DEFAULT bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-dark">
               {t('account.requests.emptyCta')}
             </Link>
@@ -102,7 +102,7 @@ function RequestRow({ request }: { request: ClientCareRequest }) {
           <CaregiverSummary publicId={request.caregiverPublicId} caregiver={request.caregiver} unavailableText={t('account.requests.notOnline')} />
         ) : (
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-ink/40">{t('account.requests.noCaregiverLabel')}</p>
+            <p className="text-xs font-medium uppercase tracking-wide text-muted">{t('account.requests.noCaregiverLabel')}</p>
             <p className="mt-0.5 text-base font-semibold text-ink">{t('account.requests.matching')}</p>
           </div>
         )}
@@ -112,7 +112,7 @@ function RequestRow({ request }: { request: ClientCareRequest }) {
       </div>
 
       {(request.careType || request.district || request.desiredStartDate || request.schedule) && (
-        <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm text-ink/70">
+        <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted">
           {request.careType && <span className="font-medium text-ink">{t(`careTypes.${request.careType}`)}</span>}
           {request.district && <span>{[request.city, request.district].filter(Boolean).join(', ')}</span>}
           {request.desiredStartDate && <span>{t('account.requests.startsOn', { date: request.desiredStartDate })}</span>}
@@ -122,16 +122,16 @@ function RequestRow({ request }: { request: ClientCareRequest }) {
 
       <RequestDetailsForm request={request} />
 
-      <p className="mt-3 text-sm text-ink/70">{t(`account.requests.statusHelp.${request.status}`)}</p>
+      <p className="mt-3 text-sm text-muted">{t(`account.requests.statusHelp.${request.status}`)}</p>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
-        <p className="text-xs text-ink/50">
-          <span className="font-medium tabular-nums text-ink/70">{t('account.requests.reference', { reference: request.reference })}</span>
+        <p className="text-xs text-muted">
+          <span className="font-medium tabular-nums text-muted">{t('account.requests.reference', { reference: request.reference })}</span>
           {' · '}
           {t('account.requests.sentOn', { date })}
         </p>
         {canCancel && !confirming && (
-          <button type="button" onClick={() => setConfirming(true)} className="text-sm text-ink/60 underline-offset-2 hover:text-danger hover:underline">
+          <button type="button" onClick={() => setConfirming(true)} className="text-sm text-muted underline-offset-2 hover:text-danger hover:underline">
             {t('account.requests.cancel')}
           </button>
         )}

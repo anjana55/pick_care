@@ -63,7 +63,7 @@ export function NotificationBell() {
     </>
   );
   const faceClass =
-    'relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink/70 transition-colors hover:bg-brand-light hover:text-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand';
+    'relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-brand-light hover:text-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand';
 
   if (!wide) {
     return (
@@ -108,13 +108,13 @@ function BellPanel({ role, href, onClose }: { role: string; href: string; onClos
       <div className="max-h-[70vh] space-y-4 overflow-y-auto p-4">
         {todos.length > 0 && (
           <section>
-            <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-ink/60">{t('notifications.todo')}</h2>
+            <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t('notifications.todo')}</h2>
             <TodoList items={todos.slice(0, 5)} role={role} compact onOpen={onClose} />
           </section>
         )}
         <section>
           <div className="mb-2 flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-ink/60">{t('notifications.recent')}</h2>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">{t('notifications.recent')}</h2>
             {(summary.data?.unread ?? 0) > 0 && (
               <button type="button" onClick={() => markRead.mutate({ all: true })} className="min-h-9 text-sm font-medium text-brand hover:underline">
                 {t('notifications.markAllRead')}
@@ -124,7 +124,7 @@ function BellPanel({ role, href, onClose }: { role: string; href: string; onClos
           {list.isError ? (
             <p className="text-sm text-red-700">{t('notifications.loadError')}</p>
           ) : list.isLoading ? (
-            <p className="text-sm text-ink/60">{t('common.loading')}</p>
+            <p className="text-sm text-muted">{t('common.loading')}</p>
           ) : (
             <NotificationList items={items} role={role} onOpen={onClose} />
           )}

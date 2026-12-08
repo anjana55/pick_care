@@ -27,9 +27,9 @@ export function ResultsList({ response, onPageChange, shownOnMap = null, onShowO
     <div>
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-lg font-semibold text-ink">{t('results.title')}</h2>
-        <p className="text-sm text-ink/50">{response.total}</p>
+        <p className="text-sm text-muted">{response.total}</p>
       </div>
-      {'aiRanked' in response && response.aiRanked === true && <p className="-mt-2 mb-4 text-xs text-ink/60">{t('results.aiRankedNote')}</p>}
+      {'aiRanked' in response && response.aiRanked === true && <p className="-mt-2 mb-4 text-xs text-muted">{t('results.aiRankedNote')}</p>}
 
       <div className={compact ? 'grid gap-3' : 'grid gap-4 sm:grid-cols-2'}>
         {response.items.map((item) => (
@@ -54,7 +54,7 @@ export function ResultsList({ response, onPageChange, shownOnMap = null, onShowO
           >
             {t('results.previous')}
           </button>
-          <span className="text-sm text-ink/60">{t('results.page', { page: response.page, totalPages: response.totalPages })}</span>
+          <span className="text-sm text-muted">{t('results.page', { page: response.page, totalPages: response.totalPages })}</span>
           <button
             type="button"
             disabled={response.page >= response.totalPages}

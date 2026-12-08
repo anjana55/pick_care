@@ -77,12 +77,12 @@ export function NearbySummary({ response, onRadiusChange, locationError }: Nearb
       <p className="text-sm font-medium text-ink" aria-live="polite">
         {summary}
       </p>
-      <p className="mt-0.5 text-xs text-ink/60">{t(`map.source.${origin.source}`, { place: origin.label ?? '' })}</p>
+      <p className="mt-0.5 text-xs text-muted">{t(`map.source.${origin.source}`, { place: origin.label ?? '' })}</p>
 
       {locationError && <LocationError error={locationError} />}
 
       {count === 0 && (
-        <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-ink/70">
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-muted">
           <span>{t('map.noneWithin', { radius: origin.radiusKm })}</span>
           {wider && (
             <button type="button" onClick={() => onRadiusChange(wider)} className="font-medium text-brand underline-offset-2 hover:underline">
@@ -139,7 +139,7 @@ export function NearbyControls({ origin, onUseMyLocation, locating, onRadiusChan
         {locating ? t('map.locating') : t('map.useMyLocation')}
       </button>
       {origin && onRadiusChange && (
-        <label className={cn(chip, 'flex items-center gap-1 py-1 pl-3.5 pr-1.5 text-ink/70')}>
+        <label className={cn(chip, 'flex items-center gap-1 py-1 pl-3.5 pr-1.5 text-muted')}>
           {t('map.radius')}
           <select
             value={origin.radiusKm}

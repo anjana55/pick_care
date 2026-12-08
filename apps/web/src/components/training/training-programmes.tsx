@@ -61,7 +61,7 @@ export function TrainingProgrammes() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-2xl text-sm text-ink/60">{t('international.training.hint')}</p>
+        <p className="max-w-2xl text-sm text-muted">{t('international.training.hint')}</p>
         <Button size="sm" onClick={() => setEditing({ values: EMPTY })}>
           <Plus size={14} aria-hidden />
           {t('international.training.add')}
@@ -70,9 +70,9 @@ export function TrainingProgrammes() {
 
       {editing && <ProgrammeForm initial={editing} onDone={() => setEditing(null)} />}
 
-      {isLoading && <p className="py-8 text-center text-sm text-ink/50">{t('common.loading')}</p>}
+      {isLoading && <p className="py-8 text-center text-sm text-muted">{t('common.loading')}</p>}
       {!isLoading && programmes.length === 0 && !editing && (
-        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-ink/50">{t('international.training.empty')}</p>
+        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-muted">{t('international.training.empty')}</p>
       )}
 
       <div className="grid gap-3">
@@ -83,9 +83,9 @@ export function TrainingProgrammes() {
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="font-semibold text-ink">{p.titleEn}</h3>
                   <span className="rounded bg-accent-light px-2 py-0.5 text-xs text-accent">{t(`international.training.categories.${p.category}`)}</span>
-                  {!p.isActive && <span className="rounded bg-ink/10 px-2 py-0.5 text-xs text-ink/60">{t('international.training.inactive')}</span>}
+                  {!p.isActive && <span className="rounded bg-ink/10 px-2 py-0.5 text-xs text-muted">{t('international.training.inactive')}</span>}
                 </div>
-                <p className="mt-1 text-xs text-ink/60">
+                <p className="mt-1 text-xs text-muted">
                   {t(`international.training.formats.${p.format}`)}
                   {p.duration && ` · ${p.duration}`}
                   {` · ${p.feeLkr ? `LKR ${p.feeLkr.toLocaleString()}` : t('international.training.free')}`}
@@ -190,7 +190,7 @@ function ProgrammeForm({ initial, onDone }: { initial: { id?: string; values: Tr
             value={v.passMark ?? ''}
             onChange={(e) => set({ passMark: e.target.value === '' ? null : Number(e.target.value) })}
           />
-          <p className="mt-1 text-xs text-ink/50">{t('international.training.passMarkHint')}</p>
+          <p className="mt-1 text-xs text-muted">{t('international.training.passMarkHint')}</p>
         </div>
         <div>
           <Label htmlFor="tp-order">{t('international.training.sortOrder')}</Label>
@@ -221,7 +221,7 @@ function ProgrammeForm({ initial, onDone }: { initial: { id?: string; values: Tr
           </div>
         </div>
       ))}
-      <p className="text-xs text-ink/50">{t('international.training.translationHint')}</p>
+      <p className="text-xs text-muted">{t('international.training.translationHint')}</p>
 
       <label className="flex items-center gap-2 text-sm text-ink">
         <input type="checkbox" checked={v.isActive} onChange={(e) => set({ isActive: e.target.checked })} />
@@ -245,13 +245,13 @@ function Enrolments({ programmeId, passMark }: { programmeId: string; passMark: 
   const { t } = useTranslation();
   const { data = [], isLoading } = useTrainingEnrolments(programmeId);
 
-  if (isLoading) return <p className="mt-3 text-sm text-ink/50">{t('common.loading')}</p>;
+  if (isLoading) return <p className="mt-3 text-sm text-muted">{t('common.loading')}</p>;
 
   return (
     <div className="mt-4 space-y-3 border-t border-border pt-3">
       <EnrolCaregiver programmeId={programmeId} enrolledIds={data.map((e) => e.caregiverId)} />
-      {!data.length && <p className="text-sm text-ink/50">{t('international.training.noSignUps')}</p>}
-      {passMark !== null && data.length > 0 && <p className="mb-2 text-xs text-ink/60">{t('international.training.passMarkIs', { n: passMark })}</p>}
+      {!data.length && <p className="text-sm text-muted">{t('international.training.noSignUps')}</p>}
+      {passMark !== null && data.length > 0 && <p className="mb-2 text-xs text-muted">{t('international.training.passMarkIs', { n: passMark })}</p>}
       <ul className="divide-y divide-border">
         {data.map((e) => (
           <EnrolmentRow key={`${e.id}-${e.status}-${e.score}-${e.progressPercent}`} programmeId={programmeId} enrolment={e} />
@@ -285,10 +285,10 @@ function EnrolmentRow({ programmeId, enrolment: e }: { programmeId: string; enro
         <Link href={`/caregivers/${e.caregiverId}`} className="font-medium text-brand-dark hover:underline">
           {e.fullName}
         </Link>
-        <div className="text-xs tabular-nums text-ink/50">
+        <div className="text-xs tabular-nums text-muted">
           {e.registrationNumber} · {t('international.training.signedUpOn', { date: new Date(e.createdAt).toLocaleDateString() })}
         </div>
-        {e.completedAt && <div className="text-xs text-ink/50">{t('international.training.completedOn', { date: e.completedAt })}</div>}
+        {e.completedAt && <div className="text-xs text-muted">{t('international.training.completedOn', { date: e.completedAt })}</div>}
       </div>
       <div>
         <Label htmlFor={`es-${e.id}`}>{t('international.training.statusLabel')}</Label>
@@ -324,11 +324,11 @@ function EnrolmentRow({ programmeId, enrolment: e }: { programmeId: string; enro
       />
       {cert && (
         <div className="basis-full text-xs">
-          <span className={cert.revoked ? 'text-ink/50 line-through' : 'font-medium text-brand-dark'}>
+          <span className={cert.revoked ? 'text-muted line-through' : 'font-medium text-brand-dark'}>
             {t('international.training.certificate', { number: cert.number })}
           </span>
           {cert.revoked && cert.revokedReason && (
-            <span className="ml-2 text-ink/60">{t('international.training.revokedBecause', { reason: cert.revokedReason })}</span>
+            <span className="ml-2 text-muted">{t('international.training.revokedBecause', { reason: cert.revokedReason })}</span>
           )}
           {!cert.revoked && !revoking && (
             <button type="button" className="ml-3 text-danger hover:underline" onClick={() => setRevoking(true)}>
@@ -432,18 +432,18 @@ function EnrolCaregiver({ programmeId, enrolledIds }: { programmeId: string; enr
       </div>
       {term.length >= 2 && (
         <ul className="divide-y divide-border rounded border border-border bg-white">
-          {isFetching && !data && <li className="px-3 py-2 text-sm text-ink/50">{t('common.loading')}</li>}
-          {data?.items.length === 0 && <li className="px-3 py-2 text-sm text-ink/50">{t('training.noMatches')}</li>}
+          {isFetching && !data && <li className="px-3 py-2 text-sm text-muted">{t('common.loading')}</li>}
+          {data?.items.length === 0 && <li className="px-3 py-2 text-sm text-muted">{t('training.noMatches')}</li>}
           {data?.items.map((c) => {
             const already = enrolledIds.includes(c.id);
             return (
               <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-sm">
                 <span>
                   <span className="font-medium text-ink">{c.fullName}</span>
-                  <span className="ml-2 text-xs tabular-nums text-ink/50">{c.registrationNumber}</span>
+                  <span className="ml-2 text-xs tabular-nums text-muted">{c.registrationNumber}</span>
                 </span>
                 {already ? (
-                  <span className="text-xs text-ink/50">{t('training.alreadySignedUp')}</span>
+                  <span className="text-xs text-muted">{t('training.alreadySignedUp')}</span>
                 ) : (
                   <Button size="sm" disabled={enrol.isPending} onClick={() => enrol.mutate({ caregiverId: c.id, status }, { onSuccess: () => setSearch('') })}>
                     {t('training.signUp')}

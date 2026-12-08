@@ -34,13 +34,13 @@ export default function PlacementInvoicePage() {
     if (!loading && user && user.role !== 'ADMIN' && user.role !== 'STAFF') router.replace('/dashboard');
   }, [loading, user, router]);
 
-  if (isLoading || loading) return <p className="py-10 text-center text-sm text-ink/50">{t('common.loading')}</p>;
+  if (isLoading || loading) return <p className="py-10 text-center text-sm text-muted">{t('common.loading')}</p>;
   if (isError || !inv) return <p className="py-10 text-center text-sm text-danger">{t('international.invoices.notFound')}</p>;
 
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/international?tab=invoices" className="inline-flex items-center gap-1 text-sm text-ink/60 hover:text-brand-dark">
+        <Link href="/international?tab=invoices" className="inline-flex items-center gap-1 text-sm text-muted hover:text-brand-dark">
           <ChevronLeft size={16} aria-hidden />
           {t('international.invoices.back')}
         </Link>
@@ -50,7 +50,7 @@ export default function PlacementInvoicePage() {
             {inv.overdue ? t('international.invoices.filters.overdue') : t(`international.invoices.filters.${inv.status}`)}
           </span>
         </div>
-        <p className="mt-1 text-sm text-ink/60">
+        <p className="mt-1 text-sm text-muted">
           {inv.billToName} ·{' '}
           <Link href={`/international/${inv.enquiryId}`} className="text-brand-dark hover:underline">
             {inv.enquiryReference}
@@ -84,7 +84,7 @@ export default function PlacementInvoicePage() {
                     <li key={p.id} className="flex justify-between gap-3">
                       <span>
                         {day(p.paidOn, locale)} · {t(`international.invoices.method.${p.method}`)}
-                        {p.reference && <span className="block text-xs text-ink/50">{p.reference}</span>}
+                        {p.reference && <span className="block text-xs text-muted">{p.reference}</span>}
                       </span>
                       <span className={cn('tabular-nums', Number(p.amount) < 0 && 'text-danger')}>{money(p.amount, inv.currency, locale)}</span>
                     </li>
@@ -119,7 +119,7 @@ function Summary({ invoice: inv }: { invoice: PlacementInvoice }) {
         <dl className="grid grid-cols-[9rem_1fr] gap-x-3 gap-y-2 text-sm">
           {rows.map(([label, value]) => (
             <div key={label} className="contents">
-              <dt className="text-ink/50">{label}</dt>
+              <dt className="text-muted">{label}</dt>
               <dd className="tabular-nums text-ink">{value}</dd>
             </div>
           ))}
@@ -127,9 +127,9 @@ function Summary({ invoice: inv }: { invoice: PlacementInvoice }) {
         {inv.voidReason && <p className="mt-3 text-sm text-danger">{t('international.invoices.voided', { reason: inv.voidReason })}</p>}
         {inv.notes && <p className="mt-3 whitespace-pre-line rounded bg-paper p-3 text-sm text-ink/80">{inv.notes}</p>}
         {inv.employerId ? (
-          <p className="mt-3 text-xs text-ink/50">{inv.payOnline ? t('international.invoices.employerCanPay') : t('international.invoices.employerSees')}</p>
+          <p className="mt-3 text-xs text-muted">{inv.payOnline ? t('international.invoices.employerCanPay') : t('international.invoices.employerSees')}</p>
         ) : (
-          <p className="mt-3 text-xs text-ink/50">{t('international.invoices.noAccount')}</p>
+          <p className="mt-3 text-xs text-muted">{t('international.invoices.noAccount')}</p>
         )}
       </CardContent>
     </Card>
@@ -247,7 +247,7 @@ function IssueCard({ invoice: inv }: { invoice: PlacementInvoice }) {
         <CardTitle>{t('international.invoices.issueTitle')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
-        <p className="text-sm text-ink/70">
+        <p className="text-sm text-muted">
           {inv.billToEmail ? t('international.invoices.issueHint', { email: inv.billToEmail }) : t('international.invoices.issueNoEmail')}
         </p>
         <Button disabled={action.isPending} onClick={() => action.mutate({ kind: 'issue', id: inv.id })}>
@@ -345,7 +345,7 @@ function PaymentCard({ invoice: inv }: { invoice: PlacementInvoice }) {
             />
           </div>
           {Number(inv.amountPaid) > 0 && (
-            <label className="flex items-center gap-2 text-xs text-ink/70">
+            <label className="flex items-center gap-2 text-xs text-muted">
               <input type="checkbox" checked={refund} onChange={(e) => setRefund(e.target.checked)} />
               {t('international.invoices.isRefund')}
             </label>
