@@ -69,7 +69,7 @@ export function ReadinessChecklist() {
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-xs text-ink/50">{t('portal.workAbroad.checklist.note')}</p>
+      <p className="mt-4 text-xs text-muted">{t('portal.workAbroad.checklist.note')}</p>
     </section>
   );
 }
@@ -88,14 +88,14 @@ export function EmployerInterestCard() {
         <Briefcase className="h-5 w-5 text-accent" aria-hidden />
         {t('portal.workAbroad.interest.title')}
       </h2>
-      <p className="mt-1 text-sm text-ink/70">{t('portal.workAbroad.interest.intro')}</p>
+      <p className="mt-1 text-sm text-muted">{t('portal.workAbroad.interest.intro')}</p>
       <ul className="mt-4 space-y-2">
         {active.map((i) => (
           <li key={i.id} className="rounded-DEFAULT bg-white px-4 py-3 text-sm">
             <p className="font-medium text-ink">
               {t('portal.workAbroad.interest.who', { type: t(`international.employerTypes.${i.organisationType}`), country: countries.name(i.country) })}
             </p>
-            <p className="text-xs text-ink/60">{t(`portal.workAbroad.interest.status.${i.status}`)}</p>
+            <p className="text-xs text-muted">{t(`portal.workAbroad.interest.status.${i.status}`)}</p>
             {i.interviewAt && (
               <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-brand-dark">
                 <CalendarClock className="h-3.5 w-3.5" aria-hidden />

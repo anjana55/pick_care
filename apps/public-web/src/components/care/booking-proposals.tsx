@@ -45,7 +45,7 @@ function Proposal({ proposal: p }: { proposal: ClientBookingProposal }) {
       <h2 id={`check-${p.id}`} className="text-base font-semibold text-ink">
         {t(`account.bookingCheck.title.${p.status}`)}
       </h2>
-      <p className="mt-1 text-sm text-ink/70">
+      <p className="mt-1 text-sm text-muted">
         {t(`account.bookingCheck.intro.${p.status === 'ACCEPTED' && p.billingTiming === 'ADVANCE' ? 'ACCEPTED_ADVANCE' : p.status}`)}
       </p>
       {p.firstInvoice && <PayNow invoice={p.firstInvoice} why={t('payNow.whyFirst')} />}
@@ -54,48 +54,48 @@ function Proposal({ proposal: p }: { proposal: ClientBookingProposal }) {
         {p.caregiver ? (
           <CaregiverSummary publicId={p.caregiver.publicId} caregiver={p.caregiver} unavailableText={t('account.requests.notOnline')} />
         ) : (
-          <p className="text-sm text-ink/70">{t('account.bookingCheck.caregiverByTeam')}</p>
+          <p className="text-sm text-muted">{t('account.bookingCheck.caregiverByTeam')}</p>
         )}
       </div>
       <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
         <div>
-          <dt className="text-xs text-ink/50">{t('account.bookingCheck.days')}</dt>
+          <dt className="text-xs text-muted">{t('account.bookingCheck.days')}</dt>
           <dd className="text-ink">{days}</dd>
         </div>
         <div>
-          <dt className="text-xs text-ink/50">{t('account.bookingCheck.times')}</dt>
+          <dt className="text-xs text-muted">{t('account.bookingCheck.times')}</dt>
           <dd className="tabular-nums text-ink">
             {p.shiftStartTime} – {p.shiftEndTime}
-            {overnight && <span className="text-ink/60"> {t('account.bookingCheck.nextDay')}</span>}
+            {overnight && <span className="text-muted"> {t('account.bookingCheck.nextDay')}</span>}
           </dd>
         </div>
         <div>
-          <dt className="text-xs text-ink/50">{t('account.bookings.dates')}</dt>
+          <dt className="text-xs text-muted">{t('account.bookings.dates')}</dt>
           <dd className="text-ink">
             {fmtDate(p.startDate, locale)} – {fmtDate(p.endDate, locale)}{' '}
-            <span className="text-ink/60">({t('account.bookingCheck.visits', { n: p.shiftCount })})</span>
+            <span className="text-muted">({t('account.bookingCheck.visits', { n: p.shiftCount })})</span>
           </dd>
         </div>
         {p.rateType && p.rateAmount && (
           <div>
-            <dt className="text-xs text-ink/50">{t('account.bookingCheck.price')}</dt>
+            <dt className="text-xs text-muted">{t('account.bookingCheck.price')}</dt>
             <dd className="font-medium text-ink">
               LKR {Number(p.rateAmount).toLocaleString('en-LK', { minimumFractionDigits: 2 })} {t(`account.bookings.rateUnit.${p.rateType}`)}
             </dd>
           </div>
         )}
         <div className="sm:col-span-2">
-          <dt className="text-xs text-ink/50">{t('account.bookingCheck.billing')}</dt>
+          <dt className="text-xs text-muted">{t('account.bookingCheck.billing')}</dt>
           <dd className="text-ink">{t(`account.bookingCheck.billingTiming.${p.billingTiming}`)}</dd>
         </div>
         <div>
-          <dt className="text-xs text-ink/50">{t('account.bookings.reference')}</dt>
+          <dt className="text-xs text-muted">{t('account.bookings.reference')}</dt>
           <dd className="tabular-nums text-ink">{p.reference}</dd>
         </div>
       </dl>
       {p.status === 'CHANGES_REQUESTED' && p.note && (
         <p className="mt-3 rounded bg-paper px-3 py-2 text-sm text-ink/80">
-          <span className="text-xs text-ink/50">{t('account.bookingCheck.youAsked')}</span>
+          <span className="text-xs text-muted">{t('account.bookingCheck.youAsked')}</span>
           <br />
           {p.note}
         </p>
@@ -159,7 +159,7 @@ function Proposal({ proposal: p }: { proposal: ClientBookingProposal }) {
           </div>
         </form>
       )}
-      {waiting && <p className="mt-3 text-xs text-ink/60">{t('account.bookingCheck.notBookedYet')}</p>}
+      {waiting && <p className="mt-3 text-xs text-muted">{t('account.bookingCheck.notBookedYet')}</p>}
       {answer.isError && (
         <p role="alert" className="mt-2 text-sm text-accent">
           {(answer.error as Error).message || t('account.bookingCheck.failed')}

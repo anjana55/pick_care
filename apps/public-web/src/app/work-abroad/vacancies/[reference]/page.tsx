@@ -27,7 +27,7 @@ export default function VacancyPage() {
     <div className="flex min-h-screen flex-col">
       <SiteHeader maxWidth="full" />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
-        <Link href="/work-abroad/vacancies" className="inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink">
+        <Link href="/work-abroad/vacancies" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
           <ArrowLeft className="h-4 w-4" aria-hidden />
           {t('vacancies.back')}
         </Link>
@@ -35,7 +35,7 @@ export default function VacancyPage() {
         {(isError || (!isLoading && !v)) && (
           <div className="mt-6 rounded-lg border border-border bg-white p-8 text-center">
             <h1 className="text-lg font-semibold text-ink">{t('vacancies.notFound')}</h1>
-            <p className="mt-2 text-sm text-ink/60">{t('vacancies.notFoundBody')}</p>
+            <p className="mt-2 text-sm text-muted">{t('vacancies.notFoundBody')}</p>
           </div>
         )}
         {v && (
@@ -55,7 +55,7 @@ export default function VacancyPage() {
                 <li>{t(`vacancies.visa.${v.visaSponsorship}`)}</li>
               </ul>
               {v.requirements && <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink/80">{v.requirements}</p>}
-              <p className="mt-6 text-xs text-ink/50">
+              <p className="mt-6 text-xs text-muted">
                 {t('vacancies.reference', { reference: v.reference })} · {t('vacancies.posted', { date: fmtDate(v.publishedAt.slice(0, 10), locale) })}
                 {v.closesOn && <> · {t('vacancies.closes', { date: fmtDate(v.closesOn, locale) })}</>}
               </p>
@@ -69,7 +69,7 @@ export default function VacancyPage() {
                 </p>
                 <p className="mt-1">{t('vacancies.noFeesBody')}</p>
               </div>
-              <div className="rounded-lg border border-border bg-white p-4 text-sm text-ink/70">
+              <div className="rounded-lg border border-border bg-white p-4 text-sm text-muted">
                 <p className="flex items-center gap-2 font-semibold text-ink">
                   <ShieldCheck className="h-4 w-4 text-brand" aria-hidden />
                   {t('vacancies.howTitle')}
@@ -110,7 +110,7 @@ function ApplyPanel({ reference, title }: { reference: string; title: string }) 
     const here = `/work-abroad/vacancies/${reference}`;
     return box(
       <>
-        <p className="text-ink/70">{t('vacancies.apply.signInFirst')}</p>
+        <p className="text-muted">{t('vacancies.apply.signInFirst')}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Link
             href="/caregiver/login"
@@ -131,7 +131,7 @@ function ApplyPanel({ reference, title }: { reference: string; title: string }) 
     );
   }
 
-  if (!isCaregiver) return box(<p className="text-ink/70">{t('vacancies.apply.caregiversOnly')}</p>);
+  if (!isCaregiver) return box(<p className="text-muted">{t('vacancies.apply.caregiversOnly')}</p>);
 
   if (existing) {
     return box(
@@ -140,7 +140,7 @@ function ApplyPanel({ reference, title }: { reference: string; title: string }) 
           <CheckCircle2 className="h-4 w-4" aria-hidden />
           {t(`vacancies.apply.status.${existing.status}`)}
         </p>
-        <p className="mt-1 text-xs text-ink/60">{t('vacancies.apply.sentOn', { date: fmtDate(existing.createdAt.slice(0, 10), locale) })}</p>
+        <p className="mt-1 text-xs text-muted">{t('vacancies.apply.sentOn', { date: fmtDate(existing.createdAt.slice(0, 10), locale) })}</p>
         <Link href="/caregiver/work-abroad#applications" className="mt-3 inline-block text-sm font-semibold text-brand hover:text-brand-dark">
           {t('vacancies.apply.seeAll')}
         </Link>
@@ -172,7 +172,7 @@ function ApplyPanel({ reference, title }: { reference: string; title: string }) 
         onChange={(e) => setMessage(e.target.value)}
         placeholder={t('vacancies.apply.messagePlaceholder')}
       />
-      <p className="mt-1 text-xs text-ink/50">{t('vacancies.apply.messageHint')}</p>
+      <p className="mt-1 text-xs text-muted">{t('vacancies.apply.messageHint')}</p>
       {apply.isError && (
         <p role="alert" className="mt-2 text-sm text-danger">
           {apply.error instanceof ApiError ? apply.error.message : t('portal.saveError')}

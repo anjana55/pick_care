@@ -54,7 +54,7 @@ export function EmployersTab() {
         </p>
       )}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-2xl text-sm text-ink/60">{t('international.employers.hint')}</p>
+        <p className="max-w-2xl text-sm text-muted">{t('international.employers.hint')}</p>
         <div className="flex flex-wrap gap-2">
           {user?.role === 'ADMIN' && !adding && (
             <Button
@@ -81,9 +81,9 @@ export function EmployersTab() {
           </Select>
         </div>
       </div>
-      {isLoading && <p className="py-8 text-center text-sm text-ink/50">{t('common.loading')}</p>}
+      {isLoading && <p className="py-8 text-center text-sm text-muted">{t('common.loading')}</p>}
       {!isLoading && data.length === 0 && (
-        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-ink/50">{t('international.employers.empty')}</p>
+        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-muted">{t('international.employers.empty')}</p>
       )}
       <div className="grid gap-4 lg:grid-cols-2">
         {data.map((e) => (
@@ -115,7 +115,7 @@ function EmployerCard({ employer: e }: { employer: EmployerAdminRow }) {
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h3 className="font-semibold text-ink">{e.organisationName}</h3>
-          <p className="text-xs text-ink/60">
+          <p className="text-xs text-muted">
             {t(`international.employerTypes.${e.organisationType}`)} · {countryName(e.country, locale)}
           </p>
         </div>
@@ -142,9 +142,9 @@ function EmployerCard({ employer: e }: { employer: EmployerAdminRow }) {
         </div>
       </div>
       <dl className="mt-3 grid grid-cols-[8rem_1fr] gap-x-3 gap-y-1 text-sm">
-        <dt className="text-ink/50">{t('international.detail.contact')}</dt>
+        <dt className="text-muted">{t('international.detail.contact')}</dt>
         <dd>{e.contactName}</dd>
-        <dt className="text-ink/50">{t('international.detail.email')}</dt>
+        <dt className="text-muted">{t('international.detail.email')}</dt>
         <dd className="flex items-center gap-1.5">
           {e.email}
           {!e.emailVerified && (
@@ -156,13 +156,13 @@ function EmployerCard({ employer: e }: { employer: EmployerAdminRow }) {
         </dd>
         {e.phone && (
           <>
-            <dt className="text-ink/50">{t('international.detail.phone')}</dt>
+            <dt className="text-muted">{t('international.detail.phone')}</dt>
             <dd>{e.phone}</dd>
           </>
         )}
         {website && (
           <>
-            <dt className="text-ink/50">{t('international.detail.website')}</dt>
+            <dt className="text-muted">{t('international.detail.website')}</dt>
             <dd>
               <a href={website} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-brand-dark hover:underline">
                 <ExternalLink size={12} aria-hidden />
@@ -173,11 +173,11 @@ function EmployerCard({ employer: e }: { employer: EmployerAdminRow }) {
         )}
         {e.companyRegistrationNumber && (
           <>
-            <dt className="text-ink/50">{t('international.employers.registration')}</dt>
+            <dt className="text-muted">{t('international.employers.registration')}</dt>
             <dd>{e.companyRegistrationNumber}</dd>
           </>
         )}
-        <dt className="text-ink/50">{t('international.employers.enquiries')}</dt>
+        <dt className="text-muted">{t('international.employers.enquiries')}</dt>
         <dd>
           {e.enquiryCount > 0 ? (
             <Link href={`/international?tab=enquiries`} className="text-brand-dark hover:underline">
@@ -187,10 +187,10 @@ function EmployerCard({ employer: e }: { employer: EmployerAdminRow }) {
             0
           )}
         </dd>
-        <dt className="text-ink/50">{t('international.employers.signedUp')}</dt>
+        <dt className="text-muted">{t('international.employers.signedUp')}</dt>
         <dd>{new Date(e.createdAt).toLocaleDateString()}</dd>
       </dl>
-      {e.reviewNote && <p className="mt-2 text-xs text-ink/60">{t('international.profiles.lastNote', { note: e.reviewNote })}</p>}
+      {e.reviewNote && <p className="mt-2 text-xs text-muted">{t('international.profiles.lastNote', { note: e.reviewNote })}</p>}
 
       <div className="mt-4 space-y-3 border-t border-border pt-4">
         <Textarea
@@ -218,7 +218,7 @@ function EmployerCard({ employer: e }: { employer: EmployerAdminRow }) {
             </Button>
           )}
         </div>
-        {!e.emailVerified && <p className="text-xs text-ink/50">{t('international.employers.confirmFirst')}</p>}
+        {!e.emailVerified && <p className="text-xs text-muted">{t('international.employers.confirmFirst')}</p>}
       </div>
     </article>
   );

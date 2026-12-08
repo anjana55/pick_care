@@ -55,10 +55,10 @@ export function useTodoText() {
 export function TodoList({ items, role, compact = false, onOpen }: { items: TodoItem[]; role: string; compact?: boolean; onOpen?: () => void }) {
   const { t, locale } = useTranslation();
   const text = useTodoText();
-  if (!items.length) return <p className="py-2 text-sm text-ink/60">{t('notifications.todoEmpty')}</p>;
+  if (!items.length) return <p className="py-2 text-sm text-muted">{t('notifications.todoEmpty')}</p>;
   return (
     <ul className="space-y-2">
-      {items.map((item) => {
+      {items.map((item, index) => {
         const Icon = ICONS[item.kind] ?? AlertCircle;
         return (
           <li
@@ -69,13 +69,18 @@ export function TodoList({ items, role, compact = false, onOpen }: { items: Todo
             <div className="min-w-0 flex-1">
               <p className={cn('font-medium text-ink', compact ? 'text-sm' : 'text-base')}>{text(item)}</p>
               {item.dueOn && item.kind === 'PAY_INVOICE' && (
-                <p className="text-xs text-ink/60">{t('notifications.due', { date: fmtDate(item.dueOn, locale) })}</p>
+                <p className="text-xs text-muted">{t('notifications.due', { date: fmtDate(item.dueOn, locale) })}</p>
               )}
             </div>
             <Link
               href={webPathFor(item.path, role)}
               onClick={onOpen}
-              className="inline-flex min-h-11 shrink-0 items-center rounded-DEFAULT bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+              // One main action per list: the first item gets the filled button, the rest an
+              // outlined one, so three equal "Upload" buttons no longer compete.
+              className={cn(
+                'inline-flex min-h-11 shrink-0 items-center rounded-DEFAULT px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2',
+                index === 0 ? 'bg-brand text-white hover:bg-brand-dark' : 'border border-brand bg-white text-brand-dark hover:bg-brand-light',
+              )}
             >
               {t(`notifications.action.${item.kind}`)}
             </Link>

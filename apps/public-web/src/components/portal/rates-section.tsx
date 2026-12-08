@@ -51,7 +51,7 @@ export function RatesSection() {
     <form onSubmit={submit} className="space-y-4 rounded-lg border border-border bg-white p-5" noValidate>
       <div>
         <h2 className="text-sm font-semibold text-ink">{t('portal.rates.title')}</h2>
-        <p className="mt-1 text-xs text-ink/60">{t('portal.rates.hint')}</p>
+        <p className="mt-1 text-xs text-muted">{t('portal.rates.hint')}</p>
       </div>
       {lines.map((l) => {
         const unit = t(`portal.rates.units.${l.pricing.rateType}`);
@@ -75,9 +75,9 @@ export function RatesSection() {
                 onChange={(e) => (setSaved(false), setError(null), setDrafts({ ...drafts, [l.careType]: e.target.value }))}
                 className="h-11 w-40 rounded border border-border bg-white px-3 text-base text-ink focus:outline-none focus:ring-2 focus:ring-brand"
               />
-              <span className="text-sm text-ink/70">{unit}</span>
+              <span className="text-sm text-muted">{unit}</span>
             </div>
-            <p id={`${id}-hint`} className="mt-1 text-xs text-ink/60">
+            <p id={`${id}-hint`} className="mt-1 text-xs text-muted">
               {t('portal.rates.band', { min: money(l.pricing.minRate), max: money(l.pricing.maxRate), unit })}
               {problem === 'TOO_LOW' && <span className="block text-danger">{t('portal.rates.tooLow')}</span>}
               {problem === 'TOO_HIGH' && <span className="block text-danger">{t('portal.rates.tooHigh')}</span>}
@@ -88,7 +88,7 @@ export function RatesSection() {
           </div>
         );
       })}
-      {others && <p className="text-xs text-ink/60">{t('portal.rates.office')}</p>}
+      {others && <p className="text-xs text-muted">{t('portal.rates.office')}</p>}
       {error && (
         <p role="alert" className="text-sm text-danger">
           {error}

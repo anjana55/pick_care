@@ -24,11 +24,11 @@ export default function PaymentsPage() {
       <h1 id="payments-title" className="text-base font-semibold text-ink">
         {t('portal.payments.title')}
       </h1>
-      <p className="mt-1 text-sm text-ink/60">{t('portal.payments.subtitle')}</p>
+      <p className="mt-1 text-sm text-muted">{t('portal.payments.subtitle')}</p>
       <div className="mt-4">
-        {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
+        {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
         {isError && <p className="text-sm text-danger">{t('care.actionError')}</p>}
-        {data && data.length === 0 && <p className="text-sm text-ink/50">{t('portal.payments.empty')}</p>}
+        {data && data.length === 0 && <p className="text-sm text-muted">{t('portal.payments.empty')}</p>}
         {data && data.length > 0 && (
           <ul className="divide-y divide-border rounded border border-border">
             {data.map((p) => {
@@ -45,7 +45,7 @@ export default function PaymentsPage() {
                       <span className="block text-sm font-medium text-ink">
                         {fmtDate(p.periodStart, locale)} – {fmtDate(p.periodEnd, locale)}
                       </span>
-                      <span className="block text-xs tabular-nums text-ink/50">
+                      <span className="block text-xs tabular-nums text-muted">
                         {p.reference}
                         {p.status === 'PAID' && p.paidOn && ` · ${t('portal.payments.paidOn', { date: fmtDate(p.paidOn, locale) })}`}
                       </span>
@@ -57,7 +57,7 @@ export default function PaymentsPage() {
                       >
                         {t(`portal.payments.status.${p.status}`)}
                       </span>
-                      <ChevronDown size={16} className={`text-ink/40 transition-transform ${expanded ? 'rotate-180' : ''}`} aria-hidden />
+                      <ChevronDown size={16} className={`text-muted transition-transform ${expanded ? 'rotate-180' : ''}`} aria-hidden />
                     </span>
                   </button>
                   {expanded && (
@@ -66,7 +66,7 @@ export default function PaymentsPage() {
                         {p.lines.map((l, i) => (
                           <li key={i} className="flex justify-between gap-3">
                             <span className="text-ink/80">
-                              {l.serviceDate && <span className="mr-2 tabular-nums text-ink/50">{fmtDate(l.serviceDate, locale)}</span>}
+                              {l.serviceDate && <span className="mr-2 tabular-nums text-muted">{fmtDate(l.serviceDate, locale)}</span>}
                               {l.description}
                             </span>
                             <span className={`whitespace-nowrap tabular-nums ${Number(l.amount) < 0 ? 'text-accent' : 'text-ink'}`}>{formatLkr(l.amount)}</span>
@@ -74,9 +74,9 @@ export default function PaymentsPage() {
                         ))}
                       </ul>
                       {p.status === 'PAID' && p.paymentReference && (
-                        <p className="mt-2 text-xs text-ink/50">{t('portal.payments.reference', { reference: p.paymentReference })}</p>
+                        <p className="mt-2 text-xs text-muted">{t('portal.payments.reference', { reference: p.paymentReference })}</p>
                       )}
-                      {p.status === 'APPROVED' && <p className="mt-2 text-xs text-ink/50">{t('portal.payments.approvedHint')}</p>}
+                      {p.status === 'APPROVED' && <p className="mt-2 text-xs text-muted">{t('portal.payments.approvedHint')}</p>}
                     </div>
                   )}
                 </li>

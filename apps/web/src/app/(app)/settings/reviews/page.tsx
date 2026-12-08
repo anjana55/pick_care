@@ -39,7 +39,7 @@ export default function ReviewSettingsPage() {
   }, [settings, draft]);
 
   if (authLoading || !user || user.role !== 'ADMIN' || isLoading || !draft || !settings) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   const bad = {
@@ -76,7 +76,7 @@ export default function ReviewSettingsPage() {
         onChange={(e) => change({ [key]: e.target.value } as Partial<Draft>)}
         className="max-w-[8rem]"
       />
-      <p id={`${key}-hint`} className={`mt-1 text-xs ${bad[key] ? 'text-danger' : 'text-ink/50'}`}>
+      <p id={`${key}-hint`} className={`mt-1 text-xs ${bad[key] ? 'text-danger' : 'text-muted'}`}>
         {hint}
       </p>
     </div>
@@ -85,14 +85,14 @@ export default function ReviewSettingsPage() {
   return (
     <div className="max-w-3xl">
       <h2 className="mb-1 text-lg font-semibold text-ink">{t('reviews.settings.title')}</h2>
-      <p className="mb-4 text-sm text-ink/60">{t('reviews.settings.subtitle')}</p>
+      <p className="mb-4 text-sm text-muted">{t('reviews.settings.subtitle')}</p>
       <Card>
         <CardContent className="space-y-5 pt-5">
           <label className="flex items-start gap-3">
             <input type="checkbox" className="mt-1 h-4 w-4" checked={draft.enabled} onChange={(e) => change({ enabled: e.target.checked })} />
             <span>
               <span className="block text-sm font-medium text-ink">{t('reviews.settings.enabled')}</span>
-              <span className="block text-xs text-ink/50">{t('reviews.settings.enabledHint')}</span>
+              <span className="block text-xs text-muted">{t('reviews.settings.enabledHint')}</span>
             </span>
           </label>
           {number('minRatingsToShow', t('reviews.settings.minRatings'), t('reviews.settings.minRatingsHint'))}

@@ -94,7 +94,7 @@ export function fmtIn(iso: string, zone: string, locale: string): string {
 const STATUS_STYLES: Record<EmployerInterview['status'], string> = {
   SCHEDULED: 'bg-brand-light text-brand-dark',
   COMPLETED: 'bg-brand text-white',
-  CANCELLED: 'bg-ink/10 text-ink/60 line-through',
+  CANCELLED: 'bg-ink/10 text-muted line-through',
   NO_SHOW: 'bg-danger/10 text-danger',
 };
 
@@ -111,7 +111,7 @@ export function InterviewsPanel({ enquiryId, candidate }: { enquiryId: string; c
   return (
     <div className="mt-3 rounded border border-border bg-paper/60 p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink/60">
+        <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted">
           <CalendarClock size={14} aria-hidden />
           {t('international.interviews.title')}
         </h4>
@@ -122,7 +122,7 @@ export function InterviewsPanel({ enquiryId, candidate }: { enquiryId: string; c
           </Button>
         )}
       </div>
-      {candidate.interviews.length === 0 && !booking && <p className="mt-2 text-xs text-ink/50">{t('international.interviews.none')}</p>}
+      {candidate.interviews.length === 0 && !booking && <p className="mt-2 text-xs text-muted">{t('international.interviews.none')}</p>}
       <ul className="mt-2 space-y-2">
         {candidate.interviews.map((i) => (
           <InterviewRow key={i.id} enquiryId={enquiryId} interview={i} />
@@ -145,7 +145,7 @@ function InterviewRow({ enquiryId, interview: i }: { enquiryId: string; intervie
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium text-ink">{t('international.interviews.round', { n: i.round })}</span>
         <span className="tabular-nums text-ink/80">{fmtIn(i.scheduledAt, 'Asia/Colombo', locale)}</span>
-        <span className="text-xs text-ink/50">
+        <span className="text-xs text-muted">
           {t(`international.interviews.mode.${i.mode}`)} · {t('international.interviews.minutes', { n: i.durationMinutes })}
         </span>
         <span className={cn('ml-auto rounded px-2 py-0.5 text-xs font-medium', STATUS_STYLES[i.status])}>
@@ -164,8 +164,8 @@ function InterviewRow({ enquiryId, interview: i }: { enquiryId: string; intervie
           {i.meetingLink}
         </a>
       )}
-      {i.location && <p className="mt-1 text-xs text-ink/70">{i.location}</p>}
-      {i.cancelReason && <p className="mt-1 text-xs text-ink/60">{t('international.interviews.cancelledBecause', { reason: i.cancelReason })}</p>}
+      {i.location && <p className="mt-1 text-xs text-muted">{i.location}</p>}
+      {i.cancelReason && <p className="mt-1 text-xs text-muted">{t('international.interviews.cancelledBecause', { reason: i.cancelReason })}</p>}
       {i.feedback && (
         <p className="mt-2 rounded bg-brand-light/50 px-2 py-1.5 text-xs text-ink">
           <span className="font-semibold">{t('international.interviews.feedback')}</span> {i.feedback}
@@ -295,7 +295,7 @@ function InterviewForm({
         </div>
       </div>
       {iso && zone !== 'Asia/Colombo' && (
-        <p className="text-xs text-ink/60">{t('international.interviews.inColombo', { when: fmtIn(iso, 'Asia/Colombo', locale) })}</p>
+        <p className="text-xs text-muted">{t('international.interviews.inColombo', { when: fmtIn(iso, 'Asia/Colombo', locale) })}</p>
       )}
       <div className="grid gap-3 sm:grid-cols-3">
         <div>
@@ -340,7 +340,7 @@ function InterviewForm({
           placeholder={t('international.interviews.instructionsPlaceholder')}
         />
       </div>
-      <p className="text-xs text-ink/50">{t('international.interviews.emailed')}</p>
+      <p className="text-xs text-muted">{t('international.interviews.emailed')}</p>
       {mutation.isError && <p className="text-xs text-danger">{mutation.error instanceof Error ? mutation.error.message : t('common.actionFailed')}</p>}
       <div className="flex gap-2">
         <Button size="sm" type="submit" disabled={!iso || mutation.isPending}>

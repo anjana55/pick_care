@@ -48,7 +48,7 @@ export default function InvoicesPage() {
   const { data, isLoading } = useInvoices(listFilters, allowed);
   useRecordTrail('invoices', invoiceListPath(listFilters), data);
 
-  if (authLoading || !allowed) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+  if (authLoading || !allowed) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
 
   const count = (k: Tab) => (!summary ? null : k === 'overdue' ? summary.overdueCount : k === 'all' ? null : summary.byStatus[k]);
 
@@ -64,7 +64,7 @@ export default function InvoicesPage() {
           {t('billing.invoices.new')}
         </Link>
       </div>
-      <p className="mb-6 text-sm text-ink/60">{t('billing.invoices.subtitle')}</p>
+      <p className="mb-6 text-sm text-muted">{t('billing.invoices.subtitle')}</p>
 
       {summary && (
         <div className="mb-6 grid gap-3 sm:grid-cols-3">
@@ -90,7 +90,7 @@ export default function InvoicesPage() {
             }}
             className={cn(
               '-mb-px flex items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors',
-              tab === key ? 'border-brand text-brand-dark' : 'border-transparent text-ink/60 hover:text-ink',
+              tab === key ? 'border-brand text-brand-dark' : 'border-transparent text-muted hover:text-ink',
             )}
           >
             {t(`billing.invoices.tabs.${key}`)}
@@ -98,7 +98,7 @@ export default function InvoicesPage() {
               <span
                 className={cn(
                   'rounded-full px-1.5 text-xs tabular-nums',
-                  key === 'overdue' && count(key)! > 0 ? 'bg-danger-light text-danger' : 'bg-paper text-ink/60',
+                  key === 'overdue' && count(key)! > 0 ? 'bg-danger-light text-danger' : 'bg-paper text-muted',
                 )}
               >
                 {count(key)}
@@ -109,7 +109,7 @@ export default function InvoicesPage() {
       </div>
 
       <div className="relative mb-4">
-        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
+        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
         <Input
           placeholder={t('billing.invoices.search')}
           className="pl-9"
@@ -122,8 +122,8 @@ export default function InvoicesPage() {
       </div>
 
       <div className="overflow-x-auto rounded-lg border border-border bg-white">
-        <table className="w-full min-w-[820px] text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-ink/50">
+        <table className="table-stack w-full min-w-[820px] text-left text-sm">
+          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('billing.invoices.table.number')}</th>
               <th className="px-4 py-3 font-medium">{t('billing.invoices.table.client')}</th>
@@ -137,14 +137,14 @@ export default function InvoicesPage() {
           <tbody>
             {isLoading && (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={7} className="px-4 py-8 text-center text-muted">
                   {t('common.loading')}
                 </td>
               </tr>
             )}
             {!isLoading && data?.items.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={7} className="px-4 py-8 text-center text-muted">
                   {t('billing.invoices.empty')}
                 </td>
               </tr>
@@ -155,18 +155,18 @@ export default function InvoicesPage() {
                   <Link href={`/invoices/${inv.id}`} className="font-medium tabular-nums text-brand-dark hover:underline">
                     {inv.number ?? t('billing.invoices.draftNumber')}
                   </Link>
-                  {inv.bookingReference && <div className="text-xs tabular-nums text-ink/50">{inv.bookingReference}</div>}
+                  {inv.bookingReference && <div className="text-xs tabular-nums text-muted">{inv.bookingReference}</div>}
                 </td>
                 <td className="px-4 py-3">
                   <div className="text-ink">{inv.clientName}</div>
-                  {inv.billToName !== inv.clientName && <div className="text-xs text-ink/50">{inv.billToName}</div>}
+                  {inv.billToName !== inv.clientName && <div className="text-xs text-muted">{inv.billToName}</div>}
                 </td>
-                <td className="px-4 py-3 text-ink/70">
+                <td className="px-4 py-3 text-muted">
                   {inv.periodStart && inv.periodEnd ? `${fmtDate(inv.periodStart, locale)} – ${fmtDate(inv.periodEnd, locale)}` : '—'}
                 </td>
-                <td className={cn('px-4 py-3', inv.overdue ? 'font-medium text-danger' : 'text-ink/70')}>{inv.dueDate ? fmtDate(inv.dueDate, locale) : '—'}</td>
+                <td className={cn('px-4 py-3', inv.overdue ? 'font-medium text-danger' : 'text-muted')}>{inv.dueDate ? fmtDate(inv.dueDate, locale) : '—'}</td>
                 <td className="px-4 py-3 text-right tabular-nums text-ink">{formatLkr(inv.total)}</td>
-                <td className="px-4 py-3 text-right tabular-nums text-ink/70">{inv.status === 'ISSUED' ? formatLkr(inv.balance) : '—'}</td>
+                <td className="px-4 py-3 text-right tabular-nums text-muted">{inv.status === 'ISSUED' ? formatLkr(inv.balance) : '—'}</td>
                 <td className="px-4 py-3">
                   <div className="flex flex-wrap gap-1">
                     <InvoiceStatusBadge status={inv.status} label={t(`billing.invoiceStatus.${inv.status}`)} />
@@ -180,7 +180,7 @@ export default function InvoicesPage() {
       </div>
 
       {data && data.totalPages > 1 && (
-        <div className="mt-4 flex items-center justify-between text-sm text-ink/60">
+        <div className="mt-4 flex items-center justify-between text-sm text-muted">
           <span>{t('requests.pageOf', { page: data.page, totalPages: data.totalPages })}</span>
           <div className="flex gap-2">
             <Button variant="secondary" size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
@@ -199,7 +199,7 @@ export default function InvoicesPage() {
 function Tile({ label, value, tone }: { label: string; value: string; tone?: 'danger' }) {
   return (
     <div className="rounded-lg border border-border bg-white px-4 py-3">
-      <p className="text-xs font-medium uppercase tracking-wide text-ink/50">{label}</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
       <p className={cn('mt-1 text-lg font-semibold tabular-nums', tone === 'danger' ? 'text-danger' : 'text-ink')}>{value}</p>
     </div>
   );

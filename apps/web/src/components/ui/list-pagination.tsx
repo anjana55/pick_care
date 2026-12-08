@@ -21,7 +21,7 @@ export function ListPagination({
   const { t } = useTranslation();
   if (totalPages <= 1) return null;
   return (
-    <div className="mt-4 flex items-center justify-between text-sm text-ink/60">
+    <div className="mt-4 flex items-center justify-between text-sm text-muted">
       <span>{t('common.pageSummary', { page, totalPages, total, noun })}</span>
       <div className="flex gap-2">
         <Button variant="secondary" size="sm" disabled={page <= 1} onClick={() => onPage(page - 1)}>

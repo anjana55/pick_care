@@ -44,7 +44,7 @@ export default function LoginPage() {
         <div className="w-full max-w-sm">
           <div className="mb-8 text-center">
             <h1 className="text-lg font-semibold text-ink">{t('login.title')}</h1>
-            <p className="text-sm text-ink/60">{t('login.subtitle')}</p>
+            <p className="text-sm text-muted">{t('login.subtitle')}</p>
           </div>
 
           <form onSubmit={onSubmit} className="rounded-lg border border-border bg-white p-6">
@@ -72,7 +72,7 @@ export default function LoginPage() {
           public-web container, not this one. next/link would resolve it
           through this app's router as /staff/caregiver/join and render a 404.
         */}
-          <p className="mt-6 text-center text-sm text-ink/60">
+          <p className="mt-6 text-center text-sm text-muted">
             {t('login.newCaregiver')}{' '}
             <a href="/caregiver/join" className="font-medium text-brand-dark hover:underline">
               {t('register.title')}
@@ -86,7 +86,7 @@ export default function LoginPage() {
           their own sign-in that does not depend on being told why they were turned
           away. Plain <a>: those pages belong to the public site, not this app.
         */}
-          <div className="mt-6 space-y-1 border-t border-border pt-4 text-center text-xs text-ink/50">
+          <div className="mt-6 space-y-1 border-t border-border pt-4 text-center text-xs text-muted">
             <p>
               {t('login.caregiverPrompt')}{' '}
               <a href="/caregiver/login" className="font-medium text-brand-dark hover:underline">

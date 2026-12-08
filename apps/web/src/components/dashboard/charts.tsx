@@ -77,7 +77,7 @@ function Tooltip({ x, y, width, title, rows }: { x: number; y: number; width: nu
     >
       <div className="mb-1 font-semibold text-ink">{title}</div>
       {rows.map((r) => (
-        <div key={r.label} className="flex items-center justify-between gap-4 text-ink/70">
+        <div key={r.label} className="flex items-center justify-between gap-4 text-muted">
           <span className="flex items-center gap-1.5">
             {r.color && <span className="inline-block h-2 w-2 rounded-full" style={{ background: r.color }} aria-hidden />}
             {r.label}
@@ -91,7 +91,7 @@ function Tooltip({ x, y, width, title, rows }: { x: number; y: number; width: nu
 
 export function Legend({ items }: { items: { label: string; color: string; dashed?: boolean }[] }) {
   return (
-    <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink/70">
+    <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
       {items.map((i) => (
         <li key={i.label} className="flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: i.color }} aria-hidden />
@@ -472,7 +472,7 @@ export function Funnel({
         const pct = prev ? Math.round((s.value / prev) * 100) : null;
         return (
           <li key={s.key}>
-            {pct !== null && <div className="py-0.5 pl-2 text-[11px] text-ink/50">↓ {rateLabel(pct)}</div>}
+            {pct !== null && <div className="py-0.5 pl-2 text-xs text-muted">↓ {rateLabel(pct)}</div>}
             <div className="flex items-center gap-3">
               <div className="w-24 shrink-0 text-xs text-ink/75">{s.label}</div>
               <div className="relative h-7 flex-1">
@@ -574,9 +574,9 @@ export function Gauge({
             {levelLabel}
           </div>
         ) : (
-          <div className="text-xs text-ink/50">{emptyLabel}</div>
+          <div className="text-xs text-muted">{emptyLabel}</div>
         )}
-        <div className="text-[11px] leading-snug text-ink/55">{detail}</div>
+        <div className="text-xs leading-snug text-muted">{detail}</div>
       </figcaption>
     </figure>
   );
@@ -598,14 +598,14 @@ export function SplitBar({ parts }: { parts: { key: string; label: string; value
           ))
         )}
       </div>
-      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink/70">
+      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
         {parts.map((p) => (
           <li key={p.key} className="flex items-center gap-1.5">
             <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: p.color }} aria-hidden />
             {p.label}
             <span className={cn('tabular-nums font-semibold text-ink')}>
               {p.value}
-              {total > 0 && <span className="ml-1 font-normal text-ink/50">({Math.round((p.value / total) * 100)}%)</span>}
+              {total > 0 && <span className="ml-1 font-normal text-muted">({Math.round((p.value / total) * 100)}%)</span>}
             </span>
           </li>
         ))}

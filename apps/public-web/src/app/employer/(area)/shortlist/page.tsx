@@ -15,11 +15,11 @@ export default function EmployerShortlistPage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-xl font-bold text-ink">{t('employer.shortlist.title')}</h1>
-        <p className="mt-1 text-sm text-ink/60">{t('employer.shortlist.intro')}</p>
+        <p className="mt-1 text-sm text-muted">{t('employer.shortlist.intro')}</p>
       </div>
       {isLoading && <div className="h-40 animate-pulse rounded-lg bg-white" aria-hidden />}
       {!isLoading && data.length === 0 && (
-        <div className="rounded-lg border border-dashed border-border bg-white p-8 text-center text-sm text-ink/60">
+        <div className="rounded-lg border border-dashed border-border bg-white p-8 text-center text-sm text-muted">
           {t('employer.shortlist.empty')}{' '}
           <Link href="/international#talent" className="font-semibold text-brand hover:text-brand-dark">
             {t('employer.nav.browse')}
@@ -34,7 +34,7 @@ export default function EmployerShortlistPage() {
               type="button"
               onClick={() => toggle.mutate({ slug: talent.slug, saved: false })}
               aria-label={t('employer.shortlist.remove', { name: talent.firstName })}
-              className="absolute right-2 top-2 rounded-full bg-white/90 p-1.5 text-ink/50 shadow-sm hover:text-danger"
+              className="absolute right-2 top-2 rounded-full bg-white/90 p-1.5 text-muted shadow-sm hover:text-danger"
             >
               <X className="h-4 w-4" aria-hidden />
             </button>

@@ -47,18 +47,18 @@ export function LanguagesStep({ caregiverId, onNext, onBack }: { caregiverId: st
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
+        {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
         {assigned?.map((l) => (
           <div key={l.languageId} className="flex items-center justify-between rounded border border-border px-4 py-2.5">
             <div className="text-sm text-ink">
-              {l.name} <span className="text-ink/40">· {l.proficiency}</span>
+              {l.name} <span className="text-muted">· {l.proficiency}</span>
             </div>
-            <button onClick={() => removeMutation.mutate(l.languageId)} className="text-ink/40 hover:text-danger">
+            <button onClick={() => removeMutation.mutate(l.languageId)} className="text-muted hover:text-danger">
               <Trash2 size={15} />
             </button>
           </div>
         ))}
-        {assigned?.length === 0 && <p className="text-sm text-ink/40">{t('caregivers.me.languages.noLanguagesYet')}</p>}
+        {assigned?.length === 0 && <p className="text-sm text-muted">{t('caregivers.me.languages.noLanguagesYet')}</p>}
       </div>
 
       <div className="flex flex-wrap items-end gap-3 rounded border border-dashed border-border p-4">

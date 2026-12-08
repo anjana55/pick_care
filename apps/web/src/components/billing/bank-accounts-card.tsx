@@ -55,9 +55,9 @@ export function BankAccountsCard() {
         )}
       </CardHeader>
       <CardContent className="space-y-3">
-        <p className="text-sm text-ink/60">{t('billingAdmin.bankAccounts.hint')}</p>
-        {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
-        {!isLoading && accounts.length === 0 && !draft && <p className="text-sm text-ink/50">{t('billingAdmin.bankAccounts.empty')}</p>}
+        <p className="text-sm text-muted">{t('billingAdmin.bankAccounts.hint')}</p>
+        {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
+        {!isLoading && accounts.length === 0 && !draft && <p className="text-sm text-muted">{t('billingAdmin.bankAccounts.empty')}</p>}
 
         {accounts.length > 0 && (
           <ul className="divide-y divide-border rounded border border-border">
@@ -66,12 +66,12 @@ export function BankAccountsCard() {
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-ink">
                     {a.bankName}
-                    {a.branch && <span className="font-normal text-ink/60"> · {a.branch}</span>}
+                    {a.branch && <span className="font-normal text-muted"> · {a.branch}</span>}
                     {!a.active && (
-                      <span className="ml-2 rounded bg-paper px-1.5 py-0.5 text-xs font-normal text-ink/60">{t('billingAdmin.bankAccounts.inactive')}</span>
+                      <span className="ml-2 rounded bg-paper px-1.5 py-0.5 text-xs font-normal text-muted">{t('billingAdmin.bankAccounts.inactive')}</span>
                     )}
                   </p>
-                  <p className="text-xs tabular-nums text-ink/60">
+                  <p className="text-xs tabular-nums text-muted">
                     {a.accountNumber} · {a.accountName}
                   </p>
                 </div>

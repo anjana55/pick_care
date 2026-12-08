@@ -60,6 +60,7 @@ export function TalkToAPerson({ role }: { role: 'CLIENT' | 'CAREGIVER' }) {
   const [contact, setContact] = useState<TalkContactMethod>('CALL');
   const [about, setAbout] = useState('');
   const [sent, setSent] = useState(false);
+  const [tooShort, setTooShort] = useState(false);
   const error =
     ask.error instanceof ApiError && ask.error.message
       ? Array.isArray(ask.error.message)
@@ -71,6 +72,12 @@ export function TalkToAPerson({ role }: { role: 'CLIENT' | 'CAREGIVER' }) {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    // The button stays enabled and says what is missing when pressed: a pale,
+    // disabled button with no reason given looked broken.
+    if (message.trim().length < 5) {
+      setTooShort(true);
+      return;
+    }
     const [type, id] = about ? about.split(':') : [];
     ask.mutate(
       { message: message.trim(), contact, ...(type && id ? { about: { type: type as TalkAboutType, id } } : {}) },
@@ -88,7 +95,7 @@ export function TalkToAPerson({ role }: { role: 'CLIENT' | 'CAREGIVER' }) {
     <div className="space-y-6">
       <section className="rounded-lg border border-border bg-white p-5">
         <h1 className="text-lg font-semibold text-ink">{t('talk.title')}</h1>
-        <p className="mt-1 text-sm text-ink/60">{t('talk.intro')}</p>
+        <p className="mt-1 text-sm text-muted">{t('talk.intro')}</p>
         {sent ? (
           <div className="mt-4 flex items-start gap-3 rounded-DEFAULT border border-brand/30 bg-brand-light p-3 text-sm text-brand-dark" role="status">
             <CheckCircle2 size={18} className="mt-0.5 shrink-0" aria-hidden />
@@ -106,7 +113,23 @@ export function TalkToAPerson({ role }: { role: 'CLIENT' | 'CAREGIVER' }) {
               <Label htmlFor="talk-message" required>
                 {t('talk.message')}
               </Label>
-              <Textarea id="talk-message" rows={4} maxLength={TALK_MESSAGE_MAX} value={message} onChange={(e) => setMessage(e.target.value)} />
+              <Textarea
+                id="talk-message"
+                rows={4}
+                maxLength={TALK_MESSAGE_MAX}
+                value={message}
+                aria-invalid={tooShort || undefined}
+                aria-describedby={tooShort ? 'talk-message-error' : undefined}
+                onChange={(e) => {
+                  setMessage(e.target.value);
+                  if (tooShort && e.target.value.trim().length >= 5) setTooShort(false);
+                }}
+              />
+              {tooShort && (
+                <p id="talk-message-error" role="alert" className="mt-1 text-sm text-danger">
+                  {t('talk.tooShort')}
+                </p>
+              )}
             </div>
             {options.length > 0 && (
               <div>
@@ -119,7 +142,7 @@ export function TalkToAPerson({ role }: { role: 'CLIENT' | 'CAREGIVER' }) {
                     </option>
                   ))}
                 </Select>
-                <p className="mt-1 text-xs text-ink/50">{t('talk.aboutHint')}</p>
+                <p className="mt-1 text-xs text-muted">{t('talk.aboutHint')}</p>
               </div>
             )}
             <fieldset>
@@ -128,7 +151,7 @@ export function TalkToAPerson({ role }: { role: 'CLIENT' | 'CAREGIVER' }) {
                 {TALK_CONTACT_METHODS.map((m) => (
                   <label
                     key={m}
-                    className={`cursor-pointer rounded-DEFAULT border px-3 py-2 text-sm focus-within:ring-2 focus-within:ring-brand/40 ${contact === m ? 'border-brand bg-brand-light text-brand-dark' : 'border-border text-ink/80'}`}
+                    className={`cursor-pointer rounded-DEFAULT border px-3 py-2 text-sm focus-within:ring-2 focus-within:ring-brand/40 ${contact === m ? 'border-brand bg-brand font-medium text-white' : 'border-border bg-white text-ink/80 hover:border-brand'}`}
                   >
                     <input type="radio" name="talk-contact" value={m} checked={contact === m} onChange={() => setContact(m)} className="sr-only" />
                     {t(`talk.contactMethods.${m}`)}
@@ -141,7 +164,7 @@ export function TalkToAPerson({ role }: { role: 'CLIENT' | 'CAREGIVER' }) {
                 {error}
               </p>
             )}
-            <Button type="submit" disabled={ask.isPending || message.trim().length < 5}>
+            <Button type="submit" disabled={ask.isPending}>
               {t('talk.send')}
             </Button>
           </form>
@@ -156,7 +179,7 @@ export function TalkToAPerson({ role }: { role: 'CLIENT' | 'CAREGIVER' }) {
             {mine.data!.map((r) => (
               <li key={r.id} className="rounded-DEFAULT border border-border px-3 py-2">
                 <p className="flex justify-between gap-3">
-                  <span className="text-ink/60">{new Date(r.createdAt).toLocaleString()}</span>
+                  <span className="text-muted">{new Date(r.createdAt).toLocaleString()}</span>
                   <span className={r.status === 'OPEN' ? 'text-amber-700' : 'text-brand-dark'}>{t(`talk.status.${r.status}`)}</span>
                 </p>
                 <p className="mt-1 whitespace-pre-line text-ink">{r.message}</p>

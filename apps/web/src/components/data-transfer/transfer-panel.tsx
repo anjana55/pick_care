@@ -140,7 +140,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <p className="text-sm text-ink/60">{t(`dataTransfer.${kind}.exportHint`)}</p>
+          <p className="text-sm text-muted">{t(`dataTransfer.${kind}.exportHint`)}</p>
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
               <Label htmlFor={`${kind}-status`}>{t('dataTransfer.status')}</Label>
@@ -185,7 +185,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
               <Download size={16} aria-hidden className="mr-1.5" />
               {exporter.isPending ? t('dataTransfer.preparing') : t('dataTransfer.downloadCsv')}
             </Button>
-            <span className="text-xs text-ink/50">{t('dataTransfer.exportPrivacy')}</span>
+            <span className="text-xs text-muted">{t('dataTransfer.exportPrivacy')}</span>
           </div>
           {exporter.isError && <p className="text-sm text-danger">{exporter.error instanceof Error ? exporter.error.message : t('common.actionFailed')}</p>}
         </CardContent>
@@ -201,7 +201,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
         <CardContent className="space-y-5">
           <ol className="grid gap-4 md:grid-cols-3">
             <li className="rounded border border-border p-4">
-              <div className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('dataTransfer.step', { n: 1 })}</div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-muted">{t('dataTransfer.step', { n: 1 })}</div>
               <p className="mt-1 text-sm text-ink">{t('dataTransfer.step1')}</p>
               <Button variant="secondary" size="sm" className="mt-3" onClick={() => template.mutate()} disabled={template.isPending}>
                 <FileSpreadsheet size={14} aria-hidden className="mr-1.5" />
@@ -209,11 +209,11 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
               </Button>
             </li>
             <li className="rounded border border-border p-4">
-              <div className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('dataTransfer.step', { n: 2 })}</div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-muted">{t('dataTransfer.step', { n: 2 })}</div>
               <p className="mt-1 text-sm text-ink">{t(`dataTransfer.${kind}.step2`)}</p>
             </li>
             <li className="rounded border border-border p-4">
-              <div className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('dataTransfer.step', { n: 3 })}</div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-muted">{t('dataTransfer.step', { n: 3 })}</div>
               <p className="mt-1 text-sm text-ink">{t('dataTransfer.step3')}</p>
             </li>
           </ol>
@@ -263,8 +263,8 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
                 onClick={() => fileInput.current?.click()}
                 className="flex h-10 w-full items-center gap-3 rounded border border-border bg-white px-3 text-left text-sm focus:outline-none focus:ring-2 focus:ring-brand"
               >
-                <FileSpreadsheet size={16} className="shrink-0 text-ink/50" aria-hidden />
-                <span className={cn('min-w-0 flex-1 truncate', file ? 'text-ink' : 'text-ink/40')}>{file ? file.name : t('dataTransfer.noFile')}</span>
+                <FileSpreadsheet size={16} className="shrink-0 text-muted" aria-hidden />
+                <span className={cn('min-w-0 flex-1 truncate', file ? 'text-ink' : 'text-muted')}>{file ? file.name : t('dataTransfer.noFile')}</span>
                 <span className="shrink-0 font-medium text-brand-dark">{file ? t('dataTransfer.changeFile') : t('dataTransfer.chooseFile')}</span>
               </button>
             </div>
@@ -302,7 +302,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
                 </span>
               </div>
               {report.ignoredColumns.length > 0 && (
-                <p className="text-xs text-ink/60">{t('dataTransfer.ignoredColumns', { columns: report.ignoredColumns.join(', ') })}</p>
+                <p className="text-xs text-muted">{t('dataTransfer.ignoredColumns', { columns: report.ignoredColumns.join(', ') })}</p>
               )}
 
               {!committed && (
@@ -311,7 +311,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
                     <Upload size={16} aria-hidden className="mr-1.5" />
                     {importer.isPending ? t('dataTransfer.importing') : t('dataTransfer.importN', { n: report.ready })}
                   </Button>
-                  <span className="text-xs text-ink/60">{report.ready === 0 ? t('dataTransfer.nothingToImport') : t('dataTransfer.importHint')}</span>
+                  <span className="text-xs text-muted">{report.ready === 0 ? t('dataTransfer.nothingToImport') : t('dataTransfer.importHint')}</span>
                 </div>
               )}
 
@@ -323,7 +323,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
                     onClick={() => setRowFilter(f)}
                     className={cn(
                       'rounded-full border px-3 py-1',
-                      rowFilter === f ? 'border-brand bg-brand-light text-brand-dark' : 'border-border text-ink/70 hover:text-ink',
+                      rowFilter === f ? 'border-brand bg-brand-light text-brand-dark' : 'border-border text-muted hover:text-ink',
                     )}
                   >
                     {t(`dataTransfer.filter.${f}`)}
@@ -333,7 +333,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
 
               <div className="overflow-x-auto rounded border border-border">
                 <table className="w-full min-w-[40rem] text-left text-sm">
-                  <thead className="bg-paper text-xs uppercase tracking-wide text-ink/50">
+                  <thead className="bg-paper text-xs uppercase tracking-wide text-muted">
                     <tr>
                       <th className="px-3 py-2 font-medium">{t('dataTransfer.table.row')}</th>
                       <th className="px-3 py-2 font-medium">{t('dataTransfer.table.name')}</th>
@@ -344,16 +344,16 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
                   <tbody className="divide-y divide-border">
                     {rows.map((r) => (
                       <tr key={r.row} className="align-top">
-                        <td className="px-3 py-2 tabular-nums text-ink/60">{r.row}</td>
+                        <td className="px-3 py-2 tabular-nums text-muted">{r.row}</td>
                         <td className="px-3 py-2 text-ink">
                           {r.outcome === 'CREATED' && r.id ? (
                             <Link href={detailHref(r)} className="font-medium text-brand-dark hover:underline">
                               {r.name || '-'}
                             </Link>
                           ) : (
-                            r.name || <span className="text-ink/40">-</span>
+                            r.name || <span className="text-muted">-</span>
                           )}
-                          {r.reference && <div className="text-xs text-ink/50">{r.reference}</div>}
+                          {r.reference && <div className="text-xs text-muted">{r.reference}</div>}
                         </td>
                         <td className="px-3 py-2">
                           <OutcomeBadge outcome={r.outcome} />
@@ -366,7 +366,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
                               </li>
                             ))}
                             {r.warnings.map((issue, i) => (
-                              <li key={`w${i}`} className="text-ink/60">
+                              <li key={`w${i}`} className="text-muted">
                                 {describe(issue)}
                               </li>
                             ))}
@@ -376,7 +376,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
                     ))}
                     {rows.length === 0 && (
                       <tr>
-                        <td colSpan={4} className="px-3 py-6 text-center text-ink/50">
+                        <td colSpan={4} className="px-3 py-6 text-center text-muted">
                           {t('dataTransfer.noProblems')}
                         </td>
                       </tr>

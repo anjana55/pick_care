@@ -44,7 +44,7 @@ export function VacancyFacts({ vacancy: v, full = false }: { vacancy: PublicVaca
     if (v.startTimeframe) facts.push({ icon: CalendarClock, text: t('vacancies.start', { when: v.startTimeframe }) });
   }
   return (
-    <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-ink/70">
+    <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-muted">
       {facts.map(({ icon: Icon, text }) => (
         <li key={text} className="flex items-center gap-1.5">
           <Icon className="h-4 w-4 shrink-0 text-accent" aria-hidden />
@@ -72,8 +72,8 @@ export function VacancyCard({ vacancy: v }: { vacancy: PublicVacancy }) {
       <div className="mt-3">
         <VacancyFacts vacancy={v} />
       </div>
-      <p className="mt-3 line-clamp-2 text-sm text-ink/60">{v.description}</p>
-      <div className="mt-auto flex items-center justify-between gap-3 pt-4 text-xs text-ink/50">
+      <p className="mt-3 line-clamp-2 text-sm text-muted">{v.description}</p>
+      <div className="mt-auto flex items-center justify-between gap-3 pt-4 text-xs text-muted">
         <span>
           {v.closesOn
             ? t('vacancies.closes', { date: fmtDate(v.closesOn, locale) })

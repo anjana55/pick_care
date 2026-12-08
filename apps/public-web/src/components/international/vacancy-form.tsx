@@ -190,7 +190,7 @@ export function VacancyForm({
             maxLength={VACANCY_LIMITS.description}
             onChange={(e) => set('description', e.target.value)}
           />
-          <p className="mt-1 text-xs text-ink/50">{t('employer.vacancies.form.descriptionHint')}</p>
+          <p className="mt-1 text-xs text-muted">{t('employer.vacancies.form.descriptionHint')}</p>
         </div>
       </fieldset>
 
@@ -290,7 +290,7 @@ export function VacancyForm({
         </div>
       </fieldset>
 
-      <p className="rounded bg-paper px-3 py-2 text-xs text-ink/60">{t('employer.vacancies.form.reviewNote')}</p>
+      <p className="rounded bg-paper px-3 py-2 text-xs text-muted">{t('employer.vacancies.form.reviewNote')}</p>
       {message && (
         <p role="alert" className="text-sm text-danger">
           {message}

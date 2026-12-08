@@ -19,7 +19,7 @@ export default function NewVacancyPage() {
       <div role="status" className="rounded-lg border border-brand/30 bg-white p-8 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-brand" aria-hidden />
         <h1 className="mt-3 text-lg font-semibold text-ink">{t('employer.vacancies.sentTitle')}</h1>
-        <p className="mx-auto mt-2 max-w-md text-sm text-ink/70">{t('employer.vacancies.sentBody', { reference })}</p>
+        <p className="mx-auto mt-2 max-w-md text-sm text-muted">{t('employer.vacancies.sentBody', { reference })}</p>
         <Link href="/employer/vacancies" className="mt-4 inline-block text-sm font-semibold text-brand hover:text-brand-dark">
           {t('employer.vacancies.title')}
         </Link>
@@ -31,10 +31,10 @@ export default function NewVacancyPage() {
     <div className="space-y-4">
       <div>
         <h1 className="text-xl font-bold text-ink">{t('employer.vacancies.new')}</h1>
-        <p className="mt-1 text-sm text-ink/60">{t('employer.vacancies.newIntro')}</p>
+        <p className="mt-1 text-sm text-muted">{t('employer.vacancies.newIntro')}</p>
       </div>
       {account && account.status !== 'VERIFIED' ? (
-        <p className="rounded-lg border border-border bg-white p-4 text-sm text-ink/70">{t('employer.vacancies.verifyFirst')}</p>
+        <p className="rounded-lg border border-border bg-white p-4 text-sm text-muted">{t('employer.vacancies.verifyFirst')}</p>
       ) : (
         account && (
           <VacancyForm

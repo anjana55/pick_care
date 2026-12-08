@@ -87,9 +87,26 @@ const DIALS = {
   margin: { good: 0.2, watch: 0.1 },
 } as const;
 
+/**
+ * A dial is graded only once there is enough behind it. "0 of 3 caregivers have
+ * shifts" in a business with no bookings yet is not a 0% emergency, and painting
+ * it red with "Needs action" taught staff to ignore the dials.
+ */
+const MIN_SAMPLE = 5;
+
 function levelOf(r: InsightRatio, t: { good: number; watch: number }): HealthLevel | null {
-  if (r.value === null) return null;
+  if (r.value === null || r.denominator < MIN_SAMPLE) return null;
   return r.value >= t.good ? 'good' : r.value >= t.watch ? 'watch' : 'act';
+}
+
+/** True when a chart has nothing to draw: every point of every series is zero. */
+function allZero(...series: number[][]): boolean {
+  return series.every((v) => v.every((n) => n === 0));
+}
+
+/** The one line a chart shrinks to until it has data - an empty 0-to-1 axis 300px tall said nothing. */
+function NoChartData({ label }: { label: string }) {
+  return <p className="py-6 text-sm text-muted">{label}</p>;
 }
 
 // --- building blocks ------------------------------------------------------------------------
@@ -112,7 +129,7 @@ function Panel({
       <header className="mb-4 flex items-start justify-between gap-3">
         <div>
           <h2 className="text-sm font-semibold text-ink">{title}</h2>
-          {subtitle && <p className="mt-0.5 text-xs text-ink/55">{subtitle}</p>}
+          {subtitle && <p className="mt-0.5 text-xs text-muted">{subtitle}</p>}
         </div>
         {action}
       </header>
@@ -123,7 +140,7 @@ function Panel({
 
 function Delta({ kpi, vsLabel }: { kpi: InsightKpi; vsLabel: string }) {
   const c = change(kpi);
-  if (c === null) return <span className="text-xs text-ink/45">{vsLabel}: —</span>;
+  if (c === null) return <span className="text-xs text-muted">{vsLabel}: —</span>;
   const up = c >= 0;
   const Icon = up ? ArrowUpRight : ArrowDownRight;
   // Past tripling, a multiplier reads better than a four-digit percentage.
@@ -137,7 +154,7 @@ function Delta({ kpi, vsLabel }: { kpi: InsightKpi; vsLabel: string }) {
         <Icon className="h-3 w-3" aria-hidden />
         {text}
       </span>
-      <span className="text-ink/45">{vsLabel}</span>
+      <span className="text-muted">{vsLabel}</span>
     </span>
   );
 }
@@ -160,15 +177,16 @@ function KpiTile({
   return (
     <div className="flex min-w-0 flex-col justify-between rounded-xl border border-border bg-white p-3 sm:p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)]" title={hint}>
       <div>
-        <div className="text-[11px] font-medium uppercase tracking-wide text-ink/55 sm:text-xs">{label}</div>
+        <div className="text-xs font-medium uppercase tracking-wide text-muted sm:text-xs">{label}</div>
         <div className="mt-1.5 text-xl font-bold tracking-tight text-ink sm:text-2xl">{value}</div>
         <div className="mt-1 min-h-[20px]">
-          {kpi ? <Delta kpi={kpi} vsLabel={vsLabel} /> : hint ? <span className="text-xs text-ink/50">{hint}</span> : null}
+          {kpi ? <Delta kpi={kpi} vsLabel={vsLabel} /> : hint ? <span className="text-xs text-muted">{hint}</span> : null}
         </div>
       </div>
-      {spark && spark.length > 1 && (
+      {/* A flat line at zero says nothing, and in the accent colour with an end dot it read as an alarm. */}
+      {spark && spark.length > 1 && spark.some((v) => v !== 0) && (
         <div className="mt-3">
-          <Sparkline values={spark} />
+          <Sparkline values={spark} color="var(--viz-muted)" />
         </div>
       )}
     </div>
@@ -217,7 +235,7 @@ export function BusinessDashboard() {
             <h1 className="text-2xl font-bold tracking-tight text-ink">{t(`dashboard.greeting.${greeting}`)}</h1>
             <HelpHint topic="daily-dashboard" />
           </div>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-muted">
             {data
               ? t('dashboard.periodLine', {
                   from: date(data.from, locale, { day: 'numeric', month: 'short', year: data.range === '12m' ? 'numeric' : undefined }),
@@ -231,7 +249,7 @@ export function BusinessDashboard() {
             <button
               type="button"
               onClick={() => refetch()}
-              className="inline-flex items-center gap-1.5 text-xs text-ink/55 hover:text-ink"
+              className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-ink"
               aria-label={t('dashboard.refresh')}
             >
               <RefreshCw className={cn('h-3.5 w-3.5', isFetching && 'animate-spin')} aria-hidden />
@@ -252,7 +270,7 @@ export function BusinessDashboard() {
                 onClick={() => setRange(r)}
                 className={cn(
                   'whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
-                  range === r ? 'bg-brand text-white shadow-sm' : 'text-ink/65 hover:bg-brand-light',
+                  range === r ? 'bg-brand text-white shadow-sm' : 'text-muted hover:bg-brand-light',
                 )}
               >
                 {t(`dashboard.range.${r}`)}
@@ -263,7 +281,7 @@ export function BusinessDashboard() {
       </div>
 
       {isLoading && !data && (
-        <div className="flex items-center justify-center gap-2 py-24 text-sm text-ink/55" role="status">
+        <div className="flex items-center justify-center gap-2 py-24 text-sm text-muted" role="status">
           <Loader2 className="h-5 w-5 animate-spin text-brand" aria-hidden />
           {t('common.loading')}
         </div>
@@ -575,18 +593,22 @@ function DashboardBody({ data }: { data: BusinessInsights }) {
             />
           }
         >
-          <LineChart
-            labels={bucketLabels}
-            tooltipTitles={trendTitles}
-            series={[
-              { key: 'invoiced', label: t('dashboard.revenue.invoiced'), values: trend(data.series.invoiced), color: S1 },
-              { key: 'collected', label: t('dashboard.revenue.collected'), values: trend(data.series.collected), color: S2 },
-            ]}
-            format={(n) => formatLkr(n)}
-            axisFormat={axisLkr}
-            ariaLabel={t('dashboard.revenue.title')}
-            height={340}
-          />
+          {allZero(data.series.invoiced, data.series.collected) ? (
+            <NoChartData label={t('dashboard.noData')} />
+          ) : (
+            <LineChart
+              labels={bucketLabels}
+              tooltipTitles={trendTitles}
+              series={[
+                { key: 'invoiced', label: t('dashboard.revenue.invoiced'), values: trend(data.series.invoiced), color: S1 },
+                { key: 'collected', label: t('dashboard.revenue.collected'), values: trend(data.series.collected), color: S2 },
+              ]}
+              format={(n) => formatLkr(n)}
+              axisFormat={axisLkr}
+              ariaLabel={t('dashboard.revenue.title')}
+              height={340}
+            />
+          )}
         </Panel>
 
         {/* On a phone the to-do list comes before the chart. */}
@@ -608,14 +630,14 @@ function DashboardBody({ data }: { data: BusinessInsights }) {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm text-ink">{item.label}</span>
-                        <span className="flex items-center gap-1 text-[11px] text-ink/50">
+                        <span className="flex items-center gap-1 text-xs text-muted">
                           <sev.Icon className="h-3 w-3" style={{ color: sev.color }} aria-hidden />
                           {t(`dashboard.severity.${item.severity}`)}
-                          {item.detail && <span className="text-ink/60">· {item.detail}</span>}
+                          {item.detail && <span className="text-muted">· {item.detail}</span>}
                         </span>
                       </span>
                       <span className="text-lg font-bold tabular-nums text-ink">{int(item.count)}</span>
-                      <ArrowRight className="h-4 w-4 text-ink/30 transition-transform group-hover:translate-x-0.5 group-hover:text-ink/60" aria-hidden />
+                      <ArrowRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-muted" aria-hidden />
                     </Link>
                   </li>
                 );
@@ -640,7 +662,7 @@ function DashboardBody({ data }: { data: BusinessInsights }) {
           />
           <div className="mt-5 grid grid-cols-2 gap-3 border-t border-border pt-4">
             <div>
-              <div className="flex items-center gap-1 text-xs text-ink/55">
+              <div className="flex items-center gap-1 text-xs text-muted">
                 <Clock3 className="h-3.5 w-3.5" aria-hidden />
                 {t('dashboard.funnel.firstResponse')}
               </div>
@@ -653,15 +675,13 @@ function DashboardBody({ data }: { data: BusinessInsights }) {
               </div>
             </div>
             <div>
-              <div className="text-xs text-ink/55">{t('dashboard.funnel.openNow')}</div>
+              <div className="text-xs text-muted">{t('dashboard.funnel.openNow')}</div>
               <div className="mt-0.5 text-lg font-bold text-ink">{int(req.open.NEW + req.open.IN_PROGRESS + req.open.INTRODUCED)}</div>
-              <div className="text-[11px] text-ink/50">
-                {t('dashboard.funnel.openSplit', { n: req.open.NEW, p: req.open.IN_PROGRESS, i: req.open.INTRODUCED })}
-              </div>
+              <div className="text-xs text-muted">{t('dashboard.funnel.openSplit', { n: req.open.NEW, p: req.open.IN_PROGRESS, i: req.open.INTRODUCED })}</div>
             </div>
           </div>
           <div className="mt-4">
-            <div className="mb-1.5 text-xs text-ink/55">{t('dashboard.funnel.sources')}</div>
+            <div className="mb-1.5 text-xs text-muted">{t('dashboard.funnel.sources')}</div>
             <SplitBar
               parts={[
                 { key: 'WEB', label: t('dashboard.source.WEB'), value: req.sources.WEB, color: S1 },
@@ -684,21 +704,25 @@ function DashboardBody({ data }: { data: BusinessInsights }) {
             />
           }
         >
-          <LineChart
-            labels={bucketLabels}
-            tooltipTitles={trendTitles}
-            series={[
-              { key: 'requests', label: t('dashboard.demand.requests'), values: trend(data.series.requests), color: S1 },
-              { key: 'placements', label: t('dashboard.demand.placements'), values: trend(data.series.placements), color: S2 },
-            ]}
-            format={int}
-            ariaLabel={t('dashboard.demand.title')}
-            height={220}
-          />
+          {allZero(data.series.requests, data.series.placements) ? (
+            <NoChartData label={t('dashboard.noData')} />
+          ) : (
+            <LineChart
+              labels={bucketLabels}
+              tooltipTitles={trendTitles}
+              series={[
+                { key: 'requests', label: t('dashboard.demand.requests'), values: trend(data.series.requests), color: S1 },
+                { key: 'placements', label: t('dashboard.demand.placements'), values: trend(data.series.placements), color: S2 },
+              ]}
+              format={int}
+              ariaLabel={t('dashboard.demand.title')}
+              height={220}
+            />
+          )}
           <div className="mt-5 border-t border-border pt-4">
-            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-ink/55">{t('dashboard.closeReasons.title')}</h3>
+            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{t('dashboard.closeReasons.title')}</h3>
             {req.closeReasons.length === 0 ? (
-              <p className="text-sm text-ink/50">{t('dashboard.noData')}</p>
+              <p className="text-sm text-muted">{t('dashboard.noData')}</p>
             ) : (
               <div className="grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
                 {[0, 1].map((half) => {
@@ -737,17 +761,24 @@ function DashboardBody({ data }: { data: BusinessInsights }) {
             />
           }
         >
-          <ColumnChart
-            labels={upcoming.map((u, i) => (i === 0 ? t('dashboard.today') : date(u.date, locale, { day: 'numeric' })))}
-            tooltipTitles={upcoming.map((u) => date(u.date, locale, { weekday: 'long', day: 'numeric', month: 'short' }))}
-            series={[
-              { key: 'scheduled', label: t('dashboard.upcoming.scheduled'), values: upcoming.map((u) => u.scheduled), color: S1 },
-              { key: 'draft', label: t('dashboard.upcoming.draft'), values: upcoming.map((u) => u.draft), color: S2 },
-            ]}
-            format={int}
-            highlightFirst
-            ariaLabel={t('dashboard.upcoming.title')}
-          />
+          {allZero(
+            upcoming.map((u) => u.scheduled),
+            upcoming.map((u) => u.draft),
+          ) ? (
+            <NoChartData label={t('dashboard.noData')} />
+          ) : (
+            <ColumnChart
+              labels={upcoming.map((u, i) => (i === 0 ? t('dashboard.today') : date(u.date, locale, { day: 'numeric' })))}
+              tooltipTitles={upcoming.map((u) => date(u.date, locale, { weekday: 'long', day: 'numeric', month: 'short' }))}
+              series={[
+                { key: 'scheduled', label: t('dashboard.upcoming.scheduled'), values: upcoming.map((u) => u.scheduled), color: S1 },
+                { key: 'draft', label: t('dashboard.upcoming.draft'), values: upcoming.map((u) => u.draft), color: S2 },
+              ]}
+              format={int}
+              highlightFirst
+              ariaLabel={t('dashboard.upcoming.title')}
+            />
+          )}
         </Panel>
 
         <Panel title={t('dashboard.aging.title')} subtitle={t('dashboard.aging.subtitle', { amount: formatLkr(agingTotal) })}>
@@ -757,7 +788,7 @@ function DashboardBody({ data }: { data: BusinessInsights }) {
               key: b.key,
               label: (
                 <span>
-                  {t(`dashboard.aging.${b.key}`)} <span className="text-ink/45">· {t('dashboard.aging.invoices', { n: b.count })}</span>
+                  {t(`dashboard.aging.${b.key}`)} <span className="text-muted">· {t('dashboard.aging.invoices', { n: b.count })}</span>
                 </span>
               ),
               value: b.amount,
@@ -767,8 +798,8 @@ function DashboardBody({ data }: { data: BusinessInsights }) {
               color: `var(--viz-ramp-${i + 1})`,
             }))}
           />
-          <div className="mt-4 flex items-center gap-2 rounded-lg bg-paper px-3 py-2 text-xs text-ink/65">
-            <HandCoins className="h-4 w-4 shrink-0 text-ink/50" aria-hidden />
+          <div className="mt-4 flex items-center gap-2 rounded-lg bg-paper px-3 py-2 text-xs text-muted">
+            <HandCoins className="h-4 w-4 shrink-0 text-muted" aria-hidden />
             {t('dashboard.aging.note')}
           </div>
         </Panel>
@@ -786,7 +817,7 @@ function DashboardBody({ data }: { data: BusinessInsights }) {
             />
           </div>
           {data.demandSupply.length === 0 ? (
-            <p className="text-sm text-ink/50">{t('dashboard.noData')}</p>
+            <p className="text-sm text-muted">{t('dashboard.noData')}</p>
           ) : (
             <PairedBars
               rows={data.demandSupply.map((r) => ({ key: String(r.districtId), label: r.district, a: r.requests, b: r.activeCaregivers }))}
@@ -805,7 +836,7 @@ function DashboardBody({ data }: { data: BusinessInsights }) {
               return { key, label: t(`caregivers.status.${key}`), value: count, display: int(count), color: `var(--viz-ramp-${Math.min(5, i + 1)})` };
             })}
           />
-          <p className="mt-3 text-[11px] text-ink/50">
+          <p className="mt-3 text-xs text-muted">
             {t('dashboard.pipeline.inactive', {
               n: int(data.caregiverPipeline.filter((p) => ['INACTIVE', 'SUSPENDED', 'REJECTED'].includes(p.key)).reduce((s, p) => s + p.count, 0)),
             })}
@@ -814,7 +845,7 @@ function DashboardBody({ data }: { data: BusinessInsights }) {
 
         <Panel title={t('dashboard.top.title')} subtitle={t('dashboard.top.subtitle')} className="lg:col-span-2 xl:col-span-1">
           {data.topCaregivers.length === 0 ? (
-            <p className="text-sm text-ink/50">{t('dashboard.noData')}</p>
+            <p className="text-sm text-muted">{t('dashboard.noData')}</p>
           ) : (
             <ol className="space-y-3">
               {data.topCaregivers.map((c, i) => {
@@ -827,9 +858,9 @@ function DashboardBody({ data }: { data: BusinessInsights }) {
                           {i + 1}
                         </span>
                         <span className="min-w-0 flex-1 truncate text-sm text-ink group-hover:underline">{c.name}</span>
-                        <span className="text-right text-xs text-ink/55">
+                        <span className="text-right text-xs text-muted">
                           <span className="text-sm font-semibold tabular-nums text-ink">{int(c.hours)}</span> {t('dashboard.top.hours')}
-                          <span className="ml-1 text-ink/40">· {t('dashboard.top.shifts', { n: c.shifts })}</span>
+                          <span className="ml-1 text-muted">· {t('dashboard.top.shifts', { n: c.shifts })}</span>
                         </span>
                       </div>
                       <div className="ml-10 mt-1 h-1.5 overflow-hidden rounded-r bg-paper">

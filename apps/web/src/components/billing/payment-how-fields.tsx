@@ -101,7 +101,7 @@ export function PaymentHowFields({ idPrefix, value, onChange }: { idPrefix: stri
               ))}
             </Select>
           ) : (
-            <p className="text-xs text-ink/60">
+            <p className="text-xs text-muted">
               {t('billing.payments.noAccounts')}{' '}
               {user?.role === 'ADMIN' && (
                 <Link href="/settings/billing" className="text-brand-dark hover:underline">

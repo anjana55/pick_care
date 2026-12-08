@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
-// NOTE: this file is duplicated verbatim in apps/web (the staff portal).
-// Change both together, or the two apps drift apart visually.
+// NOTE: this file is duplicated in apps/web (the staff portal), apart from the
+// fontSize block below. Change both together, or the two apps drift apart visually.
 module.exports = {
   content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
@@ -17,6 +17,10 @@ module.exports = {
       colors: {
         paper: 'rgb(var(--color-paper, 242 246 246) / <alpha-value>)', // #F2F6F6, 9.72:1 with ink
         ink: '#374046', //    10.58:1 on white
+        // Secondary text. Use these instead of fading ink with opacity: ink/50 and
+        // ink/60 measured 2.6:1 and 3.4:1, below the WCAG AA minimum of 4.5:1.
+        muted: '#5B666D', //  5.89:1 on white, 5.41:1 on paper - helper text, captions, meta lines
+        subtle: '#66727A', // 4.94:1 on white, 4.54:1 on paper - placeholders, disabled text
         border: 'rgb(var(--color-border, 202 219 219) / <alpha-value>)', // #CADBDB, decorative hairline
         brand: {
           DEFAULT: 'rgb(var(--color-brand, 15 92 92) / <alpha-value>)', // #0F5C5C teal, 7.76:1 with white text
@@ -32,6 +36,13 @@ module.exports = {
           DEFAULT: '#A6402F', // 6.18:1 with white text
           light: '#F3DDD8',
         },
+      },
+      // The one deliberate difference from apps/web: families and caregivers read
+      // these pages, often on a phone, so the two small steps are a pixel larger
+      // here than in the staff app (Tailwind's defaults are 12px and 14px).
+      fontSize: {
+        xs: ['0.8125rem', { lineHeight: '1.125rem' }], // 13px / 18px
+        sm: ['0.9375rem', { lineHeight: '1.375rem' }], // 15px / 22px
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],

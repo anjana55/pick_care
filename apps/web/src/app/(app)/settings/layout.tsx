@@ -44,7 +44,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
   }, [loading, user, sections.length, allowed, router]);
 
   if (loading || !user || !allowed) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   const subtitle = user.role === 'ADMIN' ? t('settings.subtitle') : t('settings.subtitleStaff');
@@ -53,7 +53,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
     return (
       <div>
         <h1 className="mb-1 text-2xl font-semibold text-ink">{t('settings.title')}</h1>
-        <p className="mb-8 max-w-3xl text-sm text-ink/60">{subtitle}</p>
+        <p className="mb-8 max-w-3xl text-sm text-muted">{subtitle}</p>
         <SettingsOverview groups={groups} />
       </div>
     );
@@ -62,7 +62,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
   return (
     <div>
       <h1 className="mb-1 text-2xl font-semibold text-ink">{t('settings.title')}</h1>
-      <p className="mb-6 text-sm text-ink/60">{subtitle}</p>
+      <p className="mb-6 text-sm text-muted">{subtitle}</p>
 
       <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
         {/* Narrow screens: back to the overview, or straight to another section from one grouped drop-down. */}
@@ -71,7 +71,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
             href="/settings"
             aria-label={t('settings.allSettings')}
             title={t('settings.allSettings')}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-white text-ink/70 hover:bg-paper hover:text-ink"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-white text-muted hover:bg-paper hover:text-ink"
           >
             <LayoutGrid size={18} aria-hidden />
           </Link>
@@ -103,7 +103,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
             </Link>
             {groups.map((g) => (
               <div key={g.key} className="rounded-lg border border-border bg-white p-1.5 shadow-sm">
-                <p className="mb-1 flex items-center gap-1.5 px-2 pt-0.5 text-[11px] font-semibold uppercase tracking-wide text-ink/45">
+                <p className="mb-1 flex items-center gap-1.5 px-2 pt-0.5 text-xs font-semibold uppercase tracking-wide text-muted">
                   <g.icon size={13} aria-hidden />
                   {t(g.key)}
                 </p>
@@ -120,7 +120,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
                             current ? 'bg-brand font-medium text-white shadow-sm' : 'text-ink/75 hover:bg-brand-light hover:text-brand-dark',
                           )}
                         >
-                          <s.icon size={17} aria-hidden className={current ? 'text-white' : 'text-ink/50'} />
+                          <s.icon size={17} aria-hidden className={current ? 'text-white' : 'text-muted'} />
                           <span className="truncate">{t(s.key)}</span>
                         </Link>
                       </li>
@@ -145,8 +145,8 @@ function SettingsOverview({ groups }: { groups: SettingsGroup[] }) {
     <div className="space-y-8">
       {groups.map((g) => (
         <section key={g.key} aria-labelledby={`settings-group-${g.key}`}>
-          <h2 id={`settings-group-${g.key}`} className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-ink/55">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-paper text-ink/60">
+          <h2 id={`settings-group-${g.key}`} className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-paper text-muted">
               <g.icon size={15} aria-hidden />
             </span>
             {t(g.key)}
@@ -163,9 +163,9 @@ function SettingsOverview({ groups }: { groups: SettingsGroup[] }) {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-medium text-ink">{t(s.key)}</span>
-                    <span className="mt-0.5 block text-sm leading-snug text-ink/60">{t(s.desc)}</span>
+                    <span className="mt-0.5 block text-sm leading-snug text-muted">{t(s.desc)}</span>
                   </span>
-                  <ChevronRight size={18} aria-hidden className="shrink-0 text-ink/30 transition-colors group-hover:text-brand-dark" />
+                  <ChevronRight size={18} aria-hidden className="shrink-0 text-muted transition-colors group-hover:text-brand-dark" />
                 </Link>
               </li>
             ))}

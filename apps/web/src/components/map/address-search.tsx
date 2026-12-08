@@ -121,9 +121,9 @@ export function AddressSearch({
         onKeyDown={onKey}
         onFocus={() => results && setOpen(true)}
         onBlur={() => window.setTimeout(() => setOpen(false), 150)}
-        className="w-full rounded border border-ink/20 bg-white px-3 py-2 text-base text-ink placeholder:text-ink/40 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+        className="w-full rounded border border-ink/20 bg-white px-3 py-2 text-base text-ink placeholder:text-subtle focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
       />
-      <p aria-live="polite" className="mt-1 min-h-[1.25rem] text-xs text-ink/60">
+      <p aria-live="polite" className="mt-1 min-h-[1.25rem] text-xs text-muted">
         {busy ? labels.searching : failed ? <span className="text-red-700">{labels.error}</span> : picked ? labels.next[picked.precision] : ''}
       </p>
       {showList && (
@@ -132,7 +132,7 @@ export function AddressSearch({
           role="listbox"
           className="absolute left-0 right-0 top-[4.25rem] z-20 max-h-72 overflow-auto rounded border border-ink/15 bg-white py-1 shadow-lg"
         >
-          {results!.length === 0 && <li className="px-3 py-2 text-sm text-ink/60">{labels.noMatches}</li>}
+          {results!.length === 0 && <li className="px-3 py-2 text-sm text-muted">{labels.noMatches}</li>}
           {results!.map((m, i) => (
             <li
               key={`${m.source}-${m.latitude}-${m.longitude}-${m.label}`}
@@ -145,12 +145,12 @@ export function AddressSearch({
             >
               <span className="min-w-0">
                 <span className="block truncate text-sm font-medium text-ink">{m.label}</span>
-                {m.detail && <span className="block truncate text-xs text-ink/60">{m.detail}</span>}
+                {m.detail && <span className="block truncate text-xs text-muted">{m.detail}</span>}
               </span>
-              <span className="shrink-0 rounded bg-ink/5 px-1.5 py-0.5 text-[11px] text-ink/60">{labels.precision[m.precision]}</span>
+              <span className="shrink-0 rounded bg-ink/5 px-1.5 py-0.5 text-xs text-muted">{labels.precision[m.precision]}</span>
             </li>
           ))}
-          {partial && <li className="border-t border-ink/10 px-3 py-1.5 text-xs text-ink/50">{labels.mapSearchUnavailable}</li>}
+          {partial && <li className="border-t border-ink/10 px-3 py-1.5 text-xs text-muted">{labels.mapSearchUnavailable}</li>}
         </ul>
       )}
     </div>

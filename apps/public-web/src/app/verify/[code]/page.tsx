@@ -27,7 +27,7 @@ export default function VerifyCertificatePage() {
       <SiteHeader />
       <main className="mx-auto w-full max-w-xl flex-1 px-4 py-10">
         <h1 className="text-2xl font-bold text-ink">{t('verify.title')}</h1>
-        <p className="mt-1 text-sm text-ink/60">{t('verify.intro')}</p>
+        <p className="mt-1 text-sm text-muted">{t('verify.intro')}</p>
 
         <div className="mt-6 rounded-lg border border-border bg-white p-6" aria-live="polite">
           {isLoading && wellFormed && <div className="h-24 animate-pulse rounded bg-paper" aria-hidden />}
@@ -36,7 +36,7 @@ export default function VerifyCertificatePage() {
               <ShieldX className="h-8 w-8 shrink-0 text-danger" aria-hidden />
               <div>
                 <p className="font-semibold text-ink">{t('verify.notFound')}</p>
-                <p className="mt-1 text-sm text-ink/60">{t('verify.notFoundHelp')}</p>
+                <p className="mt-1 text-sm text-muted">{t('verify.notFoundHelp')}</p>
               </div>
             </div>
           )}
@@ -51,7 +51,7 @@ export default function VerifyCertificatePage() {
                 )}
                 <div>
                   <p className="font-semibold text-ink">{data.status === 'VALID' ? t('verify.valid') : t('verify.revoked')}</p>
-                  <p className="mt-1 text-sm text-ink/60">{data.status === 'VALID' ? t('verify.validHelp') : t('verify.revokedHelp')}</p>
+                  <p className="mt-1 text-sm text-muted">{data.status === 'VALID' ? t('verify.validHelp') : t('verify.revokedHelp')}</p>
                 </div>
               </div>
               <dl className="mt-5 divide-y divide-border rounded border border-border text-sm">
@@ -62,12 +62,12 @@ export default function VerifyCertificatePage() {
                   [t('verify.issued'), fmtDate(data.issuedOn, locale)],
                 ].map(([label, value]) => (
                   <div key={label} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3 px-3 py-2">
-                    <dt className="text-ink/60">{label}</dt>
+                    <dt className="text-muted">{label}</dt>
                     <dd className="font-medium text-ink">{value}</dd>
                   </div>
                 ))}
               </dl>
-              <p className="mt-4 text-xs text-ink/50">{t('verify.note')}</p>
+              <p className="mt-4 text-xs text-muted">{t('verify.note')}</p>
             </div>
           )}
         </div>

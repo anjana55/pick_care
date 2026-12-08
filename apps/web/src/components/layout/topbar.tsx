@@ -19,7 +19,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
       <div className="flex min-w-0 items-center gap-3">
         <button
           onClick={onMenu}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded text-ink/60 hover:bg-paper hover:text-ink md:hidden"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded text-muted hover:bg-paper hover:text-ink md:hidden"
           aria-label={t('nav.openMenu')}
         >
           <Menu size={18} />

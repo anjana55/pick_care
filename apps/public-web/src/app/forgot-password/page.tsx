@@ -47,10 +47,10 @@ function ForgotPasswordInner() {
             <div className="text-center">
               <MailCheck size={40} className="mx-auto mb-4 text-brand" aria-hidden />
               <h1 className="mb-2 text-lg font-semibold text-ink">{t('passwordReset.sentTitle')}</h1>
-              <p role="status" className="text-sm text-ink/70">
+              <p role="status" className="text-sm text-muted">
                 {sent}
               </p>
-              <p className="mt-3 text-xs text-ink/50">{t('passwordReset.sentHint')}</p>
+              <p className="mt-3 text-xs text-muted">{t('passwordReset.sentHint')}</p>
               <Link href={loginPathFor(who)} className="mt-6 inline-block text-sm font-medium text-brand-dark hover:underline">
                 {t('passwordReset.backToLogin')}
               </Link>
@@ -58,7 +58,7 @@ function ForgotPasswordInner() {
           ) : (
             <>
               <h1 className="text-lg font-semibold text-ink">{t('passwordReset.forgotTitle')}</h1>
-              <p className="mt-1 text-sm text-ink/60">{t('passwordReset.forgotBody')}</p>
+              <p className="mt-1 text-sm text-muted">{t('passwordReset.forgotBody')}</p>
               <form
                 className="mt-6 space-y-4"
                 onSubmit={(e) => {
@@ -75,10 +75,10 @@ function ForgotPasswordInner() {
                     {error}
                   </p>
                 )}
-                <Button type="submit" className="w-full" disabled={!email.trim() || pending}>
+                <Button type="submit" className="w-full" disabled={pending}>
                   {pending ? t('common.loading') : t('passwordReset.sendLink')}
                 </Button>
-                <p className="text-center text-xs text-ink/50">{t('passwordReset.whatsappHint')}</p>
+                <p className="text-center text-xs text-muted">{t('passwordReset.whatsappHint')}</p>
                 <p className="text-center text-sm">
                   <Link href={loginPathFor(who)} className="font-medium text-brand-dark hover:underline">
                     {t('passwordReset.backToLogin')}

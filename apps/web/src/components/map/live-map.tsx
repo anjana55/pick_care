@@ -131,7 +131,7 @@ export function LiveMap({
   return (
     <div className={className ?? 'relative h-64 w-full overflow-hidden rounded border border-ink/10'}>
       <div ref={container} role="region" aria-label={label} className="h-full w-full" />
-      {failed && <p className="absolute inset-0 flex items-center justify-center bg-paper/90 p-4 text-center text-sm text-ink/60">{failedText}</p>}
+      {failed && <p className="absolute inset-0 flex items-center justify-center bg-paper/90 p-4 text-center text-sm text-muted">{failedText}</p>}
     </div>
   );
 }

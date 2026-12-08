@@ -102,13 +102,13 @@ function ReferenceInner() {
       <SiteHeader maxWidth="sm" />
       <div className="flex flex-1 items-center justify-center px-4 py-10">
         <div className="w-full max-w-md rounded-lg border border-border bg-white p-8">
-          {state.status === 'checking' && <p className="text-center text-sm text-ink/60">{t('common.loading')}</p>}
+          {state.status === 'checking' && <p className="text-center text-sm text-muted">{t('common.loading')}</p>}
 
           {state.status === 'invalid' && (
             <div className="text-center">
               <XCircle size={40} className="mx-auto mb-4 text-danger" aria-hidden />
               <h1 className="mb-2 text-lg font-semibold text-ink">{t('reference.invalidTitle')}</h1>
-              <p className="text-sm text-ink/60">{t('reference.invalidBody')}</p>
+              <p className="text-sm text-muted">{t('reference.invalidBody')}</p>
             </div>
           )}
 
@@ -116,14 +116,14 @@ function ReferenceInner() {
             <div className="text-center">
               <CheckCircle2 size={40} className="mx-auto mb-4 text-brand" aria-hidden />
               <h1 className="mb-2 text-lg font-semibold text-ink">{t('reference.doneTitle')}</h1>
-              <p className="text-sm text-ink/60">{t('reference.doneBody')}</p>
+              <p className="text-sm text-muted">{t('reference.doneBody')}</p>
             </div>
           )}
 
           {state.status === 'ready' && (
             <>
               <h1 className="text-lg font-semibold text-ink">{t('reference.title', { name: state.check.refereeName })}</h1>
-              <p className="mt-1 text-sm text-ink/60">{t('reference.intro', { caregiver: state.check.caregiverName })}</p>
+              <p className="mt-1 text-sm text-muted">{t('reference.intro', { caregiver: state.check.caregiverName })}</p>
               <form
                 className="mt-6 space-y-5"
                 onSubmit={(e) => {
@@ -171,7 +171,7 @@ function ReferenceInner() {
                 <Button type="submit" className="w-full" disabled={!complete || pending}>
                   {pending ? t('common.loading') : t('reference.send')}
                 </Button>
-                <p className="text-center text-xs text-ink/50">{t('reference.privacy')}</p>
+                <p className="text-center text-xs text-muted">{t('reference.privacy')}</p>
               </form>
             </>
           )}

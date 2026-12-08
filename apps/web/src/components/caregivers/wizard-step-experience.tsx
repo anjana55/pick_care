@@ -44,23 +44,23 @@ export function ExperienceStep({ caregiverId, onNext, onBack }: { caregiverId: s
   return (
     <div className="space-y-6">
       <div className="space-y-3">
-        {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
+        {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
         {experiences?.map((e) => (
           <div key={e.id} className="flex items-center justify-between rounded border border-border px-4 py-3">
             <div>
               <div className="text-sm font-medium text-ink">
                 {e.role} · {e.employerOrClient}
               </div>
-              <div className="text-xs text-ink/50">
+              <div className="text-xs text-muted">
                 {e.country} · {e.startDate?.slice(0, 10)} — {e.endDate ? e.endDate.slice(0, 10) : t('caregivers.me.experience.present')}
               </div>
             </div>
-            <button onClick={() => removeMutation.mutate(e.id)} className="text-ink/40 hover:text-danger">
+            <button onClick={() => removeMutation.mutate(e.id)} className="text-muted hover:text-danger">
               <Trash2 size={16} />
             </button>
           </div>
         ))}
-        {experiences?.length === 0 && <p className="text-sm text-ink/40">{t('caregivers.me.experience.noExperienceYet')}</p>}
+        {experiences?.length === 0 && <p className="text-sm text-muted">{t('caregivers.me.experience.noExperienceYet')}</p>}
       </div>
 
       <div className="rounded border border-dashed border-border p-4">

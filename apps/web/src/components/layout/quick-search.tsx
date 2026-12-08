@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils';
 /** How many of each kind to show: enough to find a record by name, short enough to read at a glance. */
 const PER_KIND = 4;
 const MIN_CHARS = 2;
-const KEY = 'rounded border border-border bg-white px-1.5 py-0.5 font-sans text-[11px] font-medium text-ink/60';
+const KEY = 'rounded border border-border bg-white px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted';
 
 interface Hit {
   href: string;
@@ -148,7 +148,7 @@ export function QuickSearch() {
         onClick={() => setOpen(true)}
         aria-label={t('quickSearch.open')}
         aria-keyshortcuts="Control+K Meta+K"
-        className="flex h-9 shrink-0 items-center gap-2 rounded-lg border border-border bg-paper px-2.5 text-sm text-ink/55 transition-colors hover:border-brand/40 hover:bg-white hover:text-ink sm:w-64 sm:px-3"
+        className="flex h-9 shrink-0 items-center gap-2 rounded-lg border border-border bg-paper px-2.5 text-sm text-muted transition-colors hover:border-brand/40 hover:bg-white hover:text-ink sm:w-64 sm:px-3"
       >
         <Search size={16} aria-hidden />
         <span className="hidden flex-1 text-left sm:inline">{t('quickSearch.open')}</span>
@@ -238,12 +238,12 @@ function QuickSearchDialog({ onClose }: { onClose: () => void }) {
             aria-label={t('quickSearch.open')}
             aria-controls="quick-search-results"
             style={{ outline: 'none' }}
-            className="h-14 w-full min-w-0 border-0 bg-transparent text-base text-ink placeholder:text-ink/40"
+            className="h-14 w-full min-w-0 border-0 bg-transparent text-base text-ink placeholder:text-subtle"
           />
           <button
             type="button"
             onClick={onClose}
-            className="shrink-0 rounded border border-border bg-paper px-2 py-0.5 text-[11px] font-medium text-ink/55 hover:text-ink"
+            className="shrink-0 rounded border border-border bg-paper px-2 py-0.5 text-[11px] font-medium text-muted hover:text-ink"
             aria-label={t('quickSearch.toClose')}
           >
             Esc
@@ -253,10 +253,10 @@ function QuickSearchDialog({ onClose }: { onClose: () => void }) {
         <div id="quick-search-results" className="max-h-[55vh] overflow-y-auto" aria-live="polite">
           {!ready && (
             <div className="px-5 py-8 text-center">
-              <p className="text-sm text-ink/60">{t('quickSearch.idle')}</p>
+              <p className="text-sm text-muted">{t('quickSearch.idle')}</p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
                 {kinds.map((k) => (
-                  <span key={k.key} className="inline-flex items-center gap-1.5 rounded-full bg-paper px-3 py-1 text-xs font-medium text-ink/65">
+                  <span key={k.key} className="inline-flex items-center gap-1.5 rounded-full bg-paper px-3 py-1 text-xs font-medium text-muted">
                     <k.icon size={13} aria-hidden />
                     {t(k.label)}
                   </span>
@@ -266,8 +266,8 @@ function QuickSearchDialog({ onClose }: { onClose: () => void }) {
           )}
           {ready && groups && shown.length === 0 && !isFetching && (
             <div className="px-5 py-10 text-center">
-              <SearchX size={28} className="mx-auto text-ink/30" aria-hidden />
-              <p className="mt-3 text-sm text-ink/65">{t('quickSearch.none', { term })}</p>
+              <SearchX size={28} className="mx-auto text-muted" aria-hidden />
+              <p className="mt-3 text-sm text-muted">{t('quickSearch.none', { term })}</p>
             </div>
           )}
           {shown.length > 0 && (
@@ -276,7 +276,7 @@ function QuickSearchDialog({ onClose }: { onClose: () => void }) {
                 const offset = shown.slice(0, g).reduce((n, prev) => n + prev.hits.length, 0);
                 return (
                   <div key={kind.key} className="mb-1 last:mb-0">
-                    <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-ink/45">{t(kind.label)}</p>
+                    <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-muted">{t(kind.label)}</p>
                     <ul>
                       {hits.map((hit, h) => {
                         const i = offset + h;
@@ -293,14 +293,14 @@ function QuickSearchDialog({ onClose }: { onClose: () => void }) {
                               <span
                                 className={cn(
                                   'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
-                                  current ? 'bg-white text-brand-dark' : 'bg-paper text-ink/50',
+                                  current ? 'bg-white text-brand-dark' : 'bg-paper text-muted',
                                 )}
                               >
                                 <kind.icon size={16} aria-hidden />
                               </span>
                               <span className="min-w-0 flex-1">
                                 <span className={cn('block truncate text-sm font-medium', current ? 'text-brand-dark' : 'text-ink')}>{hit.title}</span>
-                                {hit.detail && <span className="block truncate text-xs text-ink/55">{hit.detail}</span>}
+                                {hit.detail && <span className="block truncate text-xs text-muted">{hit.detail}</span>}
                               </span>
                               {current && <CornerDownLeft size={15} className="shrink-0 text-brand-dark/70" aria-hidden />}
                             </button>
@@ -316,7 +316,7 @@ function QuickSearchDialog({ onClose }: { onClose: () => void }) {
         </div>
 
         {/* Keys: for people who never touch the mouse. Hidden on phones, where there are none. */}
-        <div className="hidden items-center gap-4 border-t border-border bg-paper px-5 py-2 text-xs text-ink/55 sm:flex">
+        <div className="hidden items-center gap-4 border-t border-border bg-paper px-5 py-2 text-xs text-muted sm:flex">
           <span className="inline-flex items-center gap-1.5">
             <kbd className={KEY}>↑</kbd>
             <kbd className={KEY}>↓</kbd>

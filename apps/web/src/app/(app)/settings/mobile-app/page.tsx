@@ -88,7 +88,7 @@ export default function MobileAppSettingsPage() {
   }, [settings, draft]);
 
   if (authLoading || !user || user.role !== 'ADMIN' || isLoading || !draft || !settings) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   const set = (platform: AppPlatform, key: keyof PlatformDraft, value: string) => {
@@ -141,11 +141,11 @@ export default function MobileAppSettingsPage() {
   return (
     <div className="max-w-3xl">
       <h2 className="mb-1 text-lg font-semibold text-ink">{t('mobileAppAdmin.title')}</h2>
-      <p className="mb-4 text-sm text-ink/60">{t('mobileAppAdmin.subtitle')}</p>
+      <p className="mb-4 text-sm text-muted">{t('mobileAppAdmin.subtitle')}</p>
 
       <div
         role="status"
-        className={`mb-6 rounded-md border px-4 py-3 text-sm ${anyCheck ? 'border-brand/30 bg-brand-light/40 text-brand-dark' : 'border-border bg-paper text-ink/70'}`}
+        className={`mb-6 rounded-md border px-4 py-3 text-sm ${anyCheck ? 'border-brand/30 bg-brand-light/40 text-brand-dark' : 'border-border bg-paper text-muted'}`}
       >
         {anyCheck ? t('mobileAppAdmin.statusOn') : t('mobileAppAdmin.statusOff')}
       </div>
@@ -172,7 +172,7 @@ export default function MobileAppSettingsPage() {
                   onChange={(e) => set(platform, key, e.target.value)}
                   className={wide ? 'max-w-xl' : 'max-w-[10rem]'}
                 />
-                <p id={`${id}-hint`} className={`mt-1 text-xs ${problem ? 'text-danger' : 'text-ink/50'}`}>
+                <p id={`${id}-hint`} className={`mt-1 text-xs ${problem ? 'text-danger' : 'text-muted'}`}>
                   {problem ? t(`mobileAppAdmin.${problem}`) : hint}
                 </p>
               </div>
@@ -203,8 +203,8 @@ export default function MobileAppSettingsPage() {
             <CardTitle>{t('mobileAppAdmin.appLinks.title')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-sm text-ink/60">{t('mobileAppAdmin.appLinks.intro')}</p>
-            <p role="status" className={`text-sm ${linksOn ? 'text-brand-dark' : 'text-ink/60'}`}>
+            <p className="text-sm text-muted">{t('mobileAppAdmin.appLinks.intro')}</p>
+            <p role="status" className={`text-sm ${linksOn ? 'text-brand-dark' : 'text-muted'}`}>
               {linksOn ? t('mobileAppAdmin.appLinks.statusOn') : t('mobileAppAdmin.appLinks.statusOff')}
             </p>
             <div>
@@ -220,7 +220,7 @@ export default function MobileAppSettingsPage() {
                 onChange={(e) => setLinks('packageName', e.target.value)}
                 className="max-w-xl"
               />
-              <p id="links-package-hint" className={`mt-1 text-xs ${linkIssues.packageName ? 'text-danger' : 'text-ink/50'}`}>
+              <p id="links-package-hint" className={`mt-1 text-xs ${linkIssues.packageName ? 'text-danger' : 'text-muted'}`}>
                 {linkIssues.packageName ? t(`mobileAppAdmin.appLinks.${linkIssues.packageName}`) : t('mobileAppAdmin.appLinks.packageHint')}
               </p>
             </div>
@@ -238,7 +238,7 @@ export default function MobileAppSettingsPage() {
                 onChange={(e) => setLinks('certFingerprints', e.target.value)}
                 className="max-w-xl font-mono text-xs"
               />
-              <p id="links-fingerprints-hint" className={`mt-1 text-xs ${linkIssues.certFingerprints ? 'text-danger' : 'text-ink/50'}`}>
+              <p id="links-fingerprints-hint" className={`mt-1 text-xs ${linkIssues.certFingerprints ? 'text-danger' : 'text-muted'}`}>
                 {linkIssues.certFingerprints ? t(`mobileAppAdmin.appLinks.${linkIssues.certFingerprints}`) : t('mobileAppAdmin.appLinks.fingerprintsHint')}
               </p>
             </div>

@@ -21,9 +21,9 @@ function MethodRow({ label, value, detail, ok }: { label: string; value: string;
     <div className="flex flex-wrap items-baseline justify-between gap-2 py-3 first:pt-0 last:pb-0">
       <div>
         <div className="text-sm font-medium text-ink">{label}</div>
-        {detail && <div className="text-xs text-ink/50">{detail}</div>}
+        {detail && <div className="text-xs text-muted">{detail}</div>}
       </div>
-      <span className={ok ? 'text-sm text-brand-dark' : 'text-sm text-ink/40'}>{value}</span>
+      <span className={ok ? 'text-sm text-brand-dark' : 'text-sm text-muted'}>{value}</span>
     </div>
   );
 }
@@ -52,7 +52,7 @@ export function SignInAccessPanel({
   const [contactNotice, setContactNotice] = useState<string | null>(null);
 
   if (isLoading || !methods) {
-    return <p className="text-sm text-ink/50">{t('common.loading')}</p>;
+    return <p className="text-sm text-muted">{t('common.loading')}</p>;
   }
 
   const onIssue = () => {
@@ -68,7 +68,7 @@ export function SignInAccessPanel({
       <Card>
         <CardContent className="py-5">
           {!methods.hasAccount ? (
-            <p className="text-sm text-ink/70">{t('caregivers.signIn.noAccount')}</p>
+            <p className="text-sm text-muted">{t('caregivers.signIn.noAccount')}</p>
           ) : (
             <div className="divide-y divide-border">
               {(['GOOGLE', 'MICROSOFT', 'FACEBOOK'] as SocialProviderName[]).map((p) => {
@@ -107,12 +107,12 @@ export function SignInAccessPanel({
             </div>
           )}
           {methods.contactPhone && methods.contactPhone !== methods.phone && (
-            <p className="mt-4 text-xs text-ink/50">
+            <p className="mt-4 text-xs text-muted">
               {t('caregivers.signIn.contactPhone')} <span className="font-medium text-ink">{methods.contactPhone}</span>
             </p>
           )}
           {methods.lastLoginAt && (
-            <p className="mt-4 text-xs text-ink/50">
+            <p className="mt-4 text-xs text-muted">
               {t('caregivers.signIn.lastSignIn')} {formatDate(methods.lastLoginAt)}
             </p>
           )}
@@ -158,15 +158,15 @@ export function SignInAccessPanel({
         <Card>
           <CardContent className="py-5">
             <h3 className="text-sm font-semibold text-ink">{t('caregivers.signIn.unsecuredTitle')}</h3>
-            <p className="mt-1 text-sm text-ink/60">
+            <p className="mt-1 text-sm text-muted">
               {t('caregivers.signIn.unsecuredBody')} <span className="font-medium text-ink">{registrationNumber}</span>
             </p>
 
             {issued ? (
               <div className="mt-4 rounded border border-brand/30 bg-brand-light p-4">
-                <div className="text-xs text-ink/60">{t('caregivers.signIn.codeLabel')}</div>
+                <div className="text-xs text-muted">{t('caregivers.signIn.codeLabel')}</div>
                 <div className="mt-1 select-all font-semibold tracking-[0.2em] text-2xl text-brand-dark">{issued.code}</div>
-                <div className="mt-3 text-xs text-ink/60">{t('caregivers.signIn.claimUrlLabel')}</div>
+                <div className="mt-3 text-xs text-muted">{t('caregivers.signIn.claimUrlLabel')}</div>
                 <a
                   href={issued.claimUrl}
                   target="_blank"
@@ -175,18 +175,18 @@ export function SignInAccessPanel({
                 >
                   {issued.claimUrl}
                 </a>
-                <p className="mt-1 text-xs text-ink/60">
+                <p className="mt-1 text-xs text-muted">
                   {t('caregivers.signIn.claimUrlHint')} <span className="font-medium text-ink">{issued.registrationNumber}</span>
                 </p>
-                <p className="mt-2 text-xs text-ink/60">
+                <p className="mt-2 text-xs text-muted">
                   {t('caregivers.signIn.codeExpires')} {formatDate(issued.expiresAt)}. {t('caregivers.signIn.codeShownOnce')}
                 </p>
               </div>
             ) : (
               <>
-                <p className="mt-3 text-xs text-ink/50">{t('caregivers.signIn.issueHint')}</p>
+                <p className="mt-3 text-xs text-muted">{t('caregivers.signIn.issueHint')}</p>
                 {methods.staffClaimCodeExpiresAt && (
-                  <p className="mt-1 text-xs text-ink/50">
+                  <p className="mt-1 text-xs text-muted">
                     {t('caregivers.signIn.existingCode')} {formatDate(methods.staffClaimCodeExpiresAt)}
                   </p>
                 )}
@@ -246,7 +246,7 @@ function ResetSignInModal({ caregiverId, methods, onClose }: { caregiverId: stri
       <input type="checkbox" className="mt-1 h-4 w-4 accent-brand" checked={checked} onChange={onChange} />
       <span>
         <span className="block text-sm text-ink">{label}</span>
-        {hint && <span className="block text-xs text-ink/50">{hint}</span>}
+        {hint && <span className="block text-xs text-muted">{hint}</span>}
       </span>
     </label>
   );
@@ -255,7 +255,7 @@ function ResetSignInModal({ caregiverId, methods, onClose }: { caregiverId: stri
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4" role="dialog" aria-modal="true">
       <div className="w-full max-w-md rounded-lg border border-border bg-white p-6">
         <h3 className="mb-1 text-base font-semibold text-ink">{t('caregivers.signIn.resetTitle')}</h3>
-        <p className="mb-4 text-sm text-ink/60">{t('caregivers.signIn.resetBody')}</p>
+        <p className="mb-4 text-sm text-muted">{t('caregivers.signIn.resetBody')}</p>
 
         <div className="divide-y divide-border">
           {methods.providers.map((p) => (
@@ -286,7 +286,7 @@ function ResetSignInModal({ caregiverId, methods, onClose }: { caregiverId: stri
           )}
         </div>
 
-        <p className="mt-4 text-xs text-ink/50">{t('caregivers.signIn.resetSessionsNote')}</p>
+        <p className="mt-4 text-xs text-muted">{t('caregivers.signIn.resetSessionsNote')}</p>
         <FieldError message={error ?? undefined} />
 
         <div className="mt-5 flex justify-end gap-2">
@@ -354,13 +354,13 @@ function ChangeContactModal({
         <h3 id="change-contact-title" className="mb-1 text-base font-semibold text-ink">
           {t('caregivers.signIn.changeContactTitle')}
         </h3>
-        <p className="mb-4 text-sm text-ink/60">{t('caregivers.signIn.changeContactBody')}</p>
+        <p className="mb-4 text-sm text-muted">{t('caregivers.signIn.changeContactBody')}</p>
 
         <div className="space-y-4">
           <div>
             <Label htmlFor="change-contact-email">{t('caregivers.signIn.email')}</Label>
             <Input id="change-contact-email" type="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} />
-            {methods.providers.length > 0 && <p className="mt-1 text-xs text-ink/50">{t('caregivers.signIn.changeEmailProviderHint')}</p>}
+            {methods.providers.length > 0 && <p className="mt-1 text-xs text-muted">{t('caregivers.signIn.changeEmailProviderHint')}</p>}
           </div>
           <div>
             <Label htmlFor="change-contact-phone">{t('caregivers.signIn.phone')}</Label>
@@ -368,7 +368,7 @@ function ChangeContactModal({
           </div>
         </div>
 
-        <p className="mt-4 text-xs text-ink/50">{t('caregivers.signIn.changeContactNote')}</p>
+        <p className="mt-4 text-xs text-muted">{t('caregivers.signIn.changeContactNote')}</p>
         <FieldError message={error ?? undefined} />
 
         <div className="mt-5 flex justify-end gap-2">

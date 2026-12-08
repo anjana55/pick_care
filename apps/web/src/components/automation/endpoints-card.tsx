@@ -20,7 +20,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Input, Label, Select } from '@/components/ui/input';
 
 const CLASS_STYLES: Record<DataClass, string> = {
-  PUBLIC: 'bg-ink/10 text-ink/70',
+  PUBLIC: 'bg-ink/10 text-muted',
   PERSONAL: 'bg-accent-light text-accent',
   SENSITIVE: 'bg-danger-light text-danger',
 };
@@ -98,11 +98,11 @@ export function EndpointsCard({ overview }: { overview: AutomationOverview }) {
       <CardContent className="space-y-3 pt-5">
         <div>
           <h3 className="text-sm font-semibold text-ink">{t('automation.models.title')}</h3>
-          <p className="text-xs text-ink/60">{t('automation.models.hint')}</p>
+          <p className="text-xs text-muted">{t('automation.models.hint')}</p>
         </div>
 
         {overview.endpoints.length === 0 ? (
-          <p className="text-sm text-ink/60">{t('automation.models.none')}</p>
+          <p className="text-sm text-muted">{t('automation.models.none')}</p>
         ) : (
           <ul>
             {overview.endpoints.map((e) => (
@@ -110,12 +110,12 @@ export function EndpointsCard({ overview }: { overview: AutomationOverview }) {
                 <div className="min-w-0 flex-1 basis-64">
                   <p className="text-sm font-medium text-ink">
                     {e.name}
-                    {!e.enabled && <span className="ml-2 text-xs font-normal text-ink/50">{t('automation.models.off')}</span>}
+                    {!e.enabled && <span className="ml-2 text-xs font-normal text-muted">{t('automation.models.off')}</span>}
                   </p>
-                  <p className="truncate text-xs text-ink/60">
+                  <p className="truncate text-xs text-muted">
                     {t(`automation.models.providers.${e.provider}`)} · {e.model} · {e.baseUrl}
                   </p>
-                  <p className="text-xs text-ink/50">
+                  <p className="text-xs text-muted">
                     {e.usedBy.length
                       ? t('automation.models.usedBy', { list: e.usedBy.map((k) => t(`automation.functions.${k}.name`)).join(', ') })
                       : t('automation.models.unused')}
@@ -232,7 +232,7 @@ export function EndpointsCard({ overview }: { overview: AutomationOverview }) {
                   aria-describedby="ep-key-hint"
                 />
                 {draft.apiKeyHint && (
-                  <p id="ep-key-hint" className="mt-1 text-xs text-ink/50">
+                  <p id="ep-key-hint" className="mt-1 text-xs text-muted">
                     {t('automation.models.form.apiKeyKeep', { hint: draft.apiKeyHint })}
                   </p>
                 )}
@@ -247,7 +247,7 @@ export function EndpointsCard({ overview }: { overview: AutomationOverview }) {
                   </option>
                 ))}
               </Select>
-              <p id="ep-class-hint" className={cn('mt-1 text-xs', draft.clearedFor === 'SENSITIVE' ? 'text-danger' : 'text-ink/60')}>
+              <p id="ep-class-hint" className={cn('mt-1 text-xs', draft.clearedFor === 'SENSITIVE' ? 'text-danger' : 'text-muted')}>
                 {t(`automation.models.classHints.${draft.clearedFor}`)}
               </p>
             </div>

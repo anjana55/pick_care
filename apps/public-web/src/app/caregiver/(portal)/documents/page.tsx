@@ -136,7 +136,7 @@ export default function CaregiverDocumentsPage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-xl font-semibold text-ink">{t('portal.documents.title')}</h1>
-        <p className="mt-1 text-sm text-ink/60">{t('portal.documents.subtitle')}</p>
+        <p className="mt-1 text-sm text-muted">{t('portal.documents.subtitle')}</p>
       </div>
 
       <section className="rounded-lg border border-border bg-white p-5">
@@ -152,7 +152,7 @@ export default function CaregiverDocumentsPage() {
                 >
                   ✓
                 </span>
-                <span className={done ? 'text-ink' : 'text-ink/70'}>{t(`portal.documents.core.${item.label}`)}</span>
+                <span className={done ? 'text-ink' : 'text-muted'}>{t(`portal.documents.core.${item.label}`)}</span>
                 <span className="sr-only">{done ? t('portal.documents.haveIt') : t('portal.documents.missing')}</span>
               </li>
             );
@@ -206,11 +206,11 @@ export default function CaregiverDocumentsPage() {
             <div className="w-full max-w-xs">
               <Label htmlFor="expiresOn">{t('portal.documents.expiresOn')}</Label>
               <Input id="expiresOn" type="date" value={expiresOn} onChange={(e) => setExpiresOn(e.target.value)} />
-              <p className="mt-1 text-xs text-ink/50">{t('portal.documents.expiresHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('portal.documents.expiresHint')}</p>
             </div>
           )}
         </div>
-        <p className="mt-2 text-xs text-ink/50">{t('portal.documents.fileHint')}</p>
+        <p className="mt-2 text-xs text-muted">{t('portal.documents.fileHint')}</p>
         {error && (
           <p role="alert" className="mt-3 text-sm text-danger">
             {error}
@@ -225,23 +225,23 @@ export default function CaregiverDocumentsPage() {
 
       <section className="rounded-lg border border-border bg-white">
         <h2 className="border-b border-border px-5 py-3 text-sm font-semibold text-ink">{t('portal.documents.yours')}</h2>
-        {isLoading && <p className="px-5 py-4 text-sm text-ink/60">{t('common.loading')}</p>}
+        {isLoading && <p className="px-5 py-4 text-sm text-muted">{t('common.loading')}</p>}
         {isError && (
           <p role="alert" className="px-5 py-4 text-sm text-danger">
             {t('portal.loadError')}
           </p>
         )}
-        {documents && documents.length === 0 && <p className="px-5 py-4 text-sm text-ink/60">{t('portal.documents.none')}</p>}
+        {documents && documents.length === 0 && <p className="px-5 py-4 text-sm text-muted">{t('portal.documents.none')}</p>}
         <ul className="divide-y divide-border">
           {documents?.map((doc) => (
             <li key={doc.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
               <div className="min-w-0">
                 <p className="text-sm font-medium text-ink">{t(`portal.documents.types.${doc.documentType}`)}</p>
-                <p className="truncate text-xs text-ink/50">
+                <p className="truncate text-xs text-muted">
                   {doc.originalFilename} · {size(doc.sizeBytes)} · {new Date(doc.createdAt).toLocaleDateString(locale)}
                 </p>
                 {doc.expiresOn && (
-                  <p className={`text-xs ${doc.expiresOn < new Date().toISOString().slice(0, 10) ? 'font-medium text-red-700' : 'text-ink/60'}`}>
+                  <p className={`text-xs ${doc.expiresOn < new Date().toISOString().slice(0, 10) ? 'font-medium text-red-700' : 'text-muted'}`}>
                     {t('portal.documents.expires', { date: fmtDate(doc.expiresOn, locale) })}
                   </p>
                 )}

@@ -71,13 +71,13 @@ function WhatsappCaregiverLoginInner() {
       <div className="flex flex-1 items-center justify-center px-4 py-10">
         <div className="w-full max-w-sm rounded-lg border border-border bg-white p-8">
           <h1 className="text-lg font-semibold text-ink">{t('caregiverLogin.title')}</h1>
-          <p className="mt-1 text-sm text-ink/60">{t('caregiverLogin.subtitle')}</p>
+          <p className="mt-1 text-sm text-muted">{t('caregiverLogin.subtitle')}</p>
 
           <div className="mt-6">
             {isLoading ? (
-              <p className="text-sm text-ink/50">{t('common.loading')}</p>
+              <p className="text-sm text-muted">{t('common.loading')}</p>
             ) : !available ? (
-              <p className="text-sm text-ink/70">{t('whatsapp.unavailable')}</p>
+              <p className="text-sm text-muted">{t('whatsapp.unavailable')}</p>
             ) : step === 'phone' ? (
               <form onSubmit={requestCode}>
                 <RequiredLegend label={t('common.requiredField')} />
@@ -95,7 +95,7 @@ function WhatsappCaregiverLoginInner() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                   />
-                  <p className="mt-1 text-xs text-ink/50">{t('whatsapp.login.phoneHint')}</p>
+                  <p className="mt-1 text-xs text-muted">{t('whatsapp.login.phoneHint')}</p>
                 </div>
                 {error && (
                   <p role="alert" className="mb-4 text-sm text-danger">
@@ -120,7 +120,7 @@ function WhatsappCaregiverLoginInner() {
             )}
           </div>
 
-          <div className="mt-6 space-y-2 text-center text-sm text-ink/60">
+          <div className="mt-6 space-y-2 text-center text-sm text-muted">
             {recovering ? (
               <p>
                 <Link href="/caregiver/login/whatsapp" className="font-medium text-brand-dark hover:underline">

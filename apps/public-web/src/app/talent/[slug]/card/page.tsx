@@ -16,7 +16,7 @@ const LEVELS = ['BASIC', 'CONVERSATIONAL', 'FLUENT', 'NATIVE'];
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="break-inside-avoid">
-      <h2 className="border-b border-ink/15 pb-1 text-[11px] font-bold uppercase tracking-[0.08em] text-ink/60">{title}</h2>
+      <h2 className="border-b border-ink/15 pb-1 text-[11px] font-bold uppercase tracking-[0.08em] text-muted">{title}</h2>
       <div className="mt-2 text-sm leading-relaxed text-ink">{children}</div>
     </section>
   );
@@ -44,8 +44,8 @@ export default function TalentCardPage() {
     if (talent) document.title = `${talent.firstName} - ${companyName}`;
   }, [talent, companyName]);
 
-  if (isLoading) return <p className="p-10 text-center text-sm text-ink/60">{t('common.loading')}</p>;
-  if (isError || !talent) return <p className="p-10 text-center text-sm text-ink/60">{t('talent.notFound')}</p>;
+  if (isLoading) return <p className="p-10 text-center text-sm text-muted">{t('common.loading')}</p>;
+  if (isError || !talent) return <p className="p-10 text-center text-sm text-muted">{t('talent.notFound')}</p>;
 
   const askUrl = `${origin}/international?talent=${talent.slug}#enquiry`;
   const month = (iso: string) => new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(new Date(`${iso}T00:00:00`));
@@ -54,7 +54,7 @@ export default function TalentCardPage() {
   return (
     <div className="min-h-screen bg-paper py-6 print:bg-white print:py-0">
       <div className="mx-auto mb-4 flex max-w-[210mm] items-center justify-between px-4 print:hidden">
-        <Link href={`/talent/${talent.slug}`} className="inline-flex items-center gap-1.5 text-sm text-ink/60 hover:text-brand">
+        <Link href={`/talent/${talent.slug}`} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-brand">
           <ArrowLeft className="h-4 w-4" aria-hidden />
           {t('talent.card.back')}
         </Link>
@@ -71,15 +71,15 @@ export default function TalentCardPage() {
       <article className="mx-auto min-h-[297mm] w-full max-w-[210mm] bg-white px-[14mm] py-[12mm] shadow-sm print:min-h-0 print:shadow-none">
         <header className="flex items-center justify-between border-b-2 border-brand pb-3">
           <BrandMark />
-          <p className="text-[11px] text-ink/50">{t('talent.card.title')}</p>
+          <p className="text-[11px] text-muted">{t('talent.card.title')}</p>
         </header>
 
         <div className="mt-6 flex gap-6">
           <TalentPhoto photoUrl={talent.photoUrl} firstName={talent.firstName} className="h-32 w-32 shrink-0 text-5xl" />
           <div className="min-w-0">
             <h1 className="text-3xl font-bold text-ink">{talent.firstName}</h1>
-            {talent.headline && <p className="mt-1 text-base text-ink/70">{talent.headline}</p>}
-            <p className="mt-2 text-sm text-ink/70">
+            {talent.headline && <p className="mt-1 text-base text-muted">{talent.headline}</p>}
+            <p className="mt-2 text-sm text-muted">
               {t('results.approxAge', { age: talent.approxAge })} · {t('results.yearsExperience', { years: talent.yearsExperience })}
             </p>
             <p className="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
@@ -119,7 +119,7 @@ export default function TalentCardPage() {
                     <li key={q}>{q}</li>
                   ))}
                 </ul>
-                <p className="mt-1 text-xs text-ink/50">{t('talent.trainingNote')}</p>
+                <p className="mt-1 text-xs text-muted">{t('talent.trainingNote')}</p>
               </Block>
             )}
           </div>
@@ -136,7 +136,7 @@ export default function TalentCardPage() {
                   {talent.languages.map((l) => (
                     <li key={l.name}>
                       {l.name}
-                      {l.proficiency && LEVELS.includes(l.proficiency) && <span className="text-ink/60"> - {t(`talent.levels.${l.proficiency}`)}</span>}
+                      {l.proficiency && LEVELS.includes(l.proficiency) && <span className="text-muted"> - {t(`talent.levels.${l.proficiency}`)}</span>}
                     </li>
                   ))}
                 </ul>
@@ -154,7 +154,7 @@ export default function TalentCardPage() {
           </div>
         </div>
 
-        <footer className="mt-10 border-t border-ink/15 pt-4 text-xs text-ink/60">
+        <footer className="mt-10 border-t border-ink/15 pt-4 text-xs text-muted">
           <p className="font-semibold text-ink">{t('talent.card.askTitle', { brand: companyName })}</p>
           <p className="mt-1 break-all">{askUrl}</p>
           <p className="mt-3">{t('talent.card.footer', { brand: companyName, date: today })}</p>

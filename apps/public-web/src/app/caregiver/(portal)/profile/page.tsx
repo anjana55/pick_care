@@ -40,7 +40,7 @@ export default function CaregiverProfilePage() {
   const qualifications = useQualifications();
   const experiences = useExperiences();
 
-  if (isLoading) return <p className="text-sm text-ink/60">{t('common.loading')}</p>;
+  if (isLoading) return <p className="text-sm text-muted">{t('common.loading')}</p>;
   if (isError || !caregiver)
     return (
       <p role="alert" className="text-sm text-danger">
@@ -52,7 +52,7 @@ export default function CaregiverProfilePage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-xl font-semibold text-ink">{t('portal.profile.title')}</h1>
-        <p className="mt-1 text-sm text-ink/60">{t('portal.profile.subtitle')}</p>
+        <p className="mt-1 text-sm text-muted">{t('portal.profile.subtitle')}</p>
       </div>
 
       {/* Ratings have no tab of their own: what clients say about this profile opens from it. */}
@@ -65,9 +65,9 @@ export default function CaregiverProfilePage() {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-semibold text-ink">{t('reviews.caregiver.title')}</span>
-          <span className="block text-sm text-ink/60">{t('reviews.caregiver.subtitle')}</span>
+          <span className="block text-sm text-muted">{t('reviews.caregiver.subtitle')}</span>
         </span>
-        <ChevronRight className="h-5 w-5 shrink-0 text-ink/40" aria-hidden />
+        <ChevronRight className="h-5 w-5 shrink-0 text-muted" aria-hidden />
       </Link>
 
       <ProfilePhotoSection />

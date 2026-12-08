@@ -71,7 +71,7 @@ export function ClientLifecyclePanels({ client, isAdmin }: { client: Client; isA
       <Panel title={t('lifecycle.client.statusTitle')}>
         <div className="mb-3 flex flex-wrap items-center gap-3">
           <StatusBadge status={client.status} label={t(`clients.status.${client.status}`)} />
-          <span className="text-sm text-ink/70">{t(`lifecycle.client.meaning.${client.status}`)}</span>
+          <span className="text-sm text-muted">{t(`lifecycle.client.meaning.${client.status}`)}</span>
         </div>
 
         {/* The whole ladder, so staff can see where this client sits and
@@ -80,7 +80,7 @@ export function ClientLifecyclePanels({ client, isAdmin }: { client: Client; isA
           {CLIENT_STATUS_OPTIONS.map((s) => (
             <li
               key={s}
-              className={cn('flex items-start gap-2 rounded px-2 py-1.5 text-xs', s === client.status ? 'bg-brand-light text-brand-dark' : 'text-ink/60')}
+              className={cn('flex items-start gap-2 rounded px-2 py-1.5 text-xs', s === client.status ? 'bg-brand-light text-brand-dark' : 'text-muted')}
             >
               <span className="w-28 shrink-0 font-medium">{t(`clients.status.${s}`)}</span>
               <span>{t(`lifecycle.client.meaning.${s}`)}</span>
@@ -90,11 +90,11 @@ export function ClientLifecyclePanels({ client, isAdmin }: { client: Client; isA
 
         {next.length > 0 ? (
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm text-ink/60">{t('lifecycle.changeStatus')}</span>
+            <span className="text-sm text-muted">{t('lifecycle.changeStatus')}</span>
             <ClientStatusMove client={client} className="w-48" />
           </div>
         ) : (
-          <p className="text-sm text-ink/50">{t('lifecycle.noMoves')}</p>
+          <p className="text-sm text-muted">{t('lifecycle.noMoves')}</p>
         )}
       </Panel>
 
@@ -104,7 +104,7 @@ export function ClientLifecyclePanels({ client, isAdmin }: { client: Client; isA
         <Row label={t('clients.detail.emailVerified')}>{client.emailVerifiedAt ? date(client.emailVerifiedAt) : t('clients.detail.emailUnverified')}</Row>
         <Row label={t('clients.detail.lastLogin')}>{date(client.lastLoginAt)}</Row>
 
-        <p className="mt-3 text-xs text-ink/50">{t('lifecycle.client.accessHint')}</p>
+        <p className="mt-3 text-xs text-muted">{t('lifecycle.client.accessHint')}</p>
 
         {isAdmin && (
           <div className="mt-3">

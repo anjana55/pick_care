@@ -10,9 +10,9 @@ import { Stars } from './stars';
 export function MyRatings() {
   const { t } = useTranslation();
   const { data, isLoading, isError } = useMyRatings();
-  if (isLoading) return <p className="text-sm text-ink/50">{t('common.loading')}</p>;
+  if (isLoading) return <p className="text-sm text-muted">{t('common.loading')}</p>;
   if (isError || !data) return <p className="text-sm text-danger">{t('portal.loadError')}</p>;
-  if (!data.summary) return <p className="text-sm text-ink/60">{t('reviews.caregiver.none')}</p>;
+  if (!data.summary) return <p className="text-sm text-muted">{t('reviews.caregiver.none')}</p>;
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3">
@@ -21,17 +21,17 @@ export function MyRatings() {
         </span>
         <div>
           <Stars rating={data.summary.average} size="md" />
-          <p className="text-sm text-ink/60">{data.summary.count === 1 ? t('reviews.ratingsOne') : t('reviews.ratingsMany', { count: data.summary.count })}</p>
+          <p className="text-sm text-muted">{data.summary.count === 1 ? t('reviews.ratingsOne') : t('reviews.ratingsMany', { count: data.summary.count })}</p>
         </div>
       </div>
-      <p className="text-sm text-ink/70">
+      <p className="text-sm text-muted">
         {data.shownPublicly ? t('reviews.caregiver.shown') : t('reviews.caregiver.notShownYet', { min: data.minRatingsToShow })}
       </p>
       <BadgeCounts counts={data.badgeCounts} title={t('reviews.caregiver.badges')} />
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('reviews.caregiver.reviews')}</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('reviews.caregiver.reviews')}</p>
         {data.reviews.length === 0 ? (
-          <p className="mt-2 text-sm text-ink/60">{t('reviews.caregiver.noReviews')}</p>
+          <p className="mt-2 text-sm text-muted">{t('reviews.caregiver.noReviews')}</p>
         ) : (
           <ul className="mt-3">
             {data.reviews.map((r) => (
@@ -56,7 +56,7 @@ export function MyRatingsTile() {
         <div className="mt-1 flex items-center gap-2">
           <span className="text-lg font-bold tabular-nums text-ink">{data.summary.average.toFixed(1)}</span>
           <Stars rating={data.summary.average} />
-          <span className="text-sm text-ink/60">
+          <span className="text-sm text-muted">
             · {data.summary.count === 1 ? t('reviews.ratingsOne') : t('reviews.ratingsMany', { count: data.summary.count })}
           </span>
         </div>

@@ -84,12 +84,12 @@ function NewPhoneRequestPage() {
   };
 
   if (authLoading || !user || (user.role !== 'ADMIN' && user.role !== 'STAFF')) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   return (
     <div className="max-w-3xl">
-      <Link href="/requests" className="mb-4 inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink">
+      <Link href="/requests" className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
         <ChevronLeft size={16} />
         {t('requests.back')}
       </Link>
@@ -97,7 +97,7 @@ function NewPhoneRequestPage() {
         <h1 className="text-xl font-semibold text-ink">{t('requests.new.title')}</h1>
         <HelpHint topic="phone-request" />
       </div>
-      <p className="mb-6 mt-1 text-sm text-ink/60">{t('requests.new.subtitle')}</p>
+      <p className="mb-6 mt-1 text-sm text-muted">{t('requests.new.subtitle')}</p>
 
       <div className="space-y-4">
         {/* 1. Caller -------------------------------------------------------- */}
@@ -121,7 +121,7 @@ function NewPhoneRequestPage() {
                   onClick={() => setMode(key)}
                   className={cn(
                     'inline-flex items-center gap-2 rounded px-3 py-1.5 text-sm font-medium transition-colors',
-                    mode === key ? 'bg-brand text-white' : 'text-ink/70 hover:bg-paper',
+                    mode === key ? 'bg-brand text-white' : 'text-muted hover:bg-paper',
                   )}
                 >
                   <Icon size={15} aria-hidden />
@@ -138,7 +138,7 @@ function NewPhoneRequestPage() {
                       <span className="font-medium text-ink">{client.fullName}</span>
                       <StatusBadge status={client.status} label={t(`clients.status.${client.status}`)} />
                     </div>
-                    <div className="text-xs text-ink/50">
+                    <div className="text-xs text-muted">
                       {[client.phone || client.accountPhone, client.email, client.recipientName && t('requests.forRecipient', { name: client.recipientName })]
                         .filter(Boolean)
                         .join(' · ')}
@@ -151,7 +151,7 @@ function NewPhoneRequestPage() {
               ) : (
                 <>
                   <ClientPicker onPick={setClient} />
-                  <p className="mt-2 text-xs text-ink/50">{t('requests.new.searchFirstHint')}</p>
+                  <p className="mt-2 text-xs text-muted">{t('requests.new.searchFirstHint')}</p>
                 </>
               ))}
 
@@ -172,7 +172,7 @@ function NewPhoneRequestPage() {
                     <span className="font-medium text-ink">{caregiver.fullName}</span>
                     <StatusBadge status={caregiver.status} label={t(`caregivers.status.${caregiver.status}`)} />
                   </div>
-                  <div className="text-xs tabular-nums text-ink/50">{caregiver.registrationNumber}</div>
+                  <div className="text-xs tabular-nums text-muted">{caregiver.registrationNumber}</div>
                   {caregiver.status !== 'ACTIVE' && <p className="mt-1 text-xs text-accent">{t('requests.new.notListedWarning')}</p>}
                 </div>
                 <Button size="sm" variant="secondary" onClick={() => setCaregiver(null)}>
@@ -181,7 +181,7 @@ function NewPhoneRequestPage() {
               </div>
             ) : (
               <>
-                <p className="mb-2 text-sm text-ink/60">{t('requests.new.caregiverHint')}</p>
+                <p className="mb-2 text-sm text-muted">{t('requests.new.caregiverHint')}</p>
                 <CaregiverPicker onPick={setCaregiver} />
               </>
             )}
@@ -227,7 +227,7 @@ function NewPhoneRequestPage() {
                   </option>
                 ))}
               </Select>
-              <p className="mt-1 text-xs text-ink/50">{t('requests.new.languageHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('requests.new.languageHint')}</p>
             </div>
           </CardContent>
         </Card>
@@ -242,7 +242,7 @@ function NewPhoneRequestPage() {
             {create.isPending ? t('common.loading') : t('requests.new.submit')}
           </Button>
           {!ready && (
-            <span className="text-sm text-ink/50">
+            <span className="text-sm text-muted">
               {missing.includes('client') ? t('requests.new.needClient') : t('requests.new.needFields', { count: missing.length })}
             </span>
           )}

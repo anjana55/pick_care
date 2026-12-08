@@ -23,7 +23,7 @@ function NewOfferPage() {
   if (!enquiry || !candidate?.talent) {
     return (
       <div className="rounded-lg border border-border bg-white p-8 text-center">
-        <p className="text-sm text-ink/60">{t('employer.offers.noCandidate')}</p>
+        <p className="text-sm text-muted">{t('employer.offers.noCandidate')}</p>
         <Link href="/employer" className="mt-3 inline-block text-sm font-semibold text-brand">
           {t('employer.nav.overview')}
         </Link>
@@ -33,13 +33,13 @@ function NewOfferPage() {
 
   return (
     <div className="space-y-4">
-      <Link href="/employer" className="inline-flex items-center gap-1 text-sm text-ink/60 hover:text-brand-dark">
+      <Link href="/employer" className="inline-flex items-center gap-1 text-sm text-muted hover:text-brand-dark">
         <ChevronLeft className="h-4 w-4" aria-hidden />
         {t('employer.nav.overview')}
       </Link>
       <div>
         <h1 className="text-xl font-bold text-ink">{t('employer.offers.newTitle', { name: candidate.talent.firstName })}</h1>
-        <p className="mt-1 text-sm text-ink/60">{t('employer.offers.newIntro', { reference: enquiry.reference })}</p>
+        <p className="mt-1 text-sm text-muted">{t('employer.offers.newIntro', { reference: enquiry.reference })}</p>
       </div>
       <div className="rounded-lg border border-border bg-white p-5 sm:p-6">
         <OfferForm

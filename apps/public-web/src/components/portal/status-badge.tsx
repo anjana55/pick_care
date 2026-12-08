@@ -5,7 +5,7 @@ const TONE: Record<string, string> = {
   good: 'bg-brand-light text-brand-dark',
   wait: 'bg-amber-100 text-amber-800',
   bad: 'bg-red-100 text-red-800',
-  idle: 'bg-paper text-ink/60',
+  idle: 'bg-paper text-muted',
 };
 
 const REGISTRATION_TONE: Record<CaregiverStatus, string> = {

@@ -3,9 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --font-inter: 'Inter', ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-noto-si: 'Iskoola Pota', 'Noto Sans Sinhala', 'Nirmala UI', sans-serif;
-  --font-noto-ta: 'Nirmala UI', 'Noto Sans Tamil', 'Latha', sans-serif;
+  /* Self-hosted (layout.tsx imports @fontsource-variable/*), so every visitor gets the
+     same faces whatever their device has installed. Each stack names the other two
+     scripts' fonts too: a page in English still shows the language switcher's
+     Sinhala and Tamil labels, and a Sinhala page still has Latin digits and names. */
+  --font-inter:
+    'Inter Variable', 'Noto Sans Sinhala Variable', 'Noto Sans Tamil Variable', ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-noto-si: 'Noto Sans Sinhala Variable', 'Inter Variable', 'Noto Sans Tamil Variable', 'Iskoola Pota', 'Nirmala UI', sans-serif;
+  --font-noto-ta: 'Noto Sans Tamil Variable', 'Inter Variable', 'Noto Sans Sinhala Variable', 'Nirmala UI', 'Latha', sans-serif;
 }
 
 * {
@@ -20,9 +25,12 @@ body {
 
 body {
   font-family: var(--font-inter);
-  font-feature-settings: 'tnum' 1;
 }
 
+/* Tabular figures line up columns of money, dates and counts. They are kept to the
+   places that need them - prose set in them spaces unevenly. */
+table,
+time,
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
@@ -37,6 +45,27 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* List tables on a phone. Below 768px a table marked .table-stack drops its header
+   row and shows each row as a block - one value per line - instead of clipping
+   columns off the right edge with nothing to say they scroll. */
+@media (max-width: 767px) {
+  .table-stack thead {
+    display: none;
+  }
+  .table-stack tr {
+    display: block;
+    padding: 0.75rem 1rem;
+  }
+  .table-stack td {
+    display: block;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+  .table-stack td + td {
+    margin-top: 0.25rem;
   }
 }
 

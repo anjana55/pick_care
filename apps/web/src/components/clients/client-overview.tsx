@@ -20,7 +20,7 @@ export function Panel({ title, children }: { title: string; children: ReactNode 
 export function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-4 border-b border-border py-2 last:border-0">
-      <span className="text-sm text-ink/60">{label}</span>
+      <span className="text-sm text-muted">{label}</span>
       <span className="break-words text-right text-sm text-ink">{children}</span>
     </div>
   );
@@ -37,7 +37,7 @@ export function Row({ label, children }: { label: string; children: ReactNode })
  */
 export function ClientOverview({ client }: { client: Client }) {
   const { t, locale } = useTranslation();
-  const none = <span className="text-ink/40">{t('clients.notProvided')}</span>;
+  const none = <span className="text-muted">{t('clients.notProvided')}</span>;
   const opt = (group: string, value: string | null | undefined) => (value ? t(`clients.options.${group}.${value}`) : none);
   const date = (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleString(locale) : none);
   // Clients who registered before the care questions existed have none of them.

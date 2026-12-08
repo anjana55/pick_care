@@ -58,10 +58,10 @@ export default function InvoicePage() {
     if (!authLoading && user && user.role !== 'ADMIN' && user.role !== 'STAFF') router.replace('/dashboard');
   }, [authLoading, user, router]);
 
-  if (authLoading || isLoading) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+  if (authLoading || isLoading) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   if (isError || !invoice) {
     return (
-      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-sm text-ink/60">
+      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-sm text-muted">
         <span>{t('billing.invoice.notFound')}</span>
         <Link href="/invoices" className="text-brand-dark hover:underline">
           {t('billing.invoices.back')}
@@ -75,7 +75,7 @@ export default function InvoicePage() {
     <div>
       <div className="print:hidden">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
-          <Link href="/invoices" className="inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink">
+          <Link href="/invoices" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
             <ChevronLeft size={16} />
             {t('billing.invoices.back')}
           </Link>
@@ -92,7 +92,7 @@ export default function InvoicePage() {
               </h1>
               <HelpHint topic="create-invoice" />
             </div>
-            <p className="mt-1 flex flex-wrap gap-x-3 text-sm text-ink/60">
+            <p className="mt-1 flex flex-wrap gap-x-3 text-sm text-muted">
               {invoice.client && (
                 <Link href={`/clients/${invoice.client.id}`} className="inline-flex items-center gap-1 hover:text-ink hover:underline">
                   {invoice.client.fullName}
@@ -124,7 +124,7 @@ export default function InvoicePage() {
           </div>
         </div>
         {invoice.status === 'VOID' && invoice.voidReason && (
-          <p className="mb-4 rounded bg-ink/5 px-3 py-2 text-sm text-ink/70">{t('billing.invoice.voidedBecause', { reason: invoice.voidReason })}</p>
+          <p className="mb-4 rounded bg-ink/5 px-3 py-2 text-sm text-muted">{t('billing.invoice.voidedBecause', { reason: invoice.voidReason })}</p>
         )}
       </div>
 
@@ -211,7 +211,7 @@ function DraftEditor({ invoice }: { invoice: InvoiceDetail }) {
   return (
     <div className="space-y-4">
       {invoice.generated && (invoice.generated.skipped > 0 || invoice.generated.added === 0) && invoice.basis !== 'MANUAL' && (
-        <p className="rounded border border-border bg-white px-3 py-2 text-sm text-ink/70">
+        <p className="rounded border border-border bg-white px-3 py-2 text-sm text-muted">
           {t('billing.invoice.generated', { added: invoice.generated.added, skipped: invoice.generated.skipped })}
         </p>
       )}
@@ -246,7 +246,7 @@ function DraftEditor({ invoice }: { invoice: InvoiceDetail }) {
               <Label htmlFor="billToPhone">{t('billing.invoice.phone')}</Label>
               <Input id="billToPhone" maxLength={40} value={h.billToPhone} onChange={(e) => set({ billToPhone: e.target.value })} />
             </div>
-            <p className="text-xs text-ink/50 sm:col-span-2">{t('billing.invoice.billToHint')}</p>
+            <p className="text-xs text-muted sm:col-span-2">{t('billing.invoice.billToHint')}</p>
           </CardContent>
         </Card>
         <Card>
@@ -255,7 +255,7 @@ function DraftEditor({ invoice }: { invoice: InvoiceDetail }) {
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
             {invoice.periodStart && invoice.periodEnd && (
-              <p className="text-ink/70">
+              <p className="text-muted">
                 {t('billing.invoice.periodLine', { from: fmtDate(invoice.periodStart, locale), to: fmtDate(invoice.periodEnd, locale) })}
               </p>
             )}
@@ -287,7 +287,7 @@ function DraftEditor({ invoice }: { invoice: InvoiceDetail }) {
       <Card>
         <CardHeader className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle>
-            {t('billing.invoice.lines')} <span className="font-normal text-ink/50">({rows.length})</span>
+            {t('billing.invoice.lines')} <span className="font-normal text-muted">({rows.length})</span>
           </CardTitle>
           {invoice.basis !== 'MANUAL' && (
             <Button
@@ -357,7 +357,7 @@ function DraftEditor({ invoice }: { invoice: InvoiceDetail }) {
                 <span className="font-medium text-ink">
                   {t('billing.invoice.applyTax', { name: invoice.taxName ?? invoice.tax.name, rate: Number(invoice.taxRate ?? invoice.tax.rate) })}
                 </span>
-                <span className="block text-xs text-ink/50">
+                <span className="block text-xs text-muted">
                   {invoice.tax.available || header.applyTax ? t('billing.invoice.taxHint') : t('billing.invoice.taxOff')}
                 </span>
               </span>
@@ -460,7 +460,7 @@ function IssueButton({ invoice, disabled }: { invoice: InvoiceDetail; disabled: 
                 <Input id="dueDate" type="date" min={issueDate} value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
               </div>
             </div>
-            <p className="text-xs text-ink/50">{t('billing.invoice.dueHint')}</p>
+            <p className="text-xs text-muted">{t('billing.invoice.dueHint')}</p>
             <label className="flex items-center gap-2">
               <input type="checkbox" className="h-4 w-4 accent-brand" checked={notify} onChange={(e) => setNotify(e.target.checked)} />
               {t('billing.invoice.notifyClient')}
@@ -509,14 +509,14 @@ function IssuedActions({ invoice }: { invoice: InvoiceDetail }) {
           )}
         </div>
         {sent && !send.isError && <p className="text-xs text-brand-dark">{t('billing.invoice.sent')}</p>}
-        {!unpaid && invoice.status === 'ISSUED' && <p className="text-xs text-ink/50">{t('billing.invoice.voidNeedsRefund')}</p>}
+        {!unpaid && invoice.status === 'ISSUED' && <p className="text-xs text-muted">{t('billing.invoice.voidNeedsRefund')}</p>}
         {mode && (
           <div className="rounded border border-border bg-paper p-2">
             <Label htmlFor="voidReason" required>
               {t('billing.invoice.reason')}
             </Label>
             <Input id="voidReason" maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />
-            <p className="mt-1 text-xs text-ink/50">{t(mode === 'void' ? 'billing.invoice.voidHint' : 'billing.invoice.reviseHint')}</p>
+            <p className="mt-1 text-xs text-muted">{t(mode === 'void' ? 'billing.invoice.voidHint' : 'billing.invoice.reviseHint')}</p>
             <div className="mt-2 flex gap-2">
               <Button
                 size="sm"
@@ -569,29 +569,29 @@ function PaymentsCard({ invoice }: { invoice: InvoiceDetail }) {
     <Card>
       <CardHeader className="flex items-center justify-between gap-2">
         <CardTitle>{t('billing.payments.title')}</CardTitle>
-        <span className="text-sm tabular-nums text-ink/60">
+        <span className="text-sm tabular-nums text-muted">
           {formatLkr(invoice.amountPaid)} / {formatLkr(invoice.total)}
         </span>
       </CardHeader>
       <CardContent className="space-y-3">
-        {invoice.payments.length === 0 && <p className="text-sm text-ink/50">{t('billing.payments.none')}</p>}
+        {invoice.payments.length === 0 && <p className="text-sm text-muted">{t('billing.payments.none')}</p>}
         <ul className="divide-y divide-border">
           {invoice.payments.map((p) => (
             <li key={p.id} className="flex items-start justify-between gap-2 py-2 text-sm">
               <div className="min-w-0">
                 <p className={cn('font-medium tabular-nums', Number(p.amount) < 0 ? 'text-accent' : 'text-ink')}>{formatLkr(p.amount)}</p>
-                <p className="text-xs text-ink/60">
+                <p className="text-xs text-muted">
                   {fmtDate(p.paidOn, locale)} · {howLabel(p)}
                   {p.reference && ` · ${p.reference}`}
                 </p>
-                {p.recordedBy && <p className="text-xs text-ink/40">{t('requests.detail.by', { name: p.recordedBy.fullName })}</p>}
+                {p.recordedBy && <p className="text-xs text-muted">{t('requests.detail.by', { name: p.recordedBy.fullName })}</p>}
               </div>
               {p.method !== 'PAYHERE' && (
                 <button
                   type="button"
                   disabled={remove.isPending}
                   onClick={() => remove.mutate(p.id)}
-                  className="rounded p-1.5 text-ink/40 hover:bg-danger-light hover:text-danger"
+                  className="rounded p-1.5 text-muted hover:bg-danger-light hover:text-danger"
                   aria-label={t('billing.payments.delete')}
                   title={t('billing.payments.delete')}
                 >
@@ -679,7 +679,7 @@ function OnlinePaymentsCard({ invoice }: { invoice: InvoiceDetail }) {
             <li key={c.id} className="flex items-center justify-between gap-2 py-2">
               <div>
                 <p className="tabular-nums text-ink">{formatLkr(c.amount)}</p>
-                <p className="text-xs text-ink/50">
+                <p className="text-xs text-muted">
                   {fmtDateTime(c.updatedAt, locale)}
                   {c.method && ` · ${c.method}`}
                   {c.mode === 'SANDBOX' && ` · ${t('billing.online.sandbox')}`}
@@ -688,7 +688,7 @@ function OnlinePaymentsCard({ invoice }: { invoice: InvoiceDetail }) {
               <span
                 className={cn(
                   'rounded px-2 py-0.5 text-xs font-medium',
-                  c.status === 'SUCCESS' ? 'bg-brand text-white' : c.status === 'PENDING' ? 'bg-paper text-ink/60' : 'bg-danger-light text-danger',
+                  c.status === 'SUCCESS' ? 'bg-brand text-white' : c.status === 'PENDING' ? 'bg-paper text-muted' : 'bg-danger-light text-danger',
                 )}
               >
                 {t(`billing.online.status.${c.status}`)}
@@ -734,8 +734,8 @@ function HistoryCard({ invoice }: { invoice: InvoiceDetail }) {
           {[...invoice.events].reverse().map((e) => (
             <li key={e.id} className="border-l-2 border-border pl-3">
               <p className="text-sm text-ink">{t(`billing.event.${e.type}`)}</p>
-              {e.note && <p className="mt-0.5 whitespace-pre-wrap text-sm text-ink/70">{e.note}</p>}
-              <p className="mt-0.5 text-xs text-ink/50">
+              {e.note && <p className="mt-0.5 whitespace-pre-wrap text-sm text-muted">{e.note}</p>}
+              <p className="mt-0.5 text-xs text-muted">
                 {fmtDateTime(e.createdAt, locale)}
                 {e.actor ? ` · ${t('requests.detail.by', { name: e.actor.fullName })}` : ` · ${t('billing.event.system')}`}
               </p>

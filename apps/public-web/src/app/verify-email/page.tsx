@@ -76,13 +76,13 @@ function VerifyEmailInner() {
 
       <div className="flex flex-1 items-center justify-center px-4 py-10">
         <div className="w-full max-w-sm rounded-lg border border-border bg-white p-8 text-center">
-          {status === 'verifying' && <p className="text-sm text-ink/60">{t('verifyEmail.verifying')}</p>}
+          {status === 'verifying' && <p className="text-sm text-muted">{t('verifyEmail.verifying')}</p>}
 
           {status === 'success' && (
             <>
               <CheckCircle2 size={40} className="mx-auto mb-4 text-brand" />
               <h1 className="mb-2 text-lg font-semibold text-ink">{t('verifyEmail.successTitle')}</h1>
-              <p className="text-sm text-ink/60">{t('verifyEmail.successBody')}</p>
+              <p className="text-sm text-muted">{t('verifyEmail.successBody')}</p>
             </>
           )}
 
@@ -90,7 +90,7 @@ function VerifyEmailInner() {
             <>
               <CheckCircle2 size={40} className="mx-auto mb-4 text-brand" />
               <h1 className="mb-2 text-lg font-semibold text-ink">{t('verifyEmail.alreadyTitle')}</h1>
-              <p className="mb-5 text-sm text-ink/60">{t('verifyEmail.alreadyBody')}</p>
+              <p className="mb-5 text-sm text-muted">{t('verifyEmail.alreadyBody')}</p>
               <Link href={loginHref} className="text-sm font-medium text-brand-dark hover:underline">
                 {t('verifyEmail.goToLogin')}
               </Link>
@@ -101,7 +101,7 @@ function VerifyEmailInner() {
             <>
               <XCircle size={40} className="mx-auto mb-4 text-danger" />
               <h1 className="mb-2 text-lg font-semibold text-ink">{t('verifyEmail.errorTitle')}</h1>
-              <p className="mb-5 text-sm text-ink/60">{t('verifyEmail.errorBody')}</p>
+              <p className="mb-5 text-sm text-muted">{t('verifyEmail.errorBody')}</p>
               <form
                 className="mb-5 text-left"
                 onSubmit={(e) => {
@@ -110,12 +110,12 @@ function VerifyEmailInner() {
                 }}
               >
                 <Label htmlFor="resendEmail">{t('verifyEmail.resendLabel')}</Label>
-                <Input id="resendEmail" type="email" autoComplete="email" value={resendEmail} onChange={(e) => setResendEmail(e.target.value)} />
-                <Button type="submit" className="mt-3 w-full" disabled={!resendEmail.trim() || resendState.pending}>
+                <Input id="resendEmail" type="email" autoComplete="email" required value={resendEmail} onChange={(e) => setResendEmail(e.target.value)} />
+                <Button type="submit" className="mt-3 w-full" disabled={resendState.pending}>
                   {resendState.pending ? t('common.loading') : t('verifyEmail.resendButton')}
                 </Button>
                 {resendState.message && (
-                  <p role="status" className="mt-3 text-xs text-ink/60">
+                  <p role="status" className="mt-3 text-xs text-muted">
                     {resendState.message}
                   </p>
                 )}
@@ -124,7 +124,7 @@ function VerifyEmailInner() {
                 <Link href="/login" className="text-sm font-medium text-brand-dark hover:underline">
                   {t('verifyEmail.goToLogin')}
                 </Link>
-                <Link href="/" className="text-sm text-ink/50 hover:text-ink/80">
+                <Link href="/" className="text-sm text-muted hover:text-ink/80">
                   {t('verifyEmail.backHome')}
                 </Link>
               </div>

@@ -181,15 +181,19 @@
     "disclaimer": "Search results are ranked automatically based on the filters you provide. They are not a recommendation or guarantee of fit.",
     "navLabel": "Footer",
     "finder": "Find a caregiver",
-    "apiDocs": "API docs",
     "workAbroad": "Work abroad",
-    "deleteAccount": "Delete your account"
+    "deleteAccount": "Delete your account",
+    "families": "For families",
+    "caregivers": "For caregivers",
+    "employers": "For employers",
+    "help": "Help",
+    "joinCaregiver": "Join as a caregiver",
+    "caregiverSignIn": "Caregiver sign in",
+    "employerSignIn": "Employer sign in"
   },
   "register": {
     "heroTitle": "Find and hire the right caregiver for your family",
     "heroSubtitle": "Create a free account to contact caregivers directly, save your favorites, and send hire requests.",
-    "heroImageAlt": "Hero banner image placeholder",
-    "heroCta": "Create your free account",
     "benefit1Title": "Contact caregivers directly",
     "benefit1Body": "Reach out to any caregiver in your search results once you're signed up.",
     "benefit2Title": "Save your favorites",
@@ -404,50 +408,38 @@
   },
   "landing": {
     "ctaRegister": "Join as a caregiver",
-    "apps": {
-      "eyebrow": "The platform",
-      "title": "Everything in one place",
-      "body": "Each app is built for a different audience and shares the same verified caregiver data.",
-      "finder": {
-        "tag": "Public",
-        "title": "Caregiver Finder",
-        "body": "Search by skill, language, availability and location — with smart matching and privacy-safe profiles.",
-        "cta": "Open finder"
+    "paths": {
+      "title": "Find care, offer care, or hire from abroad",
+      "body": "Searching is free and needs no account.",
+      "families": {
+        "title": "For families",
+        "body": "Tell us who needs care and where. Save caregivers you like and ask our office to put you in touch.",
+        "cta": "Create a free account"
       },
-      "account": {
-        "tag": "Caregivers & guardians",
-        "title": "Sign in / Register",
-        "body": "Caregivers build and maintain their profile; guardians register and verify their email to get started.",
-        "cta": "Sign in"
+      "caregivers": {
+        "title": "For caregivers",
+        "body": "Build your profile, upload your documents and choose the shifts you can work. Our team checks everything before families see you.",
+        "cta": "Join as a caregiver"
       },
-      "register": {
-        "tag": "Families",
-        "title": "Create a free account",
-        "body": "Contact caregivers directly, save your favourites and send hire requests once you are signed up.",
-        "cta": "Create account"
-      },
-      "api": {
-        "tag": "Developers",
-        "title": "REST API",
-        "body": "The API behind every app, documented with interactive Swagger and role-based access.",
-        "cta": "View API docs"
+      "employers": {
+        "title": "For employers abroad",
+        "body": "Agencies, care homes and families overseas can ask us for caregivers trained in English and caregiving.",
+        "cta": "Hire from Sri Lanka"
       }
     },
     "steps": {
-      "eyebrow": "How it works",
-      "title": "From sign-up to a verified match",
-      "step1Title": "Caregivers register",
-      "step1Body": "Create a profile with skills, languages, availability and documents.",
-      "step2Title": "Staff verify",
-      "step2Body": "Care teams review submissions and approve profiles for the public directory.",
-      "step3Title": "Families search",
-      "step3Body": "Filter and match by need, location and language, with personal details protected.",
-      "step4Title": "Admins oversee",
-      "step4Body": "Role-based access and a complete audit trail keep everything accountable."
+      "title": "What happens after you find someone",
+      "step1Title": "Ask to contact them",
+      "step1Body": "Choose a caregiver, or ask us to find one for you. You need a free account for this step.",
+      "step2Title": "Our office calls you",
+      "step2Body": "We talk to you and the caregiver, usually the same working day, and agree the shifts and the price.",
+      "step3Title": "Confirm the booking",
+      "step3Body": "You see every shift before care starts. Nothing is booked until you agree.",
+      "step4Title": "Follow the care",
+      "step4Body": "Shifts, the care plan and invoices are in your account, on the website and in the app."
     },
     "gallery": {
-      "eyebrow": "Why {brand}",
-      "title": "Built on trust",
+      "title": "What we check before a caregiver is shown",
       "body": "The things that matter most when you are choosing someone to care for a family member.",
       "verifiedTitle": "Verified qualifications",
       "verifiedBody": "Credentials are checked against the issuing institution before a profile goes live.",
@@ -457,8 +449,8 @@
       "privacyBody": "Contact details, addresses and documents are never shown in public search."
     },
     "cta": {
-      "title": "Ready to get started?",
-      "body": "Families can search today. Caregivers can register in minutes. Staff sign in to manage it all.",
+      "title": "Start with a search",
+      "body": "See who is near you and what they do. You only need an account when you want to get in touch.",
       "button": "Find a caregiver"
     }
   },
@@ -744,7 +736,8 @@
     "submit": {
       "ready": "Everything is in place. Submit your registration and our staff will start reviewing it.",
       "notReady": "Finish the steps above, then you can submit your registration for review.",
-      "button": "Submit for review"
+      "button": "Submit for review",
+      "stepsLeft": "{n} steps left before you can submit"
     },
     "shifts": {
       "title": "Shifts",
@@ -2711,7 +2704,8 @@
     "status": {
       "OPEN": "Waiting for our team",
       "HANDLED": "Answered"
-    }
+    },
+    "tooShort": "Tell us a little more about what you need."
   },
   "signup": {
     "chooseTitle": "How would you like to sign in?",

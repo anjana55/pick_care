@@ -121,7 +121,7 @@ export function AvailabilityStep({ caregiverId, onNext, onBack }: { caregiverId:
             *
           </span>
         </legend>
-        <p className="mb-2 text-xs text-ink/50">{t('caregivers.careTypes.hint')}</p>
+        <p className="mb-2 text-xs text-muted">{t('caregivers.careTypes.hint')}</p>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {careTypeValues.map((type) => (
             <label key={type} className="flex items-center gap-2 text-sm text-ink">
@@ -211,7 +211,7 @@ export function AvailabilityStep({ caregiverId, onNext, onBack }: { caregiverId:
             *
           </span>
         </legend>
-        <p className="mb-2 text-xs text-ink/50">{t('caregivers.me.availability.rateHint')}</p>
+        <p className="mb-2 text-xs text-muted">{t('caregivers.me.availability.rateHint')}</p>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <Label htmlFor="expectedDailyRate">{t('caregivers.me.availability.expectedDailyRate')}</Label>

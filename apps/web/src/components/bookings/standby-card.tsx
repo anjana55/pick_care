@@ -35,14 +35,14 @@ export function StandbyCard({ bookingId, editable }: { bookingId: string; editab
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3 text-sm">
-        <p className="text-xs text-ink/60">{t('bookings.standby.about')}</p>
+        <p className="text-xs text-muted">{t('bookings.standby.about')}</p>
         {data.standby ? (
           <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-border px-3 py-2">
             <div>
               <p className="font-medium text-ink">
-                {data.standby.fullName} <span className="font-normal text-ink/50">· {data.standby.registrationNumber}</span>
+                {data.standby.fullName} <span className="font-normal text-muted">· {data.standby.registrationNumber}</span>
               </p>
-              {data.setBy === 'AGENT' && <p className="text-xs text-ink/50">{t('bookings.standby.byAgent')}</p>}
+              {data.setBy === 'AGENT' && <p className="text-xs text-muted">{t('bookings.standby.byAgent')}</p>}
               {data.standby.phone && <PhoneLink phone={data.standby.phone} whatsapp />}
             </div>
             {editable && (
@@ -52,17 +52,17 @@ export function StandbyCard({ bookingId, editable }: { bookingId: string; editab
             )}
           </div>
         ) : (
-          <p className="text-ink/60">{t('bookings.standby.none')}</p>
+          <p className="text-muted">{t('bookings.standby.none')}</p>
         )}
         {editable && data.suggestions.length > 0 && (
           <div>
-            <p className="mb-1 text-xs font-medium uppercase tracking-wide text-ink/50">{t('bookings.standby.suggestions')}</p>
+            <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted">{t('bookings.standby.suggestions')}</p>
             <ul className="space-y-1">
               {data.suggestions.map((s) => (
                 <li key={s.caregiverId} className="flex items-center justify-between gap-2">
                   <span>
-                    {s.fullName} <span className="text-ink/50">· {s.registrationNumber}</span>
-                    {s.reasons.length > 0 && <span className="block text-xs text-ink/50">{s.reasons.slice(0, 3).join(' · ')}</span>}
+                    {s.fullName} <span className="text-muted">· {s.registrationNumber}</span>
+                    {s.reasons.length > 0 && <span className="block text-xs text-muted">{s.reasons.slice(0, 3).join(' · ')}</span>}
                   </span>
                   <Button size="sm" variant="secondary" disabled={save.isPending} onClick={() => save.mutate(s.caregiverId)}>
                     {t('bookings.standby.choose')}

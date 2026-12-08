@@ -161,12 +161,12 @@ function NewBookingPage() {
       { onSuccess: (b) => router.push(`/bookings/${b.id}`) },
     );
 
-  if (authLoading || !user) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+  if (authLoading || !user) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   const weekdayName = (d: IsoWeekday) => fmtWeekday(d, locale);
 
   return (
     <div className="max-w-3xl">
-      <Link href={request ? `/requests/${request.id}` : '/bookings'} className="mb-4 inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink">
+      <Link href={request ? `/requests/${request.id}` : '/bookings'} className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
         <ChevronLeft size={16} />
         {request ? request.reference : t('bookings.back')}
       </Link>
@@ -174,7 +174,7 @@ function NewBookingPage() {
         <h1 className="text-xl font-semibold text-ink">{t('bookings.new.title')}</h1>
         <HelpHint topic="create-booking" />
       </div>
-      <p className="mb-6 mt-1 text-sm text-ink/60">{t('bookings.new.subtitle')}</p>
+      <p className="mb-6 mt-1 text-sm text-muted">{t('bookings.new.subtitle')}</p>
 
       <div className="space-y-4">
         <Card>
@@ -187,7 +187,7 @@ function NewBookingPage() {
               {request ? (
                 <div className="rounded border border-border bg-paper px-3 py-2 text-sm">
                   <span className="font-medium text-ink">{request.client.fullName}</span>
-                  {request.client.recipientName && <span className="text-ink/60"> · {t('requests.forRecipient', { name: request.client.recipientName })}</span>}
+                  {request.client.recipientName && <span className="text-muted"> · {t('requests.forRecipient', { name: request.client.recipientName })}</span>}
                 </div>
               ) : client ? (
                 <div className="flex items-center justify-between gap-3 rounded border border-border bg-paper px-3 py-2 text-sm">
@@ -206,7 +206,7 @@ function NewBookingPage() {
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-border bg-paper px-3 py-2 text-sm">
                   <span className="flex items-center gap-2">
                     <span className="font-medium text-ink">{caregiver.fullName}</span>
-                    <span className="tabular-nums text-ink/50">{caregiver.registrationNumber}</span>
+                    <span className="tabular-nums text-muted">{caregiver.registrationNumber}</span>
                     <StatusBadge status={caregiver.status} label={t(`caregivers.status.${caregiver.status}`)} />
                   </span>
                   <Button size="sm" variant="secondary" onClick={() => setCaregiver(null)}>
@@ -235,7 +235,7 @@ function NewBookingPage() {
                   onClick={() => pickType(type)}
                   className={cn(
                     'rounded border px-3 py-1.5 text-sm font-medium',
-                    scheduleType === type ? 'border-brand bg-brand text-white' : 'border-border text-ink/70 hover:bg-paper',
+                    scheduleType === type ? 'border-brand bg-brand text-white' : 'border-border text-muted hover:bg-paper',
                   )}
                 >
                   {t(`bookings.scheduleType.${type}`)}
@@ -256,7 +256,7 @@ function NewBookingPage() {
                     }}
                     className={cn(
                       'w-14 rounded border py-1.5 text-sm',
-                      days.includes(d) ? 'border-brand bg-brand-light font-medium text-brand-dark' : 'border-border text-ink/60 hover:bg-paper',
+                      days.includes(d) ? 'border-brand bg-brand-light font-medium text-brand-dark' : 'border-border text-muted hover:bg-paper',
                     )}
                   >
                     {weekdayName(d)}
@@ -308,7 +308,7 @@ function NewBookingPage() {
                 <Input id="endDate" type="date" min={startDate} value={endDate} onChange={(e) => setEndDate(e.target.value)} />
               </div>
             </div>
-            <p className="text-xs text-ink/50">
+            <p className="text-xs text-muted">
               {overnight ? t('bookings.new.overnightHint', { hours }) : t('bookings.new.hoursHint', { hours })} {t('bookings.new.timesHint')}
             </p>
 
@@ -321,7 +321,7 @@ function NewBookingPage() {
                     : t('bookings.new.none')}
               </p>
               {preview.length > 0 && preview.length <= MAX_GENERATED_SHIFTS && (
-                <ul className="mt-2 grid gap-x-4 gap-y-0.5 text-xs tabular-nums text-ink/60 sm:grid-cols-2">
+                <ul className="mt-2 grid gap-x-4 gap-y-0.5 text-xs tabular-nums text-muted sm:grid-cols-2">
                   {preview.slice(0, 6).map((s) => (
                     <li key={s.startsAt.toISOString()}>
                       {fmtDay(s.startsAt.toISOString(), locale)} · {fmtTime(s.startsAt.toISOString(), locale)}–{fmtTime(s.endsAt.toISOString(), locale)}
@@ -379,7 +379,7 @@ function NewBookingPage() {
                   </option>
                 ))}
               </Select>
-              <p id="billingTimingHint" className="mt-1 text-xs text-ink/60">
+              <p id="billingTimingHint" className="mt-1 text-xs text-muted">
                 {t(`bookings.billingTiming.hint.${billingTiming}`, { days: defaults?.advanceLeadDays ?? 5 })}
               </p>
             </div>
@@ -419,7 +419,7 @@ function NewBookingPage() {
                 onChange={(e) => setPayRateAmount(e.target.value)}
               />
             </div>
-            <p className="self-end text-xs text-ink/50">{t('bookings.new.payRateHint')}</p>
+            <p className="self-end text-xs text-muted">{t('bookings.new.payRateHint')}</p>
             <div className="sm:col-span-3">
               <Label htmlFor="notes">{t('bookings.new.notes')}</Label>
               <Textarea id="notes" rows={2} maxLength={2000} value={notes} onChange={(e) => setNotes(e.target.value)} />
@@ -436,7 +436,7 @@ function NewBookingPage() {
           <Button onClick={submit} disabled={!ready || create.isPending}>
             {create.isPending ? t('common.loading') : t('bookings.new.submit')}
           </Button>
-          <span className="text-sm text-ink/50">{t('bookings.new.draftHint')}</span>
+          <span className="text-sm text-muted">{t('bookings.new.draftHint')}</span>
         </div>
       </div>
     </div>

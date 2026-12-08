@@ -160,7 +160,7 @@ export function ExperienceCard({ caregiverId, canEdit }: { caregiverId: string; 
         <div>
           <Label htmlFor="exp-end">{t('caregivers.me.experience.endDate')}</Label>
           <Input id="exp-end" type="date" value={form.endDate} min={form.startDate || undefined} onChange={(e) => set('endDate', e.target.value)} />
-          <p className={`mt-1 text-xs ${datesInvalid ? 'text-danger' : 'text-ink/50'}`}>
+          <p className={`mt-1 text-xs ${datesInvalid ? 'text-danger' : 'text-muted'}`}>
             {datesInvalid ? t('caregivers.experience.endBeforeStart') : t('caregivers.experience.endHint')}
           </p>
         </div>
@@ -216,7 +216,7 @@ export function ExperienceCard({ caregiverId, canEdit }: { caregiverId: string; 
           <div>
             <h2 className="text-base font-semibold text-ink">{t('caregivers.experience.title')}</h2>
             {sorted.length > 0 && (
-              <p className="text-sm text-ink/60">
+              <p className="text-sm text-muted">
                 {t('caregivers.experience.summary', { n: sorted.length, years: Math.floor(totalMonths / 12), months: totalMonths % 12 })}
               </p>
             )}
@@ -228,14 +228,14 @@ export function ExperienceCard({ caregiverId, canEdit }: { caregiverId: string; 
             </Button>
           )}
         </div>
-        {!canEdit && <p className="text-xs text-ink/50">{t('caregivers.experience.adminOnly')}</p>}
+        {!canEdit && <p className="text-xs text-muted">{t('caregivers.experience.adminOnly')}</p>}
 
         {editing === 'new' && formView}
 
-        {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
+        {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
         {isError && <p className="text-sm text-danger">{t('common.actionFailed')}</p>}
         {!isLoading && !isError && sorted.length === 0 && editing !== 'new' && (
-          <p className="text-sm text-ink/40">{t('caregivers.me.experience.noExperienceYet')}</p>
+          <p className="text-sm text-muted">{t('caregivers.me.experience.noExperienceYet')}</p>
         )}
 
         <ul className="space-y-3">
@@ -249,7 +249,7 @@ export function ExperienceCard({ caregiverId, canEdit }: { caregiverId: string; 
                     <div className="text-sm font-medium text-ink">
                       {e.role} · {e.employerOrClient}
                     </div>
-                    <div className="mt-0.5 text-xs text-ink/60">
+                    <div className="mt-0.5 text-xs text-muted">
                       {[e.location, e.country].filter(Boolean).join(', ')} · {day(e.startDate)} —{' '}
                       {e.endDate ? day(e.endDate) : t('caregivers.me.experience.present')}
                       {' · '}
@@ -273,7 +273,7 @@ export function ExperienceCard({ caregiverId, canEdit }: { caregiverId: string; 
                           icon={<Trash2 size={15} />}
                           aria-label={t('caregivers.experience.delete')}
                           title={t('caregivers.experience.delete')}
-                          className="text-ink/50 hover:text-danger"
+                          className="text-muted hover:text-danger"
                           onClick={() => {
                             remove.reset();
                             setDeleting(e);
@@ -287,19 +287,19 @@ export function ExperienceCard({ caregiverId, canEdit }: { caregiverId: string; 
                   <dl className="mt-2 grid gap-x-6 gap-y-1 text-xs sm:grid-cols-3">
                     {e.careType && (
                       <div>
-                        <dt className="text-ink/50">{t('caregivers.me.experience.careType')}</dt>
+                        <dt className="text-muted">{t('caregivers.me.experience.careType')}</dt>
                         <dd className="text-ink">{e.careType}</dd>
                       </div>
                     )}
                     {e.patientCategory && (
                       <div>
-                        <dt className="text-ink/50">{t('caregivers.experience.patientCategory')}</dt>
+                        <dt className="text-muted">{t('caregivers.experience.patientCategory')}</dt>
                         <dd className="text-ink">{e.patientCategory}</dd>
                       </div>
                     )}
                     {e.referenceContact && (
                       <div>
-                        <dt className="text-ink/50">{t('caregivers.experience.referenceContact')}</dt>
+                        <dt className="text-muted">{t('caregivers.experience.referenceContact')}</dt>
                         <dd className="text-ink">{e.referenceContact}</dd>
                       </div>
                     )}

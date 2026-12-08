@@ -50,7 +50,7 @@ export function BookingCorrections({
       <CardContent className="space-y-4">
         {data.reports.length > 0 && (
           <div>
-            <h3 className="mb-1 text-xs font-medium uppercase tracking-wide text-ink/50">{t('bookings.issues.title')}</h3>
+            <h3 className="mb-1 text-xs font-medium uppercase tracking-wide text-muted">{t('bookings.issues.title')}</h3>
             <ul className="divide-y divide-border">
               {data.reports.map((r) => (
                 <ReportRow key={r.id} bookingId={bookingId} report={r} canCorrect={canCorrect} onCorrect={() => onCorrectFrom(r)} />
@@ -60,7 +60,7 @@ export function BookingCorrections({
         )}
         {data.adjustments.length > 0 && (
           <div>
-            <h3 className="mb-1 text-xs font-medium uppercase tracking-wide text-ink/50">{t('bookings.correct.adjustmentsTitle')}</h3>
+            <h3 className="mb-1 text-xs font-medium uppercase tracking-wide text-muted">{t('bookings.correct.adjustmentsTitle')}</h3>
             <ul className="divide-y divide-border">
               {data.adjustments.map((a) => (
                 <AdjustmentRow key={a.id} bookingId={bookingId} adjustment={a} />
@@ -72,7 +72,7 @@ export function BookingCorrections({
           {data.amendments.map((a) => (
             <li key={a.id} className="border-l-2 border-accent/50 pl-3">
               <p className="whitespace-pre-wrap text-sm text-ink">{a.reason}</p>
-              <ul className="mt-1 space-y-0.5 text-xs text-ink/70">
+              <ul className="mt-1 space-y-0.5 text-xs text-muted">
                 {a.summary.changes.map((c, i) => (
                   <li key={i}>
                     {c.date ? `${c.date}: ` : ''}
@@ -96,7 +96,7 @@ export function BookingCorrections({
                   </li>
                 ))}
               </ul>
-              <p className="mt-0.5 text-xs text-ink/50">
+              <p className="mt-0.5 text-xs text-muted">
                 {fmtDateTime(a.createdAt, locale)}
                 {a.actor && ` · ${t('requests.detail.by', { name: a.actor.fullName })}`}
               </p>
@@ -135,19 +135,19 @@ function ReportRow({
               {t(`bookings.issues.role.${r.reporterRole}`)}
               {r.reporterName ? ` · ${r.reporterName}` : ''}
             </span>
-            <span className="ml-1 text-xs text-ink/50">
+            <span className="ml-1 text-xs text-muted">
               {t(`bookings.issues.category.${r.category}`)}
               {r.shiftStartsAt ? ` · ${fmtDay(r.shiftStartsAt, locale)}` : ''}
             </span>
           </p>
           <p className="mt-0.5 whitespace-pre-wrap text-ink/80">{r.message}</p>
         </div>
-        <span className={cn('shrink-0 rounded-full px-2 py-0.5 text-xs font-medium', open ? 'bg-accent-light text-accent' : 'bg-paper text-ink/60')}>
+        <span className={cn('shrink-0 rounded-full px-2 py-0.5 text-xs font-medium', open ? 'bg-accent-light text-accent' : 'bg-paper text-muted')}>
           {t(`bookings.issues.status.${r.status}`)}
         </span>
       </div>
-      {r.resolutionNote && <p className="mt-1 text-xs text-ink/60">{t('bookings.issues.answer', { note: r.resolutionNote })}</p>}
-      <p className="mt-0.5 text-xs text-ink/50">
+      {r.resolutionNote && <p className="mt-1 text-xs text-muted">{t('bookings.issues.answer', { note: r.resolutionNote })}</p>}
+      <p className="mt-0.5 text-xs text-muted">
         {fmtDateTime(r.createdAt, locale)}
         {r.closedBy && ` · ${t('bookings.issues.closedBy', { name: r.closedBy.fullName })}`}
       </p>
@@ -194,7 +194,7 @@ function ReportRow({
               {t('common.cancel')}
             </Button>
           </div>
-          <p className="text-xs text-ink/50">{t('bookings.issues.sentTo')}</p>
+          <p className="text-xs text-muted">{t('bookings.issues.sentTo')}</p>
         </div>
       )}
       {close.isError && (
@@ -222,7 +222,7 @@ function AdjustmentRow({ bookingId, adjustment: a }: { bookingId: string; adjust
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="min-w-0 text-ink/80">
           {t(a.side === 'CLIENT' ? 'bookings.correct.adjustmentClient' : 'bookings.correct.adjustmentCaregiver', { name: a.partyName ?? '—' })}
-          <span className="ml-1 text-xs text-ink/50">
+          <span className="ml-1 text-xs text-muted">
             {a.sourceLabel ? `${a.sourceLabel} · ` : ''}
             {a.description}
           </span>
@@ -234,17 +234,17 @@ function AdjustmentRow({ bookingId, adjustment: a }: { bookingId: string; adjust
               {statusText}
             </Link>
           ) : (
-            <span className="text-xs text-ink/50">{statusText}</span>
+            <span className="text-xs text-muted">{statusText}</span>
           )}
         </span>
       </div>
-      {a.closedNote && <p className="mt-0.5 text-xs text-ink/50">{a.closedNote}</p>}
+      {a.closedNote && <p className="mt-0.5 text-xs text-muted">{a.closedNote}</p>}
       {a.status === 'OPEN' && !mode && (
         <div className="mt-1 flex gap-3 text-xs">
           <button type="button" className="text-brand-dark hover:underline" onClick={() => setMode('settle')}>
             {t('bookings.correct.settle')}
           </button>
-          <button type="button" className="text-ink/50 hover:text-danger hover:underline" onClick={() => setMode('cancel')}>
+          <button type="button" className="text-muted hover:text-danger hover:underline" onClick={() => setMode('cancel')}>
             {t('bookings.correct.cancelAdj')}
           </button>
         </div>

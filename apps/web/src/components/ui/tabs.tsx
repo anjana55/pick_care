@@ -18,6 +18,19 @@ export function Tabs({ defaultValue, children, className }: { defaultValue: stri
   );
 }
 
+/**
+ * The one look for switching views of a page in the staff app: an underlined row.
+ * Pages that build their own tab buttons (with counts, or tied to the URL) use
+ * these two classes so every tab row reads the same.
+ */
+export const tabStripClass = 'flex gap-1 overflow-x-auto border-b border-border';
+export function tabClass(active: boolean) {
+  return cn(
+    '-mb-px flex items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors',
+    active ? 'border-brand text-brand-dark' : 'border-transparent text-muted hover:text-ink',
+  );
+}
+
 export function TabsList({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn('flex flex-wrap gap-1 border-b border-border', className)}>{children}</div>;
 }
@@ -32,7 +45,7 @@ export function TabsTrigger({ value, children }: { value: string; children: Reac
       onClick={() => ctx.setValue(value)}
       className={cn(
         '-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors',
-        active ? 'border-brand text-brand-dark' : 'border-transparent text-ink/60 hover:text-ink',
+        active ? 'border-brand text-brand-dark' : 'border-transparent text-muted hover:text-ink',
       )}
     >
       {children}

@@ -45,7 +45,7 @@ export default function EmployerLoginPage() {
             <Globe2 className="h-5 w-5" aria-hidden />
           </span>
           <h1 className="mt-4 text-lg font-semibold text-ink">{t('employer.login.title')}</h1>
-          <p className="mt-1 text-sm text-ink/60">{t('employer.login.subtitle')}</p>
+          <p className="mt-1 text-sm text-muted">{t('employer.login.subtitle')}</p>
 
           <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
             <div>
@@ -66,7 +66,7 @@ export default function EmployerLoginPage() {
                 <p role="alert" className="text-sm text-danger">
                   {serverError}
                 </p>
-                <p className="mt-1 text-xs text-ink/40">{t('login.unverifiedHint')}</p>
+                <p className="mt-1 text-xs text-muted">{t('login.unverifiedHint')}</p>
               </div>
             )}
             <button
@@ -76,7 +76,7 @@ export default function EmployerLoginPage() {
             >
               {isSubmitting ? '…' : t('login.submit')}
             </button>
-            <p className="text-center text-sm text-ink/60">
+            <p className="text-center text-sm text-muted">
               {t('employer.login.noAccount')}{' '}
               <Link href="/employer/register" className="font-medium text-brand-dark hover:underline">
                 {t('employer.login.register')}

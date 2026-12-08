@@ -18,7 +18,7 @@ export function BadgeCounts({ counts, title }: { counts: BadgeCount[]; title: st
   if (!counts.length) return null;
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">{title}</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-muted">{title}</p>
       <ul className="mt-2 flex flex-wrap gap-2">
         {counts.map((b) => (
           <li key={b.badge}>
@@ -37,7 +37,7 @@ export function ReviewItem({ review }: { review: PublicReview }) {
     <li className="border-t border-border py-4 first:border-t-0 first:pt-0">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Stars rating={review.rating} />
-        <span className="text-xs text-ink/50">{reviewMonth(review.month, locale)}</span>
+        <span className="text-xs text-muted">{reviewMonth(review.month, locale)}</span>
       </div>
       {review.badges.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-1.5">
@@ -51,7 +51,7 @@ export function ReviewItem({ review }: { review: PublicReview }) {
           {review.comment}
         </p>
       )}
-      <p className="mt-1.5 text-xs text-ink/50">
+      <p className="mt-1.5 text-xs text-muted">
         {review.reviewerDistrict ? t('reviews.profile.reviewer', { district: review.reviewerDistrict }) : t('reviews.profile.reviewerNoDistrict')}
       </p>
     </li>
@@ -81,7 +81,7 @@ export function CaregiverReviews({ publicId }: { publicId: string }) {
         </span>
         <div>
           <Stars rating={s.average} size="md" />
-          <p className="text-sm text-ink/60">
+          <p className="text-sm text-muted">
             {s.count === 1 ? t('reviews.ratingsOne') : t('reviews.ratingsMany', { count: s.count })} · {t('reviews.profile.basedOn')}
           </p>
         </div>
@@ -91,7 +91,7 @@ export function CaregiverReviews({ publicId }: { publicId: string }) {
       </div>
       <div className="mt-6">
         {items.length === 0 ? (
-          <p className="text-sm text-ink/60">{t('reviews.profile.noWritten')}</p>
+          <p className="text-sm text-muted">{t('reviews.profile.noWritten')}</p>
         ) : (
           <ul>
             {items.map((r) => (

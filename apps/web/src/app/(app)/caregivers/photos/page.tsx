@@ -43,18 +43,18 @@ export default function PhotosToApprovePage() {
 
   return (
     <div className="max-w-4xl">
-      <Link href="/caregivers" className="mb-4 inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink">
+      <Link href="/caregivers" className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
         <ArrowLeft size={16} />
         {t('caregiverPhoto.queue.back')}
       </Link>
       <h1 className="text-xl font-semibold text-ink">{t('caregiverPhoto.queue.title')}</h1>
-      <p className="mb-6 mt-1 text-sm text-ink/60">{t('caregiverPhoto.queue.subtitle')}</p>
+      <p className="mb-6 mt-1 text-sm text-muted">{t('caregiverPhoto.queue.subtitle')}</p>
 
-      {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
+      {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
       {isError && <p className="text-sm text-danger">{t('common.actionFailed')}</p>}
       {data && data.length === 0 && (
         <Card>
-          <CardContent className="py-10 text-center text-sm text-ink/50">{t('caregiverPhoto.queue.empty')}</CardContent>
+          <CardContent className="py-10 text-center text-sm text-muted">{t('caregiverPhoto.queue.empty')}</CardContent>
         </Card>
       )}
       <div className="space-y-3">
@@ -64,9 +64,9 @@ export default function PhotosToApprovePage() {
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <Link href={`/caregivers/${p.caregiverId}`} className="font-medium text-ink hover:underline">
                   {p.fullName}
-                  {p.registrationNumber && <span className="ml-2 text-xs font-normal text-ink/50">{p.registrationNumber}</span>}
+                  {p.registrationNumber && <span className="ml-2 text-xs font-normal text-muted">{p.registrationNumber}</span>}
                 </Link>
-                {p.uploadedAt && <span className="text-xs text-ink/50">{t('caregiverPhoto.queue.uploaded', { when: fmtDateTime(p.uploadedAt, locale) })}</span>}
+                {p.uploadedAt && <span className="text-xs text-muted">{t('caregiverPhoto.queue.uploaded', { when: fmtDateTime(p.uploadedAt, locale) })}</span>}
               </div>
               <CaregiverPhoto caregiverId={p.caregiverId} name={p.fullName} canEdit />
             </CardContent>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getBranding } from '@/lib/branding/server';
 import { FinderPage } from '@/components/search/finder-page';
-import { LandingApps, LandingHowItWorks, LandingGallery, LandingCta } from '@/components/landing/landing-sections';
+import { LandingPaths, LandingHowItWorks, LandingGallery, LandingCta } from '@/components/landing/landing-sections';
 import { AdSlot } from '@/components/ads/adsense';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function LandingPage() {
   return (
     <FinderPage variant="landing">
-      <LandingApps />
+      <LandingPaths />
       <LandingHowItWorks />
       <AdSlot placement="home" className="pb-8" />
       <LandingGallery />

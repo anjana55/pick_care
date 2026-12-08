@@ -20,7 +20,7 @@ const LEVELS = ['BASIC', 'CONVERSATIONAL', 'FLUENT', 'NATIVE'];
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="border-t border-border pt-5">
-      <h2 className="text-xs font-semibold uppercase tracking-wide text-ink/50">{title}</h2>
+      <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">{title}</h2>
       <div className="mt-2">{children}</div>
     </div>
   );
@@ -64,7 +64,7 @@ export default function TalentProfilePage() {
         {isLoading && <LoadingState label={t('common.loading')} />}
         {isError && notFound && (
           <div className="py-16 text-center">
-            <p className="text-sm text-ink/60">{t('talent.notFound')}</p>
+            <p className="text-sm text-muted">{t('talent.notFound')}</p>
             <Link href="/international" className="mt-4 inline-block text-sm font-semibold text-brand hover:text-brand-dark">
               {t('talent.browseOthers')}
             </Link>
@@ -81,8 +81,8 @@ export default function TalentProfilePage() {
                   <h1 className="text-2xl font-bold text-ink sm:text-3xl">{talent.firstName}</h1>
                   {talent.verified && <VerifiedBadge size="md" />}
                 </div>
-                {talent.headline && <p className="mt-1 text-ink/70">{talent.headline}</p>}
-                <p className="mt-2 text-sm text-ink/60">
+                {talent.headline && <p className="mt-1 text-muted">{talent.headline}</p>}
+                <p className="mt-2 text-sm text-muted">
                   {t('results.approxAge', { age: talent.approxAge })} · {t('results.yearsExperience', { years: talent.yearsExperience })}
                 </p>
                 {talent.hasVerifiedQualification && (
@@ -165,7 +165,7 @@ export default function TalentProfilePage() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-2 text-xs text-ink/50">{t('talent.trainingNote')}</p>
+                  <p className="mt-2 text-xs text-muted">{t('talent.trainingNote')}</p>
                 </Section>
               )}
 
@@ -182,7 +182,7 @@ export default function TalentProfilePage() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-2 text-xs text-ink/50">{t('talent.certificatesNote')}</p>
+                  <p className="mt-2 text-xs text-muted">{t('talent.certificatesNote')}</p>
                 </Section>
               )}
 
@@ -195,15 +195,15 @@ export default function TalentProfilePage() {
                         <span className="font-medium">{a.title}</span>
                         {a.score && <span className="tabular-nums">{a.score}</span>}
                         {a.cefrLevel && (
-                          <span className="rounded bg-paper px-1.5 py-0.5 text-xs font-semibold text-ink/70">{t('talent.cefr', { level: a.cefrLevel })}</span>
+                          <span className="rounded bg-paper px-1.5 py-0.5 text-xs font-semibold text-muted">{t('talent.cefr', { level: a.cefrLevel })}</span>
                         )}
-                        <span className="text-xs text-ink/50">
+                        <span className="text-xs text-muted">
                           {new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' }).format(new Date(`${a.takenOn}T00:00:00Z`))}
                         </span>
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-2 text-xs text-ink/50">{t('talent.resultsNote')}</p>
+                  <p className="mt-2 text-xs text-muted">{t('talent.resultsNote')}</p>
                 </Section>
               )}
 
@@ -213,7 +213,7 @@ export default function TalentProfilePage() {
                     {talent.languages.map((l) => (
                       <li key={l.name} className="rounded-full bg-paper px-3 py-1 text-sm text-ink/80">
                         {l.name}
-                        {l.proficiency && LEVELS.includes(l.proficiency) && <span className="text-ink/50"> · {t(`talent.levels.${l.proficiency}`)}</span>}
+                        {l.proficiency && LEVELS.includes(l.proficiency) && <span className="text-muted"> · {t(`talent.levels.${l.proficiency}`)}</span>}
                       </li>
                     ))}
                   </ul>
@@ -254,7 +254,7 @@ export default function TalentProfilePage() {
                 </Section>
               )}
 
-              <p className="border-t border-border pt-5 text-xs text-ink/50">{t('talent.privacyNote')}</p>
+              <p className="border-t border-border pt-5 text-xs text-muted">{t('talent.privacyNote')}</p>
             </div>
           </article>
         )}

@@ -35,7 +35,7 @@ export default function NewClientPage() {
   }, [authLoading, user, router]);
 
   if (authLoading || !user || (user.role !== 'ADMIN' && user.role !== 'STAFF')) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   const missing = missingNewClientFields(draft);
@@ -48,7 +48,7 @@ export default function NewClientPage() {
 
   return (
     <div className="max-w-3xl">
-      <Link href="/clients" className="mb-4 inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink">
+      <Link href="/clients" className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
         <ChevronLeft size={16} />
         {t('clients.back')}
       </Link>
@@ -56,7 +56,7 @@ export default function NewClientPage() {
         <h1 className="text-xl font-semibold text-ink">{t('clients.new.title')}</h1>
         <HelpHint topic="manage-clients" />
       </div>
-      <p className="mb-6 mt-1 text-sm text-ink/60">{t('clients.new.subtitle')}</p>
+      <p className="mb-6 mt-1 text-sm text-muted">{t('clients.new.subtitle')}</p>
 
       <form
         className="space-y-4"
@@ -88,7 +88,7 @@ export default function NewClientPage() {
               {t('common.cancel')}
             </Button>
           </Link>
-          {!ready && <span className="text-sm text-ink/50">{t('requests.new.needFields', { count: missing.length })}</span>}
+          {!ready && <span className="text-sm text-muted">{t('requests.new.needFields', { count: missing.length })}</span>}
         </div>
       </form>
     </div>

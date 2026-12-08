@@ -55,9 +55,9 @@ export default function SignInMethodsPage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-xl font-semibold text-ink">{t('account.signIn.title')}</h1>
-        <p className="mt-1 text-sm text-ink/60">{t('account.signIn.subtitle')}</p>
+        <p className="mt-1 text-sm text-muted">{t('account.signIn.subtitle')}</p>
       </div>
-      {isLoading && <p className="text-sm text-ink/60">{t('common.loading')}</p>}
+      {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
       {isError && (
         <p role="alert" className="text-sm text-danger">
           {t('account.signIn.error')}
@@ -67,16 +67,16 @@ export default function SignInMethodsPage() {
         <>
           <section className="rounded-lg border border-border bg-white p-5">
             <h2 className="text-sm font-semibold text-ink">{t('account.signIn.emailPassword')}</h2>
-            <p className="mt-1 text-sm text-ink/70">{data.password && data.email ? t('account.signIn.on', { email: data.email }) : t('account.signIn.off')}</p>
+            <p className="mt-1 text-sm text-muted">{data.password && data.email ? t('account.signIn.on', { email: data.email }) : t('account.signIn.off')}</p>
           </section>
 
           <section className="rounded-lg border border-border bg-white p-5">
             <h2 className="text-sm font-semibold text-ink">{t('account.signIn.providers')}</h2>
             {available.length === 0 ? (
-              <p className="mt-1 text-sm text-ink/60">{t('account.signIn.none')}</p>
+              <p className="mt-1 text-sm text-muted">{t('account.signIn.none')}</p>
             ) : (
               <>
-                <p className="mt-1 text-sm text-ink/60">
+                <p className="mt-1 text-sm text-muted">
                   {data.email ? t('account.signIn.providersHint', { email: data.email }) : t('account.signIn.providersHintNoEmail')}
                 </p>
                 <ul className="mt-4 divide-y divide-border">

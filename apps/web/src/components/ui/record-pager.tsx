@@ -88,7 +88,7 @@ export function RecordPager({ kind, id, className }: { kind: TrailKind; id: stri
         <span className="hidden sm:inline">{t('recordPager.previous')}</span>
         <span className="sr-only sm:hidden">{t('recordPager.previous')}</span>
       </button>
-      <span className="whitespace-nowrap text-xs tabular-nums text-ink/55" aria-live="polite">
+      <span className="whitespace-nowrap text-xs tabular-nums text-muted" aria-live="polite">
         {failed ? t('recordPager.failed') : t('recordPager.position', { n: position.toLocaleString(), total: trail.total.toLocaleString() })}
       </span>
       <button type="button" className={button} disabled={!hasNext || busy !== null} onClick={() => void go('next')} title={`${t('recordPager.next')} (Alt+→)`}>

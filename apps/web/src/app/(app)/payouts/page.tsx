@@ -62,7 +62,7 @@ export default function PayoutsPage() {
   const { data, isLoading } = usePayouts(listFilters, allowed);
   useRecordTrail('payouts', payoutListPath(listFilters), data);
 
-  if (authLoading || !allowed) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+  if (authLoading || !allowed) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   const periodOk = Boolean(periodStart && periodEnd && periodEnd >= periodStart);
   const err = generate.error ?? create.error;
 
@@ -72,13 +72,13 @@ export default function PayoutsPage() {
         <h1 className="text-xl font-semibold text-ink">{t('billing.payouts.title')}</h1>
         <HelpHint topic="pay-caregivers" />
       </div>
-      <p className="mb-6 text-sm text-ink/60">{t('billing.payouts.subtitle')}</p>
+      <p className="mb-6 text-sm text-muted">{t('billing.payouts.subtitle')}</p>
 
       <Card className="mb-6">
         <CardHeader className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle>{t('billing.payouts.runTitle')}</CardTitle>
           {summary && Number(summary.approvedTotal) > 0 && (
-            <span className="text-sm text-ink/60">
+            <span className="text-sm text-muted">
               {t('billing.payouts.toPay', { amount: formatLkr(summary.approvedTotal), count: summary.byStatus.APPROVED })}
             </span>
           )}
@@ -104,7 +104,7 @@ export default function PayoutsPage() {
               {t('billing.payouts.single')}
             </Button>
           </div>
-          <p className="text-xs text-ink/50">{t('billing.payouts.runHint')}</p>
+          <p className="text-xs text-muted">{t('billing.payouts.runHint')}</p>
           {generate.data && (
             <p className="text-sm text-brand-dark" role="status">
               {generate.data.created ? t('billing.payouts.created', { count: generate.data.created }) : t('billing.payouts.nothingNew')}
@@ -139,17 +139,17 @@ export default function PayoutsPage() {
             }}
             className={cn(
               '-mb-px flex items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors',
-              tab === key ? 'border-brand text-brand-dark' : 'border-transparent text-ink/60 hover:text-ink',
+              tab === key ? 'border-brand text-brand-dark' : 'border-transparent text-muted hover:text-ink',
             )}
           >
             {t(`billing.payouts.tabs.${key}`)}
-            {summary && key !== 'all' && <span className="rounded-full bg-paper px-1.5 text-xs tabular-nums text-ink/60">{summary.byStatus[key]}</span>}
+            {summary && key !== 'all' && <span className="rounded-full bg-paper px-1.5 text-xs tabular-nums text-muted">{summary.byStatus[key]}</span>}
           </button>
         ))}
       </div>
 
       <div className="relative mb-4">
-        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
+        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
         <Input
           placeholder={t('billing.payouts.search')}
           className="pl-9"
@@ -162,8 +162,8 @@ export default function PayoutsPage() {
       </div>
 
       <div className="overflow-x-auto rounded-lg border border-border bg-white">
-        <table className="w-full min-w-[720px] text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-ink/50">
+        <table className="table-stack w-full min-w-[720px] text-left text-sm">
+          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('billing.payouts.table.reference')}</th>
               <th className="px-4 py-3 font-medium">{t('billing.payouts.table.caregiver')}</th>
@@ -176,14 +176,14 @@ export default function PayoutsPage() {
           <tbody>
             {isLoading && (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={6} className="px-4 py-8 text-center text-muted">
                   {t('common.loading')}
                 </td>
               </tr>
             )}
             {!isLoading && data?.items.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={6} className="px-4 py-8 text-center text-muted">
                   {t('billing.payouts.empty')}
                 </td>
               </tr>
@@ -197,13 +197,13 @@ export default function PayoutsPage() {
                 </td>
                 <td className="px-4 py-3">
                   <div className="text-ink">{p.caregiverName}</div>
-                  <div className="text-xs tabular-nums text-ink/50">{p.caregiverRegistrationNumber}</div>
+                  <div className="text-xs tabular-nums text-muted">{p.caregiverRegistrationNumber}</div>
                 </td>
-                <td className="px-4 py-3 text-ink/70">
+                <td className="px-4 py-3 text-muted">
                   {fmtDate(p.periodStart, locale)} – {fmtDate(p.periodEnd, locale)}
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums text-ink">{formatLkr(p.total)}</td>
-                <td className="px-4 py-3 text-ink/70">{p.paidOn ? fmtDate(p.paidOn, locale) : '—'}</td>
+                <td className="px-4 py-3 text-muted">{p.paidOn ? fmtDate(p.paidOn, locale) : '—'}</td>
                 <td className="px-4 py-3">
                   <PayoutStatusBadge status={p.status} label={t(`billing.payoutStatus.${p.status}`)} />
                 </td>
@@ -214,7 +214,7 @@ export default function PayoutsPage() {
       </div>
 
       {data && data.totalPages > 1 && (
-        <div className="mt-4 flex items-center justify-between text-sm text-ink/60">
+        <div className="mt-4 flex items-center justify-between text-sm text-muted">
           <span>{t('requests.pageOf', { page: data.page, totalPages: data.totalPages })}</span>
           <div className="flex gap-2">
             <Button variant="secondary" size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>

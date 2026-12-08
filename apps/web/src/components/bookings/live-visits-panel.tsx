@@ -43,9 +43,9 @@ export function LiveVisitsPanel({ onTheWay }: { onTheWay: number }) {
       </div>
       {open && (
         <div className="mt-3 space-y-3">
-          <p className="text-xs text-ink/50">{t('visits.live.audited')}</p>
-          {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
-          {data && shares.length === 0 && <p className="text-sm text-ink/50">{t('visits.live.none')}</p>}
+          <p className="text-xs text-muted">{t('visits.live.audited')}</p>
+          {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
+          {data && shares.length === 0 && <p className="text-sm text-muted">{t('visits.live.none')}</p>}
           {shares.length > 0 && (
             <>
               <LiveMap
@@ -62,7 +62,7 @@ export function LiveVisitsPanel({ onTheWay }: { onTheWay: number }) {
                   <li key={s.shareId} className="flex flex-wrap items-center justify-between gap-2 py-2">
                     <span>
                       <span className="font-medium text-ink">{s.caregiverName}</span>{' '}
-                      <span className="text-ink/60">
+                      <span className="text-muted">
                         → {s.clientName} ·{' '}
                         <Link href={`/bookings/${s.bookingId}`} className="text-brand-dark hover:underline">
                           {s.bookingReference}
@@ -70,7 +70,7 @@ export function LiveVisitsPanel({ onTheWay }: { onTheWay: number }) {
                         · {fmtTime(s.startsAt, locale)}
                       </span>
                     </span>
-                    <span className={s.stale ? 'text-ink/50' : 'text-brand-dark'}>
+                    <span className={s.stale ? 'text-muted' : 'text-brand-dark'}>
                       {eta(s)}
                       {s.position?.mocked ? ` · ${t('visits.live.mocked')}` : ''}
                     </span>

@@ -49,7 +49,7 @@ export function CantMakeForm({ shift, onDone }: { shift: CaregiverShift; onDone:
       }}
     >
       <p className="text-sm font-medium text-ink">{t('portal.shifts.cantMake.title')}</p>
-      <p className="mt-0.5 text-xs text-ink/60">{t('portal.shifts.cantMake.why')}</p>
+      <p className="mt-0.5 text-xs text-muted">{t('portal.shifts.cantMake.why')}</p>
       <Label htmlFor={id} className="mt-3">
         {t('portal.shifts.cantMake.note')}
       </Label>

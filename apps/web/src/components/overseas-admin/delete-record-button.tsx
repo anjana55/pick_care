@@ -44,7 +44,7 @@ export function DeleteRecordButton({
           type="button"
           size="sm"
           variant="ghost"
-          className="p-1.5 text-ink/50 hover:text-danger"
+          className="p-1.5 text-muted hover:text-danger"
           aria-label={text}
           title={text}
           onClick={() => {

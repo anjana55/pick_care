@@ -26,7 +26,7 @@ const STATE_TONE: Record<OnboardingCheckState, string> = {
   EXPIRED: 'text-amber-700',
   REJECTED: 'text-danger',
   UNCLEAR: 'text-amber-700',
-  WAITING: 'text-ink/60',
+  WAITING: 'text-muted',
   CONCERN: 'text-danger',
 };
 
@@ -57,21 +57,21 @@ export function VerificationFileCard({ caregiverId }: { caregiverId: string }) {
           <ul className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
             {file.checks.map((c) => (
               <li key={c.key} className="flex justify-between gap-3 rounded border border-border px-3 py-2">
-                <span className="text-ink/70">{t(`caregivers.verificationFile.checks.${c.key}`)}</span>
+                <span className="text-muted">{t(`caregivers.verificationFile.checks.${c.key}`)}</span>
                 <span className={`text-right font-medium ${STATE_TONE[c.state]}`}>
                   {c.key === 'PROFILE' && c.state === 'OK'
                     ? t('caregivers.verificationFile.profileComplete')
                     : t(`caregivers.verificationFile.states.${c.state}`)}
                   {c.key === 'REFERENCES' && ` · ${c.confirmed}/${c.wanted}`}
                   {c.gaps?.length ? (
-                    <span className="block text-xs font-normal text-ink/60">{c.gaps.map((g) => t(`caregivers.verificationFile.gaps.${g}`)).join(', ')}</span>
+                    <span className="block text-xs font-normal text-muted">{c.gaps.map((g) => t(`caregivers.verificationFile.gaps.${g}`)).join(', ')}</span>
                   ) : null}
                 </span>
               </li>
             ))}
           </ul>
           {file.documentsRequested && (
-            <p className="text-xs text-ink/60">
+            <p className="text-xs text-muted">
               {t('caregivers.verificationFile.documentsAsked', {
                 what: file.documentsRequested.documents.map((d) => t(`caregivers.verificationFile.documents.${d}`)).join(', '),
                 when: fmtDateTime(file.documentsRequested.at, locale),
@@ -80,7 +80,7 @@ export function VerificationFileCard({ caregiverId }: { caregiverId: string }) {
           )}
           {file.readings.length > 0 && (
             <div>
-              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-ink/50">{t('caregivers.verificationFile.readings')}</p>
+              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">{t('caregivers.verificationFile.readings')}</p>
               <ul className="space-y-2 text-sm">
                 {file.readings.map((r) => (
                   <li key={r.documentId} className="rounded border border-border px-3 py-2" data-testid="document-reading">
@@ -89,7 +89,7 @@ export function VerificationFileCard({ caregiverId }: { caregiverId: string }) {
                       <span className={`font-medium ${READING_TONE[r.outcome]}`}>{t(`caregivers.verificationFile.readingOutcome.${r.outcome}`)}</span>
                     </p>
                     {r.checks.length > 0 && (
-                      <p className="text-xs text-ink/70">
+                      <p className="text-xs text-muted">
                         {r.checks
                           .map(
                             (c) => `${t(`caregivers.verificationFile.readingCheck.${c.check}`)}: ${t(`caregivers.verificationFile.readingResult.${c.result}`)}`,
@@ -98,7 +98,7 @@ export function VerificationFileCard({ caregiverId }: { caregiverId: string }) {
                         {r.expiresOn && ` · ${t('caregivers.verificationFile.readExpiry', { date: r.expiresOn })}`}
                       </p>
                     )}
-                    <p className="text-xs text-ink/50">{t('caregivers.verificationFile.readBy', { model: r.model, when: fmtDateTime(r.readAt, locale) })}</p>
+                    <p className="text-xs text-muted">{t('caregivers.verificationFile.readBy', { model: r.model, when: fmtDateTime(r.readAt, locale) })}</p>
                   </li>
                 ))}
               </ul>
@@ -106,12 +106,12 @@ export function VerificationFileCard({ caregiverId }: { caregiverId: string }) {
           )}
           {file.references.length > 0 && (
             <div>
-              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-ink/50">{t('caregivers.verificationFile.referees')}</p>
+              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">{t('caregivers.verificationFile.referees')}</p>
               <ul className="space-y-2 text-sm">
                 {file.references.map((r) => (
                   <li key={r.id} className="rounded border border-border px-3 py-2" data-testid="referee-answer">
                     <p className="font-medium text-ink">
-                      {r.name} <span className="font-normal text-ink/60">· {r.relationship}</span>
+                      {r.name} <span className="font-normal text-muted">· {r.relationship}</span>
                     </p>
                     {r.answer ? (
                       <>
@@ -123,10 +123,10 @@ export function VerificationFileCard({ caregiverId }: { caregiverId: string }) {
                               })
                             : t('caregivers.verificationFile.doesNotKnow')}
                         </p>
-                        {r.answer.comment && <p className="mt-1 whitespace-pre-line text-ink/70">“{r.answer.comment}”</p>}
+                        {r.answer.comment && <p className="mt-1 whitespace-pre-line text-muted">“{r.answer.comment}”</p>}
                       </>
                     ) : (
-                      <p className="text-ink/60">
+                      <p className="text-muted">
                         {r.sentAt
                           ? t('caregivers.verificationFile.waiting', {
                               channel: t(`caregivers.verificationFile.channel.${r.channel ?? 'EMAIL'}`),

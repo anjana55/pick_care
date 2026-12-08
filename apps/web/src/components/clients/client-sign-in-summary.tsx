@@ -9,9 +9,9 @@ function Row({ label, value, detail, ok }: { label: string; value: string; detai
     <div className="flex flex-wrap items-baseline justify-between gap-2 py-3 first:pt-0 last:pb-0">
       <div>
         <div className="text-sm font-medium text-ink">{label}</div>
-        {detail && <div className="text-xs text-ink/50">{detail}</div>}
+        {detail && <div className="text-xs text-muted">{detail}</div>}
       </div>
-      <span className={ok ? 'text-sm text-brand-dark' : 'text-sm text-ink/40'}>{value}</span>
+      <span className={ok ? 'text-sm text-brand-dark' : 'text-sm text-muted'}>{value}</span>
     </div>
   );
 }
@@ -45,7 +45,7 @@ export function ClientSignInSummary({ client }: { client: Client }) {
         </div>
         {!client.isActive && <p className="mt-4 text-xs text-danger">{t('passwordHelp.accountInactive')}</p>}
         {client.lastLoginAt && (
-          <p className="mt-4 text-xs text-ink/50">
+          <p className="mt-4 text-xs text-muted">
             {t('caregivers.signIn.lastSignIn')} {new Date(client.lastLoginAt).toLocaleString(locale)}
           </p>
         )}

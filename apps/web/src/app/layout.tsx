@@ -1,4 +1,7 @@
 import type { Metadata, Viewport } from 'next';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/noto-sans-sinhala';
+import '@fontsource-variable/noto-sans-tamil';
 import './globals.css';
 import { brandingAssetUrl, brandingLogoUrl, defaultFaviconDataUrl, derivePalette, paletteCss } from '@care-platform/shared';
 import { QueryProvider } from '@/lib/api/query-provider';

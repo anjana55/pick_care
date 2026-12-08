@@ -133,15 +133,15 @@ export function OfferCandidateFinder({ requestId, onDone }: { requestId: string;
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h4 className="text-sm font-semibold text-ink">{t('offerFinder.title')}</h4>
-          {request && <p className="text-xs text-ink/60">{requestSummary(request, t)}</p>}
+          {request && <p className="text-xs text-muted">{requestSummary(request, t)}</p>}
         </div>
-        <button type="button" onClick={onDone} aria-label={t('common.cancel')} className="rounded p-1.5 text-ink/50 hover:bg-paper hover:text-ink">
+        <button type="button" onClick={onDone} aria-label={t('common.cancel')} className="rounded p-1.5 text-muted hover:bg-paper hover:text-ink">
           <X size={16} />
         </button>
       </div>
 
       <div className="relative">
-        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
+        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
         <Input
           className="pl-9"
           placeholder={t('requests.picker.caregiverSearch')}
@@ -181,7 +181,7 @@ export function OfferCandidateFinder({ requestId, onDone }: { requestId: string;
                 key={k}
                 className={cn(
                   'flex h-8 cursor-pointer items-center gap-1.5 rounded border px-2 text-xs',
-                  switches[k] ? 'border-brand bg-brand-light text-brand-dark' : 'border-border text-ink/70',
+                  switches[k] ? 'border-brand bg-brand-light text-brand-dark' : 'border-border text-muted',
                 )}
               >
                 <input
@@ -209,7 +209,7 @@ export function OfferCandidateFinder({ requestId, onDone }: { requestId: string;
                 {t('offerFinder.resetToRequest')}
               </button>
             )}
-            <span className="ml-auto flex items-center gap-1.5 text-xs text-ink/60">
+            <span className="ml-auto flex items-center gap-1.5 text-xs text-muted">
               <label htmlFor="offer-sort">{t('offerFinder.sort')}</label>
               <Select id="offer-sort" value={sort} onChange={(e) => change(setSort)(e.target.value as OfferCandidateSort)} className="h-8 w-auto py-0 text-xs">
                 {OFFER_CANDIDATE_SORTS.map((s) => (
@@ -228,12 +228,12 @@ export function OfferCandidateFinder({ requestId, onDone }: { requestId: string;
 
       {ready && data && (
         <>
-          <p className="text-xs text-ink/60" aria-live="polite">
+          <p className="text-xs text-muted" aria-live="polite">
             {t('offerFinder.count', { count: data.total })}
             {slotsLeft < 10 && ` · ${t('offerFinder.slots', { n: slotsLeft })}`}
           </p>
           {data.items.length === 0 ? (
-            <p className="py-4 text-center text-sm text-ink/60">{t('offerFinder.none')}</p>
+            <p className="py-4 text-center text-sm text-muted">{t('offerFinder.none')}</p>
           ) : (
             <ul className={cn('divide-y divide-border rounded border border-border', isFetching && 'opacity-60')} aria-busy={isFetching}>
               {data.items.map((c) => (
@@ -279,7 +279,7 @@ export function OfferCandidateFinder({ requestId, onDone }: { requestId: string;
                 aria-describedby="offer-note-hint"
                 onChange={(e) => setNote(e.target.value)}
               />
-              <p id="offer-note-hint" className="mt-1 text-xs text-ink/50">
+              <p id="offer-note-hint" className="mt-1 text-xs text-muted">
                 {t('careOffers.noteHint')}
               </p>
             </div>
@@ -336,9 +336,9 @@ function CandidateRow({ c, checked, disabled, onToggle }: { c: OfferCandidate; c
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <Link href={`/caregivers/${c.id}`} target="_blank" className="inline-flex items-center gap-1 text-sm font-medium text-ink hover:underline">
             {c.fullName}
-            <ExternalLink size={12} className="text-ink/40" aria-hidden />
+            <ExternalLink size={12} className="text-muted" aria-hidden />
           </Link>
-          <span className="text-xs tabular-nums text-ink/50">{c.registrationNumber}</span>
+          <span className="text-xs tabular-nums text-muted">{c.registrationNumber}</span>
           <CaregiverRef publicId={c.publicId} />
           <StatusBadge status={c.status as never} label={t(`caregivers.status.${c.status}`)} />
           {c.offer && (
@@ -346,10 +346,10 @@ function CandidateRow({ c, checked, disabled, onToggle }: { c: OfferCandidate; c
               {t('offerFinder.alreadyOffered', { status: t(`careOffers.statuses.${c.offer.status}`) })}
             </span>
           )}
-          {!c.hasAccount && <span className="rounded bg-ink/10 px-1.5 py-0.5 text-xs text-ink/70">{t('offerFinder.noAccount')}</span>}
+          {!c.hasAccount && <span className="rounded bg-ink/10 px-1.5 py-0.5 text-xs text-muted">{t('offerFinder.noAccount')}</span>}
           {c.doesCareType === false && <span className="rounded bg-danger-light px-1.5 py-0.5 text-xs text-danger">{t('offerFinder.notThisCare')}</span>}
         </div>
-        <p className="text-xs text-ink/70">
+        <p className="text-xs text-muted">
           {[
             place || null,
             c.travelsToCity ? t('offerFinder.travels') : null,
@@ -360,9 +360,9 @@ function CandidateRow({ c, checked, disabled, onToggle }: { c: OfferCandidate; c
             .filter(Boolean)
             .join(' · ')}
         </p>
-        <p className="flex flex-wrap items-center gap-x-3 text-xs text-ink/70">
+        <p className="flex flex-wrap items-center gap-x-3 text-xs text-muted">
           <span className="inline-flex items-center gap-1">
-            <Star size={12} className={c.ratingAverage !== null ? 'fill-accent text-accent' : 'text-ink/30'} aria-hidden />
+            <Star size={12} className={c.ratingAverage !== null ? 'fill-accent text-accent' : 'text-muted'} aria-hidden />
             {c.ratingAverage !== null ? t('offerFinder.rating', { avg: c.ratingAverage.toFixed(1), count: c.ratingCount }) : t('offerFinder.unrated')}
           </span>
           <span>
@@ -373,14 +373,14 @@ function CandidateRow({ c, checked, disabled, onToggle }: { c: OfferCandidate; c
           {c.availableFrom && <span>{t('offerFinder.freeFrom', { date: c.availableFrom })}</span>}
           {c.runningBookings > 0 && <span className="text-danger">{t('offerFinder.busy', { count: c.runningBookings })}</span>}
         </p>
-        {c.skills.length > 0 && <p className="truncate text-xs text-ink/50">{c.skills.join(', ')}</p>}
-        {c.languages.length > 0 && <p className="truncate text-xs text-ink/50">{c.languages.join(', ')}</p>}
+        {c.skills.length > 0 && <p className="truncate text-xs text-muted">{c.skills.join(', ')}</p>}
+        {c.languages.length > 0 && <p className="truncate text-xs text-muted">{c.languages.join(', ')}</p>}
       </div>
       <div className="w-44 shrink-0 text-right">
         <span className="inline-block rounded bg-brand-light px-2 py-0.5 text-xs font-semibold tabular-nums text-brand-dark" title={c.reasons.join('\n')}>
           {t('offerFinder.score', { n: c.score })}
         </span>
-        <ul className="mt-1 space-y-0.5 text-[11px] leading-tight text-ink/60">
+        <ul className="mt-1 space-y-0.5 text-xs leading-tight text-muted">
           {c.reasons.slice(0, 4).map((r) => (
             <li key={r}>{r}</li>
           ))}

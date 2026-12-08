@@ -26,7 +26,7 @@ export function JourneyCard({ placement: p }: { placement: StaffPlacement }) {
         <CardTitle className="flex items-center gap-2">
           <Plane size={18} aria-hidden />
           {t('international.journey.title')}
-          <span className="text-sm font-normal text-ink/60">{t('international.journey.progress', { done, total: p.journey.checklist.length })}</span>
+          <span className="text-sm font-normal text-muted">{t('international.journey.progress', { done, total: p.journey.checklist.length })}</span>
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-5">
@@ -59,12 +59,12 @@ function ChecklistRow({ placementId, item: c }: { placementId: string; item: Dep
           onClick={() => update.mutate({ item: c.item, body: { done: !c.done } })}
           className="flex items-center gap-2 text-left"
         >
-          {c.done ? <CheckCircle2 size={18} className="text-brand" aria-hidden /> : <Circle size={18} className="text-ink/30" aria-hidden />}
+          {c.done ? <CheckCircle2 size={18} className="text-brand" aria-hidden /> : <Circle size={18} className="text-muted" aria-hidden />}
           <span className={c.done ? 'text-ink' : 'text-ink/80'}>{t(`international.journey.items.${c.item}`)}</span>
         </button>
-        {c.done && c.doneOn && <span className="text-xs text-ink/50">{day(c.doneOn, locale)}</span>}
+        {c.done && c.doneOn && <span className="text-xs text-muted">{day(c.doneOn, locale)}</span>}
         {!c.done && c.dueOn && (
-          <span className={`text-xs ${c.dueOn < todayColombo() ? 'font-medium text-danger' : 'text-ink/50'}`}>
+          <span className={`text-xs ${c.dueOn < todayColombo() ? 'font-medium text-danger' : 'text-muted'}`}>
             {t('international.journey.due', { date: day(c.dueOn, locale) })}
           </span>
         )}
@@ -72,7 +72,7 @@ function ChecklistRow({ placementId, item: c }: { placementId: string; item: Dep
           {editing ? t('common.cancel') : t('international.journey.edit')}
         </button>
       </div>
-      {c.note && !editing && <p className="ml-7 mt-0.5 text-xs text-ink/60">{c.note}</p>}
+      {c.note && !editing && <p className="ml-7 mt-0.5 text-xs text-muted">{c.note}</p>}
       {editing && (
         <form
           className="ml-7 mt-2 grid gap-2 sm:grid-cols-[1fr_10rem_auto] sm:items-end"
@@ -147,7 +147,7 @@ function ContactForm({ placement: p }: { placement: StaffPlacement }) {
           <Textarea id="j-address" rows={2} value={address} onChange={(e) => setAddress(e.target.value)} maxLength={CONTACT_ABROAD_LIMITS.address} />
         </div>
       </div>
-      <p className="text-xs text-ink/50">{t('international.journey.contactHint')}</p>
+      <p className="text-xs text-muted">{t('international.journey.contactHint')}</p>
       {update.isError && <p className="text-xs text-danger">{update.error instanceof Error ? update.error.message : t('common.actionFailed')}</p>}
       <div className="flex items-center gap-3">
         <Button size="sm" type="submit" disabled={!dirty || update.isPending}>

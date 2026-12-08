@@ -24,7 +24,7 @@ export default function RegisterRedirect() {
   }, []);
 
   return (
-    <div role="status" className="flex min-h-screen items-center justify-center text-sm text-ink/50">
+    <div role="status" className="flex min-h-screen items-center justify-center text-sm text-muted">
       {t('common.loading')}
     </div>
   );

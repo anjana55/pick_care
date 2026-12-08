@@ -43,12 +43,12 @@ export function StarPicker({ value, onChange, invalid }: { value: number; onChan
             />
             <Star
               aria-hidden
-              className={`h-10 w-10 transition-colors ${i <= value ? 'fill-amber-400 text-amber-500' : 'fill-transparent text-ink/30 hover:text-amber-400'}`}
+              className={`h-10 w-10 transition-colors ${i <= value ? 'fill-amber-400 text-amber-500' : 'fill-transparent text-muted hover:text-amber-400'}`}
             />
           </label>
         ))}
       </div>
-      <p className="mt-1 h-5 text-sm font-medium text-ink/70" aria-live="polite">
+      <p className="mt-1 h-5 text-sm font-medium text-muted" aria-live="polite">
         {value ? t(`reviews.form.starHint.${value}`) : ''}
       </p>
     </div>
@@ -67,7 +67,7 @@ export function RatingLine({ rating, showTopBadge = false }: { rating: Caregiver
         <span className="sr-only">{t('reviews.outOfFive', { rating: rating.average })}</span>
         <span aria-hidden>{rating.average.toFixed(1)}</span>
       </span>
-      <span className="text-ink/60">· {rating.count === 1 ? t('reviews.ratingsOne') : t('reviews.ratingsMany', { count: rating.count })}</span>
+      <span className="text-muted">· {rating.count === 1 ? t('reviews.ratingsOne') : t('reviews.ratingsMany', { count: rating.count })}</span>
       {showTopBadge && top && <BadgeChip badge={top.badge} count={top.count} />}
     </p>
   );

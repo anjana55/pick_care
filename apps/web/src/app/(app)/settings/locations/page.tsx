@@ -104,27 +104,27 @@ export default function LocationsPage() {
               </div>
             </div>
 
-            {citiesLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
+            {citiesLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
 
-            {!citiesLoading && pageData && pageData.items.length === 0 && <p className="text-sm text-ink/50">No cities match those filters.</p>}
+            {!citiesLoading && pageData && pageData.items.length === 0 && <p className="text-sm text-muted">No cities match those filters.</p>}
 
             <div className="divide-y divide-border">
               {pageData?.items.map((c) => (
                 <div key={c.id} className="flex items-baseline justify-between gap-4 py-2.5">
                   <span className="text-sm text-ink">
                     {c.name}
-                    {c.subName && <span className="text-ink/50"> &mdash; {c.subName}</span>}
+                    {c.subName && <span className="text-muted"> &mdash; {c.subName}</span>}
                   </span>
                   {/* A string, and it may be absent: 47 of the real postcodes
                       keep a leading zero and 101 cities have none at all. */}
-                  <span className="shrink-0 text-xs tabular-nums text-ink/40">{c.postcode ?? '—'}</span>
+                  <span className="shrink-0 text-xs tabular-nums text-muted">{c.postcode ?? '—'}</span>
                 </div>
               ))}
             </div>
 
             {pageData && pageData.total > pageData.pageSize && (
               <div className="mt-4 flex items-center justify-between text-sm">
-                <span className="text-ink/50">
+                <span className="text-muted">
                   Page {pageData.page} of {totalPages} &middot; {pageData.total} cities
                 </span>
                 <span className="flex gap-2">
@@ -151,16 +151,16 @@ export default function LocationsPage() {
         </Card>
 
         <Card>
-          <CardContent className="space-y-3 py-5 text-sm text-ink/70">
+          <CardContent className="space-y-3 py-5 text-sm text-muted">
             <p className="font-medium text-ink">Reference data</p>
             <p>
               Provinces, districts and cities are loaded from the official CSV set and are not edited here. Their English, Sinhala and Tamil names, coordinates
               and postcodes all come from that source, so the caregiver registration dropdowns and the public search filters read from the same rows.
             </p>
             {treeLoading ? (
-              <p className="text-xs text-ink/40">{t('common.loading')}</p>
+              <p className="text-xs text-muted">{t('common.loading')}</p>
             ) : (
-              <p className="text-xs text-ink/40">
+              <p className="text-xs text-muted">
                 {(tree ?? []).length} provinces &middot; {(tree ?? []).reduce((n, p) => n + p.districts.length, 0)} districts &middot; {pageData?.total ?? 0}{' '}
                 cities shown
               </p>

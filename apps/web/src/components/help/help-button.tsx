@@ -25,7 +25,7 @@ export function HelpHint({ topic, className }: { topic: string; className?: stri
       aria-label={label}
       title={label}
       className={cn(
-        'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full align-middle text-ink/40 transition-colors hover:bg-brand-light hover:text-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+        'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full align-middle text-muted transition-colors hover:bg-brand-light hover:text-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
         className,
       )}
     >
@@ -46,7 +46,7 @@ export function HelpTopbarButton() {
       onClick={() => help.show()}
       aria-haspopup="dialog"
       aria-expanded={help.open}
-      className="flex h-9 items-center gap-1.5 rounded px-2 text-sm text-ink/70 hover:bg-paper hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      className="flex h-9 items-center gap-1.5 rounded px-2 text-sm text-muted hover:bg-paper hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
     >
       <CircleHelp size={18} aria-hidden />
       <span className="sr-only lg:not-sr-only">{label}</span>

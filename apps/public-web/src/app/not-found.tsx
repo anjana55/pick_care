@@ -22,7 +22,7 @@ export default function NotFound() {
           </div>
 
           <h1 className="mt-6 text-2xl font-bold text-ink">{t('notFound.title')}</h1>
-          <p className="mt-2 text-sm text-ink/60">{t('notFound.body')}</p>
+          <p className="mt-2 text-sm text-muted">{t('notFound.body')}</p>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link

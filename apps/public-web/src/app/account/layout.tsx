@@ -8,6 +8,7 @@ import { useTranslation } from '@/lib/i18n';
 import { rememberReturnTo } from '@/lib/return-to';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
+import { ScrollTabs } from '@/components/ui/scroll-tabs';
 
 // Notifications have no tab: they open from the bell in the header.
 const SECTIONS: { href: string; key: string; exact?: boolean }[] = [
@@ -51,12 +52,12 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
     <div className="flex min-h-screen flex-col bg-paper print:bg-white">
       {/* Printing an invoice prints the invoice only. */}
       <div className="print:hidden">
-        <SiteHeader maxWidth="3xl" backHref="/find" backLabel={t('account.findCaregivers')} />
+        <SiteHeader maxWidth="4xl" backHref="/find" backLabel={t('account.findCaregivers')} />
       </div>
       {ready ? (
         <>
-          <nav aria-label={t('account.navLabel')} className="border-b border-border bg-white print:hidden">
-            <div className="mx-auto flex max-w-3xl gap-1 overflow-x-auto px-4">
+          <div className="border-b border-border bg-white print:hidden">
+            <ScrollTabs label={t('account.navLabel')} className="mx-auto max-w-4xl">
               {SECTIONS.map((section) => {
                 const active = pathname === section.href || (!section.exact && Boolean(pathname?.startsWith(`${section.href}/`)));
                 return (
@@ -65,16 +66,16 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
                     href={section.href}
                     aria-current={active ? 'page' : undefined}
                     className={`-mb-px whitespace-nowrap border-b-2 px-3 py-3 text-sm font-medium transition-colors ${
-                      active ? 'border-brand text-brand-dark' : 'border-transparent text-ink/60 hover:text-ink'
+                      active ? 'border-brand text-brand-dark' : 'border-transparent text-muted hover:text-ink'
                     }`}
                   >
                     {t(section.key)}
                   </Link>
                 );
               })}
-            </div>
-          </nav>
-          <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 print:max-w-none print:p-0">
+            </ScrollTabs>
+          </div>
+          <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6 print:max-w-none print:p-0">
             {pathname !== '/account/talk' && (
               <p className="mb-3 text-right text-sm print:hidden">
                 <Link href="/account/talk" className="font-medium text-brand hover:underline">
@@ -87,7 +88,7 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
         </>
       ) : (
         <div className="flex flex-1 items-center justify-center">
-          <p className="text-sm text-ink/60">{t('common.loading')}</p>
+          <p className="text-sm text-muted">{t('common.loading')}</p>
         </div>
       )}
       <div className="print:hidden">

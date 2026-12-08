@@ -28,11 +28,11 @@ export default function EmployerPlacementsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-xl font-bold text-ink">{t('employer.placements.title')}</h1>
-        <p className="mt-1 max-w-2xl text-sm text-ink/60">{t('employer.placements.intro')}</p>
+        <p className="mt-1 max-w-2xl text-sm text-muted">{t('employer.placements.intro')}</p>
       </div>
       {isLoading && <div className="h-40 animate-pulse rounded-lg bg-white" aria-hidden />}
       {!isLoading && placements.length === 0 && (
-        <p className="rounded-lg border border-dashed border-border bg-white p-8 text-center text-sm text-ink/60">{t('employer.placements.empty')}</p>
+        <p className="rounded-lg border border-dashed border-border bg-white p-8 text-center text-sm text-muted">{t('employer.placements.empty')}</p>
       )}
       <ul className="space-y-4">
         {placements.map((p) => (
@@ -77,19 +77,19 @@ function PlacementRow({ placement: p }: { placement: EmployerPlacement }) {
               {t(`employer.placements.status.${p.status}`)}
             </span>
           </div>
-          <p className="text-sm text-ink/60">
+          <p className="text-sm text-muted">
             {[p.jobTitle, countries.name(p.country)].filter(Boolean).join(' · ')} · {p.enquiryReference}
           </p>
           <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-4">
             {facts.map(([key, d]) => (
               <div key={key}>
-                <dt className="text-xs text-ink/50">{t(`portal.workAbroad.placement.${key}`)}</dt>
+                <dt className="text-xs text-muted">{t(`portal.workAbroad.placement.${key}`)}</dt>
                 <dd className="tabular-nums text-ink">{d ? fmtDate(d, locale) : '-'}</dd>
               </div>
             ))}
           </dl>
           {p.guaranteeEndsOn && (
-            <p className="mt-3 flex items-center gap-1.5 text-xs text-ink/60">
+            <p className="mt-3 flex items-center gap-1.5 text-xs text-muted">
               <ShieldCheck className="h-4 w-4 text-brand" aria-hidden />
               {t('employer.placements.guarantee', { date: fmtDate(p.guaranteeEndsOn, locale) })}
             </p>
@@ -121,14 +121,14 @@ function InvoiceList({ invoices }: { invoices: PlacementInvoiceSummary[] }) {
                   : i.overdue
                     ? 'bg-red-100 text-red-800'
                     : i.status === 'VOID'
-                      ? 'bg-ink/10 text-ink/60'
+                      ? 'bg-ink/10 text-muted'
                       : 'bg-accent-light text-accent-dark',
               )}
             >
               {i.overdue ? t('employer.invoices.overdue') : t(`employer.invoices.status.${i.status}`)}
             </span>
             {i.dueDate && i.status === 'ISSUED' && (
-              <span className="text-xs text-ink/50">{t('employer.invoices.due', { date: fmtDate(i.dueDate, locale) })}</span>
+              <span className="text-xs text-muted">{t('employer.invoices.due', { date: fmtDate(i.dueDate, locale) })}</span>
             )}
           </span>
         </li>

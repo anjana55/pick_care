@@ -24,10 +24,10 @@ export function StarsInline({ rating }: { rating: number }) {
 }
 
 const STATUS_TONE: Record<StaffReview['commentStatus'], string> = {
-  NONE: 'bg-paper text-ink/60',
+  NONE: 'bg-paper text-muted',
   PENDING: 'bg-accent-light text-accent-dark',
   APPROVED: 'bg-brand-light text-brand-dark',
-  REJECTED: 'bg-paper text-ink/60',
+  REJECTED: 'bg-paper text-muted',
 };
 
 /**
@@ -75,7 +75,7 @@ export function StaffReviewCard({ review: r, context = 'queue' }: { review: Staf
               </>
             )}
           </p>
-          <p className="text-xs text-ink/50">{t('reviews.given', { date: fmtDateTime(r.updatedAt, locale) })}</p>
+          <p className="text-xs text-muted">{t('reviews.given', { date: fmtDateTime(r.updatedAt, locale) })}</p>
         </div>
         {r.comment && (
           <span className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_TONE[r.commentStatus]}`}>
@@ -86,7 +86,7 @@ export function StaffReviewCard({ review: r, context = 'queue' }: { review: Staf
 
       {r.badges.length > 0 && (
         <div className="mt-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('reviews.badges')}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('reviews.badges')}</p>
           <div className="mt-1 flex flex-wrap gap-1.5">
             {r.badges.map((b) => (
               <span key={b} className="rounded-full bg-accent-light px-2.5 py-0.5 text-xs font-medium text-accent-dark">
@@ -98,13 +98,13 @@ export function StaffReviewCard({ review: r, context = 'queue' }: { review: Staf
       )}
       {r.improvementTags.length > 0 && (
         <div className="mt-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('reviews.couldBeBetter')}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('reviews.couldBeBetter')}</p>
           <p className="mt-1 text-sm text-ink/80">{r.improvementTags.map((x) => t(`reviews.tag.${x}`)).join(', ')}</p>
         </div>
       )}
       {r.comment && (
         <div className="mt-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">
             {t('reviews.writtenReview')}
             {r.commentLanguage ? ` · ${t(`reviews.language.${r.commentLanguage}`)}` : ''}
           </p>
@@ -112,7 +112,7 @@ export function StaffReviewCard({ review: r, context = 'queue' }: { review: Staf
             {r.comment}
           </p>
           {r.commentReviewedBy && r.commentReviewedAt && r.commentStatus !== 'PENDING' && (
-            <p className="mt-1 text-xs text-ink/50">
+            <p className="mt-1 text-xs text-muted">
               {t('reviews.reviewedBy', {
                 status: t(`reviews.status.${r.commentStatus}`),
                 name: r.commentReviewedBy,
@@ -121,18 +121,18 @@ export function StaffReviewCard({ review: r, context = 'queue' }: { review: Staf
             </p>
           )}
           {r.commentStatus === 'REJECTED' && r.commentRejectReason && (
-            <p className="mt-1 text-xs text-ink/60">{t('reviews.rejectReason', { reason: r.commentRejectReason })}</p>
+            <p className="mt-1 text-xs text-muted">{t('reviews.rejectReason', { reason: r.commentRejectReason })}</p>
           )}
         </div>
       )}
       {r.privateNote && (
         <div className="mt-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('reviews.privateNote')}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('reviews.privateNote')}</p>
           <p className="mt-1 whitespace-pre-line text-sm text-ink/80">{r.privateNote}</p>
         </div>
       )}
       {r.hiddenAt && (
-        <p className="mt-3 text-sm text-ink/70">
+        <p className="mt-3 text-sm text-muted">
           {t('reviews.hiddenNote')} {t('reviews.hiddenBy', { name: r.hiddenBy ?? '—', date: fmtDateTime(r.hiddenAt, locale), reason: r.hiddenReason ?? '' })}
         </p>
       )}

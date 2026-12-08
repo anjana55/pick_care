@@ -39,14 +39,14 @@ export function FindForMeCard({ prominent }: { prominent: boolean }) {
           <UserSearch className="h-8 w-8 shrink-0 text-brand" aria-hidden />
           <div className="flex-1">
             <h2 className="text-base font-semibold text-ink">{t('care.findForMe.title')}</h2>
-            <p className="mt-1 text-sm text-ink/70">{t('care.findForMe.body')}</p>
+            <p className="mt-1 text-sm text-muted">{t('care.findForMe.body')}</p>
           </div>
           <button type="button" onClick={start} className="shrink-0 rounded-DEFAULT bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">
             {t('care.findForMe.cta')}
           </button>
         </div>
       ) : (
-        <p className="mt-6 text-center text-sm text-ink/70">
+        <p className="mt-6 text-center text-sm text-muted">
           {t('care.findForMe.notFound')}{' '}
           <button type="button" onClick={start} className="font-semibold text-brand underline-offset-2 hover:underline">
             {t('care.findForMe.cta')}

@@ -9,14 +9,14 @@ import { StaffReviewCard, StarsInline } from './review-card';
 export function CaregiverRatingsPanel({ caregiverId }: { caregiverId: string }) {
   const { t } = useTranslation();
   const { data, isLoading, isError } = useCaregiverRatings(caregiverId);
-  if (isLoading) return <p className="text-sm text-ink/60">{t('common.loading')}</p>;
+  if (isLoading) return <p className="text-sm text-muted">{t('common.loading')}</p>;
   if (isError || !data)
     return (
       <p role="alert" className="text-sm text-danger">
         {t('common.actionFailed')}
       </p>
     );
-  if (!data.reviews.length) return <p className="text-sm text-ink/60">{t('reviews.panel.none')}</p>;
+  if (!data.reviews.length) return <p className="text-sm text-muted">{t('reviews.panel.none')}</p>;
   return (
     <div className="space-y-4">
       <Card>
@@ -27,7 +27,7 @@ export function CaregiverRatingsPanel({ caregiverId }: { caregiverId: string }) 
               <span className="font-semibold text-ink">
                 {t('reviews.panel.summary', { average: data.summary.average.toFixed(1), count: data.summary.count })}
               </span>
-              <span className="text-sm text-ink/60">{data.shownPublicly ? t('reviews.panel.shown') : t('reviews.panel.notShown')}</span>
+              <span className="text-sm text-muted">{data.shownPublicly ? t('reviews.panel.shown') : t('reviews.panel.notShown')}</span>
             </div>
           )}
           {data.badgeCounts.length > 0 && (
@@ -41,7 +41,7 @@ export function CaregiverRatingsPanel({ caregiverId }: { caregiverId: string }) 
           )}
           {data.improvementCounts.length > 0 && (
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('reviews.panel.improvements')}</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('reviews.panel.improvements')}</p>
               <p className="mt-1 text-sm text-ink/80">{data.improvementCounts.map((c) => `${t(`reviews.tag.${c.tag}`)} × ${c.count}`).join(' · ')}</p>
             </div>
           )}
@@ -68,7 +68,7 @@ export function BookingRatingsCard({ bookingId }: { bookingId: string }) {
       </CardHeader>
       <CardContent className="space-y-3">
         {!data?.length ? (
-          <p className="text-sm text-ink/60">{t('reviews.bookingNone')}</p>
+          <p className="text-sm text-muted">{t('reviews.bookingNone')}</p>
         ) : (
           data.map((r) => <StaffReviewCard key={r.id} review={r} context="booking" />)
         )}

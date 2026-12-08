@@ -20,7 +20,7 @@ const STATUS_STYLES: Record<CandidateStatus, string> = {
   INTERVIEW_SCHEDULED: 'bg-brand-light text-brand-dark',
   SELECTED: 'bg-brand text-white',
   PLACED: 'bg-brand-dark text-white',
-  NOT_PROCEEDING: 'bg-ink/10 text-ink/60',
+  NOT_PROCEEDING: 'bg-ink/10 text-muted',
 };
 
 /**
@@ -39,9 +39,9 @@ export function CandidatesCard({ enquiry }: { enquiry: EmployerEnquiry }) {
         <CardTitle>{t('international.candidates.title')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <p className="text-sm text-ink/60">{t('international.candidates.hint')}</p>
-        {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
-        {!isLoading && candidates.length === 0 && <p className="text-sm text-ink/50">{t('international.candidates.empty')}</p>}
+        <p className="text-sm text-muted">{t('international.candidates.hint')}</p>
+        {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
+        {!isLoading && candidates.length === 0 && <p className="text-sm text-muted">{t('international.candidates.empty')}</p>}
         <div className="space-y-3">
           {candidates.map((c) => (
             <CandidateEditor key={c.id} enquiryId={enquiry.id} candidate={c} />
@@ -69,8 +69,8 @@ function CandidateEditor({ enquiryId, candidate: c }: { enquiryId: string; candi
           <Link href={`/caregivers/${c.caregiverId}`} className="font-medium text-brand-dark hover:underline">
             {c.fullName}
           </Link>
-          <span className="ml-2 text-xs tabular-nums text-ink/50">{c.registrationNumber}</span>
-          <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-ink/50">
+          <span className="ml-2 text-xs tabular-nums text-muted">{c.registrationNumber}</span>
+          <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted">
             <span>{t(`international.candidates.source.${c.source}`)}</span>
             {c.profileLive && c.talentSlug ? (
               <a href={`/talent/${c.talentSlug}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-brand-dark hover:underline">
@@ -142,7 +142,7 @@ function CandidateEditor({ enquiryId, candidate: c }: { enquiryId: string; candi
           <Textarea id={`sn-${c.id}`} rows={2} maxLength={1000} value={staffNote} onChange={(e) => (setSaved(false), setStaffNote(e.target.value))} />
         </div>
       </div>
-      {status === 'PLACED' && c.status !== 'PLACED' && <p className="mt-2 text-xs text-ink/60">{t('international.candidates.placedHint')}</p>}
+      {status === 'PLACED' && c.status !== 'PLACED' && <p className="mt-2 text-xs text-muted">{t('international.candidates.placedHint')}</p>}
       {c.placementId && (
         <Link
           href={`/international/placements/${c.placementId}`}
@@ -200,7 +200,7 @@ function ProposeForm({ enquiry, existing }: { enquiry: EmployerEnquiry; existing
         <UserPlus size={16} aria-hidden />
         {t('international.candidates.propose')}
       </h3>
-      <label className="flex items-center gap-2 text-xs text-ink/70">
+      <label className="flex items-center gap-2 text-xs text-muted">
         <input type="checkbox" checked={sameCountry} onChange={(e) => setSameCountry(e.target.checked)} />
         {t('international.candidates.sameCountry')}
       </label>
@@ -226,7 +226,7 @@ function ProposeForm({ enquiry, existing }: { enquiry: EmployerEnquiry; existing
       <Button type="submit" size="sm" disabled={!caregiverId || propose.isPending}>
         {t('international.candidates.proposeButton')}
       </Button>
-      <p className="text-xs text-ink/50">{t('international.candidates.proposeHint')}</p>
+      <p className="text-xs text-muted">{t('international.candidates.proposeHint')}</p>
     </form>
   );
 }

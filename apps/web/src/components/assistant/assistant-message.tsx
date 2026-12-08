@@ -48,7 +48,7 @@ export function MessageView({
               <Link
                 key={`${l.kind}:${l.id}`}
                 href={`${LINK_PATH[l.kind]}/${l.id}`}
-                className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5 text-xs text-ink/70 hover:border-brand hover:text-brand-dark"
+                className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5 text-xs text-muted hover:border-brand hover:text-brand-dark"
               >
                 {l.label}
                 <ExternalLink size={11} aria-hidden />
@@ -74,13 +74,13 @@ export function ActionCard({ action, onDecide, busy }: { action: AssistantAction
   return (
     <Card className={cn('border', tone)}>
       <CardContent className="py-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t(`assistant.action.${action.status}`)}</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t(`assistant.action.${action.status}`)}</p>
         <p className="mt-0.5 text-sm font-medium text-ink">{action.summary}</p>
         {action.details.length > 0 && (
           <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs">
             {action.details.map((d) => (
               <div key={d.label} className="contents">
-                <dt className="text-ink/50">{d.label}</dt>
+                <dt className="text-muted">{d.label}</dt>
                 <dd className="whitespace-pre-wrap text-ink/80">{d.value}</dd>
               </div>
             ))}
@@ -100,7 +100,7 @@ export function ActionCard({ action, onDecide, busy }: { action: AssistantAction
         )}
         {action.status === 'FAILED' && action.error && <p className="mt-2 text-xs text-danger">{action.error}</p>}
         {action.status !== 'PENDING' && action.decidedBy && (
-          <p className="mt-2 text-xs text-ink/50">
+          <p className="mt-2 text-xs text-muted">
             {t(action.status === 'REJECTED' ? 'assistant.rejectedBy' : 'assistant.approvedBy', { name: action.decidedBy })}
             {action.result && (
               <>

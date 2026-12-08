@@ -109,10 +109,10 @@ export default function VacancyBoardPage() {
             {isError && <p className="text-sm text-danger">{t('portal.loadError')}</p>}
             {data && (
               <>
-                <p className="mb-3 text-sm text-ink/60">{t('vacancies.count', { count: data.total })}</p>
+                <p className="mb-3 text-sm text-muted">{t('vacancies.count', { count: data.total })}</p>
                 {data.items.length === 0 ? (
                   <div className="rounded-lg border border-dashed border-border bg-white p-8 text-center">
-                    <p className="text-sm text-ink/60">{t('vacancies.empty')}</p>
+                    <p className="text-sm text-muted">{t('vacancies.empty')}</p>
                     <Link href="/caregiver/work-abroad" className="mt-3 inline-block text-sm font-semibold text-brand hover:text-brand-dark">
                       {t('vacancies.emptyCta')}
                     </Link>
@@ -129,7 +129,7 @@ export default function VacancyBoardPage() {
                     <Button variant="secondary" size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
                       {t('vacancies.prev')}
                     </Button>
-                    <span className="text-sm tabular-nums text-ink/60">
+                    <span className="text-sm tabular-nums text-muted">
                       {page} / {pages}
                     </span>
                     <Button variant="secondary" size="sm" disabled={page >= pages} onClick={() => setPage((p) => p + 1)}>

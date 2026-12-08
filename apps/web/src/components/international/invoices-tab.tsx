@@ -10,10 +10,10 @@ import { cn } from '@/lib/utils';
 import { day, money } from './shared';
 
 export const INVOICE_STYLES: Record<PlacementInvoiceStatus, string> = {
-  DRAFT: 'bg-paper text-ink/70',
+  DRAFT: 'bg-paper text-muted',
   ISSUED: 'bg-accent-light text-accent',
   PAID: 'bg-brand-light text-brand-dark',
-  VOID: 'bg-ink/10 text-ink/50',
+  VOID: 'bg-ink/10 text-muted',
 };
 
 const FILTERS = ['all', 'DRAFT', 'ISSUED', 'overdue', 'PAID', 'VOID'] as const;
@@ -31,7 +31,7 @@ export function InvoicesTab() {
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="max-w-2xl text-sm text-ink/60">{t('international.invoices.hint')}</p>
+          <p className="max-w-2xl text-sm text-muted">{t('international.invoices.hint')}</p>
           {byCurrency.size > 0 && (
             <p className="mt-1 text-sm font-medium text-ink">
               {t('international.invoices.outstanding')}: {[...byCurrency].map(([c, n]) => money(n, c, locale)).join(' · ')}
@@ -51,14 +51,14 @@ export function InvoicesTab() {
           ))}
         </Select>
       </div>
-      {isLoading && <p className="py-8 text-center text-sm text-ink/50">{t('common.loading')}</p>}
+      {isLoading && <p className="py-8 text-center text-sm text-muted">{t('common.loading')}</p>}
       {!isLoading && data.length === 0 && (
-        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-ink/50">{t('international.invoices.empty')}</p>
+        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-muted">{t('international.invoices.empty')}</p>
       )}
       {data.length > 0 && (
         <div className="overflow-x-auto rounded-lg border border-border bg-white">
-          <table className="w-full text-sm">
-            <thead className="border-b border-border text-left text-xs uppercase tracking-wide text-ink/50">
+          <table className="table-stack w-full text-sm">
+            <thead className="border-b border-border text-left text-xs uppercase tracking-wide text-muted">
               <tr>
                 <th className="px-4 py-2 font-medium">{t('international.invoices.number')}</th>
                 <th className="px-4 py-2 font-medium">{t('international.invoices.billTo')}</th>
@@ -75,11 +75,11 @@ export function InvoicesTab() {
                     <Link href={`/international/invoices/${i.id}`} className="font-medium tabular-nums text-brand-dark hover:underline">
                       {i.number ?? t('international.invoices.draft')}
                     </Link>
-                    <div className="text-xs text-ink/50">{i.enquiryReference}</div>
+                    <div className="text-xs text-muted">{i.enquiryReference}</div>
                   </td>
                   <td className="px-4 py-3">
                     <div>{i.billToName}</div>
-                    <div className="max-w-xs truncate text-xs text-ink/50">{i.description}</div>
+                    <div className="max-w-xs truncate text-xs text-muted">{i.description}</div>
                   </td>
                   <td className="px-4 py-3 text-right tabular-nums">{money(i.amount, i.currency, locale)}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{i.status === 'VOID' ? '-' : money(i.balance, i.currency, locale)}</td>

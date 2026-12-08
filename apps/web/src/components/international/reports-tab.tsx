@@ -43,7 +43,7 @@ export function ReportsTab() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-2xl text-sm text-ink/60">
+        <p className="max-w-2xl text-sm text-muted">
           {data ? t('international.reports.range', { from: day(data.range.from, locale), to: day(data.range.to, locale) }) : t('international.reports.hint')}
         </p>
         <Select className="sm:w-48" value={range} onChange={(e) => setRange(e.target.value as Range)} aria-label={t('international.reports.rangeLabel')}>
@@ -54,7 +54,7 @@ export function ReportsTab() {
           ))}
         </Select>
       </div>
-      {isLoading && <p className="py-8 text-center text-sm text-ink/50">{t('common.loading')}</p>}
+      {isLoading && <p className="py-8 text-center text-sm text-muted">{t('common.loading')}</p>}
       {isError && <p className="text-sm text-danger">{t('common.actionFailed')}</p>}
       {data && <Report data={data} />}
     </div>
@@ -102,13 +102,13 @@ function Report({ data }: { data: OverseasReport }) {
             const conversion = prev ? Math.round((n / prev) * 100) : null;
             return (
               <li key={key} className="grid grid-cols-[10rem_minmax(0,1fr)_5rem] items-center gap-3 text-sm">
-                <span className="text-ink/70">{t(`international.reports.steps.${key}`)}</span>
+                <span className="text-muted">{t(`international.reports.steps.${key}`)}</span>
                 <span className="h-5 rounded-r bg-paper" title={`${t(`international.reports.steps.${key}`)}: ${n}`}>
                   <span className="block h-5 rounded-r-[4px] bg-brand" style={{ width: `${(n / max) * 100}%`, minWidth: n ? 4 : 0 }} />
                 </span>
                 <span className="text-right tabular-nums text-ink">
                   {n}
-                  {conversion !== null && <span className="ml-1 text-xs text-ink/50">{conversion}%</span>}
+                  {conversion !== null && <span className="ml-1 text-xs text-muted">{conversion}%</span>}
                 </span>
               </li>
             );
@@ -134,11 +134,11 @@ function Report({ data }: { data: OverseasReport }) {
           </dl>
           {data.revenue.collectedByCountry.length > 0 && (
             <table className="mt-4 w-full text-sm">
-              <caption className="mb-1 text-left text-xs font-semibold uppercase tracking-wide text-ink/50">{t('international.reports.byCountry')}</caption>
+              <caption className="mb-1 text-left text-xs font-semibold uppercase tracking-wide text-muted">{t('international.reports.byCountry')}</caption>
               <tbody>
                 {data.revenue.collectedByCountry.map((r) => (
                   <tr key={`${r.country}-${r.currency}`} className="border-b border-border">
-                    <td className="py-1 text-ink/70">{countryName(r.country, locale)}</td>
+                    <td className="py-1 text-muted">{countryName(r.country, locale)}</td>
                     <td className="py-1 text-right tabular-nums text-ink">{money(r.amount, r.currency, locale)}</td>
                   </tr>
                 ))}
@@ -158,7 +158,7 @@ function Report({ data }: { data: OverseasReport }) {
               value={checkinRate === null ? '-' : t('international.reports.checkinsValue', { done: o.checkinsDone, due: o.checkinsDue, pct: checkinRate })}
             />
           </dl>
-          <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-ink/50">{t('international.reports.welfare')}</p>
+          <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted">{t('international.reports.welfare')}</p>
           <dl className="mt-1 space-y-1 text-sm">
             {welfareSeverityValues.map((s) => (
               <Row key={s} label={t(`international.welfare.severity.${s}`)} value={String(o.welfareBySeverity[s])} />
@@ -169,11 +169,11 @@ function Report({ data }: { data: OverseasReport }) {
 
       <Panel title={t('international.reports.demand')} note={t('international.reports.demandNote')}>
         {data.demand.length === 0 ? (
-          <p className="text-sm text-ink/50">{t('international.reports.noData')}</p>
+          <p className="text-sm text-muted">{t('international.reports.noData')}</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="border-b border-border text-left text-xs uppercase tracking-wide text-ink/50">
+              <thead className="border-b border-border text-left text-xs uppercase tracking-wide text-muted">
                 <tr>
                   <th className="py-2 pr-3 font-medium">{t('international.reports.country')}</th>
                   <th className="py-2 pr-3 text-right font-medium">{t('international.reports.steps.enquiries')}</th>
@@ -199,7 +199,7 @@ function Report({ data }: { data: OverseasReport }) {
           </div>
         )}
         {data.careSettings.length > 0 && (
-          <p className="mt-3 text-xs text-ink/60">
+          <p className="mt-3 text-xs text-muted">
             {t('international.reports.settings')}{' '}
             {data.careSettings.map((c) => `${t(`careTypes.${c.careSetting}`)} (${c.enquiries + c.vacancies})`).join(' · ')}
           </p>
@@ -221,9 +221,9 @@ function Report({ data }: { data: OverseasReport }) {
 function Tile({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
     <div className="rounded-lg border border-border bg-white p-4">
-      <p className="text-xs font-medium text-ink/60">{label}</p>
+      <p className="text-xs font-medium text-muted">{label}</p>
       <p className="mt-1 text-xl font-semibold tabular-nums text-ink">{value}</p>
-      {note && <p className="mt-0.5 text-xs text-ink/50">{note}</p>}
+      {note && <p className="mt-0.5 text-xs text-muted">{note}</p>}
     </div>
   );
 }
@@ -232,7 +232,7 @@ function Panel({ title, note, children }: { title: string; note?: string; childr
   return (
     <section className="rounded-lg border border-border bg-white p-5">
       <h3 className="text-sm font-semibold text-ink">{title}</h3>
-      {note && <p className="mt-0.5 text-xs text-ink/50">{note}</p>}
+      {note && <p className="mt-0.5 text-xs text-muted">{note}</p>}
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -241,7 +241,7 @@ function Panel({ title, note, children }: { title: string; note?: string; childr
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-3 border-b border-border py-1 last:border-0">
-      <dt className="text-ink/70">{label}</dt>
+      <dt className="text-muted">{label}</dt>
       <dd className="text-right tabular-nums text-ink">{value}</dd>
     </div>
   );
@@ -265,7 +265,7 @@ function MonthBars({ rows, label }: { rows: { month: string; n: number }[]; labe
           </div>
         ))}
       </div>
-      <div className="mt-1 flex gap-[2px] text-[10px] text-ink/50" aria-hidden>
+      <div className="mt-1 flex gap-[2px] text-[10px] text-muted" aria-hidden>
         {rows.map((r, i) => (
           <span key={r.month} className="flex-1 text-center">
             {rows.length <= 13 || i % 3 === 0 ? fmt(r.month) : ''}

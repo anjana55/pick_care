@@ -167,7 +167,7 @@ export function PersonalInfoFields<T extends PersonalInfoValues>({
         {/* Derived from the selected city by the API, so it is shown rather
             than submitted. A district with no city picked yet has nothing to
             show, and the label stays put so the row does not jump. */}
-        <p className="mt-1 text-xs text-ink/60" aria-live="polite">
+        <p className="mt-1 text-xs text-muted" aria-live="polite">
           {selectedCity?.postcode ? `${t('personalInfo.fields.postalCode')}: ${selectedCity.postcode}` : ''}
         </p>
       </div>
@@ -264,7 +264,7 @@ export function PersonalInfoFields<T extends PersonalInfoValues>({
             ))}
           </Select>
           <FieldError message={(errors as any).preferredContactMethod?.message as string | undefined} />
-          {preferredContactMethod === 'PHONE_CALL' && <p className="mt-1 text-xs text-ink/60">{t('personalInfo.hints.phoneCall')}</p>}
+          {preferredContactMethod === 'PHONE_CALL' && <p className="mt-1 text-xs text-muted">{t('personalInfo.hints.phoneCall')}</p>}
         </div>
       </div>
 

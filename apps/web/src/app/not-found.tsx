@@ -12,9 +12,9 @@ export default function NotFound() {
       <AuthHeader />
       <div className="flex flex-1 items-center justify-center px-4 py-16">
         <div className="w-full max-w-sm text-center">
-          <p className="mb-2 text-5xl font-bold text-brand/30">404</p>
+          <p className="mb-2 text-5xl font-bold text-brand">404</p>
           <h1 className="mb-2 text-lg font-semibold text-ink">{t('notFound.title')}</h1>
-          <p className="mb-6 text-sm text-ink/60">{t('notFound.body')}</p>
+          <p className="mb-6 text-sm text-muted">{t('notFound.body')}</p>
           <div className="flex flex-col items-center gap-3">
             <Link href="/dashboard" className="rounded bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-dark">
               {t('notFound.home')}

@@ -32,12 +32,12 @@ export default function AgentProposalsPage() {
         <h1 className="text-xl font-semibold text-ink">{t('automation.proposals.title')}</h1>
         <HelpHint topic="agent-proposals" />
       </div>
-      <p className="mb-4 text-sm text-ink/60">{t('automation.proposals.subtitle')}</p>
+      <p className="mb-4 text-sm text-muted">{t('automation.proposals.subtitle')}</p>
       {isLoading ? (
-        <p className="text-sm text-ink/50">{t('common.loading')}</p>
+        <p className="text-sm text-muted">{t('common.loading')}</p>
       ) : !data?.length ? (
         <Card>
-          <CardContent className="py-8 text-center text-sm text-ink/60">{t('automation.proposals.none')}</CardContent>
+          <CardContent className="py-8 text-center text-sm text-muted">{t('automation.proposals.none')}</CardContent>
         </Card>
       ) : (
         <ul className="space-y-3">
@@ -57,9 +57,9 @@ export default function AgentProposalsPage() {
                   <CardContent className="space-y-1 py-4">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <p className="text-sm font-semibold text-ink">{d.actionLabel}</p>
-                      <p className="text-xs tabular-nums text-ink/50">{fmtDateTime(d.createdAt, locale)}</p>
+                      <p className="text-xs tabular-nums text-muted">{fmtDateTime(d.createdAt, locale)}</p>
                     </div>
-                    <p className="text-sm text-ink/70">{d.reason}</p>
+                    <p className="text-sm text-muted">{d.reason}</p>
                     {path && (
                       <Link href={`${path}/${d.caseId}`} className="block text-sm font-medium text-brand-dark hover:underline">
                         {t(`automation.caseTypes.${d.caseType}`)}

@@ -43,7 +43,7 @@ export function CaregiverPicker({ onPick, onCancel, autoFocus }: { onPick: (c: P
     <div className="rounded border border-border bg-white p-3">
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
-          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
+          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           <Input
             autoFocus={autoFocus}
             className="pl-9"
@@ -54,14 +54,14 @@ export function CaregiverPicker({ onPick, onCancel, autoFocus }: { onPick: (c: P
           />
         </div>
         {onCancel && (
-          <button type="button" onClick={onCancel} aria-label={t('common.cancel')} className="rounded p-2 text-ink/50 hover:bg-paper hover:text-ink">
+          <button type="button" onClick={onCancel} aria-label={t('common.cancel')} className="rounded p-2 text-muted hover:bg-paper hover:text-ink">
             <X size={16} />
           </button>
         )}
       </div>
       {search.length > 0 && (
         <ul className="mt-2 divide-y divide-border" aria-busy={isFetching}>
-          {data?.items.length === 0 && <li className="py-2 text-sm text-ink/50">{t('requests.picker.noMatches')}</li>}
+          {data?.items.length === 0 && <li className="py-2 text-sm text-muted">{t('requests.picker.noMatches')}</li>}
           {data?.items.map((c) => (
             <li key={c.id}>
               <button
@@ -71,7 +71,7 @@ export function CaregiverPicker({ onPick, onCancel, autoFocus }: { onPick: (c: P
               >
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-medium text-ink">{c.fullName}</span>
-                  <span className="block text-xs tabular-nums text-ink/50">
+                  <span className="block text-xs tabular-nums text-muted">
                     {c.registrationNumber}
                     {c.locations?.length ? ` · ${c.locations.slice(0, 2).join(', ')}` : ''}
                   </span>

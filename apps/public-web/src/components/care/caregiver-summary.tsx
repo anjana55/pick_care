@@ -27,8 +27,8 @@ export function CaregiverSummary({
   if (!caregiver) {
     return (
       <div>
-        <p className="text-xs font-medium uppercase tracking-wide text-ink/40">{label}</p>
-        <p className="mt-0.5 text-sm text-ink/60">{unavailableText ?? t('account.requests.unavailable')}</p>
+        <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
+        <p className="mt-0.5 text-sm text-muted">{unavailableText ?? t('account.requests.unavailable')}</p>
       </div>
     );
   }
@@ -36,16 +36,16 @@ export function CaregiverSummary({
   return (
     <div className="min-w-0">
       <div className="flex flex-wrap items-center gap-2">
-        <p className="text-xs font-medium uppercase tracking-wide text-ink/40">{label}</p>
+        <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
         {caregiver.verified && <VerifiedBadge />}
       </div>
       <Link href={`/caregivers/${publicId}`} className="mt-0.5 block text-base font-semibold text-ink hover:text-brand-dark hover:underline">
         {caregiver.gender === 'FEMALE' ? '♀' : caregiver.gender === 'MALE' ? '♂' : ''} {t('results.approxAge', { age: caregiver.approxAge })} ·{' '}
         {t('results.yearsExperience', { years: caregiver.yearsExperience })}
       </Link>
-      <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink/60">
+      <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
         <span className="flex items-center gap-1">
-          <MapPin className="h-3.5 w-3.5 text-ink/40" aria-hidden />
+          <MapPin className="h-3.5 w-3.5 text-muted" aria-hidden />
           {[caregiver.city, caregiver.district].filter(Boolean).join(', ') || '—'}
         </span>
         {caregiver.hasVerifiedQualification && (

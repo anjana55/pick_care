@@ -99,7 +99,7 @@ export default function EmailSettingsPage() {
   });
 
   if (authLoading || !user || user.role !== 'ADMIN' || isLoading || !draft || !settings) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) => {
@@ -119,11 +119,11 @@ export default function EmailSettingsPage() {
   return (
     <div className="max-w-3xl">
       <h2 className="mb-1 text-lg font-semibold text-ink">{t('emailAdmin.title')}</h2>
-      <p className="mb-4 text-sm text-ink/60">{t('emailAdmin.subtitle')}</p>
+      <p className="mb-4 text-sm text-muted">{t('emailAdmin.subtitle')}</p>
 
       <div
         role="status"
-        className={`mb-6 rounded-md border px-4 py-3 text-sm ${settings.usable ? 'border-brand/30 bg-brand-light/40 text-brand-dark' : 'border-border bg-paper text-ink/70'}`}
+        className={`mb-6 rounded-md border px-4 py-3 text-sm ${settings.usable ? 'border-brand/30 bg-brand-light/40 text-brand-dark' : 'border-border bg-paper text-muted'}`}
       >
         {settings.usable ? t('emailAdmin.statusLive') : t('emailAdmin.statusOff')}
       </div>
@@ -144,7 +144,7 @@ export default function EmailSettingsPage() {
               />
               <span>
                 <span className="font-medium text-ink">{t('emailAdmin.enabled')}</span>
-                <span className="block text-xs text-ink/50">{t('emailAdmin.enabledHint')}</span>
+                <span className="block text-xs text-muted">{t('emailAdmin.enabledHint')}</span>
               </span>
             </label>
           </CardContent>
@@ -160,7 +160,7 @@ export default function EmailSettingsPage() {
                 {t('emailAdmin.host')}
               </Label>
               <Input id="host" placeholder="smtp.example.com" autoComplete="off" value={draft.host} onChange={(e) => set('host', e.target.value)} />
-              <p className="mt-1 text-xs text-ink/50">{t('emailAdmin.hostHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('emailAdmin.hostHint')}</p>
             </div>
             <div>
               <Label htmlFor="security">{t('emailAdmin.security')}</Label>
@@ -185,7 +185,7 @@ export default function EmailSettingsPage() {
             <div>
               <Label htmlFor="username">{t('emailAdmin.username')}</Label>
               <Input id="username" autoComplete="off" value={draft.username} onChange={(e) => set('username', e.target.value)} />
-              <p className="mt-1 text-xs text-ink/50">{t('emailAdmin.usernameHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('emailAdmin.usernameHint')}</p>
             </div>
             <div>
               <Label htmlFor="password">{t('emailAdmin.password')}</Label>
@@ -198,9 +198,9 @@ export default function EmailSettingsPage() {
                 disabled={!draft.username.trim()}
                 onChange={(e) => setDraft({ ...draft, password: e.target.value, clearPassword: false })}
               />
-              <p className="mt-1 text-xs text-ink/50">{t('emailAdmin.passwordHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('emailAdmin.passwordHint')}</p>
               {settings.passwordSet && draft.username.trim() && (
-                <label className="mt-2 flex items-center gap-2 text-xs text-ink/70">
+                <label className="mt-2 flex items-center gap-2 text-xs text-muted">
                   <input
                     type="checkbox"
                     checked={draft.clearPassword}
@@ -238,7 +238,7 @@ export default function EmailSettingsPage() {
             <div className="sm:col-span-2">
               <Label htmlFor="replyTo">{t('emailAdmin.replyTo')}</Label>
               <Input id="replyTo" type="email" value={draft.replyTo} onChange={(e) => set('replyTo', e.target.value)} />
-              <p className="mt-1 text-xs text-ink/50">{t('emailAdmin.senderHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('emailAdmin.senderHint')}</p>
             </div>
           </CardContent>
         </Card>
@@ -255,7 +255,7 @@ export default function EmailSettingsPage() {
               value={draft.requestAlertsTo}
               onChange={(e) => set('requestAlertsTo', e.target.value)}
             />
-            <p className="mt-1 text-xs text-ink/50">{t('emailAdmin.requestAlertsHint')}</p>
+            <p className="mt-1 text-xs text-muted">{t('emailAdmin.requestAlertsHint')}</p>
           </CardContent>
         </Card>
 
@@ -272,7 +272,7 @@ export default function EmailSettingsPage() {
             <CardTitle>{t('emailAdmin.testTitle')}</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="mb-3 text-xs text-ink/50">{t('emailAdmin.testHint')}</p>
+            <p className="mb-3 text-xs text-muted">{t('emailAdmin.testHint')}</p>
             <div className="flex items-end gap-3">
               <div className="flex-1">
                 <Label htmlFor="testTo">{t('emailAdmin.testTo')}</Label>
@@ -289,8 +289,8 @@ export default function EmailSettingsPage() {
                 {test.isPending ? t('emailAdmin.testSending') : t('emailAdmin.testSend')}
               </Button>
             </div>
-            {dirty && <p className="mt-2 text-xs text-ink/50">{t('emailAdmin.testSaveFirst')}</p>}
-            {!dirty && !savedComplete && <p className="mt-2 text-xs text-ink/50">{t('emailAdmin.testNeedsServer')}</p>}
+            {dirty && <p className="mt-2 text-xs text-muted">{t('emailAdmin.testSaveFirst')}</p>}
+            {!dirty && !savedComplete && <p className="mt-2 text-xs text-muted">{t('emailAdmin.testNeedsServer')}</p>}
             {testResult && <p className={`mt-3 text-sm ${testResult.ok ? 'text-brand-dark' : 'text-danger'}`}>{testResult.message}</p>}
           </CardContent>
         </Card>

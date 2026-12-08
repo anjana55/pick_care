@@ -83,7 +83,7 @@ export default function InternationalPage() {
   const { data: summary } = useInternationalSummary(allowed);
 
   if (loading || !allowed) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   const counts: Partial<Record<Tab, number>> = {
@@ -104,7 +104,7 @@ export default function InternationalPage() {
   return (
     <div>
       <h1 className="mb-2 text-xl font-semibold text-ink">{t('international.title')}</h1>
-      <p className="mb-6 text-sm text-ink/60">{t('international.subtitle')}</p>
+      <p className="mb-6 text-sm text-muted">{t('international.subtitle')}</p>
 
       {/* Sections: each carries the total waiting inside it, so nothing is hidden behind a section. */}
       <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label={t('international.title')}>
@@ -120,7 +120,7 @@ export default function InternationalPage() {
               onClick={() => setTab(s.tabs[0])}
               className={cn(
                 'flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium transition-colors',
-                current ? 'border-brand bg-brand text-white' : 'border-border bg-white text-ink/70 hover:bg-paper hover:text-ink',
+                current ? 'border-brand bg-brand text-white' : 'border-border bg-white text-muted hover:bg-paper hover:text-ink',
               )}
             >
               {t(s.label)}
@@ -151,7 +151,7 @@ export default function InternationalPage() {
                 onClick={() => setTab(key)}
                 className={cn(
                   '-mb-px flex items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors',
-                  tab === key ? 'border-brand text-brand-dark' : 'border-transparent text-ink/60 hover:text-ink',
+                  tab === key ? 'border-brand text-brand-dark' : 'border-transparent text-muted hover:text-ink',
                 )}
               >
                 {t(`international.tabs.${key}`)}

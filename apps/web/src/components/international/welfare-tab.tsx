@@ -16,7 +16,7 @@ export const SEVERITY_STYLES: Record<WelfareSeverity, string> = {
   SOS: 'bg-danger text-white',
   URGENT: 'bg-danger/15 text-danger',
   CONCERN: 'bg-accent-light text-accent',
-  QUESTION: 'bg-paper text-ink/70',
+  QUESTION: 'bg-paper text-muted',
 };
 
 const FILTERS = ['open', 'OPEN', 'ACKNOWLEDGED', 'RESOLVED', 'all'] as const;
@@ -52,7 +52,7 @@ export function WelfareTab() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-2xl text-sm text-ink/60">{t('international.welfare.hint')}</p>
+        <p className="max-w-2xl text-sm text-muted">{t('international.welfare.hint')}</p>
         <Select
           className="sm:w-56"
           value={filter}
@@ -66,9 +66,9 @@ export function WelfareTab() {
           ))}
         </Select>
       </div>
-      {isLoading && <p className="py-8 text-center text-sm text-ink/50">{t('common.loading')}</p>}
+      {isLoading && <p className="py-8 text-center text-sm text-muted">{t('common.loading')}</p>}
       {!isLoading && data.length === 0 && (
-        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-ink/50">{t('international.welfare.empty')}</p>
+        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-muted">{t('international.welfare.empty')}</p>
       )}
       <ul className="space-y-2">
         {data.map((r) => (
@@ -100,20 +100,20 @@ function ReportRow({ report: r, initiallyOpen }: { report: StaffWelfareReport; i
           {t(`international.welfare.severity.${r.severity}`)}
         </span>
         <span className="font-medium text-ink">{r.fullName}</span>
-        <span className="text-sm text-ink/70">
+        <span className="text-sm text-muted">
           {countryName(r.country, locale)} · {t(`international.welfare.category.${r.category}`)}
         </span>
-        <span className="text-xs tabular-nums text-ink/50">
+        <span className="text-xs tabular-nums text-muted">
           {r.reference} · {when(r.createdAt, locale)}
         </span>
-        <span className="ml-auto text-xs font-medium text-ink/60">{t(`international.welfare.status.${r.status}`)}</span>
+        <span className="ml-auto text-xs font-medium text-muted">{t(`international.welfare.status.${r.status}`)}</span>
       </button>
       {open && (
         <div className="grid gap-4 border-t border-border px-4 py-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
           <div className="space-y-2">
             {r.messages.map((m) => (
               <div key={m.id} className={cn('max-w-[90%] rounded-lg px-3 py-2 text-sm', m.from === 'STAFF' ? 'ml-auto bg-brand-light' : 'bg-paper')}>
-                <p className="text-xs font-semibold text-ink/60">
+                <p className="text-xs font-semibold text-muted">
                   {m.from === 'STAFF' ? t('international.welfare.us') : r.fullName} · {when(m.createdAt, locale)}
                 </p>
                 <p className="whitespace-pre-line text-ink">{m.body}</p>
@@ -171,7 +171,7 @@ function ReportRow({ report: r, initiallyOpen }: { report: StaffWelfareReport; i
                   </Button>
                 )}
               </div>
-              <p className="text-xs text-ink/50">{t('international.welfare.replyHint')}</p>
+              <p className="text-xs text-muted">{t('international.welfare.replyHint')}</p>
               {(send.isError || setStatus.isError) && <p className="text-xs text-danger">{t('common.actionFailed')}</p>}
             </form>
             {r.status === 'RESOLVED' && (
@@ -185,13 +185,13 @@ function ReportRow({ report: r, initiallyOpen }: { report: StaffWelfareReport; i
             )}
           </div>
           <aside className="space-y-3 rounded bg-paper p-3 text-sm">
-            <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink/60">
+            <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted">
               <Phone size={13} aria-hidden />
               {t('international.welfare.reach')}
             </h4>
             <dl className="space-y-2">
               <div>
-                <dt className="text-xs text-ink/50">{t('international.welfare.phoneAbroad')}</dt>
+                <dt className="text-xs text-muted">{t('international.welfare.phoneAbroad')}</dt>
                 <dd className="font-medium text-ink">
                   {r.contact.phoneAbroad ? (
                     <a href={`tel:${r.contact.phoneAbroad.replace(/[^+\d]/g, '')}`} className="text-brand-dark hover:underline">
@@ -203,24 +203,24 @@ function ReportRow({ report: r, initiallyOpen }: { report: StaffWelfareReport; i
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-ink/50">{t('international.welfare.addressAbroad')}</dt>
+                <dt className="text-xs text-muted">{t('international.welfare.addressAbroad')}</dt>
                 <dd className="whitespace-pre-line text-ink">{r.contact.addressAbroad ?? '-'}</dd>
               </div>
               <div>
-                <dt className="text-xs text-ink/50">{t('international.welfare.homeContact')}</dt>
+                <dt className="text-xs text-muted">{t('international.welfare.homeContact')}</dt>
                 <dd className="text-ink">
                   {r.contact.emergencyContactName ?? '-'}
-                  {r.contact.emergencyContactRelationship && <span className="text-ink/60"> ({r.contact.emergencyContactRelationship})</span>}
+                  {r.contact.emergencyContactRelationship && <span className="text-muted"> ({r.contact.emergencyContactRelationship})</span>}
                   {r.contact.emergencyContactNumber && <span className="block tabular-nums">{r.contact.emergencyContactNumber}</span>}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-ink/50">{t('international.welfare.employer')}</dt>
+                <dt className="text-xs text-muted">{t('international.welfare.employer')}</dt>
                 <dd className="text-ink">{r.organisationName}</dd>
               </div>
               {local && (
                 <div>
-                  <dt className="text-xs text-ink/50">{t('international.welfare.localEmergency')}</dt>
+                  <dt className="text-xs text-muted">{t('international.welfare.localEmergency')}</dt>
                   <dd className="text-ink">{t('international.welfare.localNumbers', { police: local.police, ambulance: local.ambulance })}</dd>
                 </div>
               )}

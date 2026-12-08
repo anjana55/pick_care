@@ -12,10 +12,10 @@ export function InterviewRequestsTab() {
   const { data = [], isLoading } = useInterviewRequests();
   return (
     <div>
-      <p className="mb-4 max-w-3xl text-sm text-ink/60">{t('international.interviews.hint')}</p>
+      <p className="mb-4 max-w-3xl text-sm text-muted">{t('international.interviews.hint')}</p>
       <div className="overflow-x-auto rounded-lg border border-border bg-white">
-        <table className="w-full min-w-[720px] text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-ink/50">
+        <table className="table-stack w-full min-w-[720px] text-left text-sm">
+          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('international.enquiries.reference')}</th>
               <th className="px-4 py-3 font-medium">{t('international.enquiries.employer')}</th>
@@ -27,14 +27,14 @@ export function InterviewRequestsTab() {
           <tbody>
             {isLoading && (
               <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={5} className="px-4 py-8 text-center text-muted">
                   {t('common.loading')}
                 </td>
               </tr>
             )}
             {!isLoading && data.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={5} className="px-4 py-8 text-center text-muted">
                   {t('international.interviews.empty')}
                 </td>
               </tr>
@@ -48,17 +48,17 @@ export function InterviewRequestsTab() {
                 </td>
                 <td className="px-4 py-3">
                   {c.enquiry.organisationName}
-                  <div className="text-xs text-ink/50">{countryName(c.enquiry.country, locale)}</div>
+                  <div className="text-xs text-muted">{countryName(c.enquiry.country, locale)}</div>
                 </td>
                 <td className="px-4 py-3">
                   <Link href={`/caregivers/${c.caregiverId}`} className="text-brand-dark hover:underline">
                     {c.fullName}
                   </Link>
-                  <div className="text-xs tabular-nums text-ink/50">{c.registrationNumber}</div>
+                  <div className="text-xs tabular-nums text-muted">{c.registrationNumber}</div>
                   {!c.profileLive && <div className="text-xs text-danger">{t('international.candidates.notLive')}</div>}
                 </td>
-                <td className="max-w-xs px-4 py-3 text-ink/70">{c.employerMessage ?? '—'}</td>
-                <td className="px-4 py-3 text-ink/70">{new Date(c.updatedAt).toLocaleString()}</td>
+                <td className="max-w-xs px-4 py-3 text-muted">{c.employerMessage ?? '—'}</td>
+                <td className="px-4 py-3 text-muted">{new Date(c.updatedAt).toLocaleString()}</td>
               </tr>
             ))}
           </tbody>
@@ -75,8 +75,8 @@ function UpcomingInterviews() {
   return (
     <section className="mt-8">
       <h2 className="mb-2 text-sm font-semibold text-ink">{t('international.interviews.upcoming')}</h2>
-      {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
-      {!isLoading && data.length === 0 && <p className="text-sm text-ink/50">{t('international.interviews.noneUpcoming')}</p>}
+      {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
+      {!isLoading && data.length === 0 && <p className="text-sm text-muted">{t('international.interviews.noneUpcoming')}</p>}
       {data.length > 0 && (
         <ul className="divide-y divide-border rounded-lg border border-border bg-white">
           {data.map((i) => (
@@ -85,8 +85,8 @@ function UpcomingInterviews() {
               <Link href={`/caregivers/${i.caregiverId}`} className="text-brand-dark hover:underline">
                 {i.fullName}
               </Link>
-              <span className="text-ink/70">{i.organisationName}</span>
-              <span className="text-xs text-ink/50">
+              <span className="text-muted">{i.organisationName}</span>
+              <span className="text-xs text-muted">
                 {t('international.interviews.round', { n: i.round })} · {t(`international.interviews.mode.${i.mode}`)}
               </span>
               <Link href={`/international/${i.enquiryId}`} className="ml-auto text-xs tabular-nums text-brand-dark hover:underline">

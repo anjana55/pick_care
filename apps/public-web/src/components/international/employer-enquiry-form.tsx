@@ -105,7 +105,7 @@ export function EmployerEnquiryForm({ talent, onClearTalent }: Props) {
       <div role="status" className="rounded-lg border border-brand/30 bg-brand-light/40 p-6 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-brand" aria-hidden />
         <h3 className="mt-3 text-lg font-semibold text-ink">{t('international.form.sentTitle')}</h3>
-        <p className="mx-auto mt-2 max-w-md text-sm text-ink/70">{t('international.form.sentBody', { reference })}</p>
+        <p className="mx-auto mt-2 max-w-md text-sm text-muted">{t('international.form.sentBody', { reference })}</p>
       </div>
     );
   }
@@ -224,7 +224,7 @@ export function EmployerEnquiryForm({ talent, onClearTalent }: Props) {
       </div>
 
       <fieldset aria-describedby={errors.careSettings ? 'careSettings-error' : undefined}>
-        <legend className="mb-2 text-xs font-medium text-ink/60">
+        <legend className="mb-2 text-xs font-medium text-muted">
           {t('international.form.careSettings')}{' '}
           <span aria-hidden className="text-danger">
             *
@@ -336,7 +336,7 @@ export function EmployerEnquiryForm({ talent, onClearTalent }: Props) {
           <Send className="h-4 w-4" aria-hidden />
           {send.isPending ? t('international.form.sending') : t('international.form.submit')}
         </Button>
-        <p className="text-xs text-ink/60">
+        <p className="text-xs text-muted">
           {t('international.form.feeNote')}{' '}
           <Link href="#faq" className="font-medium text-brand underline-offset-2 hover:underline">
             {t('international.form.feeLink')}

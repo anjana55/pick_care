@@ -33,10 +33,10 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
           </div>
 
           <h1 className="mt-6 text-2xl font-bold text-ink">{t('errorBoundary.title')}</h1>
-          <p className="mt-2 text-sm text-ink/60">{t('errorBoundary.body')}</p>
+          <p className="mt-2 text-sm text-muted">{t('errorBoundary.body')}</p>
 
           {error.digest && (
-            <p className="mt-3 break-all text-xs text-ink/40">
+            <p className="mt-3 break-all text-xs text-muted">
               {t('errorBoundary.reference')}: {error.digest}
             </p>
           )}

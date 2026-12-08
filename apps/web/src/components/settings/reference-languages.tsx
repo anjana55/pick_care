@@ -33,11 +33,11 @@ export function LanguagesSection() {
       <div className={isAdmin ? 'grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]' : 'max-w-2xl'}>
         <Card>
           <CardContent className="divide-y divide-border py-0">
-            {isLoading && <p className="py-5 text-sm text-ink/50">{t('common.loading')}</p>}
+            {isLoading && <p className="py-5 text-sm text-muted">{t('common.loading')}</p>}
             {languages?.map((l) => (
               <div key={l.id} className="flex items-center justify-between py-3 first:pt-5 last:pb-5">
                 <span className="text-sm text-ink">{l.name}</span>
-                <span className="text-xs text-ink/40">{l.code}</span>
+                <span className="text-xs text-muted">{l.code}</span>
               </div>
             ))}
           </CardContent>

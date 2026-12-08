@@ -102,7 +102,7 @@ export default function UsersPage() {
   // split second before that effect fires.
   if (authLoading || !currentUser || currentUser.role !== 'ADMIN') {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">
+      <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">
         <span>{t('common.loading')}</span>
       </div>
     );
@@ -110,7 +110,7 @@ export default function UsersPage() {
 
   return (
     <div>
-      <div className="mb-2 flex items-center justify-between">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1.5">
           <h2 className="text-lg font-semibold text-ink">{t('users.title')}</h2>
           <HelpHint topic="manage-users" />
@@ -125,15 +125,15 @@ export default function UsersPage() {
           {t('users.addNew')}
         </Button>
       </div>
-      <p className="mb-6 text-sm text-ink/60">{t('users.subtitle')}</p>
+      <p className="mb-6 text-sm text-muted">{t('users.subtitle')}</p>
 
       <div className="mb-4">
         <Input placeholder={t('users.search')} value={search} onChange={(e) => setSearch(e.target.value)} className="max-w-sm" />
       </div>
 
       <div className="overflow-hidden rounded-lg border border-border bg-white">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-ink/50">
+        <table className="table-stack w-full text-left text-sm">
+          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('users.table.name')}</th>
               <th className="px-4 py-3 font-medium">{t('users.table.email')}</th>
@@ -146,14 +146,14 @@ export default function UsersPage() {
           <tbody>
             {isLoading && (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={6} className="px-4 py-8 text-center text-muted">
                   {t('common.loading')}
                 </td>
               </tr>
             )}
             {!isLoading && filtered.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={6} className="px-4 py-8 text-center text-muted">
                   {t('users.empty')}
                 </td>
               </tr>
@@ -164,22 +164,22 @@ export default function UsersPage() {
                 <tr key={u.id} className="border-b border-border last:border-0 hover:bg-paper align-top">
                   <td className="px-4 py-3 text-ink">
                     {u.fullName}
-                    {isSelf && <span className="ml-1.5 text-xs text-ink/40">({t('users.you')})</span>}
+                    {isSelf && <span className="ml-1.5 text-xs text-muted">({t('users.you')})</span>}
                   </td>
-                  <td className="px-4 py-3 text-ink/70">{u.email}</td>
-                  <td className="px-4 py-3 text-ink/70">{t(`users.role.${u.role}`)}</td>
+                  <td className="px-4 py-3 text-muted">{u.email}</td>
+                  <td className="px-4 py-3 text-muted">{t(`users.role.${u.role}`)}</td>
                   <td className="px-4 py-3">
                     <span
                       className={
                         u.isActive
                           ? 'inline-flex items-center rounded px-2 py-0.5 text-xs font-medium bg-brand-light text-brand-dark'
-                          : 'inline-flex items-center rounded px-2 py-0.5 text-xs font-medium bg-ink/10 text-ink/60'
+                          : 'inline-flex items-center rounded px-2 py-0.5 text-xs font-medium bg-ink/10 text-muted'
                       }
                     >
                       {u.isActive ? t('users.status.active') : t('users.status.inactive')}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-ink/70">{u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString() : t('users.never')}</td>
+                  <td className="px-4 py-3 text-muted">{u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString() : t('users.never')}</td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                       <button
@@ -256,7 +256,7 @@ export default function UsersPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4">
           <div className="w-full max-w-sm rounded-lg border border-border bg-white p-6">
             <h3 className="mb-2 text-base font-semibold text-ink">{t('users.deleteTitle')}</h3>
-            <p className="mb-4 text-sm text-ink/60">{t('users.confirmDelete')}</p>
+            <p className="mb-4 text-sm text-muted">{t('users.confirmDelete')}</p>
             {rowError?.id === deleteConfirmId && <p className="mb-3 text-xs text-danger">{rowError.message}</p>}
             <div className="flex justify-end gap-2">
               <Button variant="secondary" size="sm" onClick={() => setDeleteConfirmId(null)}>

@@ -72,7 +72,7 @@ export function WhatsappOtpForm({ phone, purpose, portal, codeLength, resendAfte
 
   return (
     <form onSubmit={verify} className="space-y-4">
-      <p className="text-sm text-ink/60">
+      <p className="text-sm text-muted">
         {t('whatsapp.otp.sentTo')} <span className="font-medium text-ink">{phone}</span>
       </p>
 
@@ -112,14 +112,14 @@ export function WhatsappOtpForm({ phone, purpose, portal, codeLength, resendAfte
       </button>
 
       <div className="flex items-center justify-between text-sm">
-        <button type="button" onClick={onChangeNumber} className="text-ink/60 hover:text-ink hover:underline">
+        <button type="button" onClick={onChangeNumber} className="text-muted hover:text-ink hover:underline">
           {t('whatsapp.otp.changeNumber')}
         </button>
         <button
           type="button"
           onClick={resend}
           disabled={secondsLeft > 0}
-          className="font-medium text-brand-dark hover:underline disabled:cursor-not-allowed disabled:text-ink/40 disabled:no-underline"
+          className="font-medium text-brand-dark hover:underline disabled:cursor-not-allowed disabled:text-subtle disabled:no-underline"
         >
           {secondsLeft > 0 ? `${t('whatsapp.otp.resendIn')} ${secondsLeft}s` : t('whatsapp.otp.resend')}
         </button>

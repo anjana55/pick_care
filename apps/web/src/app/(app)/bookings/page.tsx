@@ -52,7 +52,7 @@ export default function BookingsPage() {
   const { data, isLoading } = useBookings(listFilters, allowed);
   useRecordTrail('bookings', bookingListPath(listFilters), data);
 
-  if (authLoading || !allowed) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+  if (authLoading || !allowed) return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
 
   return (
     <div>
@@ -90,7 +90,7 @@ export default function BookingsPage() {
           </Link>
         </div>
       </div>
-      <p className="mb-6 text-sm text-ink/60">{t('bookings.subtitle')}</p>
+      <p className="mb-6 text-sm text-muted">{t('bookings.subtitle')}</p>
 
       <div className="mb-4 flex gap-1 overflow-x-auto border-b border-border" role="tablist">
         {TABS.map((key) => (
@@ -104,12 +104,12 @@ export default function BookingsPage() {
             }}
             className={cn(
               '-mb-px flex items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors',
-              tab === key ? 'border-brand text-brand-dark' : 'border-transparent text-ink/60 hover:text-ink',
+              tab === key ? 'border-brand text-brand-dark' : 'border-transparent text-muted hover:text-ink',
             )}
           >
             {t(`bookings.tabs.${key}`)}
             {summary && key !== 'all' && key !== 'issues' && key !== 'care' && (
-              <span className="rounded-full bg-paper px-1.5 text-xs tabular-nums text-ink/60">{summary.byStatus[key]}</span>
+              <span className="rounded-full bg-paper px-1.5 text-xs tabular-nums text-muted">{summary.byStatus[key]}</span>
             )}
             {summary && key === 'issues' && summary.openIssues > 0 && (
               <span className="rounded-full bg-accent-light px-1.5 text-xs tabular-nums text-accent">{summary.openIssues}</span>
@@ -119,7 +119,7 @@ export default function BookingsPage() {
       </div>
 
       <div className="relative mb-4">
-        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
+        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
         <Input
           placeholder={t('bookings.search')}
           className="pl-9"
@@ -132,8 +132,8 @@ export default function BookingsPage() {
       </div>
 
       <div className="overflow-x-auto rounded-lg border border-border bg-white">
-        <table className="w-full min-w-[760px] text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-ink/50">
+        <table className="table-stack w-full min-w-[760px] text-left text-sm">
+          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('bookings.table.reference')}</th>
               <th className="px-4 py-3 font-medium">{t('bookings.table.client')}</th>
@@ -147,14 +147,14 @@ export default function BookingsPage() {
           <tbody>
             {isLoading && (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={7} className="px-4 py-8 text-center text-muted">
                   {t('common.loading')}
                 </td>
               </tr>
             )}
             {!isLoading && data?.items.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={7} className="px-4 py-8 text-center text-muted">
                   {t('bookings.empty')}
                 </td>
               </tr>
@@ -177,22 +177,22 @@ export default function BookingsPage() {
                 </td>
                 <td className="px-4 py-3">
                   <div className="text-ink">{b.clientName}</div>
-                  {b.recipientName && <div className="text-xs text-ink/50">{t('requests.forRecipient', { name: b.recipientName })}</div>}
+                  {b.recipientName && <div className="text-xs text-muted">{t('requests.forRecipient', { name: b.recipientName })}</div>}
                 </td>
                 <td className="px-4 py-3">
                   <div className="text-ink">{b.caregiverName}</div>
-                  <div className="text-xs tabular-nums text-ink/50">{b.caregiverRegistrationNumber}</div>
+                  <div className="text-xs tabular-nums text-muted">{b.caregiverRegistrationNumber}</div>
                 </td>
-                <td className="px-4 py-3 text-ink/70">
+                <td className="px-4 py-3 text-muted">
                   {t(`bookings.scheduleType.${b.scheduleType}`)}
-                  <div className="text-xs tabular-nums text-ink/50">
+                  <div className="text-xs tabular-nums text-muted">
                     {b.shiftStartTime}–{b.shiftEndTime}
                   </div>
                 </td>
-                <td className="px-4 py-3 text-ink/70">
+                <td className="px-4 py-3 text-muted">
                   {fmtDate(b.startDate, locale)} – {fmtDate(b.endDate, locale)}
                 </td>
-                <td className="px-4 py-3 text-ink/70">{b.nextShiftAt ? fmtDateTime(b.nextShiftAt, locale) : '—'}</td>
+                <td className="px-4 py-3 text-muted">{b.nextShiftAt ? fmtDateTime(b.nextShiftAt, locale) : '—'}</td>
                 <td className="px-4 py-3">
                   <BookingStatusBadge status={b.status} label={t(`bookings.status.${b.status}`)} />
                 </td>
@@ -203,7 +203,7 @@ export default function BookingsPage() {
       </div>
 
       {data && data.totalPages > 1 && (
-        <div className="mt-4 flex items-center justify-between text-sm text-ink/60">
+        <div className="mt-4 flex items-center justify-between text-sm text-muted">
           <span>{t('requests.pageOf', { page: data.page, totalPages: data.totalPages })}</span>
           <div className="flex gap-2">
             <Button variant="secondary" size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>

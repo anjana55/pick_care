@@ -19,7 +19,7 @@ export function ClientPicker({ onPick }: { onPick: (c: Client) => void }) {
   return (
     <div>
       <div className="relative">
-        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
+        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
         <Input
           autoFocus
           className="pl-9"
@@ -31,13 +31,13 @@ export function ClientPicker({ onPick }: { onPick: (c: Client) => void }) {
       </div>
       {search.length > 0 && (
         <ul className="mt-2 divide-y divide-border rounded border border-border" aria-busy={isFetching}>
-          {data?.items.length === 0 && <li className="px-3 py-2 text-sm text-ink/50">{t('requests.picker.noClientMatches')}</li>}
+          {data?.items.length === 0 && <li className="px-3 py-2 text-sm text-muted">{t('requests.picker.noClientMatches')}</li>}
           {data?.items.map((c) => (
             <li key={c.id}>
               <button type="button" onClick={() => onPick(c)} className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left hover:bg-paper">
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-medium text-ink">{c.fullName}</span>
-                  <span className="block text-xs text-ink/50">
+                  <span className="block text-xs text-muted">
                     {[c.phone || c.accountPhone, c.email, c.recipientName && t('requests.forRecipient', { name: c.recipientName })].filter(Boolean).join(' · ')}
                   </span>
                 </span>

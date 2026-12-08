@@ -49,10 +49,10 @@ export default function CarePlanTemplatePage() {
   }, [data]);
 
   if (loading || !allowed || (!isNew && isLoading))
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   if (!isNew && (isError || !data)) {
     return (
-      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-sm text-ink/60">
+      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-sm text-muted">
         <span>{t('carePlans.templates.notFound')}</span>
         <Link href="/settings/care-plans" className="text-brand-dark hover:underline">
           {t('carePlans.templates.back')}
@@ -78,7 +78,7 @@ export default function CarePlanTemplatePage() {
 
   return (
     <div className="max-w-4xl">
-      <Link href="/settings/care-plans" className="mb-4 inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink">
+      <Link href="/settings/care-plans" className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
         <ChevronLeft size={16} />
         {t('carePlans.templates.back')}
       </Link>
@@ -88,7 +88,7 @@ export default function CarePlanTemplatePage() {
             <h2 className="text-lg font-semibold text-ink">{isNew ? t('carePlans.templates.new') : data!.name}</h2>
             <HelpHint topic="care-plan" />
           </div>
-          <p className="mt-1 text-sm text-ink/60">{t('carePlans.templates.editHint')}</p>
+          <p className="mt-1 text-sm text-muted">{t('carePlans.templates.editHint')}</p>
         </div>
         {!isNew && user?.role === 'ADMIN' && (
           <Button variant="secondary" disabled={setStatus.isPending} onClick={() => setStatus.mutate(archived ? 'ACTIVE' : 'ARCHIVED')}>
@@ -97,7 +97,7 @@ export default function CarePlanTemplatePage() {
           </Button>
         )}
       </div>
-      {archived && <p className="mb-4 rounded bg-ink/5 px-3 py-2 text-sm text-ink/70">{t('carePlans.templates.archivedBanner')}</p>}
+      {archived && <p className="mb-4 rounded bg-ink/5 px-3 py-2 text-sm text-muted">{t('carePlans.templates.archivedBanner')}</p>}
 
       <Card className="mb-4">
         <CardContent className="space-y-4 pt-5">
@@ -114,7 +114,7 @@ export default function CarePlanTemplatePage() {
           </div>
           <fieldset>
             <legend className="mb-1.5 text-sm font-medium text-ink">{t('carePlans.templates.careTypes')}</legend>
-            <p className="mb-2 text-xs text-ink/50">{t('carePlans.templates.careTypesHint')}</p>
+            <p className="mb-2 text-xs text-muted">{t('carePlans.templates.careTypesHint')}</p>
             <div className="flex flex-wrap gap-3">
               {careTypeValues.map((ct) => (
                 <label key={ct} className="flex items-center gap-2 text-sm text-ink">

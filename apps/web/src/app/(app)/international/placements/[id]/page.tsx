@@ -44,13 +44,13 @@ export default function PlacementPage() {
     if (!loading && user && user.role !== 'ADMIN' && user.role !== 'STAFF') router.replace('/dashboard');
   }, [loading, user, router]);
 
-  if (isLoading || loading) return <p className="py-10 text-center text-sm text-ink/50">{t('common.loading')}</p>;
+  if (isLoading || loading) return <p className="py-10 text-center text-sm text-muted">{t('common.loading')}</p>;
   if (isError || !p) return <p className="py-10 text-center text-sm text-danger">{t('international.placements.notFound')}</p>;
 
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/international?tab=placements" className="inline-flex items-center gap-1 text-sm text-ink/60 hover:text-brand-dark">
+        <Link href="/international?tab=placements" className="inline-flex items-center gap-1 text-sm text-muted hover:text-brand-dark">
           <ChevronLeft size={16} aria-hidden />
           {t('international.placements.back')}
         </Link>
@@ -71,7 +71,7 @@ export default function PlacementPage() {
             />
           </span>
         </div>
-        <p className="mt-1 text-sm text-ink/60">
+        <p className="mt-1 text-sm text-muted">
           {countryName(p.country, locale)}
           {p.jobTitle && ` · ${p.jobTitle}`} ·{' '}
           <Link href={`/international/${p.enquiryId}`} className="text-brand-dark hover:underline">
@@ -79,7 +79,7 @@ export default function PlacementPage() {
           </Link>
         </p>
         {p.guaranteeEndsOn && (
-          <p className="mt-1 flex items-center gap-1.5 text-xs text-ink/60">
+          <p className="mt-1 flex items-center gap-1.5 text-xs text-muted">
             <ShieldCheck size={14} className="text-brand" aria-hidden />
             {t('international.placements.guarantee', { date: day(p.guaranteeEndsOn, locale) })}
           </p>
@@ -115,7 +115,7 @@ function CheckinsCard({ placement: p }: { placement: StaffPlacement }) {
         <CardTitle>{t('international.placements.checkins')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
-        {!p.checkins.length && <p className="text-sm text-ink/50">{t('international.placements.noCheckins')}</p>}
+        {!p.checkins.length && <p className="text-sm text-muted">{t('international.placements.noCheckins')}</p>}
         {p.checkins.map((c) => (
           <CheckinRow key={c.id} placement={p} checkin={c} />
         ))}
@@ -143,13 +143,13 @@ function CheckinRow({ placement: p, checkin: c }: { placement: StaffPlacement; c
             {day(c.completedOn, locale)} · {c.outcome ? t(`international.placements.outcome.${c.outcome}`) : ''}
           </span>
         ) : (
-          <span className={cn('flex items-center gap-1 text-xs', overdue ? 'font-medium text-danger' : 'text-ink/60')}>
+          <span className={cn('flex items-center gap-1 text-xs', overdue ? 'font-medium text-danger' : 'text-muted')}>
             {overdue && <AlertCircle size={13} aria-hidden />}
             {t('international.placements.due', { date: day(c.dueOn, locale) })}
           </span>
         )}
       </div>
-      {c.note && !open && <p className="mt-1 text-xs text-ink/70">{c.note}</p>}
+      {c.note && !open && <p className="mt-1 text-xs text-muted">{c.note}</p>}
       {open ? (
         <form
           className="mt-3 space-y-2"
@@ -213,7 +213,7 @@ function InvoicesCard({ placement: p }: { placement: StaffPlacement }) {
         <CardTitle>{t('international.placements.invoices')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
-        {!p.invoices.length && <p className="text-sm text-ink/50">{t('international.placements.noInvoices')}</p>}
+        {!p.invoices.length && <p className="text-sm text-muted">{t('international.placements.noInvoices')}</p>}
         <ul className="space-y-2">
           {p.invoices.map((i) => (
             <li key={i.id} className="flex flex-wrap items-center justify-between gap-2 rounded border border-border px-3 py-2 text-sm">
@@ -231,7 +231,7 @@ function InvoicesCard({ placement: p }: { placement: StaffPlacement }) {
         </ul>
         {!live.length && (
           <div className="space-y-2">
-            {p.feeAmount === null && <p className="text-xs text-ink/60">{t('international.placements.setFeeFirst')}</p>}
+            {p.feeAmount === null && <p className="text-xs text-muted">{t('international.placements.setFeeFirst')}</p>}
             <Button
               size="sm"
               disabled={create.isPending || p.feeAmount === null || !p.feeCurrency}
@@ -358,7 +358,7 @@ function PlacementForm({ placement: p }: { placement: StaffPlacement }) {
               </div>
             )}
           </div>
-          {f.status === 'DEPLOYED' && !f.arrivedOn && <p className="text-xs text-ink/60">{t('international.placements.arrivalNeeded')}</p>}
+          {f.status === 'DEPLOYED' && !f.arrivedOn && <p className="text-xs text-muted">{t('international.placements.arrivalNeeded')}</p>}
           <div>
             <Label htmlFor="pl-note">{t('international.detail.note')}</Label>
             <Textarea id="pl-note" rows={3} maxLength={5000} value={f.staffNote} onChange={(e) => set({ staffNote: e.target.value })} />

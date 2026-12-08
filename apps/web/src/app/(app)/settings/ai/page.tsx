@@ -84,7 +84,7 @@ function Toggle({
       />
       <span>
         <span className="font-medium text-ink">{label}</span>
-        <span className="block text-xs text-ink/50">{hint}</span>
+        <span className="block text-xs text-muted">{hint}</span>
       </span>
     </label>
   );
@@ -150,7 +150,7 @@ export default function AiSettingsPage() {
   });
 
   if (user?.role !== 'ADMIN' || isLoading || !draft || !settings) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) => {
@@ -173,11 +173,11 @@ export default function AiSettingsPage() {
   return (
     <div className="max-w-3xl">
       <h2 className="mb-1 text-lg font-semibold text-ink">{t('aiAdmin.title')}</h2>
-      <p className="mb-4 text-sm text-ink/60">{t('aiAdmin.subtitle')}</p>
+      <p className="mb-4 text-sm text-muted">{t('aiAdmin.subtitle')}</p>
 
       <div
         role="status"
-        className={`mb-6 rounded-md border px-4 py-3 text-sm ${settings.enabled ? 'border-brand/30 bg-brand-light/40 text-brand-dark' : 'border-border bg-paper text-ink/70'}`}
+        className={`mb-6 rounded-md border px-4 py-3 text-sm ${settings.enabled ? 'border-brand/30 bg-brand-light/40 text-brand-dark' : 'border-border bg-paper text-muted'}`}
       >
         {settings.enabled ? t('aiAdmin.statusOn', { model: settings.model }) : t('aiAdmin.statusOff')}
       </div>
@@ -242,7 +242,7 @@ export default function AiSettingsPage() {
                 {t('aiAdmin.baseUrl')}
               </Label>
               <Input id="baseUrl" autoComplete="off" value={draft.baseUrl} onChange={(e) => set('baseUrl', e.target.value)} />
-              <p className="mt-1 text-xs text-ink/50">{t(`aiAdmin.baseUrlHint.${draft.provider}`)}</p>
+              <p className="mt-1 text-xs text-muted">{t(`aiAdmin.baseUrlHint.${draft.provider}`)}</p>
             </div>
             <div className="sm:col-span-2">
               <Label htmlFor="apiKey" required={needsKey && !settings.apiKeySet}>
@@ -256,9 +256,9 @@ export default function AiSettingsPage() {
                 value={draft.apiKey}
                 onChange={(e) => setDraft({ ...draft, apiKey: e.target.value, clearApiKey: false })}
               />
-              <p className="mt-1 text-xs text-ink/50">{needsKey ? t('aiAdmin.apiKeyHint') : t('aiAdmin.apiKeyHintOllama')}</p>
+              <p className="mt-1 text-xs text-muted">{needsKey ? t('aiAdmin.apiKeyHint') : t('aiAdmin.apiKeyHintOllama')}</p>
               {settings.apiKeySet && (
-                <label className="mt-2 flex items-center gap-2 text-xs text-ink/70">
+                <label className="mt-2 flex items-center gap-2 text-xs text-muted">
                   <input
                     type="checkbox"
                     checked={draft.clearApiKey}
@@ -289,7 +289,7 @@ export default function AiSettingsPage() {
                 value={draft.temperature}
                 onChange={(e) => set('temperature', e.target.value)}
               />
-              <p className="mt-1 text-xs text-ink/50">{t('aiAdmin.temperatureHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('aiAdmin.temperatureHint')}</p>
             </div>
             <div>
               <Label htmlFor="maxTokens">{t('aiAdmin.maxTokens')}</Label>
@@ -313,7 +313,7 @@ export default function AiSettingsPage() {
                 value={draft.timeoutSeconds}
                 onChange={(e) => set('timeoutSeconds', Number(e.target.value))}
               />
-              <p className="mt-1 text-xs text-ink/50">{t('aiAdmin.timeoutHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('aiAdmin.timeoutHint')}</p>
             </div>
             <div>
               <Label htmlFor="pool">{t('aiAdmin.pool')}</Label>
@@ -325,7 +325,7 @@ export default function AiSettingsPage() {
                 value={draft.candidatePoolSize}
                 onChange={(e) => set('candidatePoolSize', Number(e.target.value))}
               />
-              <p className="mt-1 text-xs text-ink/50">{t('aiAdmin.poolHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('aiAdmin.poolHint')}</p>
             </div>
           </CardContent>
         </Card>
@@ -335,7 +335,7 @@ export default function AiSettingsPage() {
             <CardTitle>{t('aiAdmin.promptsTitle')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-xs text-ink/50">{t('aiAdmin.promptsHint')}</p>
+            <p className="text-xs text-muted">{t('aiAdmin.promptsHint')}</p>
             <div>
               <Label htmlFor="searchPrompt">{t('aiAdmin.searchPrompt')}</Label>
               <Textarea id="searchPrompt" rows={3} maxLength={4000} value={draft.searchPrompt} onChange={(e) => set('searchPrompt', e.target.value)} />
@@ -347,7 +347,7 @@ export default function AiSettingsPage() {
           </CardContent>
         </Card>
 
-        <div className="rounded-md border border-border bg-paper px-4 py-3 text-xs text-ink/70">
+        <div className="rounded-md border border-border bg-paper px-4 py-3 text-xs text-muted">
           <p className="font-semibold text-ink">{t('aiAdmin.privacyTitle')}</p>
           <p className="mt-1">{t('aiAdmin.privacy')}</p>
         </div>
@@ -365,7 +365,7 @@ export default function AiSettingsPage() {
             <CardTitle>{t('aiAdmin.testTitle')}</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="mb-3 text-xs text-ink/50">{t('aiAdmin.testHint')}</p>
+            <p className="mb-3 text-xs text-muted">{t('aiAdmin.testHint')}</p>
             <Button
               variant="secondary"
               onClick={() => {
@@ -376,7 +376,7 @@ export default function AiSettingsPage() {
             >
               {test.isPending ? t('aiAdmin.testRunning') : t('aiAdmin.testRun')}
             </Button>
-            {dirty && <p className="mt-2 text-xs text-ink/50">{t('aiAdmin.testSaveFirst')}</p>}
+            {dirty && <p className="mt-2 text-xs text-muted">{t('aiAdmin.testSaveFirst')}</p>}
             {testResult && (
               <div className={`mt-3 text-sm ${testResult.ok ? 'text-brand-dark' : 'text-danger'}`}>
                 <p>{testResult.ok ? t('aiAdmin.testOk', { ms: testResult.latencyMs }) : t('aiAdmin.testFailed')}</p>
@@ -385,7 +385,7 @@ export default function AiSettingsPage() {
                     {testResult.toolCalling ? t('aiAdmin.testTools') : t('aiAdmin.testNoTools')}
                   </p>
                 )}
-                <p className="mt-1 break-words text-xs text-ink/60">{testResult.message}</p>
+                <p className="mt-1 break-words text-xs text-muted">{testResult.message}</p>
               </div>
             )}
           </CardContent>

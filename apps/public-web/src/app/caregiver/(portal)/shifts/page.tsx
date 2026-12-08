@@ -117,7 +117,7 @@ export default function CaregiverShiftsPage() {
     });
   };
 
-  if (isLoading) return <p className="text-sm text-ink/60">{t('common.loading')}</p>;
+  if (isLoading) return <p className="text-sm text-muted">{t('common.loading')}</p>;
   if (isError)
     return (
       <p role="alert" className="text-sm text-danger">
@@ -134,12 +134,12 @@ export default function CaregiverShiftsPage() {
       <form onSubmit={onSubmit} className="space-y-5" noValidate>
         <div>
           <h2 className="text-base font-semibold text-ink">{t('portal.shifts.availabilityTitle')}</h2>
-          <p className="mt-1 text-sm text-ink/60">{t('portal.shifts.subtitle')}</p>
+          <p className="mt-1 text-sm text-muted">{t('portal.shifts.subtitle')}</p>
         </div>
 
         <fieldset className="rounded-lg border border-border bg-white p-5">
           <legend className="px-1 text-sm font-semibold text-ink">{t('portal.shifts.careTypesTitle')}</legend>
-          <p className="mb-3 text-xs text-ink/50">{t('portal.shifts.careTypesHint')}</p>
+          <p className="mb-3 text-xs text-muted">{t('portal.shifts.careTypesHint')}</p>
           <div className="grid gap-2 sm:grid-cols-2">
             {careTypeValues.map((type) => (
               <label key={type} className="flex items-center gap-3 text-sm text-ink">
@@ -174,7 +174,7 @@ export default function CaregiverShiftsPage() {
                 />
                 <span>
                   <span className="font-medium text-ink">{t(`portal.shifts.${key}`)}</span>
-                  <span className="block text-xs text-ink/50">{t(`portal.shifts.${key}Hint`)}</span>
+                  <span className="block text-xs text-muted">{t(`portal.shifts.${key}Hint`)}</span>
                 </span>
               </label>
             ))}
@@ -231,7 +231,7 @@ export default function CaregiverShiftsPage() {
               <Input id="preferredLeavePattern" value={form.preferredLeavePattern} onChange={(e) => set('preferredLeavePattern', e.target.value)} />
             </div>
           </div>
-          <p className="mt-3 text-xs text-ink/50">{t('portal.shifts.termsHint')}</p>
+          <p className="mt-3 text-xs text-muted">{t('portal.shifts.termsHint')}</p>
         </fieldset>
 
         {serverError && (

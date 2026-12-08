@@ -32,7 +32,7 @@ export default function ProtectedLayout({ children }: { children: React.ReactNod
 
   if (loading || !user || user.role === 'CAREGIVER') {
     return (
-      <div className="flex min-h-screen items-center justify-center text-sm text-ink/50">
+      <div className="flex min-h-screen items-center justify-center text-sm text-muted">
         <span>Loading…</span>
       </div>
     );

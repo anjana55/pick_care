@@ -99,20 +99,20 @@ export function ProfilePhotoSection() {
         <div className="flex gap-3">
           <figure className="text-center">
             {photo(info?.hasPhoto ? approved : undefined, t('portal.photo.alt'))}
-            {info?.pending && <figcaption className="mt-1 text-[11px] text-ink/50">{t('portal.photo.current')}</figcaption>}
+            {info?.pending && <figcaption className="mt-1 text-xs text-muted">{t('portal.photo.current')}</figcaption>}
           </figure>
           {info?.pending && (
             <figure className="text-center">
               {photo(pending, t('portal.photo.pendingAlt'), true)}
-              <figcaption className="mt-1 text-[11px] font-medium text-accent">{t('portal.photo.waiting')}</figcaption>
+              <figcaption className="mt-1 text-xs font-medium text-accent">{t('portal.photo.waiting')}</figcaption>
             </figure>
           )}
         </div>
         <div className="min-w-0 flex-1">
           <h2 className="text-sm font-semibold text-ink">{t('portal.photo.title')}</h2>
-          <p className="mt-1 text-xs text-ink/60">{t('portal.photo.hint')}</p>
+          <p className="mt-1 text-xs text-muted">{t('portal.photo.hint')}</p>
           {info?.pending && (
-            <p className="mt-2 inline-flex items-start gap-1.5 text-xs text-ink/70">
+            <p className="mt-2 inline-flex items-start gap-1.5 text-xs text-muted">
               <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden />
               {t('portal.photo.pendingNote')}
             </p>
@@ -139,7 +139,7 @@ export function ProfilePhotoSection() {
                 type="button"
                 disabled={busy}
                 onClick={() => remove.mutate()}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink/60 hover:text-danger disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-danger disabled:opacity-50"
               >
                 <Trash2 className="h-4 w-4" aria-hidden />
                 {t('portal.photo.remove')}

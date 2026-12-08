@@ -53,27 +53,27 @@ export default function AccountDeletionsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <Link href="/clients" className="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-ink/60 hover:text-brand-dark">
+        <Link href="/clients" className="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-brand-dark">
           <ArrowLeft size={15} aria-hidden />
           {t('nav.clients')}
         </Link>
         <h1 className="text-xl font-semibold text-ink">{t('accountDeletions.title')}</h1>
-        <p className="mt-1 max-w-3xl text-sm text-ink/60">{t('accountDeletions.subtitle')}</p>
+        <p className="mt-1 max-w-3xl text-sm text-muted">{t('accountDeletions.subtitle')}</p>
       </div>
 
       <Card>
         <CardContent className="p-0">
-          {isLoading && <p className="p-5 text-sm text-ink/60">{t('common.loading')}</p>}
+          {isLoading && <p className="p-5 text-sm text-muted">{t('common.loading')}</p>}
           {isError && (
             <p role="alert" className="p-5 text-sm text-danger">
               {t('common.actionFailed')}
             </p>
           )}
-          {data && data.length === 0 && <p className="p-5 text-sm text-ink/60">{t('accountDeletions.empty')}</p>}
+          {data && data.length === 0 && <p className="p-5 text-sm text-muted">{t('accountDeletions.empty')}</p>}
           {data && data.length > 0 && (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead className="border-b border-border text-left text-xs uppercase tracking-wide text-ink/50">
+              <table className="table-stack w-full text-sm">
+                <thead className="border-b border-border text-left text-xs uppercase tracking-wide text-muted">
                   <tr>
                     <th className="px-4 py-3">{t('accountDeletions.columns.who')}</th>
                     <th className="px-4 py-3">{t('accountDeletions.columns.asked')}</th>
@@ -98,16 +98,16 @@ export default function AccountDeletionsPage() {
                               {nameOf(r)}
                             </Link>
                           ) : (
-                            <span className="font-medium text-ink/60">{nameOf(r)}</span>
+                            <span className="font-medium text-muted">{nameOf(r)}</span>
                           )}
-                          <div className="text-xs text-ink/50">
+                          <div className="text-xs text-muted">
                             {t(`accountDeletions.role.${r.role}`)}
                             {r.reference ? ` · ${r.reference}` : ''}
                           </div>
-                          {r.recordDeleted && <div className="text-xs text-ink/50">{t('accountDeletions.recordDeleted')}</div>}
+                          {r.recordDeleted && <div className="text-xs text-muted">{t('accountDeletions.recordDeleted')}</div>}
                         </td>
-                        <td className="whitespace-nowrap px-4 py-3 text-ink/70">{fmtDateTime(r.requestedAt, locale)}</td>
-                        <td className="whitespace-nowrap px-4 py-3 text-ink/70">{r.status === 'PENDING' ? fmtDateTime(r.eraseAfter, locale) : '—'}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-muted">{fmtDateTime(r.requestedAt, locale)}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-muted">{r.status === 'PENDING' ? fmtDateTime(r.eraseAfter, locale) : '—'}</td>
                         <td className="px-4 py-3">
                           {r.status !== 'PENDING' ? (
                             '—'
@@ -118,15 +118,15 @@ export default function AccountDeletionsPage() {
                               ))}
                             </ul>
                           ) : (
-                            <span className="text-ink/60">{t('accountDeletions.nothingOpen')}</span>
+                            <span className="text-muted">{t('accountDeletions.nothingOpen')}</span>
                           )}
                         </td>
                         <td className="px-4 py-3">
-                          <span className={r.status === 'PENDING' ? 'font-medium text-ink' : 'text-ink/60'}>
+                          <span className={r.status === 'PENDING' ? 'font-medium text-ink' : 'text-muted'}>
                             {held ? t('accountDeletions.held') : t(`accountDeletions.status.${r.status}`)}
                           </span>
-                          {r.status === 'ERASED' && r.erasedAt ? <div className="text-xs text-ink/50">{fmtDateTime(r.erasedAt, locale)}</div> : null}
-                          {r.status === 'CANCELLED' && r.cancelledAt ? <div className="text-xs text-ink/50">{fmtDateTime(r.cancelledAt, locale)}</div> : null}
+                          {r.status === 'ERASED' && r.erasedAt ? <div className="text-xs text-muted">{fmtDateTime(r.erasedAt, locale)}</div> : null}
+                          {r.status === 'CANCELLED' && r.cancelledAt ? <div className="text-xs text-muted">{fmtDateTime(r.cancelledAt, locale)}</div> : null}
                         </td>
                         <td className="px-4 py-3 text-right">
                           {r.status === 'PENDING' && !r.recordDeleted && (

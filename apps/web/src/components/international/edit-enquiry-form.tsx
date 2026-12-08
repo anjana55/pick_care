@@ -107,7 +107,7 @@ export function EditEnquiryForm({ enquiry, onDone }: { enquiry: EmployerEnquiry;
             if (dirty) edit.mutate(pending, { onSuccess: onDone });
           }}
         >
-          <p className="text-sm text-ink/60">{t('international.edit.hint')}</p>
+          <p className="text-sm text-muted">{t('international.edit.hint')}</p>
           <fieldset className="grid gap-4 sm:grid-cols-2">
             <legend className="mb-2 text-sm font-semibold text-ink">{t('international.detail.employer')}</legend>
             <div>
@@ -141,7 +141,7 @@ export function EditEnquiryForm({ enquiry, onDone }: { enquiry: EmployerEnquiry;
             <div>
               <Label htmlFor="ed-email">{t('international.detail.email')}</Label>
               <Input id="ed-email" type="email" value={v.email} onChange={(e) => set('email', e.target.value)} maxLength={255} required />
-              <p className="mt-1 text-xs text-ink/50">{t('international.edit.emailHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('international.edit.emailHint')}</p>
             </div>
             <div>
               <Label htmlFor="ed-phone">{t('international.detail.phone')}</Label>
@@ -162,7 +162,7 @@ export function EditEnquiryForm({ enquiry, onDone }: { enquiry: EmployerEnquiry;
                   </option>
                 ))}
               </Select>
-              <p className="mt-1 text-xs text-ink/50">{t('international.edit.accountHint')}</p>
+              <p className="mt-1 text-xs text-muted">{t('international.edit.accountHint')}</p>
             </div>
           </fieldset>
 
@@ -183,7 +183,7 @@ export function EditEnquiryForm({ enquiry, onDone }: { enquiry: EmployerEnquiry;
               </Select>
             </div>
             <div className="sm:col-span-2">
-              <span className="mb-1 block text-xs font-medium text-ink/70">{t('international.detail.settings')}</span>
+              <span className="mb-1 block text-xs font-medium text-muted">{t('international.detail.settings')}</span>
               <div className="flex flex-wrap gap-x-4 gap-y-2">
                 {careTypeValues.map((c) => (
                   <label key={c} className="flex items-center gap-2 text-sm text-ink">
@@ -220,7 +220,7 @@ export function EditEnquiryForm({ enquiry, onDone }: { enquiry: EmployerEnquiry;
               {t('common.cancel')}
             </Button>
             {dirty && (
-              <span className="text-xs text-ink/50">
+              <span className="text-xs text-muted">
                 {t('international.edit.changed', {
                   n: Object.keys(pending).length,
                 })}

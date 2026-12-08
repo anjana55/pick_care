@@ -52,7 +52,7 @@ export default function DeleteAccountPage() {
       <SiteHeader maxWidth="sm" />
       <main className="mx-auto w-full max-w-xl flex-1 px-4 py-10">
         <h1 className="text-2xl font-semibold text-ink">{t('deleteAccount.title')}</h1>
-        <p className="mt-2 text-ink/70">{t('deleteAccount.intro')}</p>
+        <p className="mt-2 text-muted">{t('deleteAccount.intro')}</p>
 
         <section className="mt-6 rounded-lg border border-border bg-white p-5">
           <h2 className="text-sm font-semibold text-ink">{t('deleteAccount.whatHappens')}</h2>
@@ -62,7 +62,7 @@ export default function DeleteAccountPage() {
             <li>{t('deleteAccount.steps.open')}</li>
             <li>{t('deleteAccount.steps.kept')}</li>
           </ul>
-          <p className="mt-4 text-sm text-ink/70">{t('deleteAccount.changeMind')}</p>
+          <p className="mt-4 text-sm text-muted">{t('deleteAccount.changeMind')}</p>
         </section>
 
         <section className="mt-6 rounded-lg border border-border bg-white p-5" aria-live="polite">
@@ -71,7 +71,7 @@ export default function DeleteAccountPage() {
               {t('deleteAccount.done', { date: fmtDate(colomboDay(eraseAfter), locale) })}
             </p>
           ) : loading ? (
-            <p className="text-sm text-ink/60">{t('common.loading')}</p>
+            <p className="text-sm text-muted">{t('common.loading')}</p>
           ) : !user ? (
             <>
               <p className="text-sm text-ink/80">{t('deleteAccount.signInToDelete')}</p>
@@ -101,7 +101,7 @@ export default function DeleteAccountPage() {
                 if (confirmed && !pending) void submit();
               }}
             >
-              <p className="text-sm text-ink/60">{t('deleteAccount.signedInAs', { name: user.email ?? user.phone ?? '' })}</p>
+              <p className="text-sm text-muted">{t('deleteAccount.signedInAs', { name: user.email ?? user.phone ?? '' })}</p>
               <label className="mt-4 flex items-start gap-3 text-sm text-ink">
                 <input type="checkbox" className="mt-1" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />
                 <span>{t('deleteAccount.confirm')}</span>

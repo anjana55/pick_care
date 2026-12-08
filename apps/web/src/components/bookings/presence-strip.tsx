@@ -27,7 +27,7 @@ export function PresenceStrip({ shiftId, presence, withMap = false }: { shiftId:
   const { data } = useVisitPresence(shiftId, open);
   const label = (s: PresenceSlot) => t(`visits.presence.slot.${s}`);
   return (
-    <div className="mt-1 space-y-1 text-xs text-ink/60">
+    <div className="mt-1 space-y-1 text-xs text-muted">
       <p>
         {t('visits.presence.summary', { every: presence.everyMinutes, inside: presence.inside, away: presence.away, none: presence.none })}
         {presence.open ? ` · ${t('visits.presence.running')}` : ''}

@@ -38,7 +38,7 @@ function TopicLink({ def, onOpen, sources, locale }: { def: HelpTopicDef; onOpen
         className="w-full rounded-lg border border-border bg-white px-3 py-2 text-left hover:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
         <span className="block text-sm font-medium text-ink">{text.title}</span>
-        <span className="mt-0.5 block text-xs text-ink/60">{text.summary}</span>
+        <span className="mt-0.5 block text-xs text-muted">{text.summary}</span>
       </button>
     </li>
   );
@@ -54,7 +54,7 @@ function TopicView({ def, onOpen, sources, locale }: { def: HelpTopicDef; onOpen
     <article className="space-y-5">
       <header>
         <h2 className="text-lg font-semibold text-ink">{text.title}</h2>
-        <p className="mt-1 text-sm text-ink/70">{text.summary}</p>
+        <p className="mt-1 text-sm text-muted">{text.summary}</p>
       </header>
       <HelpDiagramView def={def} sources={sources} locale={locale} />
       <section aria-labelledby="help-steps">
@@ -69,7 +69,7 @@ function TopicView({ def, onOpen, sources, locale }: { def: HelpTopicDef; onOpen
               ) : (
                 <span
                   aria-hidden
-                  className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-paper text-[11px] font-bold text-ink/70"
+                  className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-paper text-xs font-bold text-muted"
                 >
                   {i + 1}
                 </span>
@@ -183,7 +183,7 @@ export function HelpPanel() {
             <button
               type="button"
               onClick={back}
-              className="flex h-8 w-8 items-center justify-center rounded text-ink/60 hover:bg-paper hover:text-ink"
+              className="flex h-8 w-8 items-center justify-center rounded text-muted hover:bg-paper hover:text-ink"
               aria-label={p('back')}
             >
               <ArrowLeft size={18} />
@@ -198,7 +198,7 @@ export function HelpPanel() {
             ref={closeRef}
             type="button"
             onClick={close}
-            className="flex h-8 w-8 items-center justify-center rounded text-ink/60 hover:bg-paper hover:text-ink"
+            className="flex h-8 w-8 items-center justify-center rounded text-muted hover:bg-paper hover:text-ink"
             aria-label={p('close')}
           >
             <X size={18} />
@@ -208,7 +208,7 @@ export function HelpPanel() {
         <div className="space-y-3 border-b border-border px-4 py-3">
           {offered.length > 1 ? (
             <div className="flex items-center gap-2">
-              <span className="text-xs text-ink/60">{p('language')}</span>
+              <span className="text-xs text-muted">{p('language')}</span>
               <div className="flex overflow-hidden rounded border border-border" role="group" aria-label={p('language')}>
                 {offered.map((code) => (
                   <button
@@ -220,7 +220,7 @@ export function HelpPanel() {
                     className={cn(
                       'px-2.5 py-1 text-xs font-medium',
                       FONT_CLASSES[code],
-                      locale === code ? 'bg-brand text-white' : 'bg-white text-ink/70 hover:bg-paper',
+                      locale === code ? 'bg-brand text-white' : 'bg-white text-muted hover:bg-paper',
                     )}
                   >
                     {LANGUAGE_NAMES[code]}
@@ -231,13 +231,13 @@ export function HelpPanel() {
           ) : null}
           <label className="relative block">
             <span className="sr-only">{p('search')}</span>
-            <Search size={15} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-ink/40" aria-hidden />
+            <Search size={15} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={p('search')}
-              className="h-9 w-full rounded border border-border bg-white pl-8 pr-2 text-sm text-ink placeholder:text-ink/40 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
+              className="h-9 w-full rounded border border-border bg-white pl-8 pr-2 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
             />
           </label>
         </div>
@@ -251,7 +251,7 @@ export function HelpPanel() {
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-ink/60">{p('noResults')}</p>
+              <p className="text-sm text-muted">{p('noResults')}</p>
             )
           ) : current ? (
             <TopicView def={current} onOpen={openTopic} sources={sources} locale={locale} />
@@ -271,7 +271,7 @@ export function HelpPanel() {
               ) : null}
               {areas.map((area) => (
                 <section key={area} aria-labelledby={`help-area-${area}`}>
-                  <h3 id={`help-area-${area}`} className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink/50">
+                  <h3 id={`help-area-${area}`} className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
                     {helpPhrase(sources, locale, `areas.${area}`)}
                   </h3>
                   <ul className="space-y-2">

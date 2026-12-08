@@ -37,7 +37,7 @@ export default function NewEmployerEnquiryPage() {
       <div role="status" className="rounded-lg border border-brand/30 bg-white p-8 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-brand" aria-hidden />
         <h1 className="mt-3 text-lg font-semibold text-ink">{t('international.form.sentTitle')}</h1>
-        <p className="mx-auto mt-2 max-w-md text-sm text-ink/70">{t('employer.newEnquiry.sentBody', { reference })}</p>
+        <p className="mx-auto mt-2 max-w-md text-sm text-muted">{t('employer.newEnquiry.sentBody', { reference })}</p>
         <Link href="/employer" className="mt-4 inline-block text-sm font-semibold text-brand hover:text-brand-dark">
           {t('employer.nav.overview')}
         </Link>
@@ -75,7 +75,7 @@ export default function NewEmployerEnquiryPage() {
     >
       <div>
         <h1 className="text-xl font-bold text-ink">{t('employer.newEnquiry.title')}</h1>
-        <p className="mt-1 text-sm text-ink/60">{t('employer.newEnquiry.intro', { organisation: account?.organisationName ?? '' })}</p>
+        <p className="mt-1 text-sm text-muted">{t('employer.newEnquiry.intro', { organisation: account?.organisationName ?? '' })}</p>
       </div>
       {talent && (
         <p className="rounded-DEFAULT border border-accent/30 bg-accent/5 px-3 py-2 text-sm text-ink">
@@ -84,7 +84,7 @@ export default function NewEmployerEnquiryPage() {
       )}
 
       <fieldset>
-        <legend className="mb-2 text-xs font-medium text-ink/60">
+        <legend className="mb-2 text-xs font-medium text-muted">
           {t('international.form.careSettings')}{' '}
           <span aria-hidden className="text-danger">
             *

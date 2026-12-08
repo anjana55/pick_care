@@ -27,8 +27,8 @@ export function CommunicationPreferencesSection() {
       <h2 id="comms-heading" className="text-lg font-semibold text-ink">
         {t('commsPrefs.title')}
       </h2>
-      <p className="mb-4 text-sm text-ink/70">{t('commsPrefs.intro')}</p>
-      {isLoading && <p className="text-sm text-ink/60">{t('common.loading')}</p>}
+      <p className="mb-4 text-sm text-muted">{t('commsPrefs.intro')}</p>
+      {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
       {isError && <p className="text-sm text-red-700">{t('commsPrefs.loadError')}</p>}
       {data && (
         <div className="space-y-5">
@@ -45,7 +45,7 @@ export function CommunicationPreferencesSection() {
             onChange={(v) => save({ preferredContactMethod: v as CommunicationPreferences['preferredContactMethod'] })}
             disabled={update.isPending}
           />
-          {data.preferredContactMethod === 'PHONE_CALL' && <p className="-mt-3 text-sm text-ink/70">{t('commsPrefs.phoneCallHint')}</p>}
+          {data.preferredContactMethod === 'PHONE_CALL' && <p className="-mt-3 text-sm text-muted">{t('commsPrefs.phoneCallHint')}</p>}
           {isClient && (
             <Choices
               legend={t('commsPrefs.time')}
@@ -70,7 +70,7 @@ export function CommunicationPreferencesSection() {
             disabled={update.isPending}
             onChange={(v) => save({ reminderMessagesEnabled: v })}
           />
-          <p className="text-sm text-ink/70">{t('commsPrefs.alwaysSent')}</p>
+          <p className="text-sm text-muted">{t('commsPrefs.alwaysSent')}</p>
           <p aria-live="polite" className="text-sm">
             {error ? <span className="text-red-700">{error}</span> : update.isSuccess ? <span className="text-green-700">{t('commsPrefs.saved')}</span> : null}
           </p>
@@ -114,7 +114,7 @@ function Choices({
               className="h-5 w-5"
             />
             {o.label}
-            {o.note && <span className="text-xs font-normal text-ink/60">({o.note})</span>}
+            {o.note && <span className="text-xs font-normal text-muted">({o.note})</span>}
           </label>
         ))}
       </div>
@@ -139,7 +139,7 @@ function Switch({
     <label className="flex min-h-11 cursor-pointer items-start justify-between gap-4">
       <span>
         <span className="block text-base font-semibold text-ink">{label}</span>
-        <span className="block text-sm text-ink/70">{help}</span>
+        <span className="block text-sm text-muted">{help}</span>
       </span>
       <input
         type="checkbox"

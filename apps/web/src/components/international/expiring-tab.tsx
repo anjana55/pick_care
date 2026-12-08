@@ -28,7 +28,7 @@ export function ExpiringTab() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-2xl text-sm text-ink/60">{t('international.expiring.hint')}</p>
+        <p className="max-w-2xl text-sm text-muted">{t('international.expiring.hint')}</p>
         <div className="flex items-center gap-2">
           {user?.role === 'ADMIN' && (
             <Button size="sm" variant="secondary" disabled={run.isPending} onClick={() => run.mutate()}>
@@ -51,9 +51,9 @@ export function ExpiringTab() {
       </div>
       {run.data && <p className="mb-3 text-sm text-brand-dark">{t('international.expiring.ran', { count: run.data.reminders })}</p>}
       {run.isError && <p className="mb-3 text-sm text-danger">{run.error instanceof Error ? run.error.message : t('common.actionFailed')}</p>}
-      {isLoading && <p className="py-8 text-center text-sm text-ink/50">{t('common.loading')}</p>}
+      {isLoading && <p className="py-8 text-center text-sm text-muted">{t('common.loading')}</p>}
       {!isLoading && data.length === 0 && (
-        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-ink/50">{t('international.expiring.empty')}</p>
+        <p className="rounded-lg border border-dashed border-border bg-white py-10 text-center text-sm text-muted">{t('international.expiring.empty')}</p>
       )}
       {data.length > 0 && (
         <ul className="divide-y divide-border rounded-lg border border-border bg-white">
@@ -63,17 +63,17 @@ export function ExpiringTab() {
                 <Link href={`/caregivers/${d.caregiverId}`} className="font-medium text-brand-dark hover:underline">
                   {d.fullName}
                 </Link>
-                <span className="ml-2 text-xs tabular-nums text-ink/50">{d.registrationNumber}</span>
+                <span className="ml-2 text-xs tabular-nums text-muted">{d.registrationNumber}</span>
                 {d.placed && (
                   <span className="ml-2 inline-flex items-center gap-1 rounded bg-accent px-1.5 py-0.5 text-xs font-medium text-white">
                     <Plane size={11} aria-hidden />
                     {t('international.expiring.abroad')}
                   </span>
                 )}
-                <div className="text-xs text-ink/60">{t(`international.expiring.types.${d.documentType}`)}</div>
+                <div className="text-xs text-muted">{t(`international.expiring.types.${d.documentType}`)}</div>
               </div>
               <div className="flex items-center gap-3">
-                <span className="tabular-nums text-ink/70">{day(d.expiresOn, locale)}</span>
+                <span className="tabular-nums text-muted">{day(d.expiresOn, locale)}</span>
                 <span
                   className={cn(
                     'rounded px-2 py-0.5 text-xs font-medium',

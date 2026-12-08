@@ -12,8 +12,8 @@ const STATUS_STYLE: Record<OfferStatus, string> = {
   RETURNED: 'bg-amber-100 text-amber-900',
   SENT: 'bg-brand-light text-brand-dark',
   ACCEPTED: 'bg-brand text-white',
-  DECLINED: 'bg-ink/10 text-ink/70',
-  WITHDRAWN: 'bg-ink/10 text-ink/60',
+  DECLINED: 'bg-ink/10 text-muted',
+  WITHDRAWN: 'bg-ink/10 text-muted',
 };
 
 export function OfferStatusBadge({ status, expired }: { status: OfferStatus; expired?: boolean }) {
@@ -50,14 +50,14 @@ export function OfferTermsList({ terms }: { terms: OfferTerms }) {
       <dl className="divide-y divide-border rounded border border-border text-sm">
         {rows.map(([label, value]) => (
           <div key={label} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3 px-3 py-2">
-            <dt className="text-ink/60">{label}</dt>
+            <dt className="text-muted">{label}</dt>
             <dd className="font-medium text-ink">{value}</dd>
           </div>
         ))}
       </dl>
       {terms.otherTerms && (
         <div className="mt-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">{t('overseas.terms.other')}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('overseas.terms.other')}</p>
           <p className="mt-1 whitespace-pre-line text-sm text-ink/80">{terms.otherTerms}</p>
         </div>
       )}
@@ -70,14 +70,14 @@ export function SignatureLine({ label, signature }: { label: string; signature: 
   const { t, locale } = useTranslation();
   return (
     <div className="rounded border border-dashed border-border px-3 py-2">
-      <p className="text-xs text-ink/50">{label}</p>
+      <p className="text-xs text-muted">{label}</p>
       {signature ? (
         <p className="mt-0.5 text-sm">
           <span className="font-serif text-lg italic text-ink">{signature.name}</span>
-          <span className="ml-2 text-xs text-ink/50">{t('overseas.signedOn', { when: fmtDateTime(signature.signedAt, locale) })}</span>
+          <span className="ml-2 text-xs text-muted">{t('overseas.signedOn', { when: fmtDateTime(signature.signedAt, locale) })}</span>
         </p>
       ) : (
-        <p className="mt-0.5 text-sm text-ink/40">{t('overseas.notSigned')}</p>
+        <p className="mt-0.5 text-sm text-muted">{t('overseas.notSigned')}</p>
       )}
     </div>
   );

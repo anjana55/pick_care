@@ -67,7 +67,7 @@ export function CommunicationPreferencesCard({ subject, canEdit }: { subject: Pr
           )}
         </div>
 
-        {isLoading && <p className="text-sm text-ink/60">{t('common.loading')}</p>}
+        {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
         {isError && <p className="text-sm text-danger">{t('common.actionFailed')}</p>}
 
         {data && !editing && <Summary data={data} isClient={isClient} methodLabel={methodLabel} timeLabel={timeLabel} onOff={onOff} />}
@@ -92,7 +92,7 @@ export function CommunicationPreferencesCard({ subject, canEdit }: { subject: Pr
                     </option>
                   ))}
                 </Select>
-                {draft.preferredContactMethod === 'PHONE_CALL' && <p className="mt-1 text-xs text-ink/60">{t('commsPrefs.phoneCallHint')}</p>}
+                {draft.preferredContactMethod === 'PHONE_CALL' && <p className="mt-1 text-xs text-muted">{t('commsPrefs.phoneCallHint')}</p>}
               </div>
               {isClient && (
                 <div>
@@ -129,8 +129,8 @@ export function CommunicationPreferencesCard({ subject, canEdit }: { subject: Pr
               disabled={!data.hasAccount}
               onChange={(v) => setDraft((d) => ({ ...d, reminderMessagesEnabled: v }))}
             />
-            {!data.hasAccount && <p className="text-xs text-ink/60">{t('commsPrefs.noAccount')}</p>}
-            <p className="text-xs text-ink/60">{t('commsPrefs.alwaysSent')}</p>
+            {!data.hasAccount && <p className="text-xs text-muted">{t('commsPrefs.noAccount')}</p>}
+            <p className="text-xs text-muted">{t('commsPrefs.alwaysSent')}</p>
 
             {error && (
               <p role="alert" className="text-sm text-danger">
@@ -174,7 +174,7 @@ function Summary({
     <dl className="grid grid-cols-1 gap-x-5 gap-y-3 sm:grid-cols-2">
       {rows.map(([label, value]) => (
         <div key={label}>
-          <dt className="text-xs text-ink/60">{label}</dt>
+          <dt className="text-xs text-muted">{label}</dt>
           <dd className="text-sm text-ink">{value}</dd>
         </div>
       ))}
@@ -199,7 +199,7 @@ function Toggle({
     <label className="flex items-start justify-between gap-4">
       <span>
         <span className="block text-sm font-semibold text-ink">{label}</span>
-        <span className="block text-xs text-ink/60">{help}</span>
+        <span className="block text-xs text-muted">{help}</span>
       </span>
       <input
         type="checkbox"

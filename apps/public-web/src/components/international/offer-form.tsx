@@ -125,7 +125,7 @@ export function OfferForm({
         <div>
           <Label htmlFor="o-start">{t('overseas.terms.startDate')}</Label>
           <Input id="o-start" type="date" value={d.startDate ?? ''} onChange={(e) => set('startDate', e.target.value)} />
-          <p className="mt-1 text-xs text-ink/50">{t('employer.offers.form.startHint')}</p>
+          <p className="mt-1 text-xs text-muted">{t('employer.offers.form.startHint')}</p>
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
@@ -214,7 +214,7 @@ export function OfferForm({
         <div>
           <Label htmlFor="o-expires">{t('employer.offers.form.expires')}</Label>
           <Input id="o-expires" type="date" value={d.expiresOn ?? ''} onChange={(e) => set('expiresOn', e.target.value)} />
-          <p className="mt-1 text-xs text-ink/50">{t('employer.offers.form.expiresHint')}</p>
+          <p className="mt-1 text-xs text-muted">{t('employer.offers.form.expiresHint')}</p>
         </div>
         <div className="sm:col-span-3">
           <Label htmlFor="o-other">{t('overseas.terms.other')}</Label>
@@ -231,7 +231,7 @@ export function OfferForm({
 
       <fieldset className="space-y-3 rounded-lg border border-border bg-paper p-4">
         <legend className="px-1 text-sm font-semibold text-ink">{t('employer.offers.form.sign')}</legend>
-        <p className="text-sm text-ink/70">{t('employer.offers.form.signIntro', { name: talentFirstName })}</p>
+        <p className="text-sm text-muted">{t('employer.offers.form.signIntro', { name: talentFirstName })}</p>
         <label className="flex items-start gap-2 text-sm text-ink">
           <input type="checkbox" checked={authorised} onChange={(e) => setAuthorised(e.target.checked)} className="mt-1 h-4 w-4 accent-brand" />
           {t('employer.offers.form.authorised', { organisation: organisationName })}

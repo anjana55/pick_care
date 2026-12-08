@@ -163,7 +163,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
       {groups.map((group, i) => (
         <div key={group.key ?? i} role={group.key ? 'group' : undefined} aria-label={group.key ? t(group.key) : undefined}>
           {group.key && (
-            <p aria-hidden className="mb-1 px-3 text-xs font-semibold uppercase tracking-wide text-ink/45">
+            <p aria-hidden className="mb-1 px-3 text-xs font-semibold uppercase tracking-wide text-muted">
               {t(group.key)}
             </p>
           )}
@@ -180,7 +180,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
                   aria-current={active ? 'page' : undefined}
                   className={cn(
                     'flex items-center gap-3 rounded px-3 py-2 text-sm font-medium transition-colors',
-                    active ? 'bg-brand-light text-brand-dark' : 'text-ink/70 hover:bg-paper hover:text-ink',
+                    active ? 'bg-brand-light text-brand-dark' : 'text-muted hover:bg-paper hover:text-ink',
                   )}
                 >
                   <Icon size={17} strokeWidth={2} />
@@ -216,7 +216,7 @@ function SidebarBody({ onNavigate, closeLabel }: { onNavigate?: () => void; clos
         {onNavigate && (
           <button
             onClick={onNavigate}
-            className="flex h-8 w-8 items-center justify-center rounded text-ink/60 hover:bg-paper hover:text-ink md:hidden"
+            className="flex h-8 w-8 items-center justify-center rounded text-muted hover:bg-paper hover:text-ink md:hidden"
             aria-label={closeLabel}
           >
             <X size={18} />

@@ -108,15 +108,15 @@ export function RecordSection({
         )}
       </div>
 
-      {loading && <p className="text-sm text-ink/60">{t('common.loading')}</p>}
-      {rows && rows.length === 0 && !editing && <p className="text-sm text-ink/60">{t(`${i18n}.none`)}</p>}
+      {loading && <p className="text-sm text-muted">{t('common.loading')}</p>}
+      {rows && rows.length === 0 && !editing && <p className="text-sm text-muted">{t(`${i18n}.none`)}</p>}
 
       <ul className="divide-y divide-border">
         {rows?.map((row) => (
           <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
             <div className="min-w-0">
               <p className="text-sm font-medium text-ink">{titleOf(row)}</p>
-              <p className="truncate text-xs text-ink/50">{detailOf(row)}</p>
+              <p className="truncate text-xs text-muted">{detailOf(row)}</p>
             </div>
             <div className="flex items-center gap-3">
               <VerificationBadge status={row.verificationStatus} />

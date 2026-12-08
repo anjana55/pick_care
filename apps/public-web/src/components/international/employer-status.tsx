@@ -43,7 +43,7 @@ const CANDIDATE_STYLES: Record<CandidateStatus, string> = {
   INTERVIEW_SCHEDULED: 'bg-brand-light text-brand-dark',
   SELECTED: 'bg-brand text-white',
   PLACED: 'bg-brand-dark text-white',
-  NOT_PROCEEDING: 'bg-ink/10 text-ink/60',
+  NOT_PROCEEDING: 'bg-ink/10 text-muted',
 };
 
 export function CandidateStatusBadge({ status }: { status: CandidateStatus }) {

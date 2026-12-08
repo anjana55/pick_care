@@ -124,7 +124,7 @@ export function EditBookingPanel({ booking, onClose }: { booking: BookingDetail;
     <Card className="mb-4 border-brand/40">
       <CardHeader>
         <CardTitle>{t('bookings.edit.title')}</CardTitle>
-        <p className="mt-1 text-sm text-ink/60">{draft ? t('bookings.edit.subtitleDraft') : t('bookings.edit.subtitleConfirmed')}</p>
+        <p className="mt-1 text-sm text-muted">{draft ? t('bookings.edit.subtitleDraft') : t('bookings.edit.subtitleConfirmed')}</p>
       </CardHeader>
       <CardContent className="space-y-5">
         {!draft && (
@@ -141,7 +141,7 @@ export function EditBookingPanel({ booking, onClose }: { booking: BookingDetail;
               onChange={(e) => setEffectiveFrom(e.target.value)}
               aria-invalid={effectiveInvalid}
             />
-            <p className="mt-1 text-xs text-ink/50">{t('bookings.edit.effectiveHint')}</p>
+            <p className="mt-1 text-xs text-muted">{t('bookings.edit.effectiveHint')}</p>
           </div>
         )}
 
@@ -159,9 +159,9 @@ export function EditBookingPanel({ booking, onClose }: { booking: BookingDetail;
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-border bg-paper px-3 py-2 text-sm">
               <span className="flex flex-wrap items-center gap-2">
-                {caregiverChanged && <span className="text-ink/40 line-through">{booking.caregiver?.fullName}</span>}
+                {caregiverChanged && <span className="text-muted line-through">{booking.caregiver?.fullName}</span>}
                 <span className="font-medium text-ink">{(caregiver ?? booking.caregiver)?.fullName}</span>
-                <span className="tabular-nums text-ink/50">{(caregiver ?? booking.caregiver)?.registrationNumber}</span>
+                <span className="tabular-nums text-muted">{(caregiver ?? booking.caregiver)?.registrationNumber}</span>
                 {caregiver && <StatusBadge status={caregiver.status} label={t(`caregivers.status.${caregiver.status}`)} />}
               </span>
               <span className="flex gap-2">
@@ -176,7 +176,7 @@ export function EditBookingPanel({ booking, onClose }: { booking: BookingDetail;
               </span>
             </div>
           )}
-          <p className="mt-1 text-xs text-ink/50">{t('bookings.edit.caregiverHint')}</p>
+          <p className="mt-1 text-xs text-muted">{t('bookings.edit.caregiverHint')}</p>
         </div>
 
         <div className="space-y-3">
@@ -191,7 +191,7 @@ export function EditBookingPanel({ booking, onClose }: { booking: BookingDetail;
                 onClick={() => pickType(type)}
                 className={cn(
                   'rounded border px-3 py-1.5 text-sm font-medium',
-                  scheduleType === type ? 'border-brand bg-brand text-white' : 'border-border text-ink/70 hover:bg-paper',
+                  scheduleType === type ? 'border-brand bg-brand text-white' : 'border-border text-muted hover:bg-paper',
                 )}
               >
                 {t(`bookings.scheduleType.${type}`)}
@@ -207,7 +207,7 @@ export function EditBookingPanel({ booking, onClose }: { booking: BookingDetail;
                 onClick={() => toggleDay(d)}
                 className={cn(
                   'w-14 rounded border py-1.5 text-sm',
-                  days.includes(d) ? 'border-brand bg-brand-light font-medium text-brand-dark' : 'border-border text-ink/60 hover:bg-paper',
+                  days.includes(d) ? 'border-brand bg-brand-light font-medium text-brand-dark' : 'border-border text-muted hover:bg-paper',
                 )}
               >
                 {fmtWeekday(d, locale)}
@@ -258,7 +258,7 @@ export function EditBookingPanel({ booking, onClose }: { booking: BookingDetail;
               <Input id="editEndDate" type="date" min={draft ? startDate : effectiveFrom} value={endDate} onChange={(e) => setEndDate(e.target.value)} />
             </div>
           </div>
-          <p className="text-xs text-ink/50">
+          <p className="text-xs text-muted">
             {!draft && `${t('bookings.edit.firstDayFixed', { date: fmtDate(booking.startDate, locale) })} `}
             {end <= start && `${t('bookings.detail.nextDay')}. `}
             {t('bookings.new.timesHint')}
@@ -295,7 +295,7 @@ export function EditBookingPanel({ booking, onClose }: { booking: BookingDetail;
             ) : noShifts ? (
               <p className="text-danger">{t('bookings.new.none')}</p>
             ) : rosterChanges === 0 ? (
-              <p className="text-ink/70">{t('bookings.edit.noRosterChange')}</p>
+              <p className="text-muted">{t('bookings.edit.noRosterChange')}</p>
             ) : (
               <>
                 {preview.generated && (
@@ -311,7 +311,7 @@ export function EditBookingPanel({ booking, onClose }: { booking: BookingDetail;
                   </p>
                 )}
                 {caregiverChanged && (
-                  <p className="text-ink/70">
+                  <p className="text-muted">
                     {t('bookings.edit.previewMoved', { count: preview.moved.length + preview.plan.add.length, name: caregiver!.fullName })}
                   </p>
                 )}
@@ -344,7 +344,7 @@ export function EditBookingPanel({ booking, onClose }: { booking: BookingDetail;
           <Button variant="secondary" onClick={onClose}>
             {t('common.cancel')}
           </Button>
-          {!changed && <span className="text-sm text-ink/50">{t('bookings.edit.nothing')}</span>}
+          {!changed && <span className="text-sm text-muted">{t('bookings.edit.nothing')}</span>}
         </div>
       </CardContent>
     </Card>

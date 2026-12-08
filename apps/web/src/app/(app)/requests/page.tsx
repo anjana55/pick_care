@@ -68,7 +68,7 @@ export default function RequestsPage() {
 
   if (authLoading || !allowed) {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">
+      <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">
         <span>{t('common.loading')}</span>
       </div>
     );
@@ -98,7 +98,7 @@ export default function RequestsPage() {
           {t('requests.newPhoneRequest')}
         </Link>
       </div>
-      <p className="mb-6 text-sm text-ink/60">{t('requests.subtitle')}</p>
+      <p className="mb-6 text-sm text-muted">{t('requests.subtitle')}</p>
 
       <div className="mb-4 flex gap-1 overflow-x-auto border-b border-border" role="tablist">
         {TABS.map(({ key }) => {
@@ -115,11 +115,11 @@ export default function RequestsPage() {
               }}
               className={cn(
                 '-mb-px flex items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors',
-                active ? 'border-brand text-brand-dark' : 'border-transparent text-ink/60 hover:text-ink',
+                active ? 'border-brand text-brand-dark' : 'border-transparent text-muted hover:text-ink',
               )}
             >
               {t(`requests.tabs.${key}`)}
-              {n !== null && <span className="rounded-full bg-paper px-1.5 text-xs tabular-nums text-ink/60">{n}</span>}
+              {n !== null && <span className="rounded-full bg-paper px-1.5 text-xs tabular-nums text-muted">{n}</span>}
             </button>
           );
         })}
@@ -127,7 +127,7 @@ export default function RequestsPage() {
 
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
+          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           <Input placeholder={t('requests.search')} className="pl-9" value={search} onChange={filter(setSearch)} />
         </div>
         <Select className="sm:w-56" value={assigned} onChange={filter(setAssigned)} aria-label={t('requests.table.assigned')}>
@@ -138,8 +138,8 @@ export default function RequestsPage() {
       </div>
 
       <div className="overflow-x-auto rounded-lg border border-border bg-white">
-        <table className="w-full min-w-[720px] text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-ink/50">
+        <table className="table-stack w-full min-w-[720px] text-left text-sm">
+          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('requests.table.reference')}</th>
               <th className="px-4 py-3 font-medium">{t('requests.table.client')}</th>
@@ -152,14 +152,14 @@ export default function RequestsPage() {
           <tbody>
             {isLoading && (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={6} className="px-4 py-8 text-center text-muted">
                   {t('common.loading')}
                 </td>
               </tr>
             )}
             {!isLoading && data?.items.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-ink/50">
+                <td colSpan={6} className="px-4 py-8 text-center text-muted">
                   {t('requests.empty')}
                 </td>
               </tr>
@@ -171,7 +171,7 @@ export default function RequestsPage() {
                     {r.reference}
                   </Link>
                   {r.source === 'PHONE' && (
-                    <span className="mt-0.5 flex items-center gap-1 text-xs text-ink/50">
+                    <span className="mt-0.5 flex items-center gap-1 text-xs text-muted">
                       <Phone size={12} aria-hidden />
                       {t('requests.source.PHONE')}
                     </span>
@@ -179,9 +179,9 @@ export default function RequestsPage() {
                 </td>
                 <td className="px-4 py-3">
                   <div className="font-medium text-ink">{r.clientName}</div>
-                  {r.careType && <div className="text-xs text-ink/60">{t(`careTypes.${r.careType}`)}</div>}
+                  {r.careType && <div className="text-xs text-muted">{t(`careTypes.${r.careType}`)}</div>}
                   {r.registrantType === 'GUARDIAN' && r.recipientName && (
-                    <div className="text-xs text-ink/50">{t('requests.forRecipient', { name: r.recipientName })}</div>
+                    <div className="text-xs text-muted">{t('requests.forRecipient', { name: r.recipientName })}</div>
                   )}
                   {r.clientStatus !== 'ACTIVE' && (
                     <div className="mt-1">
@@ -193,7 +193,7 @@ export default function RequestsPage() {
                   {r.caregiverId ? (
                     <>
                       <div className="text-ink">{r.caregiverName}</div>
-                      <div className="text-xs tabular-nums text-ink/50">
+                      <div className="text-xs tabular-nums text-muted">
                         {r.caregiverRegistrationNumber}
                         {r.caregiverDeleted && <span className="ml-2 text-danger">{t('requests.caregiverRemoved')}</span>}
                       </div>
@@ -211,8 +211,8 @@ export default function RequestsPage() {
                 <td className="px-4 py-3">
                   <RequestStatusBadge status={r.status} label={t(`requests.status.${r.status}`)} />
                 </td>
-                <td className="px-4 py-3 text-ink/70">{r.assignedTo?.fullName ?? <span className="text-ink/40">{t('requests.unassigned')}</span>}</td>
-                <td className="px-4 py-3 text-ink/70">{new Date(r.createdAt).toLocaleString()}</td>
+                <td className="px-4 py-3 text-muted">{r.assignedTo?.fullName ?? <span className="text-muted">{t('requests.unassigned')}</span>}</td>
+                <td className="px-4 py-3 text-muted">{new Date(r.createdAt).toLocaleString()}</td>
               </tr>
             ))}
           </tbody>
@@ -220,7 +220,7 @@ export default function RequestsPage() {
       </div>
 
       {data && data.totalPages > 1 && (
-        <div className="mt-4 flex items-center justify-between text-sm text-ink/60">
+        <div className="mt-4 flex items-center justify-between text-sm text-muted">
           <span>{t('requests.pageOf', { page: data.page, totalPages: data.totalPages })}</span>
           <div className="flex gap-2">
             <Button variant="secondary" size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>

@@ -224,7 +224,7 @@ export function AiSearchPanel({ onSearch, onUseNormalSearch, onAdjustFilters, on
           maxLength={FIRST_MAX}
           autoFocus
         />
-        <p className="text-xs italic text-ink/50">{t('aiSearch.example')}</p>
+        <p className="text-xs italic text-muted">{t('aiSearch.example')}</p>
         <button
           type="submit"
           disabled={draft.trim().length < 2}
@@ -288,8 +288,8 @@ export function AiSearchPanel({ onSearch, onUseNormalSearch, onAdjustFilters, on
                         </button>
                       )}
                     </p>
-                    {isLast && entry.suggestMore && <p className="text-ink/70">{t('aiSearch.suggestMore')}</p>}
-                    {isLast && refined && <p className="text-xs text-ink/60">{t('aiSearch.filtersAdjusted')}</p>}
+                    {isLast && entry.suggestMore && <p className="text-muted">{t('aiSearch.suggestMore')}</p>}
+                    {isLast && refined && <p className="text-xs text-muted">{t('aiSearch.filtersAdjusted')}</p>}
                   </>
                 )}
               </div>
@@ -297,7 +297,7 @@ export function AiSearchPanel({ onSearch, onUseNormalSearch, onAdjustFilters, on
           );
         })}
         {extract.isPending && (
-          <li className="flex items-center gap-2 text-sm text-ink/60" role="status">
+          <li className="flex items-center gap-2 text-sm text-muted" role="status">
             <Loader2 className="h-4 w-4 animate-spin text-brand" aria-hidden />
             {t('loading.extracting')}
           </li>
@@ -349,7 +349,7 @@ export function AiSearchPanel({ onSearch, onUseNormalSearch, onAdjustFilters, on
 
       {askingLocation && districts.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
-          <label htmlFor="ai-district" className="text-xs text-ink/60">
+          <label htmlFor="ai-district" className="text-xs text-muted">
             {t('aiSearch.orPickDistrict')}
           </label>
           <Select id="ai-district" className="w-auto min-w-[12rem]" value="" onChange={(e) => pickDistrict(e.target.value)} disabled={extract.isPending}>
@@ -364,7 +364,7 @@ export function AiSearchPanel({ onSearch, onUseNormalSearch, onAdjustFilters, on
       )}
 
       <div className="text-right">
-        <button type="button" onClick={startOver} className="text-xs font-medium text-ink/60 underline-offset-2 hover:text-ink hover:underline">
+        <button type="button" onClick={startOver} className="text-xs font-medium text-muted underline-offset-2 hover:text-ink hover:underline">
           {t('aiSearch.startOver')}
         </button>
       </div>
@@ -378,7 +378,7 @@ function UnderstoodChips({ summary }: { summary: ExtractedRequirements['summary'
   if (!lines.length) return null;
   return (
     <div>
-      <p className="mb-1.5 text-xs font-semibold text-ink/60">{t('aiSearch.extractedTitle')}</p>
+      <p className="mb-1.5 text-xs font-semibold text-muted">{t('aiSearch.extractedTitle')}</p>
       <ul className="flex flex-wrap gap-1.5">
         {lines.map((line, i) => (
           <li key={i} className="rounded-full border border-brand/30 bg-white px-2.5 py-0.5 text-xs text-ink/80">

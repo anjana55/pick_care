@@ -18,8 +18,8 @@ export function RelatedBookings({ patientId, caregiverId, careRequestId }: { pat
         <CardTitle>{t('bookings.related.title')}</CardTitle>
       </CardHeader>
       <CardContent>
-        {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
-        {data && data.items.length === 0 && <p className="text-sm text-ink/50">{t('bookings.related.empty')}</p>}
+        {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
+        {data && data.items.length === 0 && <p className="text-sm text-muted">{t('bookings.related.empty')}</p>}
         {data && data.items.length > 0 && (
           <ul className="divide-y divide-border">
             {data.items.map((b) => (
@@ -28,10 +28,10 @@ export function RelatedBookings({ patientId, caregiverId, careRequestId }: { pat
                   <Link href={`/bookings/${b.id}`} className="font-medium tabular-nums text-brand-dark hover:underline">
                     {b.reference}
                   </Link>
-                  <span className="ml-2 text-sm text-ink/60">{patientId ? b.caregiverName : b.clientName}</span>
+                  <span className="ml-2 text-sm text-muted">{patientId ? b.caregiverName : b.clientName}</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-xs text-ink/50">
+                  <span className="text-xs text-muted">
                     {fmtDate(b.startDate, locale)} – {fmtDate(b.endDate, locale)}
                   </span>
                   <BookingStatusBadge status={b.status} label={t(`bookings.status.${b.status}`)} />

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Search, UserRound, FolderKanban, ShieldCheck, Settings, Languages, BadgeCheck, ArrowRight } from 'lucide-react';
+import { HeartHandshake, UserRound, Plane, ShieldCheck, Languages, BadgeCheck } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
 
 /**
@@ -14,120 +14,62 @@ import { useTranslation } from '@/lib/i18n';
  *
  * The hero is the caregiver finder itself (map first, search floating over
  * it - see components/search/finder-page.tsx); these are the sections under it.
+ *
+ * Everything here is written for the people who visit: families looking for
+ * care first, then caregivers and employers abroad. How the platform is built
+ * (the API, staff verification tools, audit trails) is not their concern and
+ * stays off this page.
  */
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="text-xs font-bold uppercase tracking-[0.1em] text-accent">{children}</p>;
-}
-
-function SectionHeading({ eyebrow, title, body }: { eyebrow: string; title: string; body?: string }) {
+function SectionHeading({ title, body }: { title: string; body?: string }) {
   return (
-    <div className="mx-auto max-w-2xl text-center">
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">{title}</h2>
-      {body && <p className="mx-auto mt-3 max-w-xl text-ink/60">{body}</p>}
+    <div className="max-w-2xl">
+      <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{title}</h2>
+      {body && <p className="mt-3 max-w-xl text-muted">{body}</p>}
     </div>
   );
 }
 
-/** The inside of an app card - shared by the router Link and the plain anchor. */
-function AppCardBody({ app }: { app: { icon: typeof Search; tag: string; title: string; body: string; cta: string } }) {
-  const { t } = useTranslation();
-  const Icon = app.icon;
-
-  return (
-    <>
-      <div className="flex h-11 w-11 items-center justify-center rounded bg-brand-light text-brand-dark">
-        <Icon className="h-5 w-5" aria-hidden />
-      </div>
-      <span className="w-fit rounded-full bg-accent-light px-2.5 py-0.5 text-xs font-semibold text-accent-dark">{t(app.tag)}</span>
-      <h3 className="text-base font-semibold text-ink">{t(app.title)}</h3>
-      <p className="flex-1 text-sm text-ink/60">{t(app.body)}</p>
-      <span className="text-sm font-semibold text-brand transition-colors group-hover:text-brand-dark">
-        {t(app.cta)} <ArrowRight className="inline h-3.5 w-3.5" aria-hidden />
-      </span>
-    </>
-  );
-}
-
-export function LandingApps() {
+/** Three ways in, one per kind of visitor - the family path first and strongest. */
+export function LandingPaths() {
   const { t } = useTranslation();
 
-  // `external` marks a destination served by another container rather than by
-  // this app. Those need a plain anchor: next/link would try to resolve them
-  // through the app router, which has no such route and renders its 404.
-  const apps = [
-    {
-      href: '/find',
-      icon: Search,
-      tag: 'landing.apps.finder.tag',
-      title: 'landing.apps.finder.title',
-      body: 'landing.apps.finder.body',
-      cta: 'landing.apps.finder.cta',
-      external: false,
-    },
-    {
-      href: '/login',
-      icon: UserRound,
-      tag: 'landing.apps.account.tag',
-      title: 'landing.apps.account.title',
-      body: 'landing.apps.account.body',
-      cta: 'landing.apps.account.cta',
-      external: false,
-    },
-    {
-      href: '/register',
-      icon: FolderKanban,
-      tag: 'landing.apps.register.tag',
-      title: 'landing.apps.register.title',
-      body: 'landing.apps.register.body',
-      cta: 'landing.apps.register.cta',
-      external: false,
-    },
-    {
-      href: '/api/docs',
-      icon: Settings,
-      tag: 'landing.apps.api.tag',
-      title: 'landing.apps.api.title',
-      body: 'landing.apps.api.body',
-      cta: 'landing.apps.api.cta',
-      // Served by the API container (see the prefix note in nginx.conf).
-      external: true,
-    },
+  const paths = [
+    { key: 'families', href: '/register', icon: HeartHandshake, primary: true },
+    { key: 'caregivers', href: '/caregiver/join', icon: UserRound, primary: false },
+    { key: 'employers', href: '/international', icon: Plane, primary: false },
   ] as const;
 
   return (
     <section className="border-t border-border bg-white py-16">
       <div className="mx-auto max-w-5xl px-4">
-        <SectionHeading eyebrow={t('landing.apps.eyebrow')} title={t('landing.apps.title')} body={t('landing.apps.body')} />
+        <SectionHeading title={t('landing.paths.title')} body={t('landing.paths.body')} />
 
-        {/* Four cards, so a 2x2 grid rather than 3-across with a lone orphan. */}
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          {apps.map(({ external, ...app }) =>
-            external ? (
-              <a
-                key={app.href}
-                href={app.href}
-                className="group flex flex-col gap-3 rounded-lg border border-border bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-brand hover:shadow-lg"
-              >
-                <AppCardBody app={app} />
-              </a>
-            ) : (
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
+          {paths.map((p) => (
+            <div key={p.key} className={`flex flex-col gap-3 rounded-lg border p-5 ${p.primary ? 'border-brand bg-brand-light/40' : 'border-border bg-white'}`}>
+              <p.icon className="h-6 w-6 text-brand" aria-hidden />
+              <h3 className="text-base font-semibold text-ink">{t(`landing.paths.${p.key}.title`)}</h3>
+              <p className="flex-1 text-sm text-muted">{t(`landing.paths.${p.key}.body`)}</p>
               <Link
-                key={app.href}
-                href={app.href}
-                className="group flex flex-col gap-3 rounded-lg border border-border bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-brand hover:shadow-lg"
+                href={p.href}
+                className={
+                  p.primary
+                    ? 'inline-flex w-fit items-center rounded bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark'
+                    : 'w-fit text-sm font-semibold text-brand-dark underline-offset-2 hover:underline'
+                }
               >
-                <AppCardBody app={app} />
+                {t(`landing.paths.${p.key}.cta`)}
               </Link>
-            ),
-          )}
+            </div>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
+/** What happens after a family finds someone - the real sequence, so it is numbered. */
 export function LandingHowItWorks() {
   const { t } = useTranslation();
 
@@ -138,16 +80,16 @@ export function LandingHowItWorks() {
 
   return (
     <section className="py-16">
-      <div className="mx-auto max-w-3xl px-4">
-        <SectionHeading eyebrow={t('landing.steps.eyebrow')} title={t('landing.steps.title')} />
+      <div className="mx-auto max-w-5xl px-4">
+        <SectionHeading title={t('landing.steps.title')} />
 
-        <ol className="mt-10 space-y-3">
+        <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
-            <li key={step.title} className="flex gap-4 rounded-lg border border-border bg-white p-5">
+            <li key={step.title} className="flex gap-3 sm:flex-col">
               <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">{i + 1}</span>
               <div>
                 <h3 className="text-sm font-semibold text-ink">{step.title}</h3>
-                <p className="mt-1 text-sm text-ink/60">{step.body}</p>
+                <p className="mt-1 text-sm text-muted">{step.body}</p>
               </div>
             </li>
           ))}
@@ -160,12 +102,6 @@ export function LandingHowItWorks() {
 export function LandingGallery() {
   const { t } = useTranslation();
 
-  /*
-    The static page showed three dashed "Photo 1 / 600 x 600 px" boxes under the
-    line "Swap these placeholders for photos of your team". That instruction was
-    aimed at whoever wrote the page, not at the people visiting it, so the
-    section now makes the same point with real content about the product.
-  */
   const cards = [
     { icon: BadgeCheck, title: 'landing.gallery.verifiedTitle', body: 'landing.gallery.verifiedBody' },
     { icon: Languages, title: 'landing.gallery.languageTitle', body: 'landing.gallery.languageBody' },
@@ -175,14 +111,14 @@ export function LandingGallery() {
   return (
     <section className="border-t border-border bg-white py-16">
       <div className="mx-auto max-w-5xl px-4">
-        <SectionHeading eyebrow={t('landing.gallery.eyebrow')} title={t('landing.gallery.title')} body={t('landing.gallery.body')} />
+        <SectionHeading title={t('landing.gallery.title')} body={t('landing.gallery.body')} />
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-3">
+        <div className="mt-10 grid gap-8 sm:grid-cols-3">
           {cards.map((card) => (
-            <div key={card.title} className="rounded-lg border border-border p-6">
-              <card.icon className="h-6 w-6 text-accent" aria-hidden />
+            <div key={card.title}>
+              <card.icon className="h-6 w-6 text-brand" aria-hidden />
               <h3 className="mt-3 text-sm font-semibold text-ink">{t(card.title)}</h3>
-              <p className="mt-1.5 text-sm text-ink/60">{t(card.body)}</p>
+              <p className="mt-1.5 text-sm text-muted">{t(card.body)}</p>
             </div>
           ))}
         </div>
@@ -196,15 +132,16 @@ export function LandingCta() {
 
   return (
     <section className="px-4 pb-16">
-      <div className="mx-auto max-w-3xl rounded-lg bg-gradient-to-br from-brand to-accent px-6 py-12 text-center">
-        <h2 className="text-2xl font-bold text-white">{t('landing.cta.title')}</h2>
-        <p className="mx-auto mt-3 max-w-lg text-sm text-white/85">{t('landing.cta.body')}</p>
+      <div className="mx-auto max-w-5xl rounded-lg bg-brand px-6 py-10 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:px-10">
+        <div>
+          <h2 className="text-2xl font-bold text-white">{t('landing.cta.title')}</h2>
+          <p className="mt-2 max-w-xl text-sm text-white">{t('landing.cta.body')}</p>
+        </div>
         <Link
           href="/find"
-          className="mt-7 inline-flex items-center gap-2 rounded bg-white px-6 py-2.5 text-sm font-semibold text-brand-dark transition-colors hover:bg-white/90"
+          className="mt-6 inline-flex shrink-0 items-center rounded bg-white px-6 py-2.5 text-sm font-semibold text-brand-dark transition-colors hover:bg-brand-light sm:mt-0"
         >
           {t('landing.cta.button')}
-          <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>
     </section>

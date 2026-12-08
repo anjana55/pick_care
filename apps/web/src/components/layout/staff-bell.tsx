@@ -68,7 +68,7 @@ export function StaffBell() {
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={unread ? t('staffBell.labelUnread', { n: unread }) : t('staffBell.label')}
-        className="relative flex h-9 w-9 items-center justify-center rounded text-ink/60 hover:bg-paper hover:text-ink"
+        className="relative flex h-9 w-9 items-center justify-center rounded text-muted hover:bg-paper hover:text-ink"
       >
         <Bell size={18} aria-hidden />
         {unread > 0 && (
@@ -91,8 +91,8 @@ export function StaffBell() {
             )}
           </div>
           <ul className="max-h-[60vh] overflow-y-auto">
-            {list.isLoading && <li className="px-4 py-3 text-sm text-ink/50">{t('common.loading')}</li>}
-            {!list.isLoading && items.length === 0 && <li className="px-4 py-3 text-sm text-ink/50">{t('staffBell.none')}</li>}
+            {list.isLoading && <li className="px-4 py-3 text-sm text-muted">{t('common.loading')}</li>}
+            {!list.isLoading && items.length === 0 && <li className="px-4 py-3 text-sm text-muted">{t('staffBell.none')}</li>}
             {items.map((n) => (
               <li key={n.id}>
                 <button
@@ -105,8 +105,8 @@ export function StaffBell() {
                   }}
                 >
                   <span className="block text-sm font-medium text-ink">{n.title}</span>
-                  <span className="block text-xs text-ink/70">{n.body}</span>
-                  <span className="block text-[11px] text-ink/45">{fmtDateTime(n.createdAt, locale)}</span>
+                  <span className="block text-xs text-muted">{n.body}</span>
+                  <span className="block text-xs text-muted">{fmtDateTime(n.createdAt, locale)}</span>
                 </button>
               </li>
             ))}

@@ -39,7 +39,7 @@ import { HelpHint } from '@/components/help/help-button';
 
 type Confirm = { kind: 'master'; on: boolean } | { kind: 'auto'; fn: AutomationFunctionStatus } | { kind: 'reset'; fn: AutomationFunctionStatus };
 
-const TIER_STYLES = ['bg-ink/10 text-ink/70', 'bg-brand-light text-brand-dark', 'bg-accent-light text-accent', 'bg-danger-light text-danger'];
+const TIER_STYLES = ['bg-ink/10 text-muted', 'bg-brand-light text-brand-dark', 'bg-accent-light text-accent', 'bg-danger-light text-danger'];
 const BAR_LIMITS = { cases: [10, 1000], agreementPercent: [50, 100], demoteAfterReversals: [1, 20] } as const;
 
 /**
@@ -78,7 +78,7 @@ export default function AutomationSettingsPage() {
   }, [authLoading, user, isAdmin, router]);
 
   if (authLoading || !user || !isAdmin || isLoading || !data) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   const fail = (err: unknown) => setError(err instanceof ApiError && err.message ? err.message : t('automation.saveError'));
@@ -106,7 +106,7 @@ export default function AutomationSettingsPage() {
     <li key={a.key} className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border py-2 first:border-t-0">
       <span className="min-w-0 flex-1 basis-64 text-sm text-ink">{a.label}</span>
       <span className={cn('rounded px-2 py-0.5 text-xs font-medium', TIER_STYLES[a.tier])}>{t(`automation.tiers.${a.tier}`)}</span>
-      <span className="basis-56 text-xs text-ink/60">
+      <span className="basis-56 text-xs text-muted">
         {a.record.judged
           ? t('automation.record', { agreed: a.record.agreed, judged: a.record.judged, percent: a.agreementPercent ?? 0 })
           : t('automation.noRecord')}
@@ -138,7 +138,7 @@ export default function AutomationSettingsPage() {
               {t('automation.allow')}
             </Button>
           ) : (
-            <span className="text-xs text-ink/50">{t('automation.notEarned')}</span>
+            <span className="text-xs text-muted">{t('automation.notEarned')}</span>
           )}
           {a.record.serious > 0 && !a.autoAllowed && (
             <Button
@@ -163,7 +163,7 @@ export default function AutomationSettingsPage() {
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
               <h3 className="text-sm font-semibold text-ink">{t(`automation.functions.${fn.key}.name`)}</h3>
-              <p className="text-xs text-ink/60">{t(`automation.functions.${fn.key}.desc`)}</p>
+              <p className="text-xs text-muted">{t(`automation.functions.${fn.key}.desc`)}</p>
             </div>
             {heldManual && <span className="rounded bg-accent-light px-2 py-0.5 text-xs font-medium text-accent">{t('automation.manualNow')}</span>}
           </div>
@@ -181,7 +181,7 @@ export default function AutomationSettingsPage() {
           )}
 
           <fieldset disabled={locked || Boolean(fn.trippedAt) || setMode.isPending}>
-            <legend className="mb-1 text-xs font-medium text-ink/70">{t('automation.dial')}</legend>
+            <legend className="mb-1 text-xs font-medium text-muted">{t('automation.dial')}</legend>
             <div className="inline-flex flex-wrap overflow-hidden rounded border border-border">
               {AUTOMATION_MODES.map((mode) => (
                 <button
@@ -198,7 +198,7 @@ export default function AutomationSettingsPage() {
                 </button>
               ))}
             </div>
-            <p className="mt-1 text-xs text-ink/60">{t(`automation.modes.${fn.mode}.hint`)}</p>
+            <p className="mt-1 text-xs text-muted">{t(`automation.modes.${fn.mode}.hint`)}</p>
           </fieldset>
 
           {data.endpoints.length > 0 && (
@@ -225,7 +225,7 @@ export default function AutomationSettingsPage() {
           )}
 
           {!BUILT_AGENTS.includes(fn.key) ? (
-            <p className="rounded bg-paper px-3 py-2 text-xs text-ink/60">{t('automation.run.notBuilt')}</p>
+            <p className="rounded bg-paper px-3 py-2 text-xs text-muted">{t('automation.run.notBuilt')}</p>
           ) : (
             fn.effectiveMode !== 'MANUAL' && (
               <div className="flex flex-wrap items-center gap-3">
@@ -238,7 +238,7 @@ export default function AutomationSettingsPage() {
                   {runAgent.isPending && runAgent.variables === fn.key ? t('automation.run.running') : t('automation.run.button')}
                 </Button>
                 {ran[fn.key] && (
-                  <span role="status" className="text-xs text-ink/70">
+                  <span role="status" className="text-xs text-muted">
                     {t('automation.run.result', {
                       considered: ran[fn.key]!.considered,
                       decided: ran[fn.key]!.decided,
@@ -251,7 +251,7 @@ export default function AutomationSettingsPage() {
             )
           )}
 
-          <p className="text-xs text-ink/60">
+          <p className="text-xs text-muted">
             {t('automation.recent', { executed: fn.recent.EXECUTED, proposed: fn.recent.PROPOSED, shadow: fn.recent.SHADOW })}
             {fn.awaitingStaff > 0 && <span className="ml-2 font-medium text-accent">· {t('automation.awaiting', { n: fn.awaitingStaff })}</span>}
           </p>
@@ -278,7 +278,7 @@ export default function AutomationSettingsPage() {
         <h2 className="text-lg font-semibold text-ink">{t('automation.title')}</h2>
         <HelpHint topic="agent-proposals" />
       </div>
-      <p className="mb-4 text-sm text-ink/60">{t('automation.subtitle')}</p>
+      <p className="mb-4 text-sm text-muted">{t('automation.subtitle')}</p>
 
       {locked && (
         <p role="alert" className="mb-4 rounded bg-accent-light px-3 py-2 text-sm text-accent">
@@ -295,14 +295,14 @@ export default function AutomationSettingsPage() {
         <CardContent className="flex flex-wrap items-center justify-between gap-3 pt-5">
           <div className="min-w-0 flex-1 basis-72">
             <h3 className="text-sm font-semibold text-ink">{t('automation.master.title')}</h3>
-            <p className="text-sm text-ink/70">{data.masterManual ? t('automation.master.onText') : t('automation.master.offText')}</p>
+            <p className="text-sm text-muted">{data.masterManual ? t('automation.master.onText') : t('automation.master.offText')}</p>
             {data.masterManual && (
-              <p className="mt-1 text-xs text-ink/60">
+              <p className="mt-1 text-xs text-muted">
                 {data.masterAt && t('automation.master.since', { when: when(data.masterAt) })}
                 {data.masterReason && <span className="ml-1">· {t('automation.master.reasonGiven', { reason: data.masterReason })}</span>}
               </p>
             )}
-            {data.casesTakenOver > 0 && <p className="mt-1 text-xs text-ink/60">{t('automation.takenOver', { n: data.casesTakenOver })}</p>}
+            {data.casesTakenOver > 0 && <p className="mt-1 text-xs text-muted">{t('automation.takenOver', { n: data.casesTakenOver })}</p>}
           </div>
           {data.masterManual ? (
             <Button variant="secondary" disabled={pending || locked} onClick={() => (setError(null), setConfirm({ kind: 'master', on: false }))}>
@@ -324,7 +324,7 @@ export default function AutomationSettingsPage() {
         <CardContent className="space-y-2 pt-5">
           <div>
             <h3 className="text-sm font-semibold text-ink">{t('automation.jobs.title')}</h3>
-            <p className="text-xs text-ink/60">{t('automation.jobs.hint')}</p>
+            <p className="text-xs text-muted">{t('automation.jobs.hint')}</p>
           </div>
           <p className="text-sm text-ink">
             {t('automation.jobs.counts', { pending: data.jobs.pending, running: data.jobs.running, failed: data.jobs.failed })}
@@ -340,7 +340,7 @@ export default function AutomationSettingsPage() {
                 <li key={j.id} className="flex flex-wrap items-center justify-between gap-2 border-t border-border py-2 text-sm first:border-t-0">
                   <span className="min-w-0">
                     <span className="font-medium text-ink">{j.type}</span>
-                    {j.finishedAt && <span className="ml-2 text-xs tabular-nums text-ink/50">{when(j.finishedAt)}</span>}
+                    {j.finishedAt && <span className="ml-2 text-xs tabular-nums text-muted">{when(j.finishedAt)}</span>}
                     <span className="block text-xs text-danger">{j.lastError ?? t('automation.jobs.noError')}</span>
                   </span>
                   <Button size="sm" variant="secondary" disabled={retryJob.isPending} onClick={() => retryJob.mutate({ id: j.id }, { onError: fail })}>
@@ -427,7 +427,7 @@ function ActionLimit({ action, disabled, onSave }: { action: AutomationActionSta
         {t('automation.limitSave')}
       </Button>
       {current === undefined && (
-        <span id={`${id}-hint`} className="pb-1.5 text-xs text-ink/50">
+        <span id={`${id}-hint`} className="pb-1.5 text-xs text-muted">
           {t('automation.limitDefault', { amount: def.default.toLocaleString('en-LK') })}
         </span>
       )}
@@ -463,7 +463,7 @@ function PromotionBarCard({ overview, save }: { overview: AutomationOverview; sa
         onChange={(e) => (setSaved(false), setError(null), setDraft({ ...draft, [f]: e.target.value }))}
         className="max-w-[8rem]"
       />
-      <p id={`bar-${f}-hint`} className={`mt-1 text-xs ${bad(f) ? 'text-danger' : 'text-ink/50'}`}>
+      <p id={`bar-${f}-hint`} className={`mt-1 text-xs ${bad(f) ? 'text-danger' : 'text-muted'}`}>
         {hint}
       </p>
     </div>
@@ -487,7 +487,7 @@ function PromotionBarCard({ overview, save }: { overview: AutomationOverview; sa
       <CardContent className="space-y-4 pt-5">
         <div>
           <h3 className="text-sm font-semibold text-ink">{t('automation.bar.title')}</h3>
-          <p className="text-xs text-ink/60">{t('automation.bar.hint')}</p>
+          <p className="text-xs text-muted">{t('automation.bar.hint')}</p>
         </div>
         <div className="flex flex-wrap gap-6">
           {field('cases', t('automation.bar.cases'), t('automation.bar.casesHint'))}

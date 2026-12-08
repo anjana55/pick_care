@@ -66,7 +66,7 @@ export default function CarePlacesPage() {
   return (
     <div>
       <h1 className="text-xl font-semibold text-ink">{t('account.places.title')}</h1>
-      <p className="mt-1 max-w-2xl text-sm text-ink/60">{t('account.places.subtitle')}</p>
+      <p className="mt-1 max-w-2xl text-sm text-muted">{t('account.places.subtitle')}</p>
 
       <div className="mt-6 space-y-4">
         {isLoading && <LoadingState label={t('common.loading')} />}
@@ -77,7 +77,7 @@ export default function CarePlacesPage() {
             <h2 id="place-edit" className="text-base font-semibold text-ink">
               {editing.id ? t('account.places.moveTitle') : t('account.places.addTitle')}
             </h2>
-            <p className="text-sm text-ink/70">{t('account.places.howTo')}</p>
+            <p className="text-sm text-muted">{t('account.places.howTo')}</p>
             <Button type="button" variant="secondary" onClick={() => void locateMe()} disabled={locating}>
               <LocateFixed className="mr-2 h-4 w-4" aria-hidden />
               {locating ? t('common.loading') : t('account.places.useMyLocation')}
@@ -124,14 +124,14 @@ export default function CarePlacesPage() {
                 {t('common.cancel')}
               </Button>
             </div>
-            {!editing.point && <p className="text-xs text-ink/50">{t('account.places.tapHint')}</p>}
+            {!editing.point && <p className="text-xs text-muted">{t('account.places.tapHint')}</p>}
           </section>
         )}
 
         {data && data.length === 0 && !editing && (
           <div className="rounded-lg border border-dashed border-border bg-white px-6 py-10 text-center">
             <MapPin className="mx-auto h-8 w-8 text-brand" aria-hidden />
-            <p className="mt-2 text-sm text-ink/70">{t('account.places.empty')}</p>
+            <p className="mt-2 text-sm text-muted">{t('account.places.empty')}</p>
             <Button type="button" className="mt-4" onClick={() => startEdit()}>
               {t('account.places.addFirst')}
             </Button>

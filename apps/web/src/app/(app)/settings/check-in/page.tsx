@@ -65,7 +65,7 @@ export default function CheckInSettingsPage() {
   }, [settings, draft]);
 
   if (authLoading || !user || user.role !== 'ADMIN' || isLoading || !draft || !settings) {
-    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">{t('common.loading')}</div>;
+    return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
 
   const bad = {
@@ -132,7 +132,7 @@ export default function CheckInSettingsPage() {
         onChange={(e) => change({ [key]: e.target.value } as Partial<Draft>)}
         className="max-w-[8rem]"
       />
-      <p id={`${key}-hint`} className={`mt-1 text-xs ${bad[key] ? 'text-danger' : 'text-ink/50'}`}>
+      <p id={`${key}-hint`} className={`mt-1 text-xs ${bad[key] ? 'text-danger' : 'text-muted'}`}>
         {hint}
       </p>
     </div>
@@ -141,14 +141,14 @@ export default function CheckInSettingsPage() {
   return (
     <div className="max-w-3xl">
       <h2 className="mb-1 text-lg font-semibold text-ink">{t('visits.settings.title')}</h2>
-      <p className="mb-4 text-sm text-ink/60">{t('visits.settings.subtitle')}</p>
+      <p className="mb-4 text-sm text-muted">{t('visits.settings.subtitle')}</p>
       <Card>
         <CardContent className="space-y-5 pt-5">
           <label className="flex items-start gap-3">
             <input type="checkbox" className="mt-1 h-4 w-4" checked={draft.enabled} onChange={(e) => change({ enabled: e.target.checked })} />
             <span>
               <span className="block text-sm font-medium text-ink">{t('visits.settings.enabled')}</span>
-              <span className="block text-xs text-ink/50">{t('visits.settings.enabledHint')}</span>
+              <span className="block text-xs text-muted">{t('visits.settings.enabledHint')}</span>
             </span>
           </label>
           {number('earlyMinutes', t('visits.settings.early'), t('visits.settings.earlyHint', CHECK_IN_SETTINGS_LIMITS.earlyMinutes))}
@@ -160,7 +160,7 @@ export default function CheckInSettingsPage() {
               <input type="checkbox" className="mt-1 h-4 w-4" checked={draft.liveEnabled} onChange={(e) => change({ liveEnabled: e.target.checked })} />
               <span>
                 <span className="block text-sm font-medium text-ink">{t('visits.settings.live')}</span>
-                <span className="block text-xs text-ink/50">{t('visits.settings.liveHint')}</span>
+                <span className="block text-xs text-muted">{t('visits.settings.liveHint')}</span>
               </span>
             </label>
             {number('onMyWayMinutes', t('visits.settings.onMyWay'), t('visits.settings.onMyWayHint', CHECK_IN_SETTINGS_LIMITS.onMyWayMinutes))}
@@ -173,7 +173,7 @@ export default function CheckInSettingsPage() {
               <input type="checkbox" className="mt-1 h-4 w-4" checked={draft.presenceEnabled} onChange={(e) => change({ presenceEnabled: e.target.checked })} />
               <span>
                 <span className="block text-sm font-medium text-ink">{t('visits.settings.presence')}</span>
-                <span className="block text-xs text-ink/50">{t('visits.settings.presenceHint')}</span>
+                <span className="block text-xs text-muted">{t('visits.settings.presenceHint')}</span>
               </span>
             </label>
             {number(

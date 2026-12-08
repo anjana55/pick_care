@@ -41,11 +41,11 @@ export function BookedShifts() {
       <h2 id="booked-shifts" className="text-base font-semibold text-ink">
         {t('portal.shifts.bookedTitle')}
       </h2>
-      <p className="mt-1 text-sm text-ink/60">{t('portal.shifts.bookedSubtitle')}</p>
+      <p className="mt-1 text-sm text-muted">{t('portal.shifts.bookedSubtitle')}</p>
       <div className="mt-3">
-        {isLoading && <p className="text-sm text-ink/50">{t('common.loading')}</p>}
+        {isLoading && <p className="text-sm text-muted">{t('common.loading')}</p>}
         {isError && <p className="text-sm text-danger">{t('care.actionError')}</p>}
-        {data && data.length === 0 && <p className="text-sm text-ink/50">{t('portal.shifts.noBooked')}</p>}
+        {data && data.length === 0 && <p className="text-sm text-muted">{t('portal.shifts.noBooked')}</p>}
         {data && data.length > 0 && (
           <ShiftList
             shifts={data}
@@ -132,7 +132,7 @@ export function BookedShifts() {
         )}
         {reports && reports.length > 0 && (
           <div className="mt-4">
-            <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-ink/50">{t('issues.yourReports')}</p>
+            <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted">{t('issues.yourReports')}</p>
             <IssueReportList reports={reports} showBooking />
           </div>
         )}

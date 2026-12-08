@@ -242,7 +242,7 @@ export function FinderPage({ variant = 'find', children }: FinderPageProps = {})
             <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-border lg:hidden" aria-hidden />
 
             <h1 className="text-2xl font-bold tracking-tight text-ink">{t('hero.title')}</h1>
-            <p className="mt-1 text-sm text-ink/60">{t('hero.subtitle')}</p>
+            <p className="mt-1 text-sm text-muted">{t('hero.subtitle')}</p>
             {!data && coverageTotal > 0 && (
               <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-brand-light px-3 py-1 text-xs font-semibold text-brand-dark">
                 <span className="h-2 w-2 rounded-full bg-brand" aria-hidden />
@@ -305,7 +305,7 @@ export function FinderPage({ variant = 'find', children }: FinderPageProps = {})
             {showRefine && request && (
               <div ref={refineRef} className="mt-8 scroll-mt-6 border-t border-border pt-5">
                 <h2 className="text-lg font-semibold text-ink">{t('aiSearch.refineTitle')}</h2>
-                <p className="mb-5 mt-1 text-sm text-ink/60">{t('aiSearch.refineHint')}</p>
+                <p className="mb-5 mt-1 text-sm text-muted">{t('aiSearch.refineHint')}</p>
                 <NormalSearchForm
                   key={refineKey}
                   compact
@@ -320,7 +320,7 @@ export function FinderPage({ variant = 'find', children }: FinderPageProps = {})
             )}
 
             {/* Caregivers land here too: the way in for them stays one tap away. */}
-            <p className="mt-8 border-t border-border pt-4 text-sm text-ink/60">
+            <p className="mt-8 border-t border-border pt-4 text-sm text-muted">
               {t('finder.caregiverPrompt')}{' '}
               <Link href="/caregiver/signup" className="inline-flex items-center gap-1 font-semibold text-brand hover:text-brand-dark">
                 {t('landing.ctaRegister')}

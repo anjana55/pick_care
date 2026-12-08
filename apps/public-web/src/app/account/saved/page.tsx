@@ -17,14 +17,14 @@ export default function SavedCaregiversPage() {
   return (
     <div>
       <h1 className="text-xl font-semibold text-ink">{t('account.saved.title')}</h1>
-      <p className="mt-1 text-sm text-ink/60">{t('account.saved.subtitle')}</p>
+      <p className="mt-1 text-sm text-muted">{t('account.saved.subtitle')}</p>
 
       <div className="mt-6">
         {isLoading && <LoadingState label={t('common.loading')} />}
         {isError && <ErrorState onRetry={() => refetch()} />}
         {data && data.length === 0 && (
           <div className="rounded-lg border border-dashed border-border bg-white px-6 py-12 text-center">
-            <p className="text-sm text-ink/60">{t('account.saved.empty')}</p>
+            <p className="text-sm text-muted">{t('account.saved.empty')}</p>
             <Link href="/find" className="mt-4 inline-block rounded-DEFAULT bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-dark">
               {t('account.requests.emptyCta')}
             </Link>
@@ -43,7 +43,7 @@ export default function SavedCaregiversPage() {
                 <li key={s.caregiverPublicId} className="rounded-lg border border-border bg-white p-4 sm:p-5">
                   <CaregiverSummary publicId={s.caregiverPublicId} caregiver={s.caregiver} />
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
-                    <p className="text-xs text-ink/50">{t('account.saved.savedOn', { date })}</p>
+                    <p className="text-xs text-muted">{t('account.saved.savedOn', { date })}</p>
                     <div className="flex flex-wrap items-center gap-3">
                       {open ? (
                         <Link href="/account/requests" className="flex items-center gap-1.5 text-sm font-medium text-brand-dark hover:underline">

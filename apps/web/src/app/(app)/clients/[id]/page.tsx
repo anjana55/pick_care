@@ -128,7 +128,7 @@ export default function ClientDetailPage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center text-sm text-ink/50">
+      <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">
         <span>{t('common.loading')}</span>
       </div>
     );
@@ -136,7 +136,7 @@ export default function ClientDetailPage() {
 
   if (isError || !client) {
     return (
-      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-sm text-ink/60">
+      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-sm text-muted">
         <span>{t('clients.empty')}</span>
         <Link href="/clients" className="text-brand-dark hover:underline">
           {t('clients.back')}
@@ -148,7 +148,7 @@ export default function ClientDetailPage() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <Link href="/clients" className="inline-flex items-center gap-1 text-sm text-ink/60 hover:text-ink">
+        <Link href="/clients" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
           <ChevronLeft size={16} />
           {t('clients.back')}
         </Link>
@@ -162,7 +162,7 @@ export default function ClientDetailPage() {
             <h1 className="text-xl font-semibold text-ink">{client.fullName}</h1>
             <HelpHint topic="manage-clients" />
           </div>
-          <p className="text-sm text-ink/50">
+          <p className="text-sm text-muted">
             {client.registrantType === 'GUARDIAN' && client.recipientName ? `${t('clients.forRecipient')} ${client.recipientName} · ` : ''}
             {t('clients.detail.registered')} {new Date(client.createdAt).toLocaleDateString(locale)}
           </p>
@@ -287,10 +287,10 @@ export default function ClientDetailPage() {
                 {auditEntries?.map((a) => (
                   <div key={a.id} className="flex items-center justify-between py-3 text-sm first:pt-5 last:pb-5">
                     <span className="text-ink">{a.action.replace(/_/g, ' ')}</span>
-                    <span className="text-ink/40">{new Date(a.createdAt).toLocaleString(locale)}</span>
+                    <span className="text-muted">{new Date(a.createdAt).toLocaleString(locale)}</span>
                   </div>
                 ))}
-                {auditEntries?.length === 0 && <p className="py-5 text-sm text-ink/40">{t('lifecycle.noAudit')}</p>}
+                {auditEntries?.length === 0 && <p className="py-5 text-sm text-muted">{t('lifecycle.noAudit')}</p>}
               </CardContent>
             </Card>
           </TabsContent>

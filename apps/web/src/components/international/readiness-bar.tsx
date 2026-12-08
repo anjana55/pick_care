@@ -15,7 +15,7 @@ export function ReadinessBar({ report }: { report: ReadinessReport }) {
       <div className="h-1.5 w-16 overflow-hidden rounded-full bg-paper">
         <div className="h-full rounded-full bg-brand" style={{ width: `${(report.done / report.total) * 100}%` }} />
       </div>
-      <span className="text-xs tabular-nums text-ink/70">
+      <span className="text-xs tabular-nums text-muted">
         {report.done}/{report.total}
       </span>
     </div>

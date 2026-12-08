@@ -41,7 +41,7 @@ export function CaregiverRegisterHeader({ title, subtitle, children }: { title: 
   return (
     <div className="mb-6 text-center">
       <h1 className="text-lg font-semibold text-ink">{title}</h1>
-      <p className="text-sm text-ink/60">{subtitle}</p>
+      <p className="text-sm text-muted">{subtitle}</p>
       {children}
     </div>
   );
