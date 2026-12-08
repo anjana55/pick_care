@@ -56,7 +56,7 @@ export default function TodayVisitsPage() {
         {fmtDate(data.date, locale)} · {t('visits.summary', { total: data.visits.length, here, late: late.length })}
       </p>
       {!data.settings.enabled && (
-        <p className="mb-4 rounded border border-accent/30 bg-accent-light px-3 py-2 text-sm text-accent">
+        <p className="mb-4 rounded border border-accent/30 bg-accent-light px-3 py-2 text-sm text-accent-dark">
           {t('visits.off')}{' '}
           {user.role === 'ADMIN' && (
             <Link href="/settings/check-in" className="font-medium underline">

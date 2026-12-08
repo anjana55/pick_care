@@ -12,7 +12,7 @@ import { useMarkPathsRead } from '@/lib/hooks/use-notifications';
 const money = (n: number) => n.toLocaleString('en-LK');
 const isCover = (o: CaregiverCareOffer) => o.kind === 'COVER';
 const STATUS_STYLES: Record<CaregiverCareOffer['status'], string> = {
-  OFFERED: 'bg-accent-light text-accent',
+  OFFERED: 'bg-accent-light text-accent-dark',
   ACCEPTED: 'bg-brand-light text-brand-dark',
   DECLINED: 'bg-ink/10 text-muted',
   EXPIRED: 'bg-ink/10 text-muted',
@@ -190,7 +190,15 @@ export default function CareOffersPage() {
           {t('portal.loadError')}
         </p>
       )}
-      {data && data.length === 0 && <p className="rounded-lg border border-border bg-white p-5 text-sm text-muted">{t('portal.offers.none')}</p>}
+      {data && data.length === 0 && (
+        <div className="rounded-lg border border-border bg-white p-5 text-sm">
+          <p className="text-muted">{t('portal.offers.none')}</p>
+          {/* An empty list is a prompt: offers go to caregivers whose shifts match. */}
+          <Link href="/caregiver/shifts" className="mt-2 inline-block font-medium text-brand-dark hover:underline">
+            {t('portal.offers.noneAction')}
+          </Link>
+        </div>
+      )}
       {waiting.length > 0 && (
         <section aria-labelledby="offers-waiting">
           <h2 id="offers-waiting" className="mb-2 text-sm font-semibold text-ink">

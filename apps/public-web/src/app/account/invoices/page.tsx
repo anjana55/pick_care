@@ -9,7 +9,7 @@ import { LoadingState, ErrorState } from '@/components/common/states';
 import { useMarkPathsRead } from '@/lib/hooks/use-notifications';
 
 const TONE: Record<ClientInvoice['status'], string> = {
-  ISSUED: 'bg-accent-light text-accent',
+  ISSUED: 'bg-accent-light text-accent-dark',
   PAID: 'bg-brand-light text-brand-dark',
   VOID: 'bg-paper text-muted',
 };
@@ -37,6 +37,9 @@ export default function MyInvoicesPage() {
         {data && data.length === 0 && (
           <div className="rounded-lg border border-dashed border-border bg-white px-6 py-12 text-center">
             <p className="text-sm text-muted">{t('invoices.empty')}</p>
+            <Link href="/account/bookings" className="mt-3 inline-block text-sm font-medium text-brand-dark hover:underline">
+              {t('invoices.emptyAction')}
+            </Link>
           </div>
         )}
         {sorted.length > 0 && (

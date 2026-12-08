@@ -15,7 +15,7 @@ export function BookingReviews({ reviews }: { reviews: ReviewableCaregiver[] }) 
   if (!reviews.length) return null;
   return (
     <div className="mt-3 border-t border-border pt-3">
-      <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted">{t('reviews.yourRating')}</p>
+      <p className="mb-1.5 text-xs font-semibold text-muted">{t('reviews.yourRating')}</p>
       <ul className="space-y-2">
         {reviews.map((r) => (
           <li key={r.caregiverPublicId} className="flex flex-wrap items-center justify-between gap-2">

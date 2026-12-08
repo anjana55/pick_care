@@ -140,9 +140,7 @@ function PlacementInvoiceView({ invoice: i }: { invoice: PlacementInvoice }) {
 
   return (
     <article className="rounded-lg border border-border bg-white p-5 text-sm text-ink sm:p-8 print:border-0 print:p-0">
-      {i.status === 'VOID' && (
-        <p className="mb-6 rounded border border-danger px-3 py-2 text-center font-semibold uppercase tracking-wide text-danger">{t('invoices.doc.void')}</p>
-      )}
+      {i.status === 'VOID' && <p className="mb-6 rounded border border-danger px-3 py-2 text-center font-semibold text-danger">{t('invoices.doc.void')}</p>}
       <header className="flex flex-col gap-6 border-b border-border pb-6 sm:flex-row sm:items-start sm:justify-between print:flex-row">
         <div className="max-w-xs">
           <p className="text-lg font-semibold">{s.name}</p>
@@ -151,7 +149,7 @@ function PlacementInvoiceView({ invoice: i }: { invoice: PlacementInvoice }) {
           {s.registrationNumber && <p className="text-muted">{t('invoices.doc.regNo', { number: s.registrationNumber })}</p>}
         </div>
         <div className="sm:text-right print:text-right">
-          <p className="text-2xl font-semibold uppercase tracking-wide text-brand-dark">{t('invoices.doc.invoice')}</p>
+          <p className="text-2xl font-semibold text-brand-dark">{t('invoices.doc.invoice')}</p>
           <p className="mt-1 text-base font-medium tabular-nums">{i.number}</p>
           <dl className="mt-3 grid grid-cols-[auto_auto] gap-x-4 gap-y-0.5 text-muted sm:justify-end print:justify-end">
             {i.issueDate && (
@@ -173,7 +171,7 @@ function PlacementInvoiceView({ invoice: i }: { invoice: PlacementInvoice }) {
       </header>
 
       <section className="py-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('invoices.doc.billTo')}</p>
+        <p className="text-xs font-semibold text-muted">{t('invoices.doc.billTo')}</p>
         <p className="mt-1 font-semibold">{i.billToName}</p>
         {i.billToAddress && <p className="whitespace-pre-line text-muted">{i.billToAddress}</p>}
         <p className="text-muted">{[i.billToCountry ? countries.name(i.billToCountry) : null, i.billToEmail].filter(Boolean).join(' · ')}</p>
@@ -181,7 +179,7 @@ function PlacementInvoiceView({ invoice: i }: { invoice: PlacementInvoice }) {
 
       <table className="w-full border-collapse">
         <thead>
-          <tr className="border-b border-ink/20 text-left text-xs uppercase tracking-wide text-muted">
+          <tr className="border-b border-ink/20 text-left text-xs text-muted">
             <th className="py-2 font-semibold">{t('invoices.doc.description')}</th>
             <th className="py-2 text-right font-semibold">{t('invoices.doc.amount')}</th>
           </tr>
@@ -215,7 +213,7 @@ function PlacementInvoiceView({ invoice: i }: { invoice: PlacementInvoice }) {
       {i.status === 'PAID' && <p className="mt-6 rounded bg-brand-light px-3 py-2 text-center font-medium text-brand-dark">{t('invoices.doc.paidInFull')}</p>}
       {i.payments.length > 0 && (
         <section className="mt-6">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('invoices.doc.payments')}</p>
+          <p className="text-xs font-semibold text-muted">{t('invoices.doc.payments')}</p>
           <ul className="mt-2 space-y-1 text-muted">
             {i.payments.map((p) => (
               <li key={p.id} className="flex justify-between gap-3 tabular-nums">

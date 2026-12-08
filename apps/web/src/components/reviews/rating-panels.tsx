@@ -41,7 +41,7 @@ export function CaregiverRatingsPanel({ caregiverId }: { caregiverId: string }) 
           )}
           {data.improvementCounts.length > 0 && (
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('reviews.panel.improvements')}</p>
+              <p className="text-xs font-semibold text-muted">{t('reviews.panel.improvements')}</p>
               <p className="mt-1 text-sm text-ink/80">{data.improvementCounts.map((c) => `${t(`reviews.tag.${c.tag}`)} × ${c.count}`).join(' · ')}</p>
             </div>
           )}

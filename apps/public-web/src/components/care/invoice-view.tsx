@@ -18,7 +18,7 @@ export function InvoiceView({ invoice }: { invoice: ClientInvoice }) {
   return (
     <article className="rounded-lg border border-border bg-white p-5 text-sm text-ink sm:p-8 print:border-0 print:p-0">
       {invoice.status === 'VOID' && (
-        <p className="mb-6 rounded border border-danger px-3 py-2 text-center font-semibold uppercase tracking-wide text-danger">{t('invoices.doc.void')}</p>
+        <p className="mb-6 rounded border border-danger px-3 py-2 text-center font-semibold text-danger">{t('invoices.doc.void')}</p>
       )}
       <header className="flex flex-col gap-6 border-b border-border pb-6 sm:flex-row sm:items-start sm:justify-between print:flex-row">
         <div className="max-w-xs">
@@ -31,7 +31,7 @@ export function InvoiceView({ invoice }: { invoice: ClientInvoice }) {
           )}
         </div>
         <div className="sm:text-right print:text-right">
-          <p className="text-2xl font-semibold uppercase tracking-wide text-brand-dark">{taxed ? t('invoices.doc.taxInvoice') : t('invoices.doc.invoice')}</p>
+          <p className="text-2xl font-semibold text-brand-dark">{taxed ? t('invoices.doc.taxInvoice') : t('invoices.doc.invoice')}</p>
           <p className="mt-1 text-base font-medium tabular-nums">{invoice.number}</p>
           <dl className="mt-3 grid grid-cols-[auto_auto] gap-x-4 gap-y-0.5 text-muted sm:justify-end print:justify-end">
             <dt>{t('invoices.doc.issued')}</dt>
@@ -57,7 +57,7 @@ export function InvoiceView({ invoice }: { invoice: ClientInvoice }) {
       </header>
 
       <section className="py-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('invoices.doc.billTo')}</p>
+        <p className="text-xs font-semibold text-muted">{t('invoices.doc.billTo')}</p>
         <p className="mt-1 font-semibold">{invoice.billTo.name}</p>
         {invoice.billTo.address && <p className="whitespace-pre-line text-muted">{invoice.billTo.address}</p>}
         <p className="text-muted">{[invoice.billTo.phone, invoice.billTo.email].filter(Boolean).join(' · ')}</p>
@@ -82,7 +82,7 @@ export function InvoiceView({ invoice }: { invoice: ClientInvoice }) {
       </ul>
       <div className="hidden sm:block print:block">
         <table className="w-full text-left">
-          <thead className="border-b-2 border-ink/20 text-xs uppercase tracking-wide text-muted">
+          <thead className="border-b-2 border-ink/20 text-xs text-muted">
             <tr>
               <th className="py-2 pr-3 font-medium">{t('invoices.doc.date')}</th>
               <th className="py-2 pr-3 font-medium">{t('invoices.doc.description')}</th>
@@ -126,12 +126,10 @@ export function InvoiceView({ invoice }: { invoice: ClientInvoice }) {
         {Number(invoice.amountPaid) !== 0 && <Row label={t('invoices.doc.balance')} value={formatLkr(invoice.balance)} strong />}
       </dl>
 
-      {invoice.status === 'PAID' && (
-        <p className="mt-4 text-right text-base font-semibold uppercase tracking-wide text-brand-dark">{t('invoices.doc.paidInFull')}</p>
-      )}
+      {invoice.status === 'PAID' && <p className="mt-4 text-right text-base font-semibold text-brand-dark">{t('invoices.doc.paidInFull')}</p>}
       {invoice.payments.length > 0 && (
         <section className="mt-6 break-inside-avoid">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('invoices.doc.payments')}</p>
+          <p className="text-xs font-semibold text-muted">{t('invoices.doc.payments')}</p>
           <ul className="mt-1 text-muted">
             {invoice.payments.map((p, i) => (
               <li key={i} className="flex justify-between gap-3 tabular-nums">

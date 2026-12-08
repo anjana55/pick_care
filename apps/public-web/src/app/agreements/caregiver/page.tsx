@@ -13,7 +13,7 @@ export default function CaregiverAgreementPage() {
   const { companyName } = useBranding();
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader />
+      <SiteHeader audience="caregiver" />
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10">
         <h1 className="mb-4 text-2xl font-bold text-ink">{agreementText('caregiver', locale, companyName).title}</h1>
         <AgreementBody side="caregiver" headingLevel="h2" />

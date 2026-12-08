@@ -15,7 +15,7 @@ export function InterviewRequestsTab() {
       <p className="mb-4 max-w-3xl text-sm text-muted">{t('international.interviews.hint')}</p>
       <div className="overflow-x-auto rounded-lg border border-border bg-white">
         <table className="table-stack w-full min-w-[720px] text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
+          <thead className="border-b border-border bg-paper text-xs text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('international.enquiries.reference')}</th>
               <th className="px-4 py-3 font-medium">{t('international.enquiries.employer')}</th>

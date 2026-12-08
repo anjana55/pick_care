@@ -60,7 +60,7 @@ export default function CaregiverLoginPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader maxWidth="sm" />
+      <SiteHeader audience="caregiver" maxWidth="sm" />
 
       <div className="flex flex-1 items-center justify-center px-4 py-10">
         <div className="w-full max-w-sm rounded-lg border border-border bg-white p-8">
@@ -148,7 +148,7 @@ export default function CaregiverLoginPage() {
             why they were refused. Plain <a> for the staff area: it is a
             different app, which this router cannot resolve.
           */}
-          <div className="mt-6 space-y-1 border-t border-border pt-4 text-center text-xs text-muted">
+          <div className="mt-6 space-y-1 border-t border-border pt-4 text-center text-sm text-muted">
             <p>
               {t('login.clientPrompt')}{' '}
               <Link href="/login" className="font-medium text-brand-dark hover:underline">

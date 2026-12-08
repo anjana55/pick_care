@@ -40,7 +40,7 @@ export function ReadinessChecklist() {
         </span>
       </div>
       <div
-        className="mt-3 h-2 overflow-hidden rounded-full bg-paper"
+        className="mt-3 h-2 overflow-hidden rounded-full bg-brand-light"
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={data.total}

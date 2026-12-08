@@ -143,7 +143,9 @@ export default function PayoutsPage() {
             )}
           >
             {t(`billing.payouts.tabs.${key}`)}
-            {summary && key !== 'all' && <span className="rounded-full bg-paper px-1.5 text-xs tabular-nums text-muted">{summary.byStatus[key]}</span>}
+            {summary && key !== 'all' && summary.byStatus[key] > 0 && (
+              <span className="rounded-full bg-paper px-1.5 text-xs tabular-nums text-muted">{summary.byStatus[key]}</span>
+            )}
           </button>
         ))}
       </div>
@@ -163,7 +165,7 @@ export default function PayoutsPage() {
 
       <div className="overflow-x-auto rounded-lg border border-border bg-white">
         <table className="table-stack w-full min-w-[720px] text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
+          <thead className="border-b border-border bg-paper text-xs text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('billing.payouts.table.reference')}</th>
               <th className="px-4 py-3 font-medium">{t('billing.payouts.table.caregiver')}</th>

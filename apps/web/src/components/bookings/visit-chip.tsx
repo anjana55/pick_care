@@ -8,7 +8,7 @@ import { PresenceStrip } from './presence-strip';
 
 const TONE: Record<VisitState, string> = {
   UPCOMING: 'bg-ink/5 text-muted',
-  DUE: 'bg-accent-light text-accent',
+  DUE: 'bg-accent-light text-accent-dark',
   LATE: 'bg-danger-light text-danger',
   IN: 'bg-brand text-white',
   OUT: 'bg-brand-light text-brand-dark',

@@ -119,7 +119,7 @@ export default function RequestsPage() {
               )}
             >
               {t(`requests.tabs.${key}`)}
-              {n !== null && <span className="rounded-full bg-paper px-1.5 text-xs tabular-nums text-muted">{n}</span>}
+              {n !== null && n > 0 && <span className="rounded-full bg-paper px-1.5 text-xs tabular-nums text-muted">{n}</span>}
             </button>
           );
         })}
@@ -139,7 +139,7 @@ export default function RequestsPage() {
 
       <div className="overflow-x-auto rounded-lg border border-border bg-white">
         <table className="table-stack w-full min-w-[720px] text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
+          <thead className="border-b border-border bg-paper text-xs text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('requests.table.reference')}</th>
               <th className="px-4 py-3 font-medium">{t('requests.table.client')}</th>
@@ -205,7 +205,7 @@ export default function RequestsPage() {
                       )}
                     </>
                   ) : (
-                    <span className="rounded bg-accent-light px-2 py-0.5 text-xs font-medium text-accent">{t('requests.notMatched')}</span>
+                    <span className="rounded bg-accent-light px-2 py-0.5 text-xs font-medium text-accent-dark">{t('requests.notMatched')}</span>
                   )}
                 </td>
                 <td className="px-4 py-3">

@@ -163,7 +163,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
       {groups.map((group, i) => (
         <div key={group.key ?? i} role={group.key ? 'group' : undefined} aria-label={group.key ? t(group.key) : undefined}>
           {group.key && (
-            <p aria-hidden className="mb-1 px-3 text-xs font-semibold uppercase tracking-wide text-muted">
+            <p aria-hidden className="mb-1 px-3 text-xs font-semibold text-muted">
               {t(group.key)}
             </p>
           )}

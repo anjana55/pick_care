@@ -306,7 +306,9 @@ function ClientPanel({ request }: { request: CareRequestDetail }) {
           <span className="text-base font-semibold text-ink">{c.fullName}</span>
           <StatusBadge status={c.status} label={t(`clients.status.${c.status}`)} />
         </div>
-        {c.status === 'PENDING_REVIEW' && <p className="mb-3 rounded bg-accent-light px-3 py-2 text-xs text-accent">{t('requests.detail.clientPending')}</p>}
+        {c.status === 'PENDING_REVIEW' && (
+          <p className="mb-3 rounded bg-accent-light px-3 py-2 text-xs text-accent-dark">{t('requests.detail.clientPending')}</p>
+        )}
         <Row label={t('requests.detail.phone')}>{c.phone ? <PhoneLink phone={c.phone} whatsapp={prefersWhatsapp} /> : '—'}</Row>
         {c.accountPhone && c.accountPhone !== c.phone && (
           <Row label={t('requests.detail.whatsapp')}>
@@ -380,7 +382,7 @@ function CaregiverPanel({ request }: { request: CareRequestDetail }) {
           <CardTitle>{t('requests.detail.caregiver')}</CardTitle>
         </CardHeader>
         <CardContent>
-          {!g && <p className="mb-3 rounded bg-accent-light px-3 py-2 text-sm text-accent">{t('requests.detail.noCaregiver')}</p>}
+          {!g && <p className="mb-3 rounded bg-accent-light px-3 py-2 text-sm text-accent-dark">{t('requests.detail.noCaregiver')}</p>}
           {request.canChangeCaregiver ? (
             <>
               <p className="mb-2 text-sm text-muted">{t('requests.detail.pickCaregiverHint')}</p>
@@ -417,7 +419,7 @@ function CaregiverPanel({ request }: { request: CareRequestDetail }) {
         </div>
         {g.deleted && <p className="mb-3 rounded bg-danger-light px-3 py-2 text-xs text-danger">{t('requests.detail.caregiverRemovedNote')}</p>}
         {!g.deleted && !(PUBLIC_CAREGIVER_STATUSES as readonly string[]).includes(g.status) && (
-          <p className="mb-3 rounded bg-accent-light px-3 py-2 text-xs text-accent">{t('requests.detail.caregiverNotActive')}</p>
+          <p className="mb-3 rounded bg-accent-light px-3 py-2 text-xs text-accent-dark">{t('requests.detail.caregiverNotActive')}</p>
         )}
         <Row label={t('requests.detail.registration')}>
           <span className="tabular-nums">{g.registrationNumber}</span>

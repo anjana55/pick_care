@@ -188,7 +188,7 @@ export default function ClientsListPage() {
 
       <div className="overflow-hidden rounded-lg border border-border bg-white">
         <table className="table-stack w-full text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
+          <thead className="border-b border-border bg-paper text-xs text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('clients.table.name')}</th>
               <th className="px-4 py-3 font-medium">{t('clients.table.phone')}</th>

@@ -224,7 +224,7 @@ export function OfferCandidateFinder({ requestId, onDone }: { requestId: string;
       )}
 
       {isError && <p className="text-sm text-danger">{t('careOffers.error')}</p>}
-      {data?.truncated && <p className="rounded bg-accent-light px-2 py-1 text-xs text-accent">{t('offerFinder.truncated')}</p>}
+      {data?.truncated && <p className="rounded bg-accent-light px-2 py-1 text-xs text-accent-dark">{t('offerFinder.truncated')}</p>}
 
       {ready && data && (
         <>
@@ -342,7 +342,7 @@ function CandidateRow({ c, checked, disabled, onToggle }: { c: OfferCandidate; c
           <CaregiverRef publicId={c.publicId} />
           <StatusBadge status={c.status as never} label={t(`caregivers.status.${c.status}`)} />
           {c.offer && (
-            <span className="rounded bg-accent-light px-1.5 py-0.5 text-xs text-accent">
+            <span className="rounded bg-accent-light px-1.5 py-0.5 text-xs text-accent-dark">
               {t('offerFinder.alreadyOffered', { status: t(`careOffers.statuses.${c.offer.status}`) })}
             </span>
           )}

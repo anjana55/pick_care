@@ -182,7 +182,7 @@ export default function RegisterPage() {
             ) : (
               <div className="rounded-lg border border-border bg-white p-6 sm:p-8">
                 <PendingContactBanner publicId={carried.pendingCaregiver} />
-                <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">{t('signup.stepOf', { step: chosen ? 2 : 1, total: 2 })}</p>
+                <p className="mb-2 text-xs font-medium text-muted">{t('signup.stepOf', { step: chosen ? 2 : 1, total: 2 })}</p>
 
                 {!chosen ? (
                   <>

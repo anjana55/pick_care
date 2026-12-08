@@ -30,9 +30,9 @@ export default function VacancyBoardPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader maxWidth="full" />
+      <SiteHeader audience="caregiver" maxWidth="full" />
       <main className="flex-1">
-        <section className="bg-accent-dark text-white">
+        <section className="bg-brand-dark text-white">
           <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14">
             <Link href="/work-abroad" className="inline-flex items-center gap-1 text-sm text-white/80 hover:text-white">
               <ArrowLeft className="h-4 w-4" aria-hidden />
@@ -109,7 +109,7 @@ export default function VacancyBoardPage() {
             {isError && <p className="text-sm text-danger">{t('portal.loadError')}</p>}
             {data && (
               <>
-                <p className="mb-3 text-sm text-muted">{t('vacancies.count', { count: data.total })}</p>
+                {data.total > 0 && <p className="mb-3 text-sm text-muted">{t('vacancies.count', { count: data.total })}</p>}
                 {data.items.length === 0 ? (
                   <div className="rounded-lg border border-dashed border-border bg-white p-8 text-center">
                     <p className="text-sm text-muted">{t('vacancies.empty')}</p>

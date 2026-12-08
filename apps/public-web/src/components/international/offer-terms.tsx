@@ -57,7 +57,7 @@ export function OfferTermsList({ terms }: { terms: OfferTerms }) {
       </dl>
       {terms.otherTerms && (
         <div className="mt-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('overseas.terms.other')}</p>
+          <p className="text-xs font-semibold text-muted">{t('overseas.terms.other')}</p>
           <p className="mt-1 whitespace-pre-line text-sm text-ink/80">{terms.otherTerms}</p>
         </div>
       )}

@@ -20,7 +20,7 @@ const LEVELS = ['BASIC', 'CONVERSATIONAL', 'FLUENT', 'NATIVE'];
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="border-t border-border pt-5">
-      <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">{title}</h2>
+      <h2 className="text-xs font-semibold text-muted">{title}</h2>
       <div className="mt-2">{children}</div>
     </div>
   );
@@ -58,7 +58,7 @@ export default function TalentProfilePage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader maxWidth="3xl" backHref="/international#talent" backLabel={t('talent.back')} />
+      <SiteHeader audience="employer" maxWidth="3xl" backHref="/international#talent" backLabel={t('talent.back')} />
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
         {isLoading && <LoadingState label={t('common.loading')} />}

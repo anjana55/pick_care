@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronRight, Star } from 'lucide-react';
+import { CommunicationPreferencesSection } from '@/components/notifications/communication-preferences';
+import { ChevronRight, FileText, Star } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
 import { PersonalDetailsForm } from '@/components/portal/personal-details-form';
 import { CatalogPicker } from '@/components/portal/catalog-picker';
@@ -70,6 +71,21 @@ export default function CaregiverProfilePage() {
         <ChevronRight className="h-5 w-5 shrink-0 text-muted" aria-hidden />
       </Link>
 
+      {/* Documents moved here from their own tab, like ratings: a profile is checked against them. */}
+      <Link
+        href="/caregiver/documents"
+        className="flex items-center gap-3 rounded-lg border border-border bg-white p-4 transition-colors hover:border-brand/40 hover:bg-brand-light/40"
+      >
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand-dark">
+          <FileText className="h-5 w-5" aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-semibold text-ink">{t('portal.documents.title')}</span>
+          <span className="block text-sm text-muted">{t('portal.documents.subtitle')}</span>
+        </span>
+        <ChevronRight className="h-5 w-5 shrink-0 text-muted" aria-hidden />
+      </Link>
+
       <ProfilePhotoSection />
 
       {/* Keyed on the saved record so the form re-reads what the server now holds. */}
@@ -109,6 +125,11 @@ export default function CaregiverProfilePage() {
         onRemove={(id) => experiences.remove.mutateAsync(id)}
         saving={experiences.save.isPending}
       />
+
+      {/* How we contact them: here rather than on Notifications, alongside their other details. */}
+      <div id="contact" className="scroll-mt-24">
+        <CommunicationPreferencesSection />
+      </div>
     </div>
   );
 }

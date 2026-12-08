@@ -34,7 +34,7 @@ export function MessageView({
   }
   return (
     <div className="flex gap-3">
-      <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-light text-accent">
+      <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-light text-accent-dark">
         <Bot size={15} aria-hidden />
       </div>
       <div className="min-w-0 flex-1 space-y-3">
@@ -74,7 +74,7 @@ export function ActionCard({ action, onDecide, busy }: { action: AssistantAction
   return (
     <Card className={cn('border', tone)}>
       <CardContent className="py-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t(`assistant.action.${action.status}`)}</p>
+        <p className="text-xs font-semibold text-muted">{t(`assistant.action.${action.status}`)}</p>
         <p className="mt-0.5 text-sm font-medium text-ink">{action.summary}</p>
         {action.details.length > 0 && (
           <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs">

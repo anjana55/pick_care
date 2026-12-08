@@ -20,7 +20,7 @@ import { SiteFooter } from '@/components/layout/site-footer';
 export function CaregiverRegisterShell({ children, narrow = false }: { children: ReactNode; narrow?: boolean }) {
   return (
     <div className="flex min-h-screen flex-col bg-paper">
-      <SiteHeader maxWidth={narrow ? 'sm' : '3xl'} />
+      <SiteHeader audience="caregiver" maxWidth={narrow ? 'sm' : '3xl'} />
       <main className="mx-auto w-full flex-1 px-4 py-10">
         <div className={`mx-auto ${narrow ? 'max-w-sm' : 'max-w-3xl'}`}>{children}</div>
       </main>

@@ -94,7 +94,7 @@ export default function InvoicesPage() {
             )}
           >
             {t(`billing.invoices.tabs.${key}`)}
-            {count(key) !== null && (
+            {count(key) !== null && count(key)! > 0 && (
               <span
                 className={cn(
                   'rounded-full px-1.5 text-xs tabular-nums',
@@ -123,7 +123,7 @@ export default function InvoicesPage() {
 
       <div className="overflow-x-auto rounded-lg border border-border bg-white">
         <table className="table-stack w-full min-w-[820px] text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
+          <thead className="border-b border-border bg-paper text-xs text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">{t('billing.invoices.table.number')}</th>
               <th className="px-4 py-3 font-medium">{t('billing.invoices.table.client')}</th>
@@ -199,7 +199,7 @@ export default function InvoicesPage() {
 function Tile({ label, value, tone }: { label: string; value: string; tone?: 'danger' }) {
   return (
     <div className="rounded-lg border border-border bg-white px-4 py-3">
-      <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
+      <p className="text-xs font-medium text-muted">{label}</p>
       <p className={cn('mt-1 text-lg font-semibold tabular-nums', tone === 'danger' ? 'text-danger' : 'text-ink')}>{value}</p>
     </div>
   );

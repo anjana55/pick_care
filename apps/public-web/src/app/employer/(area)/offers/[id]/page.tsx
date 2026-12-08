@@ -54,7 +54,7 @@ export default function EmployerOfferPage() {
       <article className="rounded-lg border border-border bg-white p-5 sm:p-6 print:border-0 print:p-0">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('employer.offers.letter')}</p>
+            <p className="text-xs font-semibold text-muted">{t('employer.offers.letter')}</p>
             <h1 className="mt-1 text-xl font-bold text-ink">
               {o.talentFirstName} · {o.jobTitle}
             </h1>

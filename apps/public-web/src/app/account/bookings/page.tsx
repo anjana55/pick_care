@@ -98,7 +98,7 @@ export default function MyBookingsPage() {
                   </div>
                 )}
                 <div className="mt-3 border-t border-border pt-2">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('account.bookings.shifts')}</p>
+                  <p className="text-xs font-semibold text-muted">{t('account.bookings.shifts')}</p>
                   {b.shifts.length === 0 ? (
                     <p className="py-2 text-sm text-muted">{t('account.bookings.noShifts')}</p>
                   ) : (
@@ -136,7 +136,7 @@ function BookingIssues({ booking, reports }: { booking: ClientBooking; reports: 
     <div className="mt-3 border-t border-border pt-3">
       {reports.length > 0 && (
         <div className="mb-3">
-          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted">{t('issues.yourReports')}</p>
+          <p className="mb-1.5 text-xs font-semibold text-muted">{t('issues.yourReports')}</p>
           <IssueReportList reports={reports} />
         </div>
       )}

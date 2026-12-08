@@ -11,7 +11,7 @@ import { day, money } from './shared';
 
 export const INVOICE_STYLES: Record<PlacementInvoiceStatus, string> = {
   DRAFT: 'bg-paper text-muted',
-  ISSUED: 'bg-accent-light text-accent',
+  ISSUED: 'bg-accent-light text-accent-dark',
   PAID: 'bg-brand-light text-brand-dark',
   VOID: 'bg-ink/10 text-muted',
 };
@@ -58,7 +58,7 @@ export function InvoicesTab() {
       {data.length > 0 && (
         <div className="overflow-x-auto rounded-lg border border-border bg-white">
           <table className="table-stack w-full text-sm">
-            <thead className="border-b border-border text-left text-xs uppercase tracking-wide text-muted">
+            <thead className="border-b border-border text-left text-xs text-muted">
               <tr>
                 <th className="px-4 py-2 font-medium">{t('international.invoices.number')}</th>
                 <th className="px-4 py-2 font-medium">{t('international.invoices.billTo')}</th>

@@ -35,7 +35,7 @@
   },
   "login": {
     "title": "Sign in",
-    "subtitle": "Caregiver Platform administration",
+    "subtitle": "Staff sign-in",
     "email": "Email",
     "password": "Password",
     "submit": "Sign in",
@@ -659,7 +659,8 @@
       "profile": "Profile",
       "updated": "Last updated",
       "whatsappNumber": "WhatsApp login number",
-      "notLinked": "Not linked"
+      "notLinked": "Not linked",
+      "missing": "Not given yet: {fields}"
     },
     "field": {
       "fullName": "Full name",

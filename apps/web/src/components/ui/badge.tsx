@@ -10,8 +10,8 @@ import type { CaregiverStatus, ClientStatus } from '@/lib/api/types';
 const STATUS_STYLES: Record<string, string> = {
   DRAFT: 'bg-ink/10 text-ink',
   REGISTERED: 'bg-brand-light text-brand-dark',
-  DOCUMENTS_PENDING: 'bg-accent-light text-accent',
-  UNDER_VERIFICATION: 'bg-accent-light text-accent',
+  DOCUMENTS_PENDING: 'bg-accent-light text-accent-dark',
+  UNDER_VERIFICATION: 'bg-accent-light text-accent-dark',
   VERIFIED: 'bg-brand-light text-brand-dark',
   REJECTED: 'bg-danger-light text-danger',
   // Shared by both ladders.
@@ -19,21 +19,23 @@ const STATUS_STYLES: Record<string, string> = {
   INACTIVE: 'bg-ink/10 text-muted',
   SUSPENDED: 'bg-danger-light text-danger',
   // Client-only (see clientStatusEnum on the API).
-  PENDING_REVIEW: 'bg-accent-light text-accent',
+  PENDING_REVIEW: 'bg-accent-light text-accent-dark',
 };
 
 export function StatusBadge({ status, label }: { status: CaregiverStatus | ClientStatus; label: string }) {
-  return <span className={cn('inline-flex items-center rounded px-2 py-0.5 text-xs font-medium', STATUS_STYLES[status])}>{label}</span>;
+  return <span className={cn('inline-flex items-center whitespace-nowrap rounded px-2 py-0.5 text-xs font-medium', STATUS_STYLES[status])}>{label}</span>;
 }
 
 export function VerificationBadge({ status, label }: { status: string; label?: string }) {
   const styles: Record<string, string> = {
-    PENDING: 'bg-accent-light text-accent',
-    IN_PROGRESS: 'bg-accent-light text-accent',
+    PENDING: 'bg-accent-light text-accent-dark',
+    IN_PROGRESS: 'bg-accent-light text-accent-dark',
     VERIFIED: 'bg-brand-light text-brand-dark',
     REJECTED: 'bg-danger-light text-danger',
   };
   return (
-    <span className={cn('inline-flex items-center rounded px-2 py-0.5 text-xs font-medium', styles[status] ?? '')}>{label ?? status.replace('_', ' ')}</span>
+    <span className={cn('inline-flex items-center whitespace-nowrap rounded px-2 py-0.5 text-xs font-medium', styles[status] ?? '')}>
+      {label ?? status.replace('_', ' ')}
+    </span>
   );
 }

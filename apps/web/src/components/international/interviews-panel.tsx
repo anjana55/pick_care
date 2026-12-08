@@ -111,7 +111,7 @@ export function InterviewsPanel({ enquiryId, candidate }: { enquiryId: string; c
   return (
     <div className="mt-3 rounded border border-border bg-paper/60 p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted">
+        <h4 className="flex items-center gap-1.5 text-xs font-semibold text-muted">
           <CalendarClock size={14} aria-hidden />
           {t('international.interviews.title')}
         </h4>

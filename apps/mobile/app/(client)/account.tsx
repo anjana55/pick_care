@@ -7,7 +7,7 @@ import { Button, Screen } from '@/ui/controls';
 import { LanguagePicker } from '@/ui/LanguagePicker';
 import { AppLockSetting } from '@/auth/AppLock';
 import { useWaitingCounts } from '@/notifications/tab-counts';
-import { Text } from '@/ui/Text';
+import { Text, TYPE } from '@/ui/Text';
 import { Avatar, Card, Divider, IconBadge, MenuRow } from '@/ui/visual';
 import { locationTestAvailable } from '@/location/test-mode';
 import { HelpMenuRow } from '@/help/HelpLinks';
@@ -97,7 +97,13 @@ export default function Account() {
           />
         ) : null}
         {/* Internal builds only (src/location/test-mode.ts): never in the store app. */}
-        {locationTestAvailable() ? <Button variant="link" label="Location test" onPress={() => router.push('/location-test')} /> : null}
+        {locationTestAvailable() ? (
+          <View style={{ gap: 4, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12 }}>
+            {/* Marked as a developer tool so a tester never mistakes it for a feature. English only. */}
+            <Text style={{ ...TYPE.caption, color: colors.muted }}>Developer tools (internal builds only)</Text>
+            <Button variant="link" label="Location test" onPress={() => router.push('/location-test')} />
+          </View>
+        ) : null}
         {user ? <Button variant="link" label={t('deleteAccount.title')} onPress={() => router.push('/delete-account')} /> : null}
       </ScrollView>
     </Screen>

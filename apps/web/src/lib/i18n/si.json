@@ -35,7 +35,7 @@
   },
   "login": {
     "title": "ඇතුල් වන්න",
-    "subtitle": "සාත්තු සේවා වේදිකා පරිපාලනය",
+    "subtitle": "කාර්ය මණ්ඩල පිවිසුම",
     "email": "විද්‍යුත් තැපෑල",
     "password": "මුරපදය",
     "submit": "ඇතුල් වන්න",
@@ -659,7 +659,8 @@
       "profile": "පැතිකඩ",
       "updated": "අවසන් වරට යාවත්කාලීන කළේ",
       "whatsappNumber": "WhatsApp පිවිසුම් අංකය",
-      "notLinked": "සම්බන්ධ කර නැත"
+      "notLinked": "සම්බන්ධ කර නැත",
+      "missing": "තවම ලබා දී නැත: {fields}"
     },
     "field": {
       "fullName": "සම්පූර්ණ නම",

@@ -18,7 +18,7 @@ export function BadgeCounts({ counts, title }: { counts: BadgeCount[]; title: st
   if (!counts.length) return null;
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted">{title}</p>
+      <p className="text-xs font-semibold text-muted">{title}</p>
       <ul className="mt-2 flex flex-wrap gap-2">
         {counts.map((b) => (
           <li key={b.badge}>

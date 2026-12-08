@@ -200,7 +200,7 @@ describe('who may see the area', () => {
     expect(replace).not.toHaveBeenCalled();
   });
 
-  it('shows a caregiver the eight sections and marks the current one', () => {
+  it('shows a caregiver the six sections, with Profile lit on Documents', () => {
     pathname = '/caregiver/documents';
     renderPage(
       <PortalLayout>
@@ -213,17 +213,10 @@ describe('who may see the area', () => {
       within(nav)
         .getAllByRole('link')
         .map((l) => l.getAttribute('href')),
-    ).toEqual([
-      '/caregiver/dashboard',
-      '/caregiver/profile',
-      '/caregiver/documents',
-      '/caregiver/care-offers',
-      '/caregiver/shifts',
-      '/caregiver/payments',
-      '/caregiver/work-abroad',
-    ]);
-    expect(within(nav).getByRole('link', { name: 'Documents' }).getAttribute('aria-current')).toBe('page');
-    expect(within(nav).getByRole('link', { name: 'Profile' }).getAttribute('aria-current')).toBeNull();
+    ).toEqual(['/caregiver/dashboard', '/caregiver/profile', '/caregiver/care-offers', '/caregiver/shifts', '/caregiver/payments', '/caregiver/work-abroad']);
+    // Documents opens from the profile, which stays lit on it.
+    expect(within(nav).queryByRole('link', { name: 'Documents' })).toBeNull();
+    expect(within(nav).getByRole('link', { name: 'Profile' }).getAttribute('aria-current')).toBe('page');
     expect(screen.getByText('inside')).toBeDefined();
   });
 
@@ -236,28 +229,20 @@ describe('who may see the area', () => {
     );
     const nav = () => within(screen.getByRole('navigation'));
 
-    expect(nav().getByRole('link', { name: en.portal.nav.documents })).toBeDefined();
+    expect(nav().getByRole('link', { name: en.portal.nav.shifts })).toBeDefined();
 
-    fireEvent.click(screen.getByRole('button', { name: 'සිං' }));
+    fireEvent.click(screen.getByRole('button', { name: 'සිංහල' }));
     expect(
       nav()
         .getAllByRole('link')
         .map((l) => l.textContent),
-    ).toEqual([
-      si.nav.home,
-      si.portal.nav.profile,
-      si.portal.nav.documents,
-      si.portal.offers.nav,
-      si.portal.nav.shifts,
-      si.portal.nav.payments,
-      si.portal.nav.workAbroad,
-    ]);
+    ).toEqual([si.nav.home, si.portal.nav.profile, si.portal.offers.nav, si.portal.nav.shifts, si.portal.nav.payments, si.portal.nav.workAbroad]);
     expect(screen.getByRole('button', { name: si.caregiverDashboard.signOut })).toBeDefined();
 
-    fireEvent.click(screen.getByRole('button', { name: 'த' }));
+    fireEvent.click(screen.getByRole('button', { name: 'தமிழ்' }));
     expect(nav().getByRole('link', { name: ta.portal.nav.shifts })).toBeDefined();
 
-    fireEvent.click(screen.getByRole('button', { name: 'EN' }));
+    fireEvent.click(screen.getByRole('button', { name: 'English' }));
     expect(nav().getByRole('link', { name: en.portal.nav.shifts })).toBeDefined();
   });
 
@@ -829,9 +814,9 @@ describe('documents', () => {
     });
 
     describe.each([
-      ['en', en, 'සිං', false],
-      ['si', si, 'සිං', true],
-      ['ta', ta, 'த', true],
+      ['en', en, 'සිංහල', false],
+      ['si', si, 'සිංහල', true],
+      ['ta', ta, 'தமிழ்', true],
     ] as const)('in %s', (code, dict, switchLabel, needsSwitch) => {
       it('shows the picker, the ID-kind pick and the document names in that language', async () => {
         renderPage(
@@ -1107,8 +1092,8 @@ describe('every page speaks the chosen language', () => {
 
   describe.each(pages)('%s', (_name, page, heading) => {
     it.each([
-      ['සිං', si],
-      ['த', ta],
+      ['සිංහල', si],
+      ['தமிழ்', ta],
     ] as const)('shows its translated heading and no raw keys (%s)', async (label, dict) => {
       renderPage(
         <>

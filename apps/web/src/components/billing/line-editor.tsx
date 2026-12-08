@@ -150,7 +150,7 @@ export function LineEditor({
     <div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[960px] text-left text-sm">
-          <thead className="border-b border-border bg-paper text-xs uppercase tracking-wide text-muted">
+          <thead className="border-b border-border bg-paper text-xs text-muted">
             <tr>
               <th className="w-36 px-3 py-2 font-medium">{t('billing.lines.date')}</th>
               <th className="min-w-[16rem] px-3 py-2 font-medium">{t('billing.lines.description')}</th>
@@ -203,7 +203,11 @@ export function LineEditor({
                       <span
                         className={cn(
                           'rounded px-1.5 text-xs font-medium uppercase tracking-wide',
-                          r.kind === 'SHIFT' ? 'bg-paper text-muted' : r.kind === 'ITEM' ? 'bg-brand-light text-brand-dark' : 'bg-accent-light text-accent',
+                          r.kind === 'SHIFT'
+                            ? 'bg-paper text-muted'
+                            : r.kind === 'ITEM'
+                              ? 'bg-brand-light text-brand-dark'
+                              : 'bg-accent-light text-accent-dark',
                         )}
                       >
                         {t(`billing.kind.${mode}.${r.kind}`)}

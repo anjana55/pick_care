@@ -65,7 +65,7 @@ export default function CertificatePage() {
         <div className="flex justify-center">
           <BrandMark />
         </div>
-        <p className="mt-8 text-xs font-bold uppercase tracking-[0.25em] text-muted">Certificate of completion</p>
+        <p className="mt-8 text-xs font-bold text-muted">Certificate of completion</p>
         <p className="mt-6 text-sm text-muted">This is to certify that</p>
         <p className="mt-2 font-serif text-3xl italic text-ink sm:text-4xl">{cert.holderName}</p>
         <p className="mt-4 text-sm text-muted">has completed the programme</p>
@@ -74,11 +74,11 @@ export default function CertificatePage() {
         {cert.score !== null && <p className="mt-3 text-sm text-muted">Final assessment score: {cert.score} / 100</p>}
         <div className="mt-10 grid grid-cols-2 gap-6 text-left text-xs text-muted">
           <div>
-            <p className="font-semibold uppercase tracking-wide">Issued</p>
+            <p className="font-semibold">Issued</p>
             <p className="mt-1 text-sm text-ink">{fmtDate(cert.issuedOn, 'en')}</p>
           </div>
           <div className="text-right">
-            <p className="font-semibold uppercase tracking-wide">Certificate number</p>
+            <p className="font-semibold">Certificate number</p>
             <p className="mt-1 font-mono text-sm text-ink">{cert.number}</p>
           </div>
         </div>

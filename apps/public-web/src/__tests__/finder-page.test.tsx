@@ -63,7 +63,9 @@ describe('FinderPage', () => {
   it('opens on Normal Search when AI is off', () => {
     aiEnabled = false;
     renderPage();
-    expect(screen.getByRole('tab', { name: 'Normal Search' })).toHaveAttribute('aria-selected', 'true');
+    // Nothing to choose between, so no tabs: the Normal Search form is simply there.
+    expect(screen.queryByRole('tab', { name: 'Normal Search' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: 'AI Search' })).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/describe the care you need/i)).not.toBeInTheDocument();
   });
 

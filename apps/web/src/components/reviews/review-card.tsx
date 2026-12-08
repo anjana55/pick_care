@@ -86,7 +86,7 @@ export function StaffReviewCard({ review: r, context = 'queue' }: { review: Staf
 
       {r.badges.length > 0 && (
         <div className="mt-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('reviews.badges')}</p>
+          <p className="text-xs font-semibold text-muted">{t('reviews.badges')}</p>
           <div className="mt-1 flex flex-wrap gap-1.5">
             {r.badges.map((b) => (
               <span key={b} className="rounded-full bg-accent-light px-2.5 py-0.5 text-xs font-medium text-accent-dark">
@@ -98,13 +98,13 @@ export function StaffReviewCard({ review: r, context = 'queue' }: { review: Staf
       )}
       {r.improvementTags.length > 0 && (
         <div className="mt-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('reviews.couldBeBetter')}</p>
+          <p className="text-xs font-semibold text-muted">{t('reviews.couldBeBetter')}</p>
           <p className="mt-1 text-sm text-ink/80">{r.improvementTags.map((x) => t(`reviews.tag.${x}`)).join(', ')}</p>
         </div>
       )}
       {r.comment && (
         <div className="mt-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+          <p className="text-xs font-semibold text-muted">
             {t('reviews.writtenReview')}
             {r.commentLanguage ? ` · ${t(`reviews.language.${r.commentLanguage}`)}` : ''}
           </p>
@@ -127,7 +127,7 @@ export function StaffReviewCard({ review: r, context = 'queue' }: { review: Staf
       )}
       {r.privateNote && (
         <div className="mt-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('reviews.privateNote')}</p>
+          <p className="text-xs font-semibold text-muted">{t('reviews.privateNote')}</p>
           <p className="mt-1 whitespace-pre-line text-sm text-ink/80">{r.privateNote}</p>
         </div>
       )}

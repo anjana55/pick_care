@@ -21,7 +21,7 @@ import { Input, Label, Select } from '@/components/ui/input';
 
 const CLASS_STYLES: Record<DataClass, string> = {
   PUBLIC: 'bg-ink/10 text-muted',
-  PERSONAL: 'bg-accent-light text-accent',
+  PERSONAL: 'bg-accent-light text-accent-dark',
   SENSITIVE: 'bg-danger-light text-danger',
 };
 const DEFAULT_URLS: Record<AiProvider, string> = {

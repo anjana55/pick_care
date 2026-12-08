@@ -39,7 +39,7 @@ import { HelpHint } from '@/components/help/help-button';
 
 type Confirm = { kind: 'master'; on: boolean } | { kind: 'auto'; fn: AutomationFunctionStatus } | { kind: 'reset'; fn: AutomationFunctionStatus };
 
-const TIER_STYLES = ['bg-ink/10 text-muted', 'bg-brand-light text-brand-dark', 'bg-accent-light text-accent', 'bg-danger-light text-danger'];
+const TIER_STYLES = ['bg-ink/10 text-muted', 'bg-brand-light text-brand-dark', 'bg-accent-light text-accent-dark', 'bg-danger-light text-danger'];
 const BAR_LIMITS = { cases: [10, 1000], agreementPercent: [50, 100], demoteAfterReversals: [1, 20] } as const;
 
 /**
@@ -165,7 +165,7 @@ export default function AutomationSettingsPage() {
               <h3 className="text-sm font-semibold text-ink">{t(`automation.functions.${fn.key}.name`)}</h3>
               <p className="text-xs text-muted">{t(`automation.functions.${fn.key}.desc`)}</p>
             </div>
-            {heldManual && <span className="rounded bg-accent-light px-2 py-0.5 text-xs font-medium text-accent">{t('automation.manualNow')}</span>}
+            {heldManual && <span className="rounded bg-accent-light px-2 py-0.5 text-xs font-medium text-accent-dark">{t('automation.manualNow')}</span>}
           </div>
 
           {fn.trippedAt && (
@@ -281,7 +281,7 @@ export default function AutomationSettingsPage() {
       <p className="mb-4 text-sm text-muted">{t('automation.subtitle')}</p>
 
       {locked && (
-        <p role="alert" className="mb-4 rounded bg-accent-light px-3 py-2 text-sm text-accent">
+        <p role="alert" className="mb-4 rounded bg-accent-light px-3 py-2 text-sm text-accent-dark">
           {t('automation.serverDisabled')}
         </p>
       )}
@@ -330,7 +330,7 @@ export default function AutomationSettingsPage() {
             {t('automation.jobs.counts', { pending: data.jobs.pending, running: data.jobs.running, failed: data.jobs.failed })}
           </p>
           {(data.jobs.oldestDueMinutes ?? 0) >= 5 && (
-            <p role="alert" className="rounded bg-accent-light px-3 py-2 text-sm text-accent">
+            <p role="alert" className="rounded bg-accent-light px-3 py-2 text-sm text-accent-dark">
               {t('automation.jobs.late', { minutes: data.jobs.oldestDueMinutes ?? 0 })}
             </p>
           )}

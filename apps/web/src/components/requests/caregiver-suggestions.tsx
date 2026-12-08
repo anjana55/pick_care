@@ -146,7 +146,9 @@ export function CaregiverSuggestions({ request }: { request: CareRequestDetail }
                 </span>
               ))}
             </div>
-            {data.notice && <p className="mb-3 rounded bg-accent-light px-3 py-2 text-xs text-accent">{t('suggestions.notice', { reason: data.notice })}</p>}
+            {data.notice && (
+              <p className="mb-3 rounded bg-accent-light px-3 py-2 text-xs text-accent-dark">{t('suggestions.notice', { reason: data.notice })}</p>
+            )}
             <NearbyMap
               data={data}
               shown={shown}

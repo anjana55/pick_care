@@ -134,7 +134,7 @@ function Report({ data }: { data: OverseasReport }) {
           </dl>
           {data.revenue.collectedByCountry.length > 0 && (
             <table className="mt-4 w-full text-sm">
-              <caption className="mb-1 text-left text-xs font-semibold uppercase tracking-wide text-muted">{t('international.reports.byCountry')}</caption>
+              <caption className="mb-1 text-left text-xs font-semibold text-muted">{t('international.reports.byCountry')}</caption>
               <tbody>
                 {data.revenue.collectedByCountry.map((r) => (
                   <tr key={`${r.country}-${r.currency}`} className="border-b border-border">
@@ -158,7 +158,7 @@ function Report({ data }: { data: OverseasReport }) {
               value={checkinRate === null ? '-' : t('international.reports.checkinsValue', { done: o.checkinsDone, due: o.checkinsDue, pct: checkinRate })}
             />
           </dl>
-          <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted">{t('international.reports.welfare')}</p>
+          <p className="mt-4 text-xs font-semibold text-muted">{t('international.reports.welfare')}</p>
           <dl className="mt-1 space-y-1 text-sm">
             {welfareSeverityValues.map((s) => (
               <Row key={s} label={t(`international.welfare.severity.${s}`)} value={String(o.welfareBySeverity[s])} />
@@ -173,7 +173,7 @@ function Report({ data }: { data: OverseasReport }) {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="border-b border-border text-left text-xs uppercase tracking-wide text-muted">
+              <thead className="border-b border-border text-left text-xs text-muted">
                 <tr>
                   <th className="py-2 pr-3 font-medium">{t('international.reports.country')}</th>
                   <th className="py-2 pr-3 text-right font-medium">{t('international.reports.steps.enquiries')}</th>

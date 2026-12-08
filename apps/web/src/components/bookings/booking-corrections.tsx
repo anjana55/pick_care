@@ -50,7 +50,7 @@ export function BookingCorrections({
       <CardContent className="space-y-4">
         {data.reports.length > 0 && (
           <div>
-            <h3 className="mb-1 text-xs font-medium uppercase tracking-wide text-muted">{t('bookings.issues.title')}</h3>
+            <h3 className="mb-1 text-xs font-medium text-muted">{t('bookings.issues.title')}</h3>
             <ul className="divide-y divide-border">
               {data.reports.map((r) => (
                 <ReportRow key={r.id} bookingId={bookingId} report={r} canCorrect={canCorrect} onCorrect={() => onCorrectFrom(r)} />
@@ -60,7 +60,7 @@ export function BookingCorrections({
         )}
         {data.adjustments.length > 0 && (
           <div>
-            <h3 className="mb-1 text-xs font-medium uppercase tracking-wide text-muted">{t('bookings.correct.adjustmentsTitle')}</h3>
+            <h3 className="mb-1 text-xs font-medium text-muted">{t('bookings.correct.adjustmentsTitle')}</h3>
             <ul className="divide-y divide-border">
               {data.adjustments.map((a) => (
                 <AdjustmentRow key={a.id} bookingId={bookingId} adjustment={a} />
@@ -142,7 +142,7 @@ function ReportRow({
           </p>
           <p className="mt-0.5 whitespace-pre-wrap text-ink/80">{r.message}</p>
         </div>
-        <span className={cn('shrink-0 rounded-full px-2 py-0.5 text-xs font-medium', open ? 'bg-accent-light text-accent' : 'bg-paper text-muted')}>
+        <span className={cn('shrink-0 rounded-full px-2 py-0.5 text-xs font-medium', open ? 'bg-accent-light text-accent-dark' : 'bg-paper text-muted')}>
           {t(`bookings.issues.status.${r.status}`)}
         </span>
       </div>

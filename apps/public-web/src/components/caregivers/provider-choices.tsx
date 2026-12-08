@@ -119,7 +119,7 @@ export function ProviderChoices({
 
       {offerPassword && (
         <>
-          <p className="my-3 text-center text-xs uppercase tracking-wide text-muted">{t('caregiverSignup.or')}</p>
+          <p className="my-3 text-center text-xs text-muted">{t('caregiverSignup.or')}</p>
           <EmailPasswordChoice pendingToken={pendingToken} initialEmail={formEmail} disabled={expired || pending !== null} />
         </>
       )}

@@ -1217,7 +1217,8 @@
         "privacy": "Another caregiver cannot make this shift. You will see the client's name and address in your shifts as soon as you accept.",
         "accepted": "You took this shift. It is in your shifts now, with the client's details.",
         "seeShifts": "Open my shifts"
-      }
+      },
+      "noneAction": "Check your shifts are up to date"
     },
     "photo": {
       "title": "Your photo",
@@ -1318,7 +1319,8 @@
       "invoices": "Invoices",
       "signIn": "Sign-in methods",
       "notifications": "Notifications",
-      "places": "Where care happens"
+      "places": "Where care happens",
+      "settings": "Settings"
     },
     "findCaregivers": "Find caregivers",
     "requests": {
@@ -1468,6 +1470,10 @@
       "makeDefault": "Use for my bookings",
       "remove": "Remove",
       "removeConfirm": "Remove \"{name}\"?"
+    },
+    "settings": {
+      "placesBody": "The pin on the home where care happens, so the office can confirm visits.",
+      "signInBody": "Email, WhatsApp, Google and other ways you sign in."
     }
   },
   "bookings": {
@@ -1499,7 +1505,7 @@
     "title": "Invoices",
     "subtitle": "Bills for the care you receive. Open one to read it in full, print it or save it as a PDF, and pay it.",
     "owing": "Total to pay:",
-    "empty": "No invoices yet.",
+    "empty": "No invoices yet. Each invoice appears here once our team issues it for care you received.",
     "issuedOn": "Issued {date}",
     "overdue": "Overdue",
     "status": {
@@ -1568,7 +1574,8 @@
       "CASH": "Cash",
       "BANK": "Bank",
       "ONLINE": "Online"
-    }
+    },
+    "emptyAction": "See your bookings"
   },
   "issues": {
     "report": "Something's not right? Tell us",
@@ -2602,7 +2609,8 @@
       "NURSING_CERTIFICATE": "nursing certificate",
       "CV": "CV",
       "OTHER": "document"
-    }
+    },
+    "contactSettingsLink": "How we contact you is under Settings."
   },
   "clientHome": {
     "welcomeBack": "Welcome back",
@@ -2793,6 +2801,7 @@
     "join": {
       "title": "Join as a caregiver",
       "subtitle": "Choose the easiest way for you.",
+      "subtitleEmailOnly": "Create your account with your email address.",
       "inApp": "Register in the app",
       "inAppHint": "Fill in a short form on this phone.",
       "onWeb": "Register here",

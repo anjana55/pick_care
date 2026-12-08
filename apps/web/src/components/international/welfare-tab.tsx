@@ -15,7 +15,7 @@ import { countryName } from './shared';
 export const SEVERITY_STYLES: Record<WelfareSeverity, string> = {
   SOS: 'bg-danger text-white',
   URGENT: 'bg-danger/15 text-danger',
-  CONCERN: 'bg-accent-light text-accent',
+  CONCERN: 'bg-accent-light text-accent-dark',
   QUESTION: 'bg-paper text-muted',
 };
 
@@ -185,7 +185,7 @@ function ReportRow({ report: r, initiallyOpen }: { report: StaffWelfareReport; i
             )}
           </div>
           <aside className="space-y-3 rounded bg-paper p-3 text-sm">
-            <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted">
+            <h4 className="flex items-center gap-1.5 text-xs font-semibold text-muted">
               <Phone size={13} aria-hidden />
               {t('international.welfare.reach')}
             </h4>

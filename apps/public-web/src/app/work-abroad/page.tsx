@@ -57,11 +57,11 @@ export default function WorkAbroadPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader maxWidth="full" />
+      <SiteHeader audience="caregiver" maxWidth="full" />
 
       <main className="flex-1">
-        <section className="relative overflow-hidden bg-accent-dark text-white">
-          <div className="absolute inset-0 bg-gradient-to-br from-accent via-accent-dark to-brand-dark opacity-95" aria-hidden />
+        {/* The overseas pages share one hero: flat brand colour, no gradient wash. */}
+        <section className="relative overflow-hidden bg-brand-dark text-white">
           <div className="relative mx-auto max-w-5xl px-4 py-14 sm:py-20">
             <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wide">{t('workAbroad.pill')}</span>
             <h1 className="mt-5 max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">{t('workAbroad.heroTitle')}</h1>
@@ -113,7 +113,7 @@ export default function WorkAbroadPage() {
           <div className="mx-auto max-w-5xl px-4">
             <div className="flex items-center gap-2 text-accent">
               <BookOpen className="h-5 w-5" aria-hidden />
-              <p className="text-xs font-bold uppercase tracking-[0.1em]">{t('workAbroad.training.eyebrow')}</p>
+              <p className="text-xs font-bold">{t('workAbroad.training.eyebrow')}</p>
             </div>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t('workAbroad.training.title')}</h2>
             <p className="mt-2 max-w-2xl text-sm text-muted">{t('workAbroad.training.body')}</p>
@@ -154,7 +154,7 @@ export default function WorkAbroadPage() {
               </div>
             </div>
 
-            <div className="mt-10 flex flex-wrap justify-center gap-3 rounded-lg bg-gradient-to-br from-accent to-brand p-8 text-center">
+            <div className="mt-10 flex flex-wrap justify-center gap-3 rounded-lg bg-brand p-8 text-center">
               <p className="w-full text-lg font-semibold text-white">{t('workAbroad.ctaTitle')}</p>
               {primary}
             </div>

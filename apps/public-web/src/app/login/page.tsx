@@ -116,7 +116,7 @@ export default function LoginPage() {
             </div>
 
             {/* Always shown, so it reveals nothing; see the caregiver sign-in page. */}
-            <div className="space-y-1 border-t border-border pt-4 text-center text-xs text-muted">
+            <div className="space-y-1 border-t border-border pt-4 text-center text-sm text-muted">
               <p>
                 {t('login.caregiverPrompt')}{' '}
                 <Link href="/caregiver/login" className="font-medium text-brand-dark hover:underline">

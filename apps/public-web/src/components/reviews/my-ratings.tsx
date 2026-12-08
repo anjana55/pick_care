@@ -29,7 +29,7 @@ export function MyRatings() {
       </p>
       <BadgeCounts counts={data.badgeCounts} title={t('reviews.caregiver.badges')} />
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('reviews.caregiver.reviews')}</p>
+        <p className="text-xs font-semibold text-muted">{t('reviews.caregiver.reviews')}</p>
         {data.reviews.length === 0 ? (
           <p className="mt-2 text-sm text-muted">{t('reviews.caregiver.noReviews')}</p>
         ) : (

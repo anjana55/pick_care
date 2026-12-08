@@ -82,7 +82,7 @@ export function TrainingProgrammes() {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="font-semibold text-ink">{p.titleEn}</h3>
-                  <span className="rounded bg-accent-light px-2 py-0.5 text-xs text-accent">{t(`international.training.categories.${p.category}`)}</span>
+                  <span className="rounded bg-accent-light px-2 py-0.5 text-xs text-accent-dark">{t(`international.training.categories.${p.category}`)}</span>
                   {!p.isActive && <span className="rounded bg-ink/10 px-2 py-0.5 text-xs text-muted">{t('international.training.inactive')}</span>}
                 </div>
                 <p className="mt-1 text-xs text-muted">

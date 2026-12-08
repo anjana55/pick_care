@@ -18,7 +18,7 @@ import { makePersonalInfoSchema, requiredFieldsOf } from '@/lib/schemas/personal
 import { useLocationTree } from '@/lib/hooks/use-public-search';
 import { ChosenSignInSummary, HOME_OF, SignInMethodStep } from '@/components/signup/sign-in-method-step';
 import { AgreementCheckbox } from '@/components/signup/agreement';
-import { forgetIdentity, takeRememberedIdentity, type ChosenSignIn } from '@/lib/signup';
+import { forgetIdentity, takeRememberedIdentity, useSignupMethods, type ChosenSignIn } from '@/lib/signup';
 
 /** `primaryPhone` is omitted because this page asks for `phone` once (or not at all, after WhatsApp). */
 const OMIT = new Set(['primaryPhone']);
@@ -49,6 +49,9 @@ function makeSchema(t: (key: string) => string, askPhone: boolean) {
  */
 export default function CaregiverSignupPage() {
   const { t, locale } = useTranslation();
+  // "Choose the easiest way" only makes sense when there is more than one way.
+  const { data: methods } = useSignupMethods('caregiver');
+  const onlyEmail = Boolean(methods) && !methods?.whatsapp && !Object.values(methods?.providers ?? {}).some(Boolean);
   const { applyTokens } = useAuth();
   const { data: locationTree, isError: locationsUnavailable } = useLocationTree(locale);
   const [chosen, setChosen] = useState<ChosenSignIn | null>(null);
@@ -143,10 +146,10 @@ export default function CaregiverSignupPage() {
   if (!chosen) {
     return (
       <CaregiverRegisterShell narrow>
-        <CaregiverRegisterHeader title={t('signup.join.title')} subtitle={t('signup.join.subtitle')} />
+        <CaregiverRegisterHeader title={t('signup.join.title')} subtitle={onlyEmail ? t('signup.join.subtitleEmailOnly') : t('signup.join.subtitle')} />
         <div className="space-y-5">
           <div className="rounded-lg border border-border bg-white p-6">
-            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">{t('signup.stepOf', { step: 1, total: 2 })}</p>
+            <p className="mb-2 text-xs font-medium text-muted">{t('signup.stepOf', { step: 1, total: 2 })}</p>
             {serverError && (
               <p role="alert" className="mb-4 text-sm text-danger">
                 {serverError}

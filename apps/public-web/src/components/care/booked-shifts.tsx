@@ -132,7 +132,7 @@ export function BookedShifts() {
         )}
         {reports && reports.length > 0 && (
           <div className="mt-4">
-            <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted">{t('issues.yourReports')}</p>
+            <p className="mb-1.5 text-xs font-semibold text-muted">{t('issues.yourReports')}</p>
             <IssueReportList reports={reports} showBooking />
           </div>
         )}

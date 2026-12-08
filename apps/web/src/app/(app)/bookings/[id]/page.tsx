@@ -160,7 +160,7 @@ export default function BookingPage() {
 
       {open && editing && <EditBookingPanel booking={booking} onClose={() => setEditing(false)} />}
       {openReports.length > 0 && !correcting && (
-        <p className="mb-4 rounded border border-accent/30 bg-accent-light px-3 py-2 text-sm text-accent" role="status">
+        <p className="mb-4 rounded border border-accent/30 bg-accent-light px-3 py-2 text-sm text-accent-dark" role="status">
           {t('bookings.issues.banner', { count: openReports.length })}
         </p>
       )}
@@ -178,7 +178,7 @@ export default function BookingPage() {
 
       {/* Once the client has been asked to check it, "they can't see this yet" is no longer true: the strip below says where it stands. */}
       {booking.status === 'DRAFT' && !booking.clientReviewStatus && (
-        <p className="mb-4 rounded border border-accent/30 bg-accent-light px-3 py-2 text-sm text-accent">{t('bookings.detail.draftBanner')}</p>
+        <p className="mb-4 rounded border border-accent/30 bg-accent-light px-3 py-2 text-sm text-accent-dark">{t('bookings.detail.draftBanner')}</p>
       )}
       {booking.status === 'DRAFT' && <ClientCheck booking={booking} />}
       {booking.advancePayment.required && <PaymentHold booking={booking} />}
@@ -761,7 +761,7 @@ function Roster({ booking }: { booking: BookingDetail }) {
         {visible.length === 0 && <p className="px-5 py-6 text-sm text-muted">{t('bookings.detail.noUpcoming')}</p>}
         {weeks.map((w) => (
           <div key={w.key}>
-            <p className="border-b border-t border-border bg-paper px-5 py-1.5 text-xs font-medium uppercase tracking-wide text-muted">
+            <p className="border-b border-t border-border bg-paper px-5 py-1.5 text-xs font-medium text-muted">
               {t('bookings.detail.weekOf', { date: fmtDate(w.key, locale) })}
             </p>
             <ul className="divide-y divide-border">

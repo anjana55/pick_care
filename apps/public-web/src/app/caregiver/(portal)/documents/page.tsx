@@ -145,15 +145,15 @@ export default function CaregiverDocumentsPage() {
           {CORE.map((item) => {
             const done = have(item.anyOf);
             return (
-              <li key={item.label} className="flex items-center gap-3 text-sm">
+              <li key={item.label} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                <span className="text-ink">{t(`portal.documents.core.${item.label}`)}</span>
+                {/* A word, not an empty circle that looked like a radio button. */}
                 <span
-                  aria-hidden="true"
-                  className={`flex h-5 w-5 items-center justify-center rounded-full text-xs ${done ? 'bg-brand text-white' : 'border border-border text-transparent'}`}
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${done ? 'bg-brand-light text-brand-dark' : 'bg-amber-100 text-amber-900'}`}
                 >
-                  ✓
+                  {done && <span aria-hidden>✓</span>}
+                  {done ? t('portal.documents.haveIt') : t('portal.documents.missing')}
                 </span>
-                <span className={done ? 'text-ink' : 'text-muted'}>{t(`portal.documents.core.${item.label}`)}</span>
-                <span className="sr-only">{done ? t('portal.documents.haveIt') : t('portal.documents.missing')}</span>
               </li>
             );
           })}

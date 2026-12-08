@@ -102,7 +102,7 @@ function Choices({
         {options.map((o) => (
           <label
             key={o.value}
-            className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-md border px-4 text-base ${value === o.value ? 'border-brand bg-brand/10 font-semibold text-ink' : 'border-border text-ink'} ${o.disabled ? 'cursor-not-allowed opacity-50' : ''}`}
+            className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-md border-2 px-4 text-base ${value === o.value ? 'border-brand bg-brand-light font-semibold text-brand-dark' : 'border-border bg-white text-ink hover:border-brand/50'} ${o.disabled ? 'cursor-not-allowed opacity-50' : ''}`}
           >
             <input
               type="radio"
@@ -111,7 +111,7 @@ function Choices({
               checked={value === o.value}
               disabled={disabled || o.disabled}
               onChange={() => onChange(o.value)}
-              className="h-5 w-5"
+              className="h-5 w-5 accent-brand"
             />
             {o.label}
             {o.note && <span className="text-xs font-normal text-muted">({o.note})</span>}

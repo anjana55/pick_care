@@ -216,7 +216,7 @@ function DraftEditor({ invoice }: { invoice: InvoiceDetail }) {
         </p>
       )}
       {invoice.unpricedLines > 0 && (
-        <p className="flex items-start gap-2 rounded border border-accent/30 bg-accent-light px-3 py-2 text-sm text-accent">
+        <p className="flex items-start gap-2 rounded border border-accent/30 bg-accent-light px-3 py-2 text-sm text-accent-dark">
           <AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden />
           {t('billing.invoice.unpriced', { count: invoice.unpricedLines })}
         </p>
