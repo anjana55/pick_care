@@ -5,7 +5,7 @@ import { ApiError } from '@/api';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, Field, FormError, Screen } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { Card, EmptyState } from '@/ui/visual';
 import { useRateCard, useSaveRates } from '@/caregiver/api';
 
@@ -80,18 +80,20 @@ export default function Rates() {
                   }
                 />
                 {live !== null ? (
-                  <Text style={{ fontSize: 16, fontWeight: '600', color: colors.ink }}>{t('portal.rates.clientSees', { price: money(live), unit })}</Text>
+                  <Text style={{ fontSize: SIZE.label, fontWeight: '600', color: colors.ink }}>
+                    {t('portal.rates.clientSees', { price: money(live), unit })}
+                  </Text>
                 ) : null}
               </Card>
             );
           })}
-          {lines.length && others ? <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{t('portal.rates.office')}</Text> : null}
+          {lines.length && others ? <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>{t('portal.rates.office')}</Text> : null}
           <FormError message={error} />
           {lines.length ? (
             <View style={{ gap: 8 }}>
               <Button label={t('portal.rates.save')} busy={save.isPending} disabled={!changed.length || blocked} onPress={submit} />
               {saved && !changed.length ? (
-                <Text accessibilityLiveRegion="polite" style={{ fontSize: 15, color: colors.brand }}>
+                <Text accessibilityLiveRegion="polite" style={{ fontSize: SIZE.body, color: colors.brand }}>
                   {t('portal.rates.saved')}
                 </Text>
               ) : null}

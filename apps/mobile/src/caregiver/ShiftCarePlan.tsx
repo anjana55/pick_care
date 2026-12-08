@@ -2,7 +2,7 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { ApiError } from '@/api';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { useShiftCarePlan } from './api';
 import { HelpHint } from '@/help/HelpLinks';
 
@@ -35,12 +35,12 @@ export function ShiftCarePlan({ shiftId }: { shiftId: string }) {
             key={`${i.activityId}-${i.dueKey}`}
             style={[styles.item, { borderColor: colors.border }, i.isCritical && { borderLeftWidth: 3, borderLeftColor: colors.danger, paddingLeft: 8 }]}
           >
-            <Text style={{ fontSize: 13, color: colors.muted }}>{when}</Text>
-            <Text style={{ fontSize: 16, fontWeight: '600', color: colors.ink }}>
+            <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>{when}</Text>
+            <Text style={{ fontSize: SIZE.label, fontWeight: '600', color: colors.ink }}>
               {i.title}
-              {i.isCritical ? <Text style={{ fontSize: 13, color: colors.danger }}>{`  ⚠ ${t('carePlan.important')}`}</Text> : null}
+              {i.isCritical ? <Text style={{ fontSize: SIZE.caption, color: colors.danger }}>{`  ⚠ ${t('carePlan.important')}`}</Text> : null}
             </Text>
-            {i.instructions ? <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{i.instructions}</Text> : null}
+            {i.instructions ? <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>{i.instructions}</Text> : null}
             {marked ? (
               <Text
                 style={[
@@ -60,13 +60,13 @@ export function ShiftCarePlan({ shiftId }: { shiftId: string }) {
 
 const styles = StyleSheet.create({
   box: { borderWidth: 1, borderRadius: 10, padding: 12, gap: 8 },
-  label: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
-  notes: { borderRadius: 8, padding: 10, fontSize: 15, lineHeight: 22 },
+  label: { fontSize: SIZE.caption, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
+  notes: { borderRadius: 8, padding: 10, fontSize: SIZE.body, lineHeight: 22 },
   item: { paddingVertical: 8, gap: 2, borderTopWidth: StyleSheet.hairlineWidth },
   badge: {
     alignSelf: 'flex-start',
     marginTop: 4,
-    fontSize: 12,
+    fontSize: SIZE.caption,
     fontWeight: '600',
     borderWidth: 1,
     borderRadius: 10,

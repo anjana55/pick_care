@@ -5,7 +5,7 @@ import { ApiError } from '@/api';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, Field, FormError } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { useCantMake } from './api';
 import { endTripFor } from './OnMyWay';
 
@@ -30,7 +30,7 @@ export function CantMake({ shift }: { shift: CaregiverShift }) {
   if (shift.cantMake) {
     return (
       <View testID="cant-make-status" style={{ gap: 4 }}>
-        <Text style={{ fontSize: 14, color: colors.danger }}>{t('portal.shifts.cantMake.told')}</Text>
+        <Text style={{ fontSize: SIZE.body, color: colors.danger }}>{t('portal.shifts.cantMake.told')}</Text>
         <Button
           variant="link"
           label={t('portal.shifts.cantMake.afterAll')}
@@ -44,8 +44,8 @@ export function CantMake({ shift }: { shift: CaregiverShift }) {
   if (!open) return <Button variant="link" label={t('portal.shifts.cantMake.button')} onPress={() => setOpen(true)} />;
   return (
     <View style={{ gap: 8, borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 12 }}>
-      <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>{t('portal.shifts.cantMake.title')}</Text>
-      <Text style={{ fontSize: 14, color: colors.muted }}>{t('portal.shifts.cantMake.why')}</Text>
+      <Text style={{ fontSize: SIZE.label, fontWeight: '700', color: colors.ink }}>{t('portal.shifts.cantMake.title')}</Text>
+      <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('portal.shifts.cantMake.why')}</Text>
       <Field label={t('portal.shifts.cantMake.note')} value={note} onChangeText={setNote} maxLength={CANT_MAKE_NOTE_MAX} multiline />
       <FormError message={error} />
       <Button

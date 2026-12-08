@@ -4,7 +4,7 @@ import type { ClientBooking, MyIssueReport } from '@care-platform/shared';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { useReportBookingIssue } from './billing-api';
 import { IssueForm, IssueReportList } from './IssueForm';
 
@@ -24,7 +24,7 @@ export function BookingIssues({ booking, reports }: { booking: ClientBooking; re
     <View style={[styles.box, { borderColor: colors.border }]}>
       <IssueReportList reports={reports} />
       {sent && !open ? (
-        <Text accessibilityLiveRegion="polite" style={{ fontSize: 14, color: colors.brand }}>
+        <Text accessibilityLiveRegion="polite" style={{ fontSize: SIZE.body, color: colors.brand }}>
           {t('issues.sent')}
         </Text>
       ) : null}

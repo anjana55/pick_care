@@ -8,7 +8,7 @@ import { useAuth } from '@/auth/AuthProvider';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, Field, FormError, Screen } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { formatDate } from '@/ui/dates';
 import { useMyInvoice, useStartOnlinePayment } from '@/care/billing-api';
 import { SignInPrompt } from '@/care/SignInPrompt';
@@ -87,7 +87,7 @@ export default function InvoiceScreen() {
       <Screen>
         {back}
         <View accessibilityRole="alert" style={{ gap: 12, marginTop: 24 }}>
-          <Text style={{ color: colors.ink, fontSize: 17 }}>{t('error.title')}</Text>
+          <Text style={{ color: colors.ink, fontSize: SIZE.bodyLarge }}>{t('error.title')}</Text>
           <Button variant="secondary" label={t('error.retry')} onPress={() => refetch()} />
         </View>
       </Screen>
@@ -126,7 +126,7 @@ export default function InvoiceScreen() {
         {payment === 'return' ? (
           <View accessibilityLiveRegion="polite" style={[styles.notice, { borderColor: colors.brand }]}>
             {invoice.status === 'PAID' ? null : <ActivityIndicator color={colors.brand} />}
-            <Text style={{ flex: 1, color: colors.ink, fontSize: 15, lineHeight: 22 }}>
+            <Text style={{ flex: 1, color: colors.ink, fontSize: SIZE.body, lineHeight: 22 }}>
               {invoice.status === 'PAID' ? t('invoices.pay.thanks') : t('invoices.pay.confirming')}
             </Text>
           </View>
@@ -142,10 +142,10 @@ export default function InvoiceScreen() {
 
         {invoice.canPayOnline ? (
           <View style={[styles.pay, { borderColor: colors.brand, backgroundColor: colors.surface }]}>
-            <Text accessibilityRole="header" style={{ fontSize: 18, fontWeight: '700', color: colors.ink }}>
+            <Text accessibilityRole="header" style={{ fontSize: SIZE.button, fontWeight: '700', color: colors.ink }}>
               {t('invoices.pay.title', { amount: formatLkr(invoice.balance) })}
             </Text>
-            <Text style={{ fontSize: 14, color: colors.muted }}>{t('invoices.pay.hint')}</Text>
+            <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('invoices.pay.hint')}</Text>
             {needEmail ? (
               <Field
                 label={t('invoices.pay.email')}
@@ -203,15 +203,15 @@ function InvoiceView({ invoice: inv, locale }: { invoice: ClientInvoice; locale:
   const s = inv.seller;
   const taxed = Boolean(inv.taxRate);
   const money = (v: string) => formatLkr(v).replace('LKR ', '');
-  const muted = { color: colors.muted, fontSize: 14, lineHeight: 20 };
+  const muted = { color: colors.muted, fontSize: SIZE.body, lineHeight: 20 };
 
   return (
     <View style={[styles.doc, { borderColor: colors.border, backgroundColor: colors.surface }]}>
       {inv.status === 'VOID' ? <Text style={[styles.void, { color: colors.danger, borderColor: colors.danger }]}>{t('invoices.doc.void')}</Text> : null}
 
       <View style={{ gap: 2 }}>
-        <Text style={{ fontSize: 22, fontWeight: '700', color: colors.brand }}>{taxed ? t('invoices.doc.taxInvoice') : t('invoices.doc.invoice')}</Text>
-        <Text style={{ fontSize: 17, fontWeight: '600', color: colors.ink }}>{inv.number}</Text>
+        <Text style={{ fontSize: SIZE.title, fontWeight: '700', color: colors.brand }}>{taxed ? t('invoices.doc.taxInvoice') : t('invoices.doc.invoice')}</Text>
+        <Text style={{ fontSize: SIZE.bodyLarge, fontWeight: '600', color: colors.ink }}>{inv.number}</Text>
         <Text style={muted}>
           {t('invoices.doc.issued')}: {formatDate(inv.issueDate, locale)}
         </Text>
@@ -231,7 +231,7 @@ function InvoiceView({ invoice: inv, locale }: { invoice: ClientInvoice; locale:
       </View>
 
       <View style={[styles.section, { borderColor: colors.border }]}>
-        <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>{s.name}</Text>
+        <Text style={{ fontSize: SIZE.label, fontWeight: '700', color: colors.ink }}>{s.name}</Text>
         {s.address ? <Text style={muted}>{s.address}</Text> : null}
         {s.phone || s.email ? <Text style={muted}>{[s.phone, s.email].filter(Boolean).join(' · ')}</Text> : null}
         {s.registrationNumber ? <Text style={muted}>{t('invoices.doc.regNo', { number: s.registrationNumber })}</Text> : null}
@@ -242,7 +242,7 @@ function InvoiceView({ invoice: inv, locale }: { invoice: ClientInvoice; locale:
 
       <View style={[styles.section, { borderColor: colors.border }]}>
         <Text style={[styles.label, { color: colors.muted }]}>{t('invoices.doc.billTo')}</Text>
-        <Text style={{ fontSize: 16, fontWeight: '600', color: colors.ink }}>{inv.billTo.name}</Text>
+        <Text style={{ fontSize: SIZE.label, fontWeight: '600', color: colors.ink }}>{inv.billTo.name}</Text>
         {inv.billTo.address ? <Text style={muted}>{inv.billTo.address}</Text> : null}
         {inv.billTo.phone || inv.billTo.email ? <Text style={muted}>{[inv.billTo.phone, inv.billTo.email].filter(Boolean).join(' · ')}</Text> : null}
       </View>
@@ -251,8 +251,8 @@ function InvoiceView({ invoice: inv, locale }: { invoice: ClientInvoice; locale:
         {inv.lines.map((l, i) => (
           <View key={i} style={[styles.line, { borderColor: colors.border }]}>
             <View style={styles.row}>
-              <Text style={{ flex: 1, fontSize: 15, color: colors.ink }}>{l.description}</Text>
-              <Text style={{ fontSize: 15, fontWeight: '600', color: colors.ink }}>{money(l.amount)}</Text>
+              <Text style={{ flex: 1, fontSize: SIZE.body, color: colors.ink }}>{l.description}</Text>
+              <Text style={{ fontSize: SIZE.body, fontWeight: '600', color: colors.ink }}>{money(l.amount)}</Text>
             </View>
             <Text style={muted}>
               {[l.serviceDate ? formatDate(l.serviceDate, locale) : null, `${Number(l.quantity)} ${t(`invoices.unit.${l.unit}`)} × ${money(l.unitPrice)}`]
@@ -279,7 +279,7 @@ function InvoiceView({ invoice: inv, locale }: { invoice: ClientInvoice; locale:
       </View>
 
       {inv.status === 'PAID' ? (
-        <Text style={{ fontSize: 16, fontWeight: '700', color: colors.brand, textAlign: 'right' }}>{t('invoices.doc.paidInFull')}</Text>
+        <Text style={{ fontSize: SIZE.label, fontWeight: '700', color: colors.brand, textAlign: 'right' }}>{t('invoices.doc.paidInFull')}</Text>
       ) : null}
 
       {inv.payments.length ? (
@@ -297,8 +297,8 @@ function InvoiceView({ invoice: inv, locale }: { invoice: ClientInvoice; locale:
           ))}
         </View>
       ) : null}
-      {inv.notes ? <Text style={{ fontSize: 15, lineHeight: 22, color: colors.ink }}>{inv.notes}</Text> : null}
-      {inv.footer ? <Text style={[muted, { fontSize: 12 }]}>{inv.footer}</Text> : null}
+      {inv.notes ? <Text style={{ fontSize: SIZE.body, lineHeight: 22, color: colors.ink }}>{inv.notes}</Text> : null}
+      {inv.footer ? <Text style={[muted, { fontSize: SIZE.caption }]}>{inv.footer}</Text> : null}
     </View>
   );
 }
@@ -315,12 +315,12 @@ function Row({ label, value, strong = false }: { label: string; value: string; s
 
 const styles = StyleSheet.create({
   page: { paddingBottom: 40, gap: 14 },
-  notice: { flexDirection: 'row', alignItems: 'center', gap: 10, borderLeftWidth: 4, paddingLeft: 12, paddingVertical: 8, fontSize: 15, lineHeight: 22 },
+  notice: { flexDirection: 'row', alignItems: 'center', gap: 10, borderLeftWidth: 4, paddingLeft: 12, paddingVertical: 8, fontSize: SIZE.body, lineHeight: 22 },
   pay: { borderWidth: 1, borderRadius: 14, padding: 16, gap: 10 },
   doc: { borderWidth: 1, borderRadius: 14, padding: 16, gap: 14 },
   void: { borderWidth: 1, borderRadius: 8, padding: 8, textAlign: 'center', fontWeight: '700', textTransform: 'uppercase' },
   section: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 12, gap: 3 },
-  label: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
+  label: { fontSize: SIZE.caption, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
   line: { paddingVertical: 6, gap: 2 },
   row: { flexDirection: 'row', justifyContent: 'space-between', gap: 12 },
 });

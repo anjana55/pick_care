@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { toColombo, type PortalShift } from '@care-platform/shared';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
-import { Text } from './Text';
+import { Text, SIZE } from './Text';
 import { fmtDay, fmtTime } from './dates';
 
 /**
@@ -21,13 +21,13 @@ export function ShiftRow({ shift: s, coverLabel, extra, children }: { shift: Por
     <View style={[styles.shift, { borderColor: colors.border }]}>
       <View style={[styles.row, { opacity: past && !children ? 0.6 : 1 }]}>
         <View style={{ flex: 1 }}>
-          <Text style={{ fontSize: 15, fontWeight: '600', color: colors.ink }}>{fmtDay(s.startsAt, locale)}</Text>
-          <Text style={{ fontSize: 15, color: colors.ink }}>
+          <Text style={{ fontSize: SIZE.body, fontWeight: '600', color: colors.ink }}>{fmtDay(s.startsAt, locale)}</Text>
+          <Text style={{ fontSize: SIZE.body, color: colors.ink }}>
             {fmtTime(s.startsAt)}–{fmtTime(s.endsAt)}
             {nextDay ? <Text style={{ color: colors.muted }}> (+1)</Text> : null}
             {s.isCover ? <Text style={{ color: colors.muted }}> {coverLabel}</Text> : null}
           </Text>
-          {extra ? <Text style={{ fontSize: 13, color: colors.muted }}>{extra}</Text> : null}
+          {extra ? <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>{extra}</Text> : null}
         </View>
         <Text style={[styles.badge, { color: tone, borderColor: tone, textDecorationLine: s.status === 'CANCELLED' ? 'line-through' : 'none' }]}>
           {t(`bookings.shiftStatus.${s.status}`)}
@@ -41,5 +41,5 @@ export function ShiftRow({ shift: s, coverLabel, extra, children }: { shift: Por
 const styles = StyleSheet.create({
   shift: { paddingVertical: 8, gap: 8, borderTopWidth: StyleSheet.hairlineWidth },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  badge: { fontSize: 12, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  badge: { fontSize: SIZE.caption, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
 });

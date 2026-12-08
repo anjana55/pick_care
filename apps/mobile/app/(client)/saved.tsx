@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { EmptyState } from '@/ui/visual';
 import { PageHeader } from '@/ui/PageHeader';
 import { formatDate } from '@/ui/dates';
@@ -56,7 +56,7 @@ export default function Saved() {
               <Text style={[styles.gone, { color: colors.muted, borderColor: colors.border }]}>{t('account.saved.unavailable')}</Text>
             )}
             <View style={styles.row}>
-              <Text style={{ fontSize: 13, color: colors.muted }}>{t('account.saved.savedOn', { date: formatDate(item.savedAt, locale) })}</Text>
+              <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>{t('account.saved.savedOn', { date: formatDate(item.savedAt, locale) })}</Text>
               <Button variant="link" label={t('account.saved.remove')} onPress={() => setSaved.mutate({ publicId: item.caregiverPublicId, saved: false })} />
             </View>
           </View>
@@ -69,7 +69,7 @@ export default function Saved() {
 const styles = StyleSheet.create({
   list: { paddingHorizontal: 20, paddingBottom: 32 },
   head: { gap: 8, paddingTop: 16, paddingBottom: 16 },
-  title: { fontSize: 26, fontWeight: '700' },
+  title: { fontSize: SIZE.display, fontWeight: '700' },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  gone: { borderWidth: 1, borderRadius: 14, padding: 16, fontSize: 15 },
+  gone: { borderWidth: 1, borderRadius: 14, padding: 16, fontSize: SIZE.body },
 });

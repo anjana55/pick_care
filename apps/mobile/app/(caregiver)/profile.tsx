@@ -14,7 +14,7 @@ import { useColors } from '@/theme';
 import { Chips, SelectField } from '@/ui/choices';
 import { Button, Field } from '@/ui/controls';
 import { formatDate } from '@/ui/dates';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { PageHeader } from '@/ui/PageHeader';
 
 /** The caregiver's profile on the website, for what the app only shows. */
@@ -72,9 +72,9 @@ function Row({ label, value, hint }: { label: string; value: string; hint?: stri
   const colors = useColors();
   return (
     <View style={{ gap: 2 }}>
-      <Text style={{ fontSize: 13, color: colors.muted }}>{label}</Text>
-      <Text style={{ fontSize: 16, color: colors.ink }}>{value}</Text>
-      {hint ? <Text style={{ fontSize: 13, lineHeight: 18, color: colors.muted }}>{hint}</Text> : null}
+      <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>{label}</Text>
+      <Text style={{ fontSize: SIZE.label, color: colors.ink }}>{value}</Text>
+      {hint ? <Text style={{ fontSize: SIZE.caption, lineHeight: 18, color: colors.muted }}>{hint}</Text> : null}
     </View>
   );
 }
@@ -95,7 +95,7 @@ function Identity({ caregiver: c }: { caregiver: OwnCaregiver }) {
       <Row label={t('personalInfo.fields.gender')} value={t(`personalInfo.options.gender.${c.gender}`)} />
       {c.nic ? <Row label={t('personalInfo.fields.nic')} value={c.nic} /> : null}
       {c.passportNumber ? <Row label={t('personalInfo.fields.passportNumber')} value={c.passportNumber} /> : null}
-      <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>
+      <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>
         {t(locked ? 'portal.profile.identityLocked' : 'portal.profile.identityOnWebsite')}
       </Text>
       {locked ? null : <Button variant="link" label={t('portal.profile.openWebsite')} onPress={() => void Linking.openURL(websiteProfile())} />}
@@ -201,16 +201,16 @@ function ContactForm({ caregiver }: { caregiver: OwnCaregiver }) {
         onToggle={(m) => set('preferredContactMethod', m)}
       />
       {form.preferredContactMethod === 'PHONE_CALL' ? (
-        <Text style={{ fontSize: 13, lineHeight: 18, color: colors.muted }}>{t('personalInfo.hints.phoneCall')}</Text>
+        <Text style={{ fontSize: SIZE.caption, lineHeight: 18, color: colors.muted }}>{t('personalInfo.hints.phoneCall')}</Text>
       ) : null}
 
       {update.error ? (
-        <Text accessibilityRole="alert" style={{ color: colors.danger, fontSize: 15 }}>
+        <Text accessibilityRole="alert" style={{ color: colors.danger, fontSize: SIZE.body }}>
           {update.error instanceof ApiError && update.error.message ? update.error.message : t('portal.saveError')}
         </Text>
       ) : null}
       {saved ? (
-        <Text accessibilityLiveRegion="polite" style={{ color: colors.brand, fontSize: 15 }}>
+        <Text accessibilityLiveRegion="polite" style={{ color: colors.brand, fontSize: SIZE.body }}>
           {t('portal.saved')}
         </Text>
       ) : null}
@@ -238,7 +238,7 @@ function Catalog({ kind, selected }: { kind: 'skills' | 'languages'; selected: s
       <Text accessibilityRole="header" style={[styles.section, { color: colors.ink }]}>
         {t(`portal.profile.${kind}`)}
       </Text>
-      <Text style={{ fontSize: 13, lineHeight: 18, color: colors.muted }}>{t(`portal.profile.${kind}Hint`)}</Text>
+      <Text style={{ fontSize: SIZE.caption, lineHeight: 18, color: colors.muted }}>{t(`portal.profile.${kind}Hint`)}</Text>
       {catalog.isLoading ? <Text style={{ color: colors.muted }}>{t('common.loading')}</Text> : null}
       {catalog.isError ? <Text style={{ color: colors.danger }}>{t('portal.loadError')}</Text> : null}
       {catalog.data ? (
@@ -297,14 +297,14 @@ function Records() {
       </Text>
       {query.isLoading ? <Text style={{ color: colors.muted }}>{t('common.loading')}</Text> : null}
       {query.isError ? <Text style={{ color: colors.danger }}>{t('portal.loadError')}</Text> : null}
-      {query.data && !query.data.length ? <Text style={{ color: colors.muted, fontSize: 15 }}>{none}</Text> : null}
+      {query.data && !query.data.length ? <Text style={{ color: colors.muted, fontSize: SIZE.body }}>{none}</Text> : null}
       {query.data?.map((r) => (
         <View key={r.id} style={[styles.record, { borderTopColor: colors.border }]}>
           <View style={styles.recordHead}>
-            <Text style={{ flex: 1, fontSize: 16, fontWeight: '600', color: colors.ink }}>{titleOf(r)}</Text>
+            <Text style={{ flex: 1, fontSize: SIZE.label, fontWeight: '600', color: colors.ink }}>{titleOf(r)}</Text>
             <StatusBadge status={r.verificationStatus} />
           </View>
-          <Text style={{ fontSize: 14, color: colors.muted }}>{detailOf(r)}</Text>
+          <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{detailOf(r)}</Text>
         </View>
       ))}
     </View>
@@ -326,7 +326,7 @@ function Records() {
         (e) => `${e.role} — ${e.employerOrClient}`,
         (e) => [e.country, `${day(e.startDate)} → ${day(e.endDate)}`].filter(Boolean).join(' · '),
       )}
-      <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{t('portal.profile.recordsOnWebsite')}</Text>
+      <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>{t('portal.profile.recordsOnWebsite')}</Text>
       <Button variant="secondary" label={t('portal.profile.openWebsite')} onPress={() => void Linking.openURL(websiteProfile())} />
     </View>
   );
@@ -334,10 +334,10 @@ function Records() {
 
 const styles = StyleSheet.create({
   page: { padding: 20, paddingBottom: 40, gap: 16 },
-  title: { fontSize: 26, fontWeight: '700' },
-  section: { fontSize: 18, fontWeight: '700' },
+  title: { fontSize: SIZE.display, fontWeight: '700' },
+  section: { fontSize: SIZE.button, fontWeight: '700' },
   card: { borderWidth: 1, borderRadius: 14, padding: 16, gap: 14 },
   record: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 10, gap: 4 },
   recordHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
-  badge: { fontSize: 12, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  badge: { fontSize: SIZE.caption, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
 });

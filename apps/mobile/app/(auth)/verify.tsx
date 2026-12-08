@@ -9,7 +9,7 @@ import { afterSignIn, portalFor, sideFrom } from '@/auth/sides';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, Field, FormError, Screen } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 
 /** The code sent on WhatsApp: verify it, or ask for a new one once the wait is over. */
 export default function Verify() {
@@ -109,7 +109,7 @@ export default function Verify() {
 
 const styles = StyleSheet.create({
   body: { paddingTop: 48, paddingBottom: 24, gap: 16 },
-  lead: { fontSize: 18, lineHeight: 28 },
+  lead: { fontSize: SIZE.button, lineHeight: 28 },
   phone: { fontWeight: '700' },
   form: { gap: 16 },
 });

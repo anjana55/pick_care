@@ -5,7 +5,7 @@ import { ApiError } from '@/api';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, FormError, Screen } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { Card } from '@/ui/visual';
 import { formatDate } from '@/ui/dates';
 import { useClient } from '@/care/api';
@@ -53,7 +53,7 @@ export default function RateCaregiver() {
     return (
       <Screen title={t('reviews.form.title')}>
         <View accessibilityRole="alert" style={{ gap: 12, marginTop: 24 }}>
-          <Text style={{ color: colors.ink, fontSize: 17 }}>{notFound ? t('reviews.form.notFound') : t('error.title')}</Text>
+          <Text style={{ color: colors.ink, fontSize: SIZE.bodyLarge }}>{notFound ? t('reviews.form.notFound') : t('error.title')}</Text>
           {notFound ? (
             <Button variant="secondary" label={t('reviews.form.back')} onPress={() => router.replace('/bookings')} />
           ) : (
@@ -77,7 +77,7 @@ export default function RateCaregiver() {
   return (
     <Screen title={t('reviews.form.title')} subtitle={t('reviews.form.bookingLabel', { reference: data.bookingReference })}>
       <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
-        <Text style={{ fontSize: 16, lineHeight: 24, color: colors.ink }}>{t('reviews.form.intro')}</Text>
+        <Text style={{ fontSize: SIZE.label, lineHeight: 24, color: colors.ink }}>{t('reviews.form.intro')}</Text>
         <Card style={{ gap: 4 }}>
           <Button
             variant="link"
@@ -88,16 +88,16 @@ export default function RateCaregiver() {
         </Card>
 
         {done ? (
-          <Text accessibilityLiveRegion="polite" style={{ fontSize: 16, fontWeight: '600', color: colors.brand }}>
+          <Text accessibilityLiveRegion="polite" style={{ fontSize: SIZE.label, fontWeight: '600', color: colors.brand }}>
             {done === 'saved' ? t('reviews.form.thanks') : t('reviews.form.deleted')}
           </Text>
         ) : null}
-        {!data.canReview && !review ? <Text style={{ fontSize: 16, color: colors.ink }}>{t('reviews.form.closedNote')}</Text> : null}
-        {review?.hidden ? <Text style={{ fontSize: 16, color: colors.ink }}>{t('reviews.form.hiddenNote')}</Text> : null}
+        {!data.canReview && !review ? <Text style={{ fontSize: SIZE.label, color: colors.ink }}>{t('reviews.form.closedNote')}</Text> : null}
+        {review?.hidden ? <Text style={{ fontSize: SIZE.label, color: colors.ink }}>{t('reviews.form.hiddenNote')}</Text> : null}
 
         {review && !editing ? (
           <Card style={{ gap: 10 }}>
-            <Text style={{ fontSize: 17, fontWeight: '700', color: colors.ink }}>{t('reviews.yourRating')}</Text>
+            <Text style={{ fontSize: SIZE.bodyLarge, fontWeight: '700', color: colors.ink }}>{t('reviews.yourRating')}</Text>
             <Stars rating={review.rating} size={28} />
             {review.badges.length ? (
               <View style={styles.wrap}>
@@ -106,15 +106,17 @@ export default function RateCaregiver() {
                 ))}
               </View>
             ) : null}
-            {review.comment ? <Text style={{ fontSize: 16, lineHeight: 24, color: colors.ink }}>{review.comment}</Text> : null}
+            {review.comment ? <Text style={{ fontSize: SIZE.label, lineHeight: 24, color: colors.ink }}>{review.comment}</Text> : null}
             {review.comment && review.commentStatus !== 'NONE' ? (
-              <Text style={{ fontSize: 14, color: colors.muted }}>
+              <Text style={{ fontSize: SIZE.body, color: colors.muted }}>
                 {t(`reviews.commentStatus.${review.commentStatus}`, { reason: review.commentRejectReason ?? '' })}
               </Text>
             ) : null}
             {data.canReview && !review.hidden ? (
               <>
-                <Text style={{ fontSize: 14, color: colors.muted }}>{t('reviews.until', { date: formatDate(data.reviewUntil.slice(0, 10), locale) })}</Text>
+                <Text style={{ fontSize: SIZE.body, color: colors.muted }}>
+                  {t('reviews.until', { date: formatDate(data.reviewUntil.slice(0, 10), locale) })}
+                </Text>
                 <Button
                   variant="secondary"
                   label={t('reviews.edit')}

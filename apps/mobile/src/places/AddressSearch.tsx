@@ -5,7 +5,7 @@ import { api } from '@/api';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Field } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 
 /**
  * "Find the address" above the pin map: type the house number and street, a
@@ -67,13 +67,13 @@ export function AddressSearch({ onPick }: { onPick: (m: AddressMatch) => void })
         returnKeyType="search"
       />
       {status ? (
-        <Text accessibilityLiveRegion="polite" style={{ fontSize: 15, lineHeight: 21, color: failed ? colors.danger : colors.muted }}>
+        <Text accessibilityLiveRegion="polite" style={{ fontSize: SIZE.body, lineHeight: 21, color: failed ? colors.danger : colors.muted }}>
           {status}
         </Text>
       ) : null}
       {results ? (
         <View style={[styles.list, { borderColor: colors.border, backgroundColor: colors.surface }]}>
-          {results.length === 0 ? <Text style={[styles.row, { color: colors.muted, fontSize: 15 }]}>{t('addressSearch.noMatches')}</Text> : null}
+          {results.length === 0 ? <Text style={[styles.row, { color: colors.muted, fontSize: SIZE.body }]}>{t('addressSearch.noMatches')}</Text> : null}
           {results.map((m, i) => (
             <Pressable
               key={`${m.source}-${m.latitude}-${m.longitude}-${m.label}`}
@@ -87,13 +87,13 @@ export function AddressSearch({ onPick }: { onPick: (m: AddressMatch) => void })
               ]}
             >
               <View style={{ flex: 1, gap: 2 }}>
-                <Text style={{ fontSize: 17, fontWeight: '600', color: colors.ink }}>{m.label}</Text>
-                {m.detail ? <Text style={{ fontSize: 14, color: colors.muted }}>{m.detail}</Text> : null}
+                <Text style={{ fontSize: SIZE.bodyLarge, fontWeight: '600', color: colors.ink }}>{m.label}</Text>
+                {m.detail ? <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{m.detail}</Text> : null}
               </View>
-              <Text style={{ fontSize: 13, color: colors.muted }}>{t(`addressSearch.precision.${m.precision}`)}</Text>
+              <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>{t(`addressSearch.precision.${m.precision}`)}</Text>
             </Pressable>
           ))}
-          {partial ? <Text style={[styles.row, { fontSize: 13, color: colors.muted }]}>{t('addressSearch.mapSearchUnavailable')}</Text> : null}
+          {partial ? <Text style={[styles.row, { fontSize: SIZE.caption, color: colors.muted }]}>{t('addressSearch.mapSearchUnavailable')}</Text> : null}
         </View>
       ) : null}
     </View>

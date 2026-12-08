@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import type { ClientBooking } from '@care-platform/shared';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { fmtDay, fmtTime } from '@/ui/dates';
 import { HelpHint } from '@/help/HelpLinks';
 
@@ -46,6 +46,6 @@ export function ArrivalCodes({ bookings }: { bookings: ClientBooking[] }) {
 
 const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: 14, padding: 16, gap: 4 },
-  title: { fontSize: 17, fontWeight: '700' },
+  title: { fontSize: SIZE.bodyLarge, fontWeight: '700' },
   code: { fontSize: 40, fontWeight: '700', letterSpacing: 10, fontVariant: ['tabular-nums'] },
 });

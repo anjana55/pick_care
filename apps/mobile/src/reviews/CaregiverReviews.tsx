@@ -3,7 +3,7 @@ import type { BadgeCount, Locale, PublicReview } from '@care-platform/shared';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { Card } from '@/ui/visual';
 import { useMyRatings, usePublicReviews } from './api';
 import { BadgeChip, Stars } from './Stars';
@@ -39,7 +39,7 @@ function ReviewItem({ review }: { review: PublicReview }) {
     <View style={[styles.item, { borderColor: colors.border }]}>
       <View style={[styles.wrap, { justifyContent: 'space-between' }]}>
         <Stars rating={review.rating} />
-        <Text style={{ fontSize: 13, color: colors.muted }}>{reviewMonth(review.month, locale)}</Text>
+        <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>{reviewMonth(review.month, locale)}</Text>
       </View>
       {review.badges.length ? (
         <View style={styles.wrap}>
@@ -49,11 +49,11 @@ function ReviewItem({ review }: { review: PublicReview }) {
         </View>
       ) : null}
       {review.comment ? (
-        <Text lang={review.commentLanguage ?? undefined} style={{ fontSize: 16, lineHeight: 24, color: colors.ink }}>
+        <Text lang={review.commentLanguage ?? undefined} style={{ fontSize: SIZE.label, lineHeight: 24, color: colors.ink }}>
           {review.comment}
         </Text>
       ) : null}
-      <Text style={{ fontSize: 13, color: colors.muted }}>
+      <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>
         {review.reviewerDistrict ? t('reviews.profile.reviewer', { district: review.reviewerDistrict }) : t('reviews.profile.reviewerNoDistrict')}
       </Text>
     </View>
@@ -70,7 +70,7 @@ function Summary({ average, count }: { average: number; count: number }) {
       </Text>
       <View style={{ gap: 2 }}>
         <Stars rating={average} size={22} />
-        <Text style={{ fontSize: 14, color: colors.muted }}>{count === 1 ? t('reviews.ratingsOne') : t('reviews.ratingsMany', { count })}</Text>
+        <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{count === 1 ? t('reviews.ratingsOne') : t('reviews.ratingsMany', { count })}</Text>
       </View>
     </View>
   );
@@ -86,11 +86,11 @@ export function CaregiverReviews({ publicId }: { publicId: string }) {
   const items = data!.pages.flatMap((p) => p.items);
   return (
     <Card style={{ gap: 14, marginTop: 16 }}>
-      <Text accessibilityRole="header" style={{ fontSize: 20, fontWeight: '700', color: colors.ink }}>
+      <Text accessibilityRole="header" style={{ fontSize: SIZE.title, fontWeight: '700', color: colors.ink }}>
         {t('reviews.profile.title')}
       </Text>
       <Summary average={first.summary.average} count={first.summary.count} />
-      <Text style={{ fontSize: 14, color: colors.muted }}>{t('reviews.profile.basedOn')}</Text>
+      <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('reviews.profile.basedOn')}</Text>
       <BadgeCounts counts={first.badgeCounts} title={t('reviews.profile.badges')} />
       {items.length === 0 ? (
         <Text style={{ color: colors.muted }}>{t('reviews.profile.noWritten')}</Text>
@@ -116,12 +116,12 @@ export function MyRatings() {
       </View>
     );
   }
-  if (!data.summary) return <Text style={{ fontSize: 16, color: colors.muted }}>{t('reviews.caregiver.none')}</Text>;
+  if (!data.summary) return <Text style={{ fontSize: SIZE.label, color: colors.muted }}>{t('reviews.caregiver.none')}</Text>;
   return (
     <View style={{ gap: 18 }}>
       <Card style={{ gap: 10 }}>
         <Summary average={data.summary.average} count={data.summary.count} />
-        <Text style={{ fontSize: 15, color: colors.ink }}>
+        <Text style={{ fontSize: SIZE.body, color: colors.ink }}>
           {data.shownPublicly ? t('reviews.caregiver.shown') : t('reviews.caregiver.notShownYet', { min: data.minRatingsToShow })}
         </Text>
       </Card>
@@ -140,6 +140,6 @@ export function MyRatings() {
 
 const styles = StyleSheet.create({
   wrap: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
-  label: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
+  label: { fontSize: SIZE.caption, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
   item: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 12, gap: 6 },
 });

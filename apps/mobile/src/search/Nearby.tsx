@@ -4,7 +4,7 @@ import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
 import { Chips } from '@/ui/choices';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { CaregiverMap } from './CaregiverMap';
 
 /** The tap-to-read text of one count on the map, as the website words it. */
@@ -75,9 +75,9 @@ export function Nearby({
         {t('map.title')}
       </Text>
       <Button variant="secondary" label={locating ? t('map.locating') : `📍 ${t('map.useMyLocation')}`} busy={locating} onPress={onUseMyLocation} />
-      {usingDevicePlace ? <Text style={{ fontSize: 14, color: colors.muted }}>{t('map.usingDevice', { place: usingDevicePlace })}</Text> : null}
+      {usingDevicePlace ? <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('map.usingDevice', { place: usingDevicePlace })}</Text> : null}
       {locationError ? (
-        <Text accessibilityRole="alert" style={{ fontSize: 14, lineHeight: 20, color: colors.danger }}>
+        <Text accessibilityRole="alert" style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.danger }}>
           {t(`map.errors.${locationError}`)}
         </Text>
       ) : null}
@@ -94,13 +94,13 @@ export function Nearby({
 
       {summary ? (
         <View accessibilityLiveRegion="polite" style={{ gap: 2 }}>
-          <Text style={{ fontSize: 15, fontWeight: '600', color: colors.ink }}>{summary}</Text>
-          <Text style={{ fontSize: 13, color: colors.muted }}>{t(`map.source.${origin!.source}`, { place: origin!.label ?? '' })}</Text>
+          <Text style={{ fontSize: SIZE.body, fontWeight: '600', color: colors.ink }}>{summary}</Text>
+          <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>{t(`map.source.${origin!.source}`, { place: origin!.label ?? '' })}</Text>
         </View>
       ) : null}
       {response && origin && response.total === 0 ? (
         <View style={{ gap: 4 }}>
-          <Text style={{ fontSize: 14, color: colors.muted }}>{t('map.noneWithin', { radius: origin.radiusKm })}</Text>
+          <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('map.noneWithin', { radius: origin.radiusKm })}</Text>
           {wider ? <Button variant="link" label={t('map.widen', { km: wider })} onPress={() => onRadiusChange(wider!)} /> : null}
         </View>
       ) : null}
@@ -112,5 +112,5 @@ export function Nearby({
 
 const styles = StyleSheet.create({
   box: { gap: 10 },
-  title: { fontSize: 18, fontWeight: '700' },
+  title: { fontSize: SIZE.button, fontWeight: '700' },
 });

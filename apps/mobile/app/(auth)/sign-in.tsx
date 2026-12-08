@@ -11,7 +11,7 @@ import { SocialButtons } from '@/auth/SocialButtons';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, Field, FormError, PasswordField, Screen } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { BrandLogo, Card, Pill } from '@/ui/visual';
 
 /**
@@ -162,7 +162,7 @@ export default function SignIn() {
 
         {/* New here is a different path from signing in: its own card and button, not a small link. */}
         <Card style={styles.signUp}>
-          <Text style={{ color: colors.ink, fontSize: 17, fontWeight: '700' }}>{t('signup.newHere')}</Text>
+          <Text style={{ color: colors.ink, fontSize: SIZE.bodyLarge, fontWeight: '700' }}>{t('signup.newHere')}</Text>
           <Button
             variant="secondary"
             label={side === 'caregiver' ? t('signup.join.title') : t('signup.createAccount')}
@@ -179,8 +179,8 @@ export default function SignIn() {
 const styles = StyleSheet.create({
   body: { paddingTop: 32, paddingBottom: 24, gap: 20 },
   head: { gap: 12 },
-  title: { fontSize: 26, lineHeight: 36, fontWeight: '700' },
-  subtitle: { fontSize: 15, lineHeight: 22 },
+  title: { fontSize: SIZE.display, lineHeight: 36, fontWeight: '700' },
+  subtitle: { fontSize: SIZE.body, lineHeight: 22 },
   form: { gap: 16, padding: 18 },
   signUp: { gap: 10, padding: 18 },
 });

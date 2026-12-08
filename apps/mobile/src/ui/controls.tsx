@@ -7,7 +7,7 @@ import { useTranslation } from '@/i18n';
 import { useColors, type Colors } from '@/theme';
 import { fontFamilyFor } from './fonts';
 import { PageHeader } from './PageHeader';
-import { Text, scaleTextStyle, TYPE } from './Text';
+import { Text, scaleTextStyle, TYPE, SIZE } from './Text';
 import { useTextScale } from '@/branding/BrandingProvider';
 
 /**
@@ -99,7 +99,7 @@ export function Field({ label, hint, error, accessory, ...input }: FieldProps) {
           accessibilityLabel={label}
           accessibilityHint={hint}
           placeholderTextColor={colors.muted}
-          style={[styles.input, { fontFamily: fontFamilyFor(locale, false) }, scaleTextStyle({ fontSize: 18 }, textScale)]}
+          style={[styles.input, { fontFamily: fontFamilyFor(locale, false) }, scaleTextStyle({ fontSize: SIZE.button }, textScale)]}
           {...input}
         />
         {accessory}
@@ -182,7 +182,7 @@ const makeStyles = (colors: Colors) =>
       borderRadius: 14,
       backgroundColor: colors.surface,
     },
-    input: { flex: 1, minHeight: 54, paddingHorizontal: 16, fontSize: 18, color: colors.ink },
+    input: { flex: 1, minHeight: 54, paddingHorizontal: 16, fontSize: SIZE.button, color: colors.ink },
     inputError: { borderColor: colors.danger },
     hint: { ...TYPE.body, color: colors.muted },
     error: { ...TYPE.body, color: colors.danger },

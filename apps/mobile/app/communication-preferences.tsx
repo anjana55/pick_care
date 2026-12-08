@@ -8,7 +8,7 @@ import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Chips } from '@/ui/choices';
 import { PageHeader } from '@/ui/PageHeader';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { Card } from '@/ui/visual';
 
 const KEY = ['communication-preferences'];
@@ -40,7 +40,7 @@ export default function CommunicationPreferencesScreen() {
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <PageHeader title={t('commsPrefs.title')} />
       <ScrollView contentContainerStyle={styles.page}>
-        <Text style={{ fontSize: 16, lineHeight: 23, color: colors.muted }}>{t('commsPrefs.intro')}</Text>
+        <Text style={{ fontSize: SIZE.label, lineHeight: 23, color: colors.muted }}>{t('commsPrefs.intro')}</Text>
         {prefs.isLoading ? <Text style={{ color: colors.muted }}>{t('common.loading')}</Text> : null}
         {prefs.isError ? <Text style={{ color: colors.danger }}>{t('commsPrefs.loadError')}</Text> : null}
         {data ? (
@@ -53,7 +53,7 @@ export default function CommunicationPreferencesScreen() {
                 onToggle={(m) => save.mutate({ preferredContactMethod: m })}
               />
               {data.preferredContactMethod === 'PHONE_CALL' ? (
-                <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{t('commsPrefs.phoneCallHint')}</Text>
+                <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>{t('commsPrefs.phoneCallHint')}</Text>
               ) : null}
               {isClient ? (
                 <Chips
@@ -80,8 +80,8 @@ export default function CommunicationPreferencesScreen() {
                 onChange={(v) => save.mutate({ reminderMessagesEnabled: v })}
               />
             </Card>
-            <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{t('commsPrefs.alwaysSent')}</Text>
-            <Text accessibilityLiveRegion="polite" style={{ fontSize: 15, color: error ? colors.danger : colors.brand }}>
+            <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>{t('commsPrefs.alwaysSent')}</Text>
+            <Text accessibilityLiveRegion="polite" style={{ fontSize: SIZE.body, color: error ? colors.danger : colors.brand }}>
               {error ?? (save.isSuccess ? t('commsPrefs.saved') : '')}
             </Text>
           </>
@@ -96,8 +96,8 @@ function Setting({ label, hint, value, busy, onChange }: { label: string; hint: 
   return (
     <View style={styles.setting}>
       <View style={{ flex: 1, gap: 4 }}>
-        <Text style={{ fontSize: 16, fontWeight: '600', color: colors.ink }}>{label}</Text>
-        <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{hint}</Text>
+        <Text style={{ fontSize: SIZE.label, fontWeight: '600', color: colors.ink }}>{label}</Text>
+        <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>{hint}</Text>
       </View>
       <Switch accessibilityLabel={label} value={value} disabled={busy} onValueChange={onChange} trackColor={{ true: colors.brand, false: colors.border }} />
     </View>

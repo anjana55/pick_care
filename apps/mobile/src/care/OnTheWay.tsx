@@ -5,7 +5,7 @@ import type { ClientBooking, ClientLive, GeoPoint } from '@care-platform/shared'
 import { api } from '@/api';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { webViewAvailable } from '@/care/PayhereSheet';
 import { MAPLIBRE, MAP_STYLE_URL } from '@/search/CaregiverMap';
 import { useClient } from './api';
@@ -55,10 +55,10 @@ export function OnTheWayCard({ bookingId }: { bookingId: string }) {
           : t('onTheWay.waiting');
   return (
     <View style={[styles.card, { borderColor: colors.brand, backgroundColor: colors.surface }]} testID={`on-the-way-${bookingId}`}>
-      <Text accessibilityRole="header" style={{ fontSize: 17, fontWeight: '700', color: colors.ink }}>
+      <Text accessibilityRole="header" style={{ fontSize: SIZE.bodyLarge, fontWeight: '700', color: colors.ink }}>
         {t('onTheWay.title', { name: l.caregiverName })}
       </Text>
-      <Text accessibilityLiveRegion="polite" style={{ fontSize: 16, fontWeight: '600', color: l.stale ? colors.muted : colors.brand }}>
+      <Text accessibilityLiveRegion="polite" style={{ fontSize: SIZE.label, fontWeight: '600', color: l.stale ? colors.muted : colors.brand }}>
         {eta}
       </Text>
       {l.position ? <LiveMap caregiver={l.position} home={l.home} /> : null}

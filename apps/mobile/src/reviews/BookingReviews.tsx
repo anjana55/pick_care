@@ -5,7 +5,7 @@ import type { ReviewableCaregiver } from '@care-platform/shared';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { Card } from '@/ui/visual';
 import { shortId } from '@/search/ResultCard';
 import { usePendingReviews } from './api';
@@ -27,7 +27,7 @@ export function BookingReviews({ reviews }: { reviews: ReviewableCaregiver[] }) 
       <Text style={[styles.label, { color: colors.muted }]}>{t('reviews.yourRating')}</Text>
       {reviews.map((r) => (
         <View key={r.caregiverPublicId} style={{ gap: 6 }}>
-          <Text style={{ fontSize: 15, color: colors.ink }}>
+          <Text style={{ fontSize: SIZE.body, color: colors.ink }}>
             {t('profile.anonymousId', { id: shortId(r.caregiverPublicId) })}
             {r.isCover ? ` · ${t('reviews.cover')}` : ''}
           </Text>
@@ -39,7 +39,7 @@ export function BookingReviews({ reviews }: { reviews: ReviewableCaregiver[] }) 
           ) : r.canReview ? (
             <Button variant="secondary" icon="star-outline" label={t('reviews.rateCaregiver')} onPress={() => router.push(rateRoute(r))} />
           ) : (
-            <Text style={{ fontSize: 14, color: colors.muted }}>{t('reviews.closed')}</Text>
+            <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('reviews.closed')}</Text>
           )}
         </View>
       ))}
@@ -58,12 +58,14 @@ export function PendingReviewsBanner() {
     <Card style={{ gap: 10, borderWidth: 2, borderColor: STAR }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <Ionicons name="star" size={22} color={STAR} />
-        <Text accessibilityRole="header" style={{ flex: 1, fontSize: 18, fontWeight: '700', color: colors.ink }}>
+        <Text accessibilityRole="header" style={{ flex: 1, fontSize: SIZE.button, fontWeight: '700', color: colors.ink }}>
           {t('reviews.bannerTitle')}
         </Text>
         <HelpHint topic="rate-caregiver" />
       </View>
-      <Text style={{ fontSize: 16, color: colors.ink }}>{data.length === 1 ? t('reviews.bannerOne') : t('reviews.bannerMany', { count: data.length })}</Text>
+      <Text style={{ fontSize: SIZE.label, color: colors.ink }}>
+        {data.length === 1 ? t('reviews.bannerOne') : t('reviews.bannerMany', { count: data.length })}
+      </Text>
       <Button label={t('reviews.rateNow')} onPress={() => router.push(rateRoute(data[0]))} />
     </Card>
   );
@@ -71,5 +73,5 @@ export function PendingReviewsBanner() {
 
 const styles = StyleSheet.create({
   box: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 10, marginTop: 4, gap: 10 },
-  label: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
+  label: { fontSize: SIZE.caption, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
 });

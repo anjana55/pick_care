@@ -16,19 +16,29 @@ export function scaleTextStyle(flat: { fontSize?: number; lineHeight?: number },
 }
 
 /**
- * The app's type scale. Use these steps instead of a new fontSize: the app had
- * fifteen different sizes set inline, so a size change meant hunting through
- * every screen. Shared building blocks (controls, PageHeader) use them now;
- * screens move over as they are next edited.
+ * The app's type scale: seven sizes. Use SIZE (or TYPE, with a line height)
+ * instead of a number - the app had fifteen different sizes set inline, so a
+ * size change meant hunting through every screen. The only numbers left are
+ * the tiny count badges (11) and the one big figure on a screen (40).
  */
+export const SIZE = {
+  caption: 13,
+  body: 15,
+  label: 16,
+  bodyLarge: 17,
+  button: 18,
+  title: 22,
+  display: 28,
+} as const;
+
 export const TYPE = {
-  caption: { fontSize: 13, lineHeight: 18 },
-  body: { fontSize: 15, lineHeight: 22 },
-  bodyLarge: { fontSize: 17, lineHeight: 24 },
-  label: { fontSize: 16, lineHeight: 22 },
-  button: { fontSize: 18, lineHeight: 24 },
-  title: { fontSize: 22, lineHeight: 28 },
-  display: { fontSize: 28, lineHeight: 36 },
+  caption: { fontSize: SIZE.caption, lineHeight: 18 },
+  body: { fontSize: SIZE.body, lineHeight: 22 },
+  bodyLarge: { fontSize: SIZE.bodyLarge, lineHeight: 24 },
+  label: { fontSize: SIZE.label, lineHeight: 22 },
+  button: { fontSize: SIZE.button, lineHeight: 24 },
+  title: { fontSize: SIZE.title, lineHeight: 28 },
+  display: { fontSize: SIZE.display, lineHeight: 36 },
 } as const;
 
 const BOLD = new Set(['bold', '600', '700', '800', '900']);

@@ -5,7 +5,7 @@ import { useAuth } from '@/auth/AuthProvider';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, FormError } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { useClient, useRelation, useSetSaved } from './api';
 import { RequestSheet } from './RequestSheet';
 
@@ -70,5 +70,5 @@ export function CaregiverActions({ publicId }: { publicId: string }) {
 
 const styles = StyleSheet.create({
   actions: { gap: 10, marginTop: 20 },
-  note: { marginTop: 20, fontSize: 15, lineHeight: 22, borderWidth: 1, borderRadius: 10, padding: 12 },
+  note: { marginTop: 20, fontSize: SIZE.body, lineHeight: 22, borderWidth: 1, borderRadius: 10, padding: 12 },
 });

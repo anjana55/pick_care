@@ -4,7 +4,7 @@ import { formatLkr, type PayableInvoice } from '@care-platform/shared';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { formatDate } from '@/ui/dates';
 
 /**
@@ -20,10 +20,10 @@ export function PayNow({ invoice, why }: { invoice: PayableInvoice; why: string 
   if (Number(invoice.balance) <= 0) return null;
   return (
     <View style={[styles.box, { borderColor: colors.brand, backgroundColor: colors.surface }]} testID={`pay-${invoice.id}`}>
-      <Text style={{ fontSize: 16, fontWeight: '600', color: colors.ink }}>
+      <Text style={{ fontSize: SIZE.label, fontWeight: '600', color: colors.ink }}>
         {t('payNow.amount', { amount: formatLkr(invoice.balance), number: invoice.number ?? '' })}
       </Text>
-      <Text style={{ fontSize: 14, color: colors.muted }}>
+      <Text style={{ fontSize: SIZE.body, color: colors.muted }}>
         {why}
         {invoice.dueDate ? ` ${t('payNow.due', { date: formatDate(invoice.dueDate, locale) })}` : ''}
       </Text>

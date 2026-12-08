@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { Card, IconBadge } from '@/ui/visual';
 
 /**
@@ -19,7 +19,7 @@ export function SignInPrompt({ body, returnTo }: { body: string; returnTo: strin
     <Card style={styles.box}>
       <View style={styles.row}>
         <IconBadge name="lock-closed-outline" tone="accent" size={48} />
-        <Text style={{ flex: 1, fontSize: 16, lineHeight: 24, color: colors.muted }}>{body}</Text>
+        <Text style={{ flex: 1, fontSize: SIZE.label, lineHeight: 24, color: colors.muted }}>{body}</Text>
       </View>
       <Button label={t('signIn.client')} onPress={() => router.push({ pathname: '/sign-in', params: { role: 'client', returnTo } })} />
       {/* New here: registering is its own path, in the app, and comes back here too. */}

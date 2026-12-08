@@ -15,7 +15,7 @@ import { phoneSocialDeps, type SocialDeps } from '@/auth/social';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button, Field, FormError, PasswordField } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { Card, IconBadge, type IconName } from '@/ui/visual';
 import { CallOfficeCard } from './Agreement';
 import { requestSignupCode, signupWithProvider, useSignupMethods, verifySignupCode, type ChosenSignIn } from './api';
@@ -164,8 +164,8 @@ function Choice({
       >
         <IconBadge name={icon} tone="brand" size={48} />
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={{ fontSize: 18, fontWeight: '700', color: colors.ink }}>{title}</Text>
-          <Text style={{ fontSize: 15, lineHeight: 21, color: colors.muted }}>{hint}</Text>
+          <Text style={{ fontSize: SIZE.button, fontWeight: '700', color: colors.ink }}>{title}</Text>
+          <Text style={{ fontSize: SIZE.body, lineHeight: 21, color: colors.muted }}>{hint}</Text>
         </View>
         <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={24} color={colors.muted} />
       </Pressable>
@@ -246,7 +246,7 @@ function WhatsappCode({
   }
   return (
     <View style={{ gap: 14 }}>
-      <Text style={{ fontSize: 17, lineHeight: 25, color: colors.ink }}>{t('signup.codeSentTo', { phone: sent.phone })}</Text>
+      <Text style={{ fontSize: SIZE.bodyLarge, lineHeight: 25, color: colors.ink }}>{t('signup.codeSentTo', { phone: sent.phone })}</Text>
       {sent.devOtp ? <Text style={{ color: colors.muted }}>{t('signup.devCode', { code: sent.devOtp })}</Text> : null}
       <Field
         label={t('signup.code')}
@@ -329,7 +329,7 @@ export function ChosenSummary({ chosen, onChange }: { chosen: ChosenSignIn; onCh
     <Card style={{ gap: 6 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
         <Ionicons name="checkmark-circle" size={26} color={colors.brand} />
-        <Text style={{ flex: 1, fontSize: 16, lineHeight: 23, color: colors.ink }}>{t(`signup.chosen.${chosen.method}`, { value })}</Text>
+        <Text style={{ flex: 1, fontSize: SIZE.label, lineHeight: 23, color: colors.ink }}>{t(`signup.chosen.${chosen.method}`, { value })}</Text>
       </View>
       <Button variant="link" label={t('signup.change')} onPress={onChange} />
     </Card>
@@ -337,8 +337,8 @@ export function ChosenSummary({ chosen, onChange }: { chosen: ChosenSignIn; onCh
 }
 
 const styles = StyleSheet.create({
-  title: { fontSize: 24, lineHeight: 32, fontWeight: '800' },
-  subtitle: { fontSize: 16, lineHeight: 23 },
+  title: { fontSize: SIZE.title, lineHeight: 30, fontWeight: '800' },
+  subtitle: { fontSize: SIZE.label, lineHeight: 23 },
   choiceHead: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, minHeight: 72 },
   choiceBody: { paddingHorizontal: 16, paddingBottom: 16 },
 });

@@ -6,7 +6,7 @@ import { useBranding } from '@/branding/BrandingProvider';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { Card, IconBadge } from '@/ui/visual';
 
 /** A big, plain tick box: the whole row is the target. */
@@ -22,10 +22,10 @@ export function TickBox({ label, checked, onChange, error }: { label: string; ch
         style={styles.tick}
       >
         <Ionicons name={checked ? 'checkbox' : 'square-outline'} size={30} color={error ? colors.danger : colors.brand} />
-        <Text style={{ flex: 1, fontSize: 16, lineHeight: 23, color: colors.ink }}>{label}</Text>
+        <Text style={{ flex: 1, fontSize: SIZE.label, lineHeight: 23, color: colors.ink }}>{label}</Text>
       </Pressable>
       {error ? (
-        <Text accessibilityRole="alert" style={{ fontSize: 14, color: colors.danger }}>
+        <Text accessibilityRole="alert" style={{ fontSize: SIZE.body, color: colors.danger }}>
           {error}
         </Text>
       ) : null}
@@ -55,7 +55,7 @@ export function AgreementBox({
   const text = agreementText(side, locale, branding.companyName);
   return (
     <Card style={{ gap: 10 }}>
-      <Text accessibilityRole="header" style={{ fontSize: 18, fontWeight: '700', color: colors.ink }}>
+      <Text accessibilityRole="header" style={{ fontSize: SIZE.button, fontWeight: '700', color: colors.ink }}>
         {text.title}
       </Text>
       <Button variant="link" label={open ? t('signup.agreement.hide') : t('signup.agreement.read')} onPress={() => setOpen((o) => !o)} />
@@ -64,11 +64,11 @@ export function AgreementBox({
           <Text style={styles.body}>{text.intro}</Text>
           {text.sections.map((s) => (
             <View key={s.heading} style={{ gap: 2 }}>
-              <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>{s.heading}</Text>
+              <Text style={{ fontSize: SIZE.label, fontWeight: '700', color: colors.ink }}>{s.heading}</Text>
               <Text style={[styles.body, { color: colors.ink }]}>{s.body}</Text>
             </View>
           ))}
-          <Text style={{ fontSize: 13, color: colors.muted }}>{t('signup.agreement.version', { version: agreementVersion(side) })}</Text>
+          <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>{t('signup.agreement.version', { version: agreementVersion(side) })}</Text>
         </View>
       ) : null}
       <TickBox label={text.acceptLabel} checked={checked} onChange={onChange} error={error} />
@@ -95,8 +95,8 @@ export function CallOfficeCard() {
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
         <IconBadge name="call" tone="accent" size={52} />
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={{ fontSize: 18, fontWeight: '700', color: colors.ink }}>{t('signup.callOffice.title')}</Text>
-          <Text style={{ fontSize: 15, lineHeight: 21, color: colors.muted }}>{t('signup.callOffice.body')}</Text>
+          <Text style={{ fontSize: SIZE.button, fontWeight: '700', color: colors.ink }}>{t('signup.callOffice.title')}</Text>
+          <Text style={{ fontSize: SIZE.body, lineHeight: 21, color: colors.muted }}>{t('signup.callOffice.body')}</Text>
         </View>
       </View>
       <Button icon="call" label={t('signup.callOffice.cta', { phone })} onPress={() => void Linking.openURL(dialUrl(phone))} />
@@ -106,5 +106,5 @@ export function CallOfficeCard() {
 
 const styles = StyleSheet.create({
   tick: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, minHeight: 48, paddingVertical: 6 },
-  body: { fontSize: 15, lineHeight: 22 },
+  body: { fontSize: SIZE.body, lineHeight: 22 },
 });

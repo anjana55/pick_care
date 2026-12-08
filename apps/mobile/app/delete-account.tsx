@@ -10,7 +10,7 @@ import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
 import { PageHeader } from '@/ui/PageHeader';
 import { formatDate } from '@/ui/dates';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 
 /** The Sri Lankan date of an ISO time. */
 const colomboDay = (iso: string) => new Date(new Date(iso).getTime() + 330 * 60_000).toISOString().slice(0, 10);
@@ -41,10 +41,10 @@ export default function DeleteAccount() {
       <View style={{ flex: 1, backgroundColor: colors.background }}>
         <PageHeader title={t('deleteAccount.title')} />
         <View style={[styles.page, { flex: 1, justifyContent: 'center' }]}>
-          <Text accessibilityLiveRegion="polite" style={{ fontSize: 17, lineHeight: 25, color: colors.ink }}>
+          <Text accessibilityLiveRegion="polite" style={{ fontSize: SIZE.bodyLarge, lineHeight: 25, color: colors.ink }}>
             {t('deleteAccount.done', { date: formatDate(colomboDay(eraseAfter), locale) })}
           </Text>
-          <Text style={{ fontSize: 15, lineHeight: 22, color: colors.muted }}>{t('deleteAccount.changeMind')}</Text>
+          <Text style={{ fontSize: SIZE.body, lineHeight: 22, color: colors.muted }}>{t('deleteAccount.changeMind')}</Text>
           <Button label={t('deleteAccount.doneOk')} onPress={() => router.replace('/')} />
         </View>
       </View>
@@ -57,7 +57,7 @@ export default function DeleteAccount() {
       <PageHeader title={t('deleteAccount.title')} />
       <ScrollView contentContainerStyle={styles.page}>
         {user.phone || user.email ? (
-          <Text style={{ fontSize: 15, color: colors.muted }}>{t('deleteAccount.signedInAs', { name: user.phone ?? user.email ?? '' })}</Text>
+          <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('deleteAccount.signedInAs', { name: user.phone ?? user.email ?? '' })}</Text>
         ) : null}
 
         <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.surface }]}>
@@ -66,11 +66,11 @@ export default function DeleteAccount() {
           </Text>
           {(['closed', 'erased', 'open', 'kept'] as const).map((step) => (
             <View key={step} style={styles.step}>
-              <Text style={{ fontSize: 15, color: colors.muted }}>•</Text>
-              <Text style={{ flex: 1, fontSize: 15, lineHeight: 22, color: colors.ink }}>{t(`deleteAccount.steps.${step}`)}</Text>
+              <Text style={{ fontSize: SIZE.body, color: colors.muted }}>•</Text>
+              <Text style={{ flex: 1, fontSize: SIZE.body, lineHeight: 22, color: colors.ink }}>{t(`deleteAccount.steps.${step}`)}</Text>
             </View>
           ))}
-          <Text style={{ fontSize: 15, lineHeight: 22, color: colors.muted }}>{t('deleteAccount.changeMind')}</Text>
+          <Text style={{ fontSize: SIZE.body, lineHeight: 22, color: colors.muted }}>{t('deleteAccount.changeMind')}</Text>
         </View>
 
         <Pressable
@@ -83,11 +83,11 @@ export default function DeleteAccount() {
           <View style={[styles.box, { borderColor: confirmed ? colors.danger : colors.border, backgroundColor: confirmed ? colors.danger : 'transparent' }]}>
             {confirmed ? <Text style={{ color: '#fff', fontWeight: '700' }}>✓</Text> : null}
           </View>
-          <Text style={{ flex: 1, fontSize: 15, lineHeight: 22, color: colors.ink }}>{t('deleteAccount.confirm')}</Text>
+          <Text style={{ flex: 1, fontSize: SIZE.body, lineHeight: 22, color: colors.ink }}>{t('deleteAccount.confirm')}</Text>
         </Pressable>
 
         {remove.error ? (
-          <Text accessibilityRole="alert" style={{ color: colors.danger, fontSize: 15 }}>
+          <Text accessibilityRole="alert" style={{ color: colors.danger, fontSize: SIZE.body }}>
             {remove.error instanceof ApiError && remove.error.message ? remove.error.message : t('deleteAccount.error')}
           </Text>
         ) : null}
@@ -105,7 +105,7 @@ export default function DeleteAccount() {
 
 const styles = StyleSheet.create({
   page: { padding: 20, paddingBottom: 40, gap: 16 },
-  section: { fontSize: 18, fontWeight: '700' },
+  section: { fontSize: SIZE.button, fontWeight: '700' },
   card: { borderWidth: 1, borderRadius: 14, padding: 16, gap: 10 },
   step: { flexDirection: 'row', gap: 8 },
   confirm: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', minHeight: 44 },

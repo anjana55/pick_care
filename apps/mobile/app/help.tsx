@@ -7,7 +7,7 @@ import { helpPhrase, helpSegments, helpTopicText, searchHelpTopics, type HelpLoc
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { PageHeader } from '@/ui/PageHeader';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { fontFamilyFor } from '@/ui/fonts';
 import { LANGUAGE_NAMES } from '@/ui/LanguagePicker';
 import { Card, tint } from '@/ui/visual';
@@ -50,10 +50,10 @@ function TopicRow({ def, onOpen, sources, locale }: { def: HelpTopicDef; onOpen:
       style={({ pressed }) => [styles.row, { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.85 : 1 }]}
     >
       <View style={{ flex: 1, gap: 2 }}>
-        <Text lang={locale} style={{ fontSize: 18, lineHeight: 24, fontWeight: '700', color: colors.ink }}>
+        <Text lang={locale} style={{ fontSize: SIZE.button, lineHeight: 24, fontWeight: '700', color: colors.ink }}>
           {text.title}
         </Text>
-        <Text lang={locale} style={{ fontSize: 15, lineHeight: 21, color: colors.muted }}>
+        <Text lang={locale} style={{ fontSize: SIZE.body, lineHeight: 21, color: colors.muted }}>
           {text.summary}
         </Text>
       </View>
@@ -114,7 +114,7 @@ export default function HelpScreen() {
           ))}
         </View>
       ) : (
-        <Text lang={locale} style={{ fontSize: 17, lineHeight: 24, color: colors.muted }}>
+        <Text lang={locale} style={{ fontSize: SIZE.bodyLarge, lineHeight: 24, color: colors.muted }}>
           {p('noResults')}
         </Text>
       );
@@ -126,10 +126,10 @@ export default function HelpScreen() {
       return (
         <View style={{ gap: 18 }}>
           <View style={{ gap: 6 }}>
-            <Text lang={locale} accessibilityRole="header" style={{ fontSize: 24, lineHeight: 31, fontWeight: '800', color: colors.ink }}>
+            <Text lang={locale} accessibilityRole="header" style={{ fontSize: SIZE.title, lineHeight: 30, fontWeight: '800', color: colors.ink }}>
               {text.title}
             </Text>
-            <Text lang={locale} style={{ fontSize: 17, lineHeight: 24, color: colors.muted }}>
+            <Text lang={locale} style={{ fontSize: SIZE.bodyLarge, lineHeight: 24, color: colors.muted }}>
               {text.summary}
             </Text>
           </View>
@@ -144,7 +144,7 @@ export default function HelpScreen() {
                   <Callout n={i + 1} size={30} lang={locale} />
                 ) : (
                   <View style={[styles.number, { backgroundColor: tint(colors.ink, 0.08) }]}>
-                    <Text lang={locale} style={{ fontSize: 15, fontWeight: '800', color: colors.ink }}>
+                    <Text lang={locale} style={{ fontSize: SIZE.body, fontWeight: '800', color: colors.ink }}>
                       {i + 1}
                     </Text>
                   </View>
@@ -162,7 +162,7 @@ export default function HelpScreen() {
               </Text>
               {text.tips.map((tip, i) => (
                 <View key={i} style={{ flexDirection: 'row', gap: 8 }}>
-                  <Text style={{ fontSize: 17, color: colors.accent }}>•</Text>
+                  <Text style={{ fontSize: SIZE.bodyLarge, color: colors.accent }}>•</Text>
                   <View style={{ flex: 1 }}>
                     <RichText text={tip} sources={sources} locale={locale} size={16} />
                   </View>
@@ -186,7 +186,7 @@ export default function HelpScreen() {
             style={[styles.allButton, { borderColor: colors.border, backgroundColor: colors.surface }]}
           >
             <Ionicons name="list" size={22} color={colors.deep} />
-            <Text lang={locale} style={{ fontSize: 18, fontWeight: '700', color: colors.deep }}>
+            <Text lang={locale} style={{ fontSize: SIZE.button, fontWeight: '700', color: colors.deep }}>
               {p('allTopics')}
             </Text>
           </Pressable>
@@ -236,7 +236,7 @@ export default function HelpScreen() {
                   onPress={() => setLocale(code)}
                   style={[styles.chip, { borderColor: colors.surface, backgroundColor: selected ? colors.surface : 'rgba(0, 0, 0, 0.14)' }]}
                 >
-                  <Text lang={code} style={{ fontSize: 16, fontWeight: selected ? '800' : '600', color: selected ? colors.deep : colors.brandText }}>
+                  <Text lang={code} style={{ fontSize: SIZE.label, fontWeight: selected ? '800' : '600', color: selected ? colors.deep : colors.brandText }}>
                     {LANGUAGE_NAMES[code]}
                   </Text>
                 </Pressable>
@@ -256,7 +256,7 @@ export default function HelpScreen() {
               accessibilityLabel={p('search')}
               placeholderTextColor={colors.muted}
               returnKeyType="search"
-              style={{ flex: 1, fontSize: 18, minHeight: 48, color: colors.ink, fontFamily: fontFamilyFor(locale, false) }}
+              style={{ flex: 1, fontSize: SIZE.button, minHeight: 48, color: colors.ink, fontFamily: fontFamilyFor(locale, false) }}
             />
           </View>
           {body()}
@@ -271,7 +271,7 @@ const styles = StyleSheet.create({
   chip: { minHeight: 44, borderRadius: 22, borderWidth: 2, paddingHorizontal: 16, justifyContent: 'center' },
   search: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 14, paddingHorizontal: 14 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderRadius: 16, padding: 16, minHeight: 64 },
-  section: { fontSize: 19, lineHeight: 25, fontWeight: '800' },
+  section: { fontSize: SIZE.button, lineHeight: 25, fontWeight: '800' },
   number: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
   allButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 56, borderWidth: 1, borderRadius: 16 },
 });

@@ -5,7 +5,7 @@ import { webViewAvailable } from '@/care/PayhereSheet';
 import { MAPLIBRE, MAP_STYLE_URL } from '@/search/CaregiverMap';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 
 /**
  * The pin page: a map with a pin fixed in the middle. Moving the map moves
@@ -72,7 +72,7 @@ export function PinMap({
   }, [ready, goTo]);
 
   if (!webViewAvailable()) return null;
-  if (failed) return <Text style={{ fontSize: 14, color: colors.muted }}>{t('places.mapFailed')}</Text>;
+  if (failed) return <Text style={{ fontSize: SIZE.body, color: colors.muted }}>{t('places.mapFailed')}</Text>;
   const { WebView } = require('react-native-webview') as typeof import('react-native-webview');
   return (
     <View accessible={!onMove} accessibilityLabel={t('places.map')} style={[styles.map, { height, borderColor: colors.border }]}>

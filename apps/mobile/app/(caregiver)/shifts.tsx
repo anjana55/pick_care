@@ -3,7 +3,7 @@ import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, View } from 
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { EmptyState } from '@/ui/visual';
 import { PageHeader } from '@/ui/PageHeader';
 import { ShiftRow } from '@/ui/ShiftRow';
@@ -103,7 +103,7 @@ export default function Shifts() {
         </View>
 
         {sent ? (
-          <Text accessibilityLiveRegion="polite" style={{ fontSize: 14, color: colors.brand }}>
+          <Text accessibilityLiveRegion="polite" style={{ fontSize: SIZE.body, color: colors.brand }}>
             {t('issues.sent')}
           </Text>
         ) : null}
@@ -115,6 +115,6 @@ export default function Shifts() {
 
 const styles = StyleSheet.create({
   page: { padding: 20, gap: 12, paddingBottom: 40 },
-  title: { fontSize: 26, fontWeight: '700' },
+  title: { fontSize: SIZE.display, fontWeight: '700' },
   actions: { flexDirection: 'row', gap: 16, flexWrap: 'wrap' },
 });

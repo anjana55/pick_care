@@ -6,7 +6,7 @@ import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
 import { fontFamilyFor } from '@/ui/fonts';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { fmtDay, fmtTime, formatDate } from '@/ui/dates';
 import { useCareDay, useMarkCareItem, useSetCareReminders } from './bookings-api';
 import { HelpHint } from '@/help/HelpLinks';
@@ -42,18 +42,18 @@ export function TodaysCare() {
     <View style={[styles.box, { borderColor: colors.border, backgroundColor: colors.surface }]}>
       <View style={styles.dayRow}>
         <Pressable accessibilityRole="button" accessibilityLabel={t('carePlan.previousDay')} onPress={() => setDate(addDays(day, -1))} style={styles.arrow}>
-          <Text style={{ fontSize: 22, color: colors.brand }}>‹</Text>
+          <Text style={{ fontSize: SIZE.title, color: colors.brand }}>‹</Text>
         </Pressable>
         <Text accessibilityRole="header" style={[styles.title, { color: colors.ink }]}>
           {day === data.today ? t('carePlan.todayTitle') : t('carePlan.dayTitle', { date: formatDate(day, locale) })}
         </Text>
         <Pressable accessibilityRole="button" accessibilityLabel={t('carePlan.nextDay')} onPress={() => setDate(addDays(day, 1))} style={styles.arrow}>
-          <Text style={{ fontSize: 22, color: colors.brand }}>›</Text>
+          <Text style={{ fontSize: SIZE.title, color: colors.brand }}>›</Text>
         </Pressable>
         <HelpHint topic="tick-off-care" />
       </View>
       {day !== data.today ? <Button variant="link" label={t('carePlan.today')} onPress={() => setDate(null)} /> : null}
-      <Text style={{ fontSize: 15, lineHeight: 22, color: colors.muted }}>{t('carePlan.intro')}</Text>
+      <Text style={{ fontSize: SIZE.body, lineHeight: 22, color: colors.muted }}>{t('carePlan.intro')}</Text>
 
       {open > 0 ? (
         <Text accessibilityLiveRegion="polite" style={[styles.left, { color: colors.ink, borderColor: colors.brand }]}>
@@ -68,8 +68,8 @@ export function TodaysCare() {
 
       <View style={[styles.reminders, { borderColor: colors.border }]}>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={{ fontSize: 15, color: colors.ink }}>{t('carePlan.reminders')}</Text>
-          <Text style={{ fontSize: 13, color: colors.muted }}>{t('carePlan.remindersHint')}</Text>
+          <Text style={{ fontSize: SIZE.body, color: colors.ink }}>{t('carePlan.reminders')}</Text>
+          <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>{t('carePlan.remindersHint')}</Text>
         </View>
         <Switch
           accessibilityLabel={t('carePlan.reminders')}
@@ -94,11 +94,11 @@ function ShiftChecklist({ shift: s, date }: { shift: CareChecklistShift; date: s
         <Text style={{ fontWeight: '700', color: colors.ink }}>
           {fmtTime(s.startsAt)}–{fmtTime(s.endsAt)}
         </Text>
-        <Text style={{ fontSize: 13, color: colors.muted }}>
+        <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>
           {s.bookingReference}
           {s.isCover ? ` ${t('account.bookings.cover')}` : ''}
         </Text>
-        <Text style={{ fontSize: 13, color: colors.muted, width: '100%' }}>
+        <Text style={{ fontSize: SIZE.caption, color: colors.muted, width: '100%' }}>
           {s.locked ? t('carePlan.closed') : s.canMark ? t('carePlan.openUntil', { day: closesOn }) : t('carePlan.notStarted')}
         </Text>
       </View>
@@ -149,13 +149,13 @@ function ChecklistItem({ shift, item: i, date }: { shift: CareChecklistShift; it
   return (
     <View style={[styles.item, { borderColor: colors.border }]}>
       <View style={{ gap: 2 }}>
-        <Text style={{ fontSize: 13, color: colors.muted }}>{when}</Text>
-        <Text style={{ fontSize: 16, fontWeight: '600', color: colors.ink }}>
+        <Text style={{ fontSize: SIZE.caption, color: colors.muted }}>{when}</Text>
+        <Text style={{ fontSize: SIZE.label, fontWeight: '600', color: colors.ink }}>
           {i.title}
-          {i.isCritical ? <Text style={{ fontSize: 13, fontWeight: '700', color: colors.danger }}>{`  ⚠ ${t('carePlan.important')}`}</Text> : null}
+          {i.isCritical ? <Text style={{ fontSize: SIZE.caption, fontWeight: '700', color: colors.danger }}>{`  ⚠ ${t('carePlan.important')}`}</Text> : null}
         </Text>
-        {i.instructions ? <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{i.instructions}</Text> : null}
-        {i.status === 'NOT_DONE' && i.reason && !reasonOpen ? <Text style={{ fontSize: 14, color: colors.muted }}>“{i.reason}”</Text> : null}
+        {i.instructions ? <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>{i.instructions}</Text> : null}
+        {i.status === 'NOT_DONE' && i.reason && !reasonOpen ? <Text style={{ fontSize: SIZE.body, color: colors.muted }}>“{i.reason}”</Text> : null}
       </View>
 
       {shift.canMark ? (
@@ -186,7 +186,7 @@ function ChecklistItem({ shift, item: i, date }: { shift: CareChecklistShift; it
       ) : null}
 
       {mark.isError ? (
-        <Text accessibilityRole="alert" style={{ fontSize: 14, color: colors.danger }}>
+        <Text accessibilityRole="alert" style={{ fontSize: SIZE.body, color: colors.danger }}>
           {mark.error instanceof ApiError && mark.error.message ? mark.error.message : t('care.actionError')}
         </Text>
       ) : null}
@@ -206,19 +206,19 @@ const styles = StyleSheet.create({
   box: { borderWidth: 1, borderRadius: 14, padding: 16, gap: 12, marginBottom: 20 },
   dayRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   arrow: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  title: { flex: 1, fontSize: 19, fontWeight: '700', textAlign: 'center' },
-  left: { borderLeftWidth: 4, paddingLeft: 10, paddingVertical: 4, fontSize: 15, fontWeight: '600' },
+  title: { flex: 1, fontSize: SIZE.button, fontWeight: '700', textAlign: 'center' },
+  left: { borderLeftWidth: 4, paddingLeft: 10, paddingVertical: 4, fontSize: SIZE.body, fontWeight: '600' },
   shift: { borderWidth: 1, borderRadius: 10, overflow: 'hidden' },
   shiftHead: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, padding: 10, alignItems: 'center' },
-  notes: { padding: 10, fontSize: 15, lineHeight: 22, borderTopWidth: StyleSheet.hairlineWidth },
+  notes: { padding: 10, fontSize: SIZE.body, lineHeight: 22, borderTopWidth: StyleSheet.hairlineWidth },
   item: { padding: 12, gap: 10, borderTopWidth: StyleSheet.hairlineWidth },
   choices: { flexDirection: 'row', gap: 10 },
   choice: { flex: 1, minHeight: 48, borderWidth: 1, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   reason: { gap: 8 },
-  input: { minHeight: 48, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, fontSize: 16 },
+  input: { minHeight: 48, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, fontSize: SIZE.label },
   outcome: {
     alignSelf: 'flex-start',
-    fontSize: 13,
+    fontSize: SIZE.caption,
     fontWeight: '600',
     borderWidth: 1,
     borderRadius: 12,

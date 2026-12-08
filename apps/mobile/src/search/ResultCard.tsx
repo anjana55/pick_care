@@ -3,7 +3,7 @@ import { config } from '@/config';
 import type { PublicCaregiverSummary } from '@care-platform/shared';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { RatingLine } from '@/reviews/Stars';
 import { Pill, tint } from '@/ui/visual';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -109,15 +109,15 @@ export function ResultCard({ caregiver, onOpen }: { caregiver: PublicCaregiverSu
       ) : null}
       {caregiver.aiReason ? (
         <View style={[styles.reason, { backgroundColor: tint(colors.accent, 0.07) }]}>
-          <Text style={{ fontSize: 13, fontWeight: '700', color: colors.accent }}>{t('results.aiReason')}</Text>
-          <Text style={{ fontSize: 15, lineHeight: 22, color: colors.ink }}>{caregiver.aiReason}</Text>
+          <Text style={{ fontSize: SIZE.caption, fontWeight: '700', color: colors.accent }}>{t('results.aiReason')}</Text>
+          <Text style={{ fontSize: SIZE.body, lineHeight: 22, color: colors.ink }}>{caregiver.aiReason}</Text>
         </View>
       ) : null}
       {caregiver.matchReasons?.length ? (
         <View style={[styles.reason, { backgroundColor: tint(colors.brand, 0.06) }]}>
-          <Text style={{ fontSize: 13, fontWeight: '700', color: colors.muted }}>{t('results.whyThisMatches')}</Text>
+          <Text style={{ fontSize: SIZE.caption, fontWeight: '700', color: colors.muted }}>{t('results.whyThisMatches')}</Text>
           {caregiver.matchReasons.map((r, i) => (
-            <Text key={i} style={{ fontSize: 15, lineHeight: 22, color: colors.ink }}>
+            <Text key={i} style={{ fontSize: SIZE.body, lineHeight: 22, color: colors.ink }}>
               • {r}
             </Text>
           ))}
@@ -157,13 +157,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  id: { fontSize: 12, fontWeight: '600', letterSpacing: 0.5, textTransform: 'uppercase' },
+  id: { fontSize: SIZE.caption, fontWeight: '600', letterSpacing: 0.5, textTransform: 'uppercase' },
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  headline: { fontSize: 17, fontWeight: '700' },
+  headline: { fontSize: SIZE.bodyLarge, fontWeight: '700' },
   infoRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
-  line: { fontSize: 15, lineHeight: 22 },
+  line: { fontSize: SIZE.body, lineHeight: 22 },
   skills: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 2 },
-  skill: { fontSize: 13, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 12, overflow: 'hidden' },
+  skill: { fontSize: SIZE.caption, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 12, overflow: 'hidden' },
   reason: { borderRadius: 12, padding: 12, gap: 2, marginTop: 4 },
   openRow: {
     flexDirection: 'row',
@@ -173,5 +173,5 @@ const styles = StyleSheet.create({
     paddingTop: 10,
     marginTop: 4,
   },
-  open: { fontSize: 16, fontWeight: '700' },
+  open: { fontSize: SIZE.label, fontWeight: '700' },
 });

@@ -19,7 +19,7 @@ import { useColors } from '@/theme';
 import { fontFamilyFor } from '@/ui/fonts';
 import { Button } from '@/ui/controls';
 import { Chips, SelectField } from '@/ui/choices';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { searchApi, useDistricts } from './api';
 
 type Entry =
@@ -175,7 +175,7 @@ export function AiSearchPanel({
           maxLength={AI_FIRST_MAX}
           style={[...inputStyle, styles.first]}
         />
-        <Text style={{ fontSize: 13, fontStyle: 'italic', color: colors.muted }}>{t('aiSearch.example')}</Text>
+        <Text style={{ fontSize: SIZE.caption, fontStyle: 'italic', color: colors.muted }}>{t('aiSearch.example')}</Text>
         <Button label={t('aiSearch.findCaregivers')} onPress={() => say(draft)} disabled={draft.trim().length < 2} />
       </View>
     );
@@ -200,7 +200,7 @@ export function AiSearchPanel({
             <View key={i} style={[styles.bubble, styles.theirs, { borderColor: colors.border, backgroundColor: colors.surface }]}>
               {isLast && lines.length ? (
                 <View style={{ gap: 4 }}>
-                  <Text style={{ fontSize: 13, fontWeight: '700', color: colors.muted }}>{t('aiSearch.extractedTitle')}</Text>
+                  <Text style={{ fontSize: SIZE.caption, fontWeight: '700', color: colors.muted }}>{t('aiSearch.extractedTitle')}</Text>
                   <View style={styles.understood}>
                     {lines.map((line, j) => (
                       <Text key={j} style={[styles.chip, { borderColor: colors.border, color: colors.ink }]}>
@@ -212,19 +212,21 @@ export function AiSearchPanel({
               ) : null}
               {entry.kind === 'ask-care-type' ? (
                 <>
-                  <Text style={{ color: colors.ink, fontSize: 15, lineHeight: 22 }}>{t('aiSearch.askCareType')}</Text>
+                  <Text style={{ color: colors.ink, fontSize: SIZE.body, lineHeight: 22 }}>{t('aiSearch.askCareType')}</Text>
                   {isLast ? (
                     <Chips choices={careTypeValues.map((v) => ({ value: v, label: t(`careTypes.${v}`) }))} selected={[]} onToggle={pickCareType} />
                   ) : null}
                 </>
               ) : entry.kind === 'ask-location' ? (
-                <Text style={{ color: colors.ink, fontSize: 15, lineHeight: 22 }}>
+                <Text style={{ color: colors.ink, fontSize: SIZE.body, lineHeight: 22 }}>
                   {entry.retry ? t('aiSearch.askLocationRetry') : entry.understoodNothing ? t('aiSearch.askLocationEmpty') : t('aiSearch.askLocation')}
                 </Text>
               ) : (
                 <>
-                  <Text style={{ color: colors.ink, fontSize: 15, lineHeight: 22 }}>{t('aiSearch.showingMatches')}</Text>
-                  {isLast && entry.suggestMore ? <Text style={{ color: colors.muted, fontSize: 15, lineHeight: 22 }}>{t('aiSearch.suggestMore')}</Text> : null}
+                  <Text style={{ color: colors.ink, fontSize: SIZE.body, lineHeight: 22 }}>{t('aiSearch.showingMatches')}</Text>
+                  {isLast && entry.suggestMore ? (
+                    <Text style={{ color: colors.muted, fontSize: SIZE.body, lineHeight: 22 }}>{t('aiSearch.suggestMore')}</Text>
+                  ) : null}
                 </>
               )}
             </View>
@@ -240,7 +242,7 @@ export function AiSearchPanel({
 
       {extract.isError ? (
         <View accessibilityRole="alert" style={{ gap: 4 }}>
-          <Text style={{ color: colors.danger, fontSize: 15 }}>{unavailable ? t('aiSearch.unavailable') : t('aiSearch.failed')}</Text>
+          <Text style={{ color: colors.danger, fontSize: SIZE.body }}>{unavailable ? t('aiSearch.unavailable') : t('aiSearch.failed')}</Text>
           <Button variant="link" label={t('aiSearch.useNormalSearch')} onPress={onUseNormalSearch} />
         </View>
       ) : null}
@@ -278,15 +280,15 @@ export function AiSearchPanel({
 
 const styles = StyleSheet.create({
   panel: { gap: 12 },
-  label: { fontSize: 15, fontWeight: '600' },
-  input: { minHeight: 52, borderWidth: 1, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10, fontSize: 17 },
+  label: { fontSize: SIZE.body, fontWeight: '600' },
+  input: { minHeight: 52, borderWidth: 1, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10, fontSize: SIZE.bodyLarge },
   first: { minHeight: 120, textAlignVertical: 'top' },
   conversation: { gap: 10 },
-  bubble: { maxWidth: '88%', borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10, fontSize: 15, lineHeight: 22, overflow: 'hidden' },
+  bubble: { maxWidth: '88%', borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10, fontSize: SIZE.body, lineHeight: 22, overflow: 'hidden' },
   mine: { alignSelf: 'flex-end', borderBottomRightRadius: 4 },
   theirs: { alignSelf: 'flex-start', borderWidth: 1, borderTopLeftRadius: 4, gap: 8 },
   understood: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  chip: { fontSize: 13, borderWidth: 1, borderRadius: 12, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  chip: { fontSize: SIZE.caption, borderWidth: 1, borderRadius: 12, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
   pending: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   reply: { flexDirection: 'row', gap: 8, alignItems: 'center' },
 });

@@ -4,7 +4,7 @@ import type { Tokens } from '@care-platform/shared';
 import { useTranslation } from '@/i18n';
 import { useColors } from '@/theme';
 import { Button } from '@/ui/controls';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { phoneSocialDeps, signInWithProvider, useSocialProviders, type SocialDeps, type SocialProvider } from './social';
 import type { Side } from './sides';
 
@@ -72,7 +72,7 @@ export function SocialButtons({
       ))}
       {error ? (
         <View style={{ gap: 4 }}>
-          <Text accessibilityRole="alert" style={{ color: colors.danger, fontSize: 15, lineHeight: 22 }}>
+          <Text accessibilityRole="alert" style={{ color: colors.danger, fontSize: SIZE.body, lineHeight: 22 }}>
             {t(MESSAGES[error.code]?.(side) ?? 'signIn.social.errors.generic')}
           </Text>
           {error.code === 'wrong_portal' ? (
@@ -82,7 +82,7 @@ export function SocialButtons({
       ) : null}
       <View style={styles.or} accessibilityRole="none">
         <View style={[styles.line, { backgroundColor: colors.border }]} />
-        <Text style={{ color: colors.muted, fontSize: 14 }}>{t('signIn.social.orEmail')}</Text>
+        <Text style={{ color: colors.muted, fontSize: SIZE.body }}>{t('signIn.social.orEmail')}</Text>
         <View style={[styles.line, { backgroundColor: colors.border }]} />
       </View>
     </View>

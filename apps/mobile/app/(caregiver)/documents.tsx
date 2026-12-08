@@ -28,7 +28,7 @@ import { Chips, SelectField } from '@/ui/choices';
 import { DateField } from '@/ui/Calendar';
 import { Button } from '@/ui/controls';
 import { formatDate } from '@/ui/dates';
-import { Text } from '@/ui/Text';
+import { Text, SIZE } from '@/ui/Text';
 import { PageHeader } from '@/ui/PageHeader';
 import { useMarkPathsRead } from '@/notifications/api';
 
@@ -165,7 +165,7 @@ export default function Documents() {
                 >
                   ✓
                 </Text>
-                <Text style={{ flex: 1, fontSize: 15, color: done ? colors.ink : colors.muted }}>{t(`portal.documents.core.${item.label}`)}</Text>
+                <Text style={{ flex: 1, fontSize: SIZE.body, color: done ? colors.ink : colors.muted }}>{t(`portal.documents.core.${item.label}`)}</Text>
               </View>
             );
           })}
@@ -206,8 +206,8 @@ export default function Documents() {
             <Button variant="secondary" icon="camera-outline" label={t('portal.documents.takePhoto')} onPress={() => void pick(takePhoto)} />
             <Button variant="secondary" icon="images-outline" label={t('portal.documents.choosePhoto')} onPress={() => void pick(choosePhoto)} />
             <Button variant="secondary" icon="folder-open-outline" label={t('portal.documents.chooseFile')} onPress={() => void pick(chooseFile)} />
-            <Text style={{ fontSize: 13, lineHeight: 19, color: colors.muted }}>{t('portal.documents.photoTip')}</Text>
-            <Text style={{ fontSize: 13, lineHeight: 19, color: colors.muted }}>{t('portal.documents.fileHint')}</Text>
+            <Text style={{ fontSize: SIZE.caption, lineHeight: 19, color: colors.muted }}>{t('portal.documents.photoTip')}</Text>
+            <Text style={{ fontSize: SIZE.caption, lineHeight: 19, color: colors.muted }}>{t('portal.documents.fileHint')}</Text>
           </View>
 
           {file ? (
@@ -215,19 +215,19 @@ export default function Documents() {
               {file.mimeType.startsWith('image/') ? (
                 <Image source={{ uri: file.uri }} style={styles.thumb} resizeMode="cover" accessibilityIgnoresInvertColors />
               ) : null}
-              <Text style={{ flex: 1, fontSize: 14, color: colors.ink }}>
+              <Text style={{ flex: 1, fontSize: SIZE.body, color: colors.ink }}>
                 {t('portal.documents.selected', { name: file.name, size: file.size ? fileSize(file.size) : '' })}
               </Text>
             </View>
           ) : null}
 
           {error ? (
-            <Text accessibilityRole="alert" style={{ color: colors.danger, fontSize: 15 }}>
+            <Text accessibilityRole="alert" style={{ color: colors.danger, fontSize: SIZE.body }}>
               {error}
             </Text>
           ) : null}
           {notice ? (
-            <Text accessibilityLiveRegion="polite" style={{ color: colors.brand, fontSize: 15 }}>
+            <Text accessibilityLiveRegion="polite" style={{ color: colors.brand, fontSize: SIZE.body }}>
               {notice}
             </Text>
           ) : null}
@@ -246,11 +246,11 @@ export default function Documents() {
           </Text>
           {documents.isLoading ? <Text style={{ color: colors.muted }}>{t('common.loading')}</Text> : null}
           {documents.isError ? <Text style={{ color: colors.danger }}>{t('portal.loadError')}</Text> : null}
-          {documents.isSuccess && !list.length ? <Text style={{ color: colors.muted, fontSize: 15 }}>{t('portal.documents.none')}</Text> : null}
+          {documents.isSuccess && !list.length ? <Text style={{ color: colors.muted, fontSize: SIZE.body }}>{t('portal.documents.none')}</Text> : null}
           {list.map((doc) => (
             <View key={doc.id} style={[styles.doc, { borderTopColor: colors.border }]}>
               <View style={styles.docHead}>
-                <Text style={{ flex: 1, fontSize: 16, fontWeight: '600', color: colors.ink }}>{t(`portal.documents.types.${doc.documentType}`)}</Text>
+                <Text style={{ flex: 1, fontSize: SIZE.label, fontWeight: '600', color: colors.ink }}>{t(`portal.documents.types.${doc.documentType}`)}</Text>
                 <Text
                   style={[
                     styles.badge,
@@ -264,13 +264,13 @@ export default function Documents() {
                   {t(`portal.verification.${doc.verificationStatus}`)}
                 </Text>
               </View>
-              <Text numberOfLines={1} style={{ fontSize: 13, color: colors.muted }}>
+              <Text numberOfLines={1} style={{ fontSize: SIZE.caption, color: colors.muted }}>
                 {doc.originalFilename} · {fileSize(doc.sizeBytes)} · {formatDate(doc.createdAt, locale)}
               </Text>
               {doc.expiresOn ? (
                 <Text
                   style={{
-                    fontSize: 13,
+                    fontSize: SIZE.caption,
                     color: hasExpired(doc.expiresOn) ? colors.danger : colors.muted,
                     fontWeight: hasExpired(doc.expiresOn) ? '600' : '400',
                   }}
@@ -278,7 +278,9 @@ export default function Documents() {
                   {t('portal.documents.expires', { date: formatDate(doc.expiresOn, locale) })}
                 </Text>
               ) : null}
-              {doc.verificationStatus === 'REJECTED' ? <Text style={{ fontSize: 13, color: colors.danger }}>{t('portal.documents.rejectedHint')}</Text> : null}
+              {doc.verificationStatus === 'REJECTED' ? (
+                <Text style={{ fontSize: SIZE.caption, color: colors.danger }}>{t('portal.documents.rejectedHint')}</Text>
+              ) : null}
               <View style={styles.actions}>
                 <Button
                   variant="link"
@@ -299,16 +301,16 @@ export default function Documents() {
 
 const styles = StyleSheet.create({
   page: { padding: 20, paddingBottom: 40, gap: 16 },
-  title: { fontSize: 26, fontWeight: '700' },
-  section: { fontSize: 18, fontWeight: '700' },
-  label: { fontSize: 15, fontWeight: '600' },
+  title: { fontSize: SIZE.display, fontWeight: '700' },
+  section: { fontSize: SIZE.button, fontWeight: '700' },
+  label: { fontSize: SIZE.body, fontWeight: '600' },
   card: { borderWidth: 1, borderRadius: 14, padding: 16, gap: 14 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  tick: { width: 22, height: 22, borderRadius: 11, borderWidth: 1, textAlign: 'center', fontSize: 13, lineHeight: 20, overflow: 'hidden' },
+  tick: { width: 22, height: 22, borderRadius: 11, borderWidth: 1, textAlign: 'center', fontSize: SIZE.caption, lineHeight: 20, overflow: 'hidden' },
   picked: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 10, padding: 10 },
   thumb: { width: 64, height: 64, borderRadius: 6 },
   doc: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 12, gap: 4 },
   docHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
-  badge: { fontSize: 12, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  badge: { fontSize: SIZE.caption, fontWeight: '700', borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
   actions: { flexDirection: 'row', gap: 20 },
 });
