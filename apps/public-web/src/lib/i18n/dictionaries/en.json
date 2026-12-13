@@ -2858,5 +2858,21 @@
       "AREA": "Found the area. Zoom in and drag the pin onto the house.",
       "TOWN": "Found the town. Zoom in and drag the pin onto the house."
     }
+  },
+  "loginPanel": {
+    "caregiver": {
+      "badge": "For caregivers",
+      "title": "Your caregiver workspace",
+      "body": "Your shifts, care plans, documents and payouts, all in one place.",
+      "shifts": "Today's shifts",
+      "payouts": "Payouts"
+    },
+    "client": {
+      "badge": "For families",
+      "title": "Care for the people you love",
+      "body": "Find caregivers, follow your bookings and check each day's care plan.",
+      "saved": "Saved caregivers",
+      "carePlan": "Today's care plan"
+    }
   }
 }

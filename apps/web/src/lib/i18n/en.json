@@ -34,8 +34,8 @@
     "schedule": "Schedule"
   },
   "login": {
-    "title": "Sign in",
-    "subtitle": "Staff sign-in",
+    "title": "Staff sign-in",
+    "subtitle": "Use your work account.",
     "email": "Email",
     "password": "Password",
     "submit": "Sign in",
@@ -4739,5 +4739,14 @@
     "paused": "Paused - unpaid invoice",
     "draftBooking": "Draft booking",
     "rowCounts": "{shifts} shifts · {hours} h"
+  },
+  "loginPanel": {
+    "badge": "Staff",
+    "title": "Run the care operation",
+    "body": "Bookings, caregiver approvals, invoices and payouts, all in the staff console.",
+    "internal": "For office staff only. Caregivers and families have their own sign-in.",
+    "bookings": "Bookings",
+    "caregivers": "Caregivers",
+    "invoices": "Invoices"
   }
 }

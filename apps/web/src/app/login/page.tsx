@@ -7,6 +7,7 @@ import { ApiError } from '@/lib/api/client';
 import { Button } from '@/components/ui/button';
 import { Input, Label, RequiredLegend } from '@/components/ui/input';
 import { AuthHeader } from '@/components/layout/brand-mark';
+import { StaffLoginSplit } from '@/components/layout/staff-login-panel';
 
 export default function LoginPage() {
   const { t } = useTranslation();
@@ -40,14 +41,14 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen flex-col bg-paper">
       <AuthHeader />
-      <div className="flex flex-1 items-center justify-center px-4 py-10">
-        <div className="w-full max-w-sm">
-          <div className="mb-8 text-center">
-            <h1 className="text-lg font-semibold text-ink">{t('login.title')}</h1>
-            <p className="text-sm text-muted">{t('login.subtitle')}</p>
+      <StaffLoginSplit>
+        <div>
+          <div className="mb-6">
+            <h1 className="text-2xl font-bold text-ink">{t('login.title')}</h1>
+            <p className="mt-1 text-sm text-muted">{t('login.subtitle')}</p>
           </div>
 
-          <form onSubmit={onSubmit} className="rounded-lg border border-border bg-white p-6">
+          <form onSubmit={onSubmit}>
             <RequiredLegend label={t('common.requiredField')} />
             <div className="mb-4">
               <Label htmlFor="email" required>
@@ -62,7 +63,7 @@ export default function LoginPage() {
               <Input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
             </div>
             {error && <p className="mb-4 text-sm text-danger">{error}</p>}
-            <Button type="submit" className="w-full" disabled={loading}>
+            <Button type="submit" size="lg" className="w-full bg-console hover:bg-console-line focus-visible:ring-console" disabled={loading}>
               {loading ? t('common.loading') : t('login.submit')}
             </Button>
           </form>
@@ -101,7 +102,7 @@ export default function LoginPage() {
             </p>
           </div>
         </div>
-      </div>
+      </StaffLoginSplit>
     </div>
   );
 }

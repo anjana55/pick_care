@@ -44,6 +44,16 @@ module.exports = {
           DEFAULT: '#A6402F', // 6.18:1 with white text
           light: '#F3DDD8',
         },
+        // The staff sign-in's own colour, so office staff - and anyone who lands
+        // there by mistake - can tell it from the caregiver (brand) and family
+        // (accent-light) sign-ins at a glance. A neutral dark slate rather than a
+        // Settings > Branding colour: it has to stay distinct from whatever brand
+        // and accent a white-label customer picks.
+        console: {
+          DEFAULT: '#1B2630', // 15.3:1 with white text
+          line: '#2C3B48', //    grid lines and tiles on the console panel
+          muted: '#C3CED6', //   secondary text on the console panel, 10.3:1
+        },
       },
       fontFamily: {
         // --font-sans: the typeface chosen in Settings > Branding, then Noto for Sinhala and Tamil.

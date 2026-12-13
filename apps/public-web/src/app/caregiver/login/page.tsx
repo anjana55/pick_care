@@ -14,6 +14,7 @@ import { Input, Label, RequiredLegend } from '@/components/ui/input';
 import { SocialLoginButtons } from '@/components/caregivers/social-login-buttons';
 import { takeReturnTo } from '@/lib/return-to';
 import { hardNavigate } from '@/lib/navigation';
+import { LoginSplit } from '@/components/auth/login-split';
 
 /**
  * Caregiver sign-in, the counterpart to /caregiver/signup.
@@ -60,11 +61,11 @@ export default function CaregiverLoginPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader audience="caregiver" maxWidth="sm" />
+      <SiteHeader audience="caregiver" maxWidth="5xl" />
 
-      <div className="flex flex-1 items-center justify-center px-4 py-10">
-        <div className="w-full max-w-sm rounded-lg border border-border bg-white p-8">
-          <h1 className="text-lg font-semibold text-ink">{t('caregiverLogin.title')}</h1>
+      <LoginSplit role="caregiver">
+        <div>
+          <h1 className="text-2xl font-bold text-ink">{t('caregiverLogin.title')}</h1>
           <p className="mt-1 text-sm text-muted">{t('caregiverLogin.subtitle')}</p>
 
           <div className="mt-6">
@@ -163,7 +164,7 @@ export default function CaregiverLoginPage() {
             </p>
           </div>
         </div>
-      </div>
+      </LoginSplit>
 
       <SiteFooter />
     </div>

@@ -13,6 +13,7 @@ import { useWhatsappConfig } from '@/lib/hooks/use-whatsapp-config';
 import { SocialLoginButtons } from '@/components/caregivers/social-login-buttons';
 import { Input, Label } from '@/components/ui/input';
 import { takeReturnTo } from '@/lib/return-to';
+import { LoginSplit } from '@/components/auth/login-split';
 
 interface LoginValues {
   email: string;
@@ -46,11 +47,11 @@ export default function LoginPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader maxWidth="sm" />
+      <SiteHeader maxWidth="5xl" />
 
-      <div className="flex flex-1 items-center justify-center px-4 py-10">
-        <div className="w-full max-w-sm rounded-lg border border-border bg-white p-8">
-          <h1 className="text-lg font-semibold text-ink">{t('login.title')}</h1>
+      <LoginSplit role="client">
+        <div>
+          <h1 className="text-2xl font-bold text-ink">{t('login.title')}</h1>
           <p className="mt-1 text-sm text-muted">{t('login.subtitle')}</p>
 
           <div className="mt-6">
@@ -90,7 +91,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full rounded-DEFAULT bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
+              className="w-full rounded-DEFAULT bg-accent px-4 py-2.5 text-sm font-semibold text-on-accent hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:opacity-60"
             >
               {isSubmitting ? '…' : t('login.submit')}
             </button>
@@ -132,7 +133,7 @@ export default function LoginPage() {
             </div>
           </form>
         </div>
-      </div>
+      </LoginSplit>
 
       <SiteFooter />
     </div>
