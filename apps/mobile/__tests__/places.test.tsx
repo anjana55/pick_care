@@ -20,6 +20,7 @@ describe('Check-in: "you\'re at the client\'s home"', () => {
   const shift: CaregiverShift = {
     id: 's-1',
     paused: false,
+    clientLocation: null,
     cantMake: null,
     startsAt: new Date(Date.now() + 10 * 60_000).toISOString(),
     endsAt: new Date(Date.now() + 8 * 3_600_000).toISOString(),

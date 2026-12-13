@@ -5,7 +5,7 @@
  * tags. Colors are copied from the apps' tailwind.config.js "brand" palette
  * so this looks like the same product, not a generic notification.
  */
-import { DEFAULT_EMAIL_BRAND, escapeHtml, type EmailBrand } from './brand';
+import { DEFAULT_EMAIL_BRAND, escapeHtml, type EmailBrand, emailHeaderRow } from './brand';
 
 const INK = '#1F2A24';
 const PAPER = '#FBF9F4';
@@ -48,9 +48,7 @@ export function verificationEmail(params: {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PAPER};padding:32px 16px;">
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border:1px solid ${BORDER};border-radius:10px;overflow:hidden;">
-        <tr><td style="background:${BRAND};padding:20px 28px;">
-          <span style="color:#ffffff;font-size:18px;font-weight:700;letter-spacing:-0.01em;">${NAME_HTML}</span>
-        </td></tr>
+        ${emailHeaderRow(brand)}
         <tr><td style="padding:28px 28px 8px;">
           <h1 style="margin:0 0 12px;font-size:20px;line-height:1.3;color:${INK};">Verify your email address</h1>
           <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:${INK};">${escapeHtml(intro)} Please confirm this is your email address to finish setting up your account.</p>

@@ -24,6 +24,7 @@ import { shortId } from '@/search/ResultCard';
 import { BookingReviews, PendingReviewsBanner } from '@/reviews/BookingReviews';
 import { useMarkPathsRead } from '@/notifications/api';
 import { OnTheWay } from '@/care/OnTheWay';
+import { ShareLocation } from '@/care/ShareLocation';
 
 /**
  * The client's bookings, as on the website: today's care checklist first, then
@@ -134,6 +135,7 @@ function BookingCard({ booking: b, reports }: { booking: ClientBooking; reports:
           <PayNow invoice={b.paymentHold} why={t('payNow.whyPaused')} />
         </View>
       ) : null}
+      <ShareLocation booking={b} />
       <Text style={[styles.label, { color: colors.muted, marginTop: 8 }]}>{t('account.bookings.shifts')}</Text>
       {b.shifts.length === 0 ? (
         <Text style={{ color: colors.muted }}>{t('account.bookings.noShifts')}</Text>

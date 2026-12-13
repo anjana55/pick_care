@@ -4,6 +4,7 @@ import { useTranslation } from '@/lib/i18n';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
   CareChecklistShift,
+  CareRecordInput,
   CareOfferDeclineReason,
   CareType,
   CaregiverCareOffer,
@@ -242,13 +243,23 @@ export function useShiftCheckOut() {
   });
 }
 
-/** The care plan for one of the caregiver's own shifts - read-only, from a day before it until its day ends. */
+/** The care plan for one of the caregiver's own shifts, from a day before it until its day ends; marked as they go once it starts. */
 export function useShiftCarePlan(shiftId: string | null) {
   const id = useCaregiverId();
   return useQuery({
     queryKey: ['portal', id, 'shift-care', shiftId],
     queryFn: () => api.get<CareChecklistShift>(`/me/shifts/${shiftId}/care`),
     enabled: Boolean(id && shiftId),
+  });
+}
+
+/** The caregiver marks an item on their shift's care plan Done or Not done (PUT /me/shifts/:id/care/records). */
+export function useMarkShiftCareItem(shiftId: string) {
+  const id = useCaregiverId();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Omit<CareRecordInput, 'shiftId'>) => api.put<CareChecklistShift>(`/me/shifts/${shiftId}/care/records`, { ...body, shiftId }),
+    onSuccess: (shift) => queryClient.setQueryData(['portal', id, 'shift-care', shiftId], shift),
   });
 }
 

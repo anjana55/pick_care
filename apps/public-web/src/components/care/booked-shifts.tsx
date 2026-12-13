@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { MapPin } from 'lucide-react';
+import { directionsUrl } from '@care-platform/shared';
 import { useTranslation } from '@/lib/i18n';
 import { useMyShiftIssues, useMyShifts, useReportShiftIssue } from '@/lib/hooks/use-caregiver-portal';
 import { ShiftList } from './shift-list';
@@ -12,7 +14,8 @@ import { CantMakeForm, CantMakeStatus, canSayCantMake } from './cant-make';
 /**
  * The caregiver's confirmed work, read-only: staff arrange bookings and any
  * change to them by phone. Shows where (by area) and which booking, never the
- * client's name or address - staff share those when they call.
+ * client's name. The address and map pin show only when the client has chosen
+ * to share their location, with a Directions link, for shifts still to come.
  *
  * Each shift that has started (or was cancelled) has "Something's not right?"
  * - times, whether it happened, or the pay - which goes to our team as a
@@ -54,6 +57,7 @@ export function BookedShifts() {
               <>
                 {s.bookingReference}
                 {s.area && ` · ${s.area}`}
+                {s.clientLocation && <ClientLocationLine location={s.clientLocation} />}
                 {s.paused ? (
                   <span className="block font-medium text-danger">{t('portal.shifts.paused')}</span>
                 ) : s.cantMake ? (
@@ -138,5 +142,27 @@ export function BookedShifts() {
         )}
       </div>
     </section>
+  );
+}
+
+/** The care address the client shared, and a Directions link (opens the phone's map app). */
+function ClientLocationLine({ location }: { location: NonNullable<import('@care-platform/shared').CaregiverShift['clientLocation']> }) {
+  const { t } = useTranslation();
+  const url = directionsUrl(location);
+  return (
+    <span className="mt-0.5 flex items-start gap-1 text-ink">
+      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" aria-hidden />
+      <span>
+        {location.address ?? location.label ?? t('portal.shifts.clientLocation.pinOnly')}
+        {url && (
+          <>
+            {' · '}
+            <a href={url} target="_blank" rel="noopener noreferrer" className="font-medium text-brand hover:underline">
+              {t('portal.shifts.clientLocation.directions')}
+            </a>
+          </>
+        )}
+      </span>
+    </span>
   );
 }

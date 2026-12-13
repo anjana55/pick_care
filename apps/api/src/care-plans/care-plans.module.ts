@@ -8,7 +8,7 @@ import { BookingCarePlanController, CarePlanTemplatesController, MyCareControlle
 
 /**
  * Care plans: the template library, each booking's plan, the client's daily
- * checklist, the caregiver's read-only view, and the midnight sweep.
+ * checklist, the caregiver's view (they mark items as they go), and the midnight sweep.
  */
 @Module({
   imports: [EmailModule, WhatsappModule],

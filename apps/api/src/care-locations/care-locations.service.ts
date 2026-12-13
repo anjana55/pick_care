@@ -1,6 +1,6 @@
 import { BadRequestException, ForbiddenException, Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { randomUUID as uuid } from 'crypto';
-import { and, asc, desc, eq, isNotNull, isNull } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, isNotNull, isNull } from 'drizzle-orm';
 import {
   CARE_LOCATIONS_MAX,
   CARE_LOCATION_LABEL_MAX,
@@ -11,6 +11,7 @@ import {
   type CareLocationInput,
   type CareLocationUpdate,
   type GeoPoint,
+  type SharedClientLocation,
 } from '@care-platform/shared';
 import { DRIZZLE, type Database } from '../database/database.module';
 import { bookingShifts, bookings, careLocations, patients } from '../database/schema';
@@ -215,6 +216,62 @@ export class CareLocationsService {
       suggestion: suggestion ? toCareLocation(suggestion) : null,
       options: confirmed.map(toCareLocation),
     };
+  }
+
+  /**
+   * The client shows (or stops showing) the caregivers on one of their
+   * bookings where the care is. Only on a confirmed booking: before that no
+   * caregiver is settled, and after it nobody needs to find the way.
+   */
+  async setSharing(bookingId: string, patientId: string, share: boolean): Promise<{ shared: boolean }> {
+    const [b] = await this.db
+      .select({ patientId: bookings.patientId, status: bookings.status, sharedAt: bookings.locationSharedAt })
+      .from(bookings)
+      .where(eq(bookings.id, bookingId))
+      .limit(1);
+    if (!b || b.patientId !== patientId) throw new NotFoundException('Booking not found');
+    if (share && b.status !== 'CONFIRMED') throw new BadRequestException('You can share your location once the booking is confirmed');
+    if (share !== Boolean(b.sharedAt)) {
+      await this.db
+        .update(bookings)
+        .set({ locationSharedAt: share ? new Date() : null, updatedAt: new Date() })
+        .where(eq(bookings.id, bookingId));
+    }
+    return { shared: share };
+  }
+
+  /**
+   * What each of these bookings' clients has chosen to share with their
+   * caregivers: the care address and the booking's place on the map (its own,
+   * else the client's default; confirmed places only). Bookings not shared are
+   * left out.
+   */
+  async sharedForCaregivers(bookingIds: string[]): Promise<Map<string, SharedClientLocation>> {
+    const out = new Map<string, SharedClientLocation>();
+    if (!bookingIds.length) return out;
+    const shared = await this.db
+      .select({ id: bookings.id, patientId: bookings.patientId, careLocationId: bookings.careLocationId, address: patients.careAddress })
+      .from(bookings)
+      .innerJoin(patients, eq(bookings.patientId, patients.id))
+      .where(and(inArray(bookings.id, [...new Set(bookingIds)]), isNotNull(bookings.locationSharedAt), eq(bookings.status, 'CONFIRMED')));
+    if (!shared.length) return out;
+    const places = await this.db
+      .select()
+      .from(careLocations)
+      .where(and(inArray(careLocations.patientId, [...new Set(shared.map((b) => b.patientId))]), isNotNull(careLocations.confirmedAt)));
+    for (const b of shared) {
+      const own = places.filter((p) => p.patientId === b.patientId);
+      const place = (b.careLocationId && own.find((p) => p.id === b.careLocationId)) || own.find((p) => p.isDefault) || null;
+      const address = b.address?.trim() || null;
+      if (!place && !address) continue; // nothing to share yet
+      out.set(b.id, {
+        label: place?.label ?? null,
+        address,
+        latitude: place ? Number(place.latitude) : null,
+        longitude: place ? Number(place.longitude) : null,
+      });
+    }
+    return out;
   }
 
   /** Point a booking at one of the client's places, or back to their default (null). */

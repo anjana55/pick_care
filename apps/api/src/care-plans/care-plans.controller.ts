@@ -139,7 +139,7 @@ export class BookingCarePlanController {
   }
 }
 
-/** The client's daily checklist, and the caregiver's read-only plan for a shift. */
+/** The client's daily checklist, and the caregiver's plan for a shift, which they mark as they go. */
 @ApiTags('care-plans')
 @ApiBearerAuth()
 @Controller('me')
@@ -169,5 +169,13 @@ export class MyCareController {
   @Roles('CAREGIVER')
   caregiverShift(@CurrentUser() user: AuthenticatedUser, @Param('id', ParseUUIDPipe) id: string, @Req() req: RequestWithLanguage) {
     return this.plans.caregiverShift(user, id, lang(req));
+  }
+
+  /** The caregiver marks an item Done or Not done as they go; the family can confirm or change it. */
+  @Put('shifts/:id/care/records')
+  @Roles('CAREGIVER')
+  @Audit({ action: 'CAREGIVER_MARK_CARE_ITEM', entityType: 'BookingShift' })
+  caregiverRecord(@CurrentUser() user: AuthenticatedUser, @Param('id', ParseUUIDPipe) id: string, @Body() dto: CareRecordDto, @Req() req: RequestWithLanguage) {
+    return this.plans.caregiverRecord(user, id, dto, lang(req));
   }
 }

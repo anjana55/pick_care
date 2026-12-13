@@ -42,6 +42,7 @@ const at = (ms: number) => new Date(Date.now() + ms).toISOString();
 const shift = (n: number, startsIn: number, over: Partial<CaregiverShift> = {}): CaregiverShift => ({
   id: `s-${n}`,
   paused: false,
+  clientLocation: null,
   cantMake: null,
   startsAt: at(startsIn),
   endsAt: at(startsIn + 8 * HOUR),

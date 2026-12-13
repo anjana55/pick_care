@@ -478,7 +478,7 @@ export class CarePlansService {
         shiftStatus: s.status,
         cutOffAt: cutOff.toISOString(),
         locked,
-        canMark: viewer === 'CLIENT' ? !locked && now >= s.startsAt : viewer === 'STAFF' ? now >= s.startsAt : false,
+        canMark: viewer === 'STAFF' ? now >= s.startsAt : !locked && now >= s.startsAt,
         isCover: s.caregiverId !== s.bookedCaregiverId,
         caregiverName: viewer === 'STAFF' ? s.caregiverName : null,
         planNotes: s.planNotes,
@@ -522,7 +522,8 @@ export class CarePlansService {
         notDone: items.filter((i) => i.status === 'NOT_DONE').length,
         auto: items.filter((i) => i.source === 'AUTO').length,
         open: items.filter((i) => i.status === null).length,
-        criticalNotConfirmed: items.filter((i) => i.isCritical && (i.status === 'NOT_DONE' || i.source === 'AUTO')).length,
+        // Not confirmed: nobody marked it (AUTO) or only the caregiver did, and the family hasn't checked it.
+        criticalNotConfirmed: items.filter((i) => i.isCritical && (i.status === 'NOT_DONE' || i.source === 'AUTO' || i.source === 'CAREGIVER')).length,
       },
     };
   }
@@ -636,7 +637,7 @@ export class CarePlansService {
 
   // --- the caregiver ------------------------------------------------------------------------
 
-  /** The plan for one of the caregiver's own shifts, from a day before it starts until its cut-off. Read-only. */
+  /** The plan for one of the caregiver's own shifts, from a day before it starts until its cut-off. They can mark items once it starts. */
   async caregiverShift(user: AuthenticatedUser, shiftId: string, locale: Locale): Promise<CareChecklistShift> {
     if (user.role !== 'CAREGIVER' || !user.caregiverId) throw new ForbiddenException('You do not have permission to perform this action');
     const [ctx] = await this.shiftContexts(and(eq(bookingShifts.id, shiftId), eq(bookingShifts.caregiverId, user.caregiverId)), 1);
@@ -646,6 +647,32 @@ export class CarePlansService {
       throw new ForbiddenException('The care plan is available from a day before the shift until the end of its day');
     }
     const [list] = await this.checklists([ctx], 'CAREGIVER', locale);
+    return list;
+  }
+
+  /**
+   * The caregiver marks one item Done or Not done on their own shift, from its
+   * start until its cut-off. The family has the last word: once the client
+   * (or staff) has marked an item, the caregiver can no longer change it.
+   */
+  async caregiverRecord(user: AuthenticatedUser, shiftId: string, dto: CareRecordDto, locale: Locale): Promise<CareChecklistShift> {
+    if (user.role !== 'CAREGIVER' || !user.caregiverId) throw new ForbiddenException('You do not have permission to perform this action');
+    if (dto.shiftId !== shiftId) throw new BadRequestException('That activity is not due on this shift');
+    const [ctx] = await this.shiftContexts(and(eq(bookingShifts.id, shiftId), eq(bookingShifts.caregiverId, user.caregiverId)), 1);
+    if (!ctx) throw new NotFoundException('No care plan for this shift');
+    const now = new Date();
+    if (now < ctx.startsAt) throw new BadRequestException('This shift has not started yet');
+    if (now >= careCutOff(ctx.endsAt)) throw new BadRequestException('This day is closed - report a problem if something is wrong');
+    const [existing] = await this.db
+      .select({ source: careActivityRecords.source, status: careActivityRecords.status })
+      .from(careActivityRecords)
+      .where(and(eq(careActivityRecords.shiftId, shiftId), eq(careActivityRecords.planActivityId, dto.activityId), eq(careActivityRecords.dueKey, dto.dueKey)))
+      .limit(1);
+    if (existing && existing.status !== 'VOID' && (existing.source === 'CLIENT' || existing.source === 'STAFF')) {
+      throw new ConflictException('The family has already marked this item');
+    }
+    await this.upsertRecord(ctx, dto, 'CAREGIVER', user);
+    const [list] = await this.checklists([ctx], 'CAREGIVER', locale, now);
     return list;
   }
 
@@ -710,13 +737,13 @@ export class CarePlansService {
 
   // --- attention -------------------------------------------------------------------------------
 
-  /** Critical items marked Not done, and critical items nobody confirmed, over the last 7 days. */
+  /** Critical items marked Not done, and critical items the family didn't confirm (auto-done or caregiver-only), over the last 7 days. */
   async attention(today = colomboToday()) {
     const since = addDays(today, -7);
     const rows = await this.db
       .select({
         notDone: sql<string>`SUM(CASE WHEN ${careActivityRecords.status} = 'NOT_DONE' THEN 1 ELSE 0 END)`,
-        auto: sql<string>`SUM(CASE WHEN ${careActivityRecords.status} = 'DONE' AND ${careActivityRecords.source} = 'AUTO' THEN 1 ELSE 0 END)`,
+        auto: sql<string>`SUM(CASE WHEN ${careActivityRecords.status} = 'DONE' AND ${careActivityRecords.source} IN ('AUTO', 'CAREGIVER') THEN 1 ELSE 0 END)`,
       })
       .from(careActivityRecords)
       .where(and(gte(careActivityRecords.dueDate, since), eq(careActivityRecords.isCritical, true)));

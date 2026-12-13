@@ -19,6 +19,17 @@ export function useMyBookings() {
   });
 }
 
+/** Show (or stop showing) the caregivers on a booking where the care is (PUT /me/bookings/:id/location-sharing). */
+export function useShareLocation() {
+  const client = useClient();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ bookingId, share }: { bookingId: string; share: boolean }) =>
+      api.put<{ shared: boolean }>(`/me/bookings/${bookingId}/location-sharing`, { share }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: key(client?.userId) }),
+  });
+}
+
 export function visitSoon(bookings: ClientBooking[] | undefined, now = Date.now()): boolean {
   return Boolean(
     bookings?.some((b) =>

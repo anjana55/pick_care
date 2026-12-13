@@ -3753,7 +3753,7 @@
       "history": "History ({count} earlier activities)",
       "ranUntil": "from {from} to {to}",
       "noActivities": "No activities on the plan.",
-      "startHint": "Set out what the caregiver does on each shift. The client ticks each item off; anything left unmarked by midnight counts as done.",
+      "startHint": "Set out what the caregiver does on each shift. The caregiver marks each item as they go and the client confirms or changes it; anything left unmarked by midnight counts as done.",
       "startFrom": "Start from",
       "blank": "A blank plan",
       "templates": "Templates",
@@ -3790,7 +3790,8 @@
       "reason": "Why? (required)",
       "source": {
         "CLIENT": "Marked by the client",
-        "STAFF": "Corrected by staff"
+        "STAFF": "Corrected by staff",
+        "CAREGIVER": "Marked by the caregiver"
       }
     },
     "reminder": {

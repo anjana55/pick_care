@@ -133,6 +133,16 @@ export function useMyBookings() {
   });
 }
 
+/** Show (or stop showing) the caregivers on a booking where the care is (PUT /me/bookings/:id/location-sharing). */
+export function useShareLocation() {
+  const invalidate = useInvalidateClient();
+  return useMutation({
+    mutationFn: ({ bookingId, share }: { bookingId: string; share: boolean }) =>
+      api.put<{ shared: boolean }>(`/me/bookings/${bookingId}/location-sharing`, { share }),
+    onSuccess: invalidate,
+  });
+}
+
 /** Draft bookings the office has asked this client to check (GET /me/booking-proposals). */
 export function useBookingProposals() {
   const client = useIsClient();

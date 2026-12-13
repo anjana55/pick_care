@@ -156,6 +156,13 @@ function ChecklistItem({ shift, item: i, date }: { shift: CareChecklistShift; it
         </Text>
         {i.instructions ? <Text style={{ fontSize: SIZE.body, lineHeight: 20, color: colors.muted }}>{i.instructions}</Text> : null}
         {i.status === 'NOT_DONE' && i.reason && !reasonOpen ? <Text style={{ fontSize: SIZE.body, color: colors.muted }}>“{i.reason}”</Text> : null}
+        {/* The caregiver marked it as they went: the family confirms (tap the same answer) or changes it. */}
+        {i.source === 'CAREGIVER' && i.status ? (
+          <Text style={{ fontSize: SIZE.body, fontWeight: '600', color: colors.ink }}>
+            {t(i.status === 'DONE' ? 'carePlan.caregiverMarkedDone' : 'carePlan.caregiverMarkedNotDone')}
+            {shift.canMark ? ` ${t('carePlan.confirmOrChange')}` : ''}
+          </Text>
+        ) : null}
       </View>
 
       {shift.canMark ? (
@@ -197,7 +204,17 @@ function ChecklistItem({ shift, item: i, date }: { shift: CareChecklistShift; it
 function Outcome({ item: i }: { item: CareChecklistItem }) {
   const { t } = useTranslation();
   const colors = useColors();
-  const key = !i.status ? 'open' : i.status === 'NOT_DONE' ? 'notDone' : i.source === 'AUTO' ? 'auto' : i.source === 'STAFF' ? 'staff' : 'done';
+  const key = !i.status
+    ? 'open'
+    : i.status === 'NOT_DONE'
+      ? 'notDone'
+      : i.source === 'AUTO'
+        ? 'auto'
+        : i.source === 'STAFF'
+          ? 'staff'
+          : i.source === 'CAREGIVER'
+            ? 'caregiver'
+            : 'done';
   const tone = key === 'notDone' ? colors.danger : key === 'open' || key === 'auto' ? colors.muted : colors.brand;
   return <Text style={[styles.outcome, { color: tone, borderColor: tone }]}>{t(`carePlan.outcome.${key}`)}</Text>;
 }

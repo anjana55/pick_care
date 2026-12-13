@@ -50,3 +50,38 @@ describe('notification texts', () => {
     expect(withBrand(cg.whatsappText, 'GY')).not.toContain('{brand}');
   });
 });
+
+describe('the logo in the email header', () => {
+  const logo = { cid: 'brand-logo@pickcare', width: 384, height: 96, onBrand: false };
+  const withLogo = emailBrand('Golden <Years> & Care', '#1A5FB4', logo);
+
+  it('heads every email with the inline logo, the company name as its alt text', () => {
+    for (const html of [
+      verificationEmail({ verificationUrl: 'https://x/v?t=1', audience: 'CAREGIVER', expiresInHours: 24, brand: withLogo }).html,
+      claimCodeEmail({ code: '123456', registrationNumber: 'CG-1', expiresInMinutes: 10, brand: withLogo }).html,
+      testEmail({ host: 'smtp.example', port: 587, deliveryEnabled: true, brand: withLogo }).html,
+      notificationEmail({ subject: 'Hi', blocks: [{ lang: 'en', heading: 'Hi', paragraphs: ['x'] }], brand: withLogo }).html,
+    ]) {
+      expect(html).toContain('src="cid:brand-logo@pickcare"');
+      expect(html).toContain('alt="Golden &lt;Years&gt; &amp; Care"');
+      // 40px high, width kept in proportion (384x96 -> 160x40).
+      expect(html).toContain('width="160"');
+    }
+  });
+
+  it('puts a normal logo on white and a reverse logo on the brand colour', () => {
+    const white = notificationEmail({ subject: 'Hi', blocks: [{ lang: 'en', heading: 'Hi', paragraphs: ['x'] }], brand: withLogo }).html;
+    expect(white).toContain('background:#ffffff;padding:18px 28px 14px;');
+    const reverse = notificationEmail({
+      subject: 'Hi',
+      blocks: [{ lang: 'en', heading: 'Hi', paragraphs: ['x'] }],
+      brand: emailBrand('Golden Years', '#1A5FB4', { ...logo, onBrand: true }),
+    }).html;
+    expect(reverse).toMatch(/<td style="background:#[0-9A-Fa-f]{6};padding:16px 28px;"><img src="cid:/);
+  });
+
+  it('keeps the name-only header without a logo', () => {
+    const html = notificationEmail({ subject: 'Hi', blocks: [{ lang: 'en', heading: 'Hi', paragraphs: ['x'] }], brand }).html;
+    expect(html).not.toContain('cid:');
+  });
+});
