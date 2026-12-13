@@ -248,6 +248,24 @@ describe('PublicSearchService location filtering', () => {
     expect(pool?.sql).toContain('1 = 0');
   });
 
+  describe('caregiver gender', () => {
+    const poolQuery = (queries: QueryLog[]) => queries.find((q) => q.sql.includes('from `caregivers`') && q.sql.includes('limit'));
+
+    it('only lists caregivers of the chosen gender', async () => {
+      const { db, queries } = stubDb(REFERENCE);
+      await serviceWith(db).search({ ...base, caregiverGenderPreference: 'FEMALE' } as SearchRequestDto);
+      const pool = poolQuery(queries);
+      expect(pool?.sql).toContain('`caregivers`.`gender` = ?');
+      expect(pool?.params).toContain('FEMALE');
+    });
+
+    it('does not filter by gender when any gender will do', async () => {
+      const { db, queries } = stubDb(REFERENCE);
+      await serviceWith(db).search({ ...base, caregiverGenderPreference: 'ANY' } as SearchRequestDto);
+      expect(poolQuery(queries)?.sql).not.toContain('`caregivers`.`gender` =');
+    });
+  });
+
   describe('choosing the origin', () => {
     const originOf = async (request: Partial<SearchRequestDto>) => {
       const { db } = stubDb(REFERENCE);

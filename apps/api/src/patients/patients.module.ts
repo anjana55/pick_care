@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { PatientsService } from './patients.service';
-import { PatientsController } from './patients.controller';
+import { MyCareNeedsController, PatientsController } from './patients.controller';
 import { WhatsappModule } from '../whatsapp/whatsapp.module';
 import { AuthModule } from '../auth/auth.module';
 import { AuditModule } from '../audit/audit.module';
@@ -12,7 +12,7 @@ import { AuditModule } from '../audit/audit.module';
   // locally-typed phone into E.164.
   imports: [WhatsappModule, AuthModule, AuditModule],
   providers: [PatientsService],
-  controllers: [PatientsController],
+  controllers: [PatientsController, MyCareNeedsController],
   exports: [PatientsService],
 })
 export class PatientsModule {}

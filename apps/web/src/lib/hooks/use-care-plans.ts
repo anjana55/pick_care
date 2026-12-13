@@ -80,6 +80,9 @@ export const useCreateCarePlan = (bookingId: string) =>
 export const useUpdateCarePlan = (bookingId: string) =>
   usePlanWrite(bookingId, (v: UpdateCarePlanInput) => api.put<CarePlanResponse>(`/bookings/${bookingId}/care-plan`, v));
 
+/** Deletes a plan nothing has been recorded against, so a new one can be started (e.g. from another template). */
+export const useDeleteCarePlan = (bookingId: string) => usePlanWrite(bookingId, () => api.delete<CarePlanResponse>(`/bookings/${bookingId}/care-plan`));
+
 export function useSaveCarePlanAsTemplate(bookingId: string) {
   const queryClient = useQueryClient();
   return useMutation({

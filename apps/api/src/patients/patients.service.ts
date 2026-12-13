@@ -23,6 +23,7 @@ import {
 import { PatientQueryDto } from './dto/patient-query.dto';
 import { UpdateStatusDto } from './dto/update-status.dto';
 import { UpdatePatientDto } from './dto/update-patient.dto';
+import { UpdateCareNeedsDto } from './dto/update-care-needs.dto';
 import { maskPhone } from '../common/utils/masking.util';
 import { normalizePhone } from '../common/utils/phone.util';
 import { resolveLocationRefs } from '../common/utils/location.util';
@@ -243,6 +244,67 @@ export class PatientsService {
 
   async findOne(id: string) {
     return this.findOrThrow(id);
+  }
+
+  /**
+   * A client's "Care needed" and "Where care is needed" details, as the client
+   * sees them on their own account (GET /me/care-needs). Only these fields:
+   * the staff detail view carries notes and identifiers a client should not
+   * be sent back.
+   */
+  async careNeeds(id: string) {
+    const [row] = await this.db
+      .select({
+        careNeeds: patients.careNeeds,
+        careSchedule: patients.careSchedule,
+        careStart: patients.careStart,
+        preferredCaregiverGender: patients.preferredCaregiverGender,
+        districtId: patients.districtId,
+        cityId: patients.cityId,
+        district: patients.district,
+        city: patients.city,
+        careAddress: patients.careAddress,
+      })
+      .from(patients)
+      .where(eq(patients.id, id))
+      .limit(1);
+    if (!row) throw new NotFoundException('Client not found');
+    return row;
+  }
+
+  /**
+   * Edit of "Care needed" / "Where care is needed", by the client themselves
+   * or by staff - one rule set for both (UpdateCareNeedsDto). Fields left out
+   * are untouched; a new location goes through resolveLocationRefs so the
+   * display caches never drift from the ids matching runs on.
+   */
+  async updateCareNeeds(id: string, dto: UpdateCareNeedsDto) {
+    await this.careNeeds(id); // 404 before any write
+
+    const updateData: Record<string, unknown> = {};
+    for (const key of ['careSchedule', 'careStart', 'preferredCaregiverGender'] as const) {
+      if (dto[key] !== undefined) updateData[key] = dto[key];
+    }
+    for (const key of ['careNeeds', 'careAddress'] as const) {
+      if (dto[key] === undefined) continue;
+      const value = dto[key]?.trim();
+      updateData[key] = value ? value : null;
+    }
+
+    const location = await resolveLocationRefs(this.db, dto);
+    if (location) {
+      updateData.districtId = location.districtId;
+      updateData.cityId = location.cityId;
+      updateData.district = location.district;
+      updateData.city = location.city;
+      updateData.province = location.province;
+      updateData.postalCode = location.postalCode;
+    }
+
+    if (Object.keys(updateData).length) {
+      updateData.updatedAt = new Date();
+      await this.db.update(patients).set(updateData).where(eq(patients.id, id));
+    }
   }
 
   /**

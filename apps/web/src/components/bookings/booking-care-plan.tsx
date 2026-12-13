@@ -2,11 +2,19 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { AlertTriangle, BookmarkPlus, ClipboardList, Pencil } from 'lucide-react';
+import { AlertTriangle, BookmarkPlus, ClipboardList, Pencil, Trash2 } from 'lucide-react';
 import { pickText, type CarePlanActivityView, type Locale } from '@care-platform/shared';
 import { useTranslation } from '@/lib/i18n/provider';
 import { ApiError } from '@/lib/api/client';
-import { useBookingCarePlan, useCarePlanTemplates, useCreateCarePlan, useSaveCarePlanAsTemplate, useUpdateCarePlan } from '@/lib/hooks/use-care-plans';
+import {
+  useBookingCarePlan,
+  useCarePlanTemplates,
+  useCreateCarePlan,
+  useDeleteCarePlan,
+  useSaveCarePlanAsTemplate,
+  useUpdateCarePlan,
+} from '@/lib/hooks/use-care-plans';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { fmtDate } from '@/lib/colombo-time';
 import { ActivityEditor, draftProblems, fromDraft, toDraft, whenText, type DraftActivity } from '@/components/care-plans/activity-editor';
 import { Button } from '@/components/ui/button';
@@ -25,6 +33,8 @@ export function BookingCarePlan({ bookingId, editable }: { bookingId: string; ed
   const { t, locale } = useTranslation();
   const { data, isLoading } = useBookingCarePlan(bookingId);
   const [editing, setEditing] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const remove = useDeleteCarePlan(bookingId);
 
   if (isLoading || !data) {
     return (
@@ -56,7 +66,35 @@ export function BookingCarePlan({ bookingId, editable }: { bookingId: string; ed
                 {t('carePlans.plan.edit')}
               </Button>
             )}
+            {editable && (
+              <Button
+                size="sm"
+                variant="ghost"
+                className="text-danger hover:bg-danger-light hover:text-danger"
+                disabled={!data.canDelete}
+                title={data.canDelete ? undefined : t('carePlans.plan.deleteBlocked')}
+                onClick={() => {
+                  remove.reset();
+                  setConfirmDelete(true);
+                }}
+              >
+                <Trash2 size={14} aria-hidden />
+                {t('carePlans.plan.delete')}
+              </Button>
+            )}
           </div>
+        )}
+        {confirmDelete && (
+          <ConfirmDialog
+            title={t('carePlans.plan.deleteTitle')}
+            message={t('carePlans.plan.deleteBody')}
+            confirmLabel={t('carePlans.plan.delete')}
+            tone="danger"
+            pending={remove.isPending}
+            error={remove.error ? errorText(remove.error, t('carePlans.plan.deleteFailed')) : null}
+            onConfirm={() => remove.mutate(undefined, { onSuccess: () => setConfirmDelete(false) })}
+            onCancel={() => setConfirmDelete(false)}
+          />
         )}
       </CardHeader>
       <CardContent>

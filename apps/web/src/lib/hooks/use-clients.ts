@@ -113,6 +113,28 @@ export function useUpdateClient(id: string) {
   });
 }
 
+/** The body of PATCH /patients/:id/care-needs ("Care needed" / "Where care is needed"). Omitted fields are untouched. */
+export interface ClientCareNeedsValues {
+  careNeeds?: string | null;
+  careSchedule?: NonNullable<Client['careSchedule']>;
+  careStart?: NonNullable<Client['careStart']>;
+  preferredCaregiverGender?: NonNullable<Client['preferredCaregiverGender']>;
+  districtId?: number;
+  cityId?: number;
+  careAddress?: string | null;
+}
+
+export function useUpdateClientCareNeeds(id: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: ClientCareNeedsValues) => api.patch<Client>(`/patients/${id}/care-needs`, data),
+    onSuccess: (client) => {
+      queryClient.setQueryData(['client', id], client);
+      queryClient.invalidateQueries({ queryKey: ['clients'] });
+    },
+  });
+}
+
 /** Admin-only: flips the login account's active flag (ADMIN gating is
  * enforced server-side by @Roles('ADMIN') on PATCH /patients/:id/active). */
 export function useSetClientActive(id: string) {

@@ -312,6 +312,12 @@ export class PublicSearchService {
         );
     }
 
+    // A chosen caregiver gender is a hard filter, not a ranking nudge: asking
+    // for a female caregiver must not list men further down the page.
+    if (request.caregiverGenderPreference === 'MALE' || request.caregiverGenderPreference === 'FEMALE') {
+      conditions.push(eq(caregivers.gender, request.caregiverGenderPreference));
+    }
+
     if (request.mandatorySkillIds?.length) {
       const matches = await this.caregiverIdsWithAllSkills(request.mandatorySkillIds);
       conditions.push(matches.length ? inArray(caregivers.id, matches) : NONE);

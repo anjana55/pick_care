@@ -101,7 +101,7 @@ export function FinderPage({ variant = 'find', children }: FinderPageProps = {})
    * Runs a search and keeps what it says about the care needed, so a sign-up
    * started from these results can be pre-filled instead of asking again.
    */
-  function search(next: SearchRequest, aiQuery?: string, options: { refined?: boolean } = {}) {
+  function search(next: SearchRequest, aiQuery?: string, options: { refined?: boolean; reveal?: boolean } = {}) {
     next = withDeviceOrigin(next, here, previewRadius);
     const ids = [...(next.mandatorySkillIds ?? []), ...(next.optionalSkillIds ?? [])];
     const skillNames = [...new Set(ids)].map((id) => skills.find((s) => s.id === id)?.name).filter((n): n is string => Boolean(n));
@@ -112,6 +112,10 @@ export function FinderPage({ variant = 'find', children }: FinderPageProps = {})
     setShownOnMap(null);
     device.clearError();
     setRequest(next);
+    // Pressed from a search button: once the answer is in, bring it into view
+    // so the press visibly did something - even when the results (or the
+    // error) land below the fold, or the same search comes straight from cache.
+    if (options.reveal) setRevealCount((n) => n + 1);
   }
 
   function clearSearch() {
@@ -124,7 +128,14 @@ export function FinderPage({ variant = 'find', children }: FinderPageProps = {})
   const client = useIsClient();
   const { data: profileOrigin } = useClientSearchOrigin(client?.patientId ?? null);
   const effectiveRequest = useMemo(() => (request ? withProfileOrigin(request, profileOrigin?.cityId) : null), [request, profileOrigin?.cityId]);
-  const { data, isLoading, isError, refetch } = useCaregiverSearch(effectiveRequest, aiEnabled ? aiQuery : undefined);
+  const { data, isLoading, isFetching, isError, refetch } = useCaregiverSearch(effectiveRequest, aiEnabled ? aiQuery : undefined);
+
+  // Bumped by every search started from a button; see search().
+  const [revealCount, setRevealCount] = useState(0);
+  useEffect(() => {
+    if (revealCount === 0 || isFetching) return;
+    resultsRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+  }, [revealCount, isFetching]);
 
   // The caregiver whose home and service area are drawn on the map.
   const [shownOnMap, setShownOnMap] = useState<string | null>(null);
@@ -272,7 +283,7 @@ export function FinderPage({ variant = 'find', children }: FinderPageProps = {})
                     {showAi ? (
                       <AiSearchPanel
                         key={formKey}
-                        onSearch={(next, query) => search(next, query)}
+                        onSearch={(next, query) => search(next, query, { reveal: true })}
                         onUseNormalSearch={() => setChosenMode('normal')}
                         onAdjustFilters={scrollToRefine}
                         onReset={clearSearch}
@@ -281,7 +292,13 @@ export function FinderPage({ variant = 'find', children }: FinderPageProps = {})
                         initialRequest={aiQuery && request ? request : undefined}
                       />
                     ) : (
-                      <NormalSearchForm key={formKey} compact onSubmit={(next) => search(next)} initialValues={formKey > 0 && request ? request : undefined} />
+                      <NormalSearchForm
+                        key={formKey}
+                        compact
+                        searching={isFetching}
+                        onSubmit={(next) => search(next, undefined, { reveal: true })}
+                        initialValues={formKey > 0 && request ? request : undefined}
+                      />
                     )}
                   </div>
                 </>
@@ -322,10 +339,8 @@ export function FinderPage({ variant = 'find', children }: FinderPageProps = {})
                   compact
                   initialValues={{ ...request, page: 1 }}
                   submitLabel={t('aiSearch.updateResults')}
-                  onSubmit={(next) => {
-                    search(next, aiQuery, { refined: true });
-                    resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }}
+                  searching={isFetching}
+                  onSubmit={(next) => search(next, aiQuery, { refined: true, reveal: true })}
                 />
               </div>
             )}

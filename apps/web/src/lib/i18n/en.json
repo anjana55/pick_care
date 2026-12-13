@@ -214,7 +214,7 @@
   },
   "caregivers": {
     "title": "Caregivers",
-    "search": "Search by name, phone, registration number or caregiver ID",
+    "search": "Search by name, phone, email, registration number or caregiver ID",
     "addNew": "Register caregiver",
     "delete": "Delete caregiver",
     "confirmDelete": "Delete this caregiver? Their sign-in is removed at once, and their email, phone number and NIC become free to register again. Their record stays in the audit history.",
@@ -603,6 +603,9 @@
     }
   },
   "clients": {
+    "careEdit": {
+      "failed": "Could not save the changes. Please try again."
+    },
     "title": "Clients",
     "search": "Search by name, phone or email",
     "empty": "No clients found.",
@@ -3739,6 +3742,11 @@
     "plan": {
       "title": "Care plan",
       "edit": "Change plan",
+      "delete": "Delete plan",
+      "deleteTitle": "Delete this care plan?",
+      "deleteBody": "Its activities are removed so you can start a new plan for this booking, for example from a different template. Nothing has been recorded against it yet.",
+      "deleteFailed": "Could not delete the care plan.",
+      "deleteBlocked": "Care has already been recorded against this plan. Change it from a date instead.",
       "none": "No care plan on this booking.",
       "fromTemplate": "Started from template",
       "pendingFrom": "The plan below takes effect from {date}. Until then the earlier version applies (see History).",

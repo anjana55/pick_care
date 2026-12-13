@@ -5,6 +5,7 @@ import { useTranslation } from '@/lib/i18n/provider';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PhoneLink } from '@/components/clients/contact-links';
 import type { Client } from '@/lib/api/types';
+import { CareLocationPanel, CareNeededPanel } from '@/components/clients/client-care-needs';
 
 export function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -27,7 +28,7 @@ export function Row({ label, children }: { label: string; children: ReactNode })
 }
 
 /**
- * Read-only overview of a client: who registered, who needs care, how to reach
+ * Overview of a client (care needed and where it is needed are editable in place): who registered, who needs care, how to reach
  * them, where and what care is needed, plus the staff-maintained profile.
  * This used to live in a modal opened from the list; it now sits on the
  * client's page, the same place a caregiver's overview lives.
@@ -35,7 +36,7 @@ export function Row({ label, children }: { label: string; children: ReactNode })
  * Must be given the DETAIL payload (useClient), not a list row: the list masks
  * phone numbers, and these are tap-to-call links.
  */
-export function ClientOverview({ client }: { client: Client }) {
+export function ClientOverview({ client, canEdit = false }: { client: Client; canEdit?: boolean }) {
   const { t, locale } = useTranslation();
   const none = <span className="text-muted">{t('clients.notProvided')}</span>;
   const opt = (group: string, value: string | null | undefined) => (value ? t(`clients.options.${group}.${value}`) : none);
@@ -43,6 +44,11 @@ export function ClientOverview({ client }: { client: Client }) {
   // Clients who registered before the care questions existed have none of them.
   const isLegacy = client.registrantType === null;
   const guardian = client.registrantType === 'GUARDIAN';
+  const row = (label: string, value: ReactNode) => (
+    <Row key={label} label={label}>
+      {value}
+    </Row>
+  );
 
   return (
     <div className="space-y-4">
@@ -86,20 +92,9 @@ export function ClientOverview({ client }: { client: Client }) {
           </Row>
         </Panel>
 
-        <Panel title={t('clients.detail.care')}>
-          <Row label={t('clients.field.careNeeds')}>
-            <span className="whitespace-pre-wrap">{client.careNeeds ?? none}</span>
-          </Row>
-          <Row label={t('clients.field.schedule')}>{opt('careSchedule', client.careSchedule)}</Row>
-          <Row label={t('clients.field.start')}>{opt('careStart', client.careStart)}</Row>
-          <Row label={t('clients.field.caregiverGender')}>{opt('caregiverGender', client.preferredCaregiverGender)}</Row>
-        </Panel>
-
-        <Panel title={t('clients.detail.location')}>
-          <Row label={t('clients.field.district')}>{client.district ?? none}</Row>
-          <Row label={t('clients.field.city')}>{client.city ?? none}</Row>
-          <Row label={t('clients.field.address')}>{client.careAddress ?? none}</Row>
-        </Panel>
+        {/* Both editable in place by staff; the client can change the same details from their account. */}
+        <CareNeededPanel client={client} canEdit={canEdit} row={row} />
+        <CareLocationPanel client={client} canEdit={canEdit} row={row} />
 
         <Panel title={t('clients.detail.profile')}>
           {/* Staff fill these in over time. Missing ones are listed once rather than as a
