@@ -4,9 +4,10 @@ import Link from 'next/link';
 import { ChevronRight, KeyRound, MapPin } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
 import { CommunicationPreferencesSection } from '@/components/notifications/communication-preferences';
+import { MyCareNeedsSection } from '@/components/care/my-care-needs';
 
 /**
- * A client's settings in one place: how we contact them, then the two pages that
+ * A client's settings in one place: the care they need and where, how we contact them, then the two pages that
  * used to be tabs of their own (where care happens, sign-in methods). Seven tabs
  * did not fit the strip, and these are set once and rarely revisited.
  */
@@ -20,6 +21,7 @@ export default function AccountSettingsPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-xl font-semibold text-ink">{t('account.nav.settings')}</h1>
+      <MyCareNeedsSection />
       <CommunicationPreferencesSection />
       <ul className="divide-y divide-border rounded-lg border border-border bg-white">
         {links.map((l) => (

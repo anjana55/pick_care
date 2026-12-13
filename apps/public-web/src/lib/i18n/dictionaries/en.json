@@ -55,13 +55,15 @@
     "startDate": "Desired start date",
     "minimumExperience": "Minimum experience (years)",
     "submit": "Search caregivers",
+    "searching": "Searching…",
     "reset": "Clear filters",
     "startDateHint": "Required. Availability matching is not live yet, so this does not change results today.",
     "errors": {
       "districtRequired": "Please select a district.",
       "startDateRequired": "Please choose a desired start date.",
       "invalidValue": "Please check this value.",
-      "careTypeRequired": "Please choose the type of care you need."
+      "careTypeRequired": "Please choose the type of care you need.",
+      "fixAbove": "Some required details are missing - see the highlighted fields above."
     },
     "locationsUnavailable": "Districts and cities could not be loaded. Please refresh the page or try again shortly.",
     "careType": "Type of care needed"
@@ -226,6 +228,17 @@
     },
     "linkTitle": "Or confirm with an account you already have",
     "linkBody": "Continue with Google, Microsoft or Facebook using the same email address. That confirms your address straight away, and you can sign in with it from now on."
+  },
+  "myCareNeeds": {
+    "careTitle": "Care needed",
+    "locationTitle": "Where care is needed",
+    "edit": "Edit",
+    "saving": "Saving…",
+    "saved": "Your changes are saved.",
+    "saveError": "Could not save your changes. Please try again.",
+    "loadError": "Your care details could not be loaded. Please refresh the page.",
+    "notGiven": "Not given yet",
+    "choose": "Choose…"
   },
   "patientIntake": {
     "phoneHint": "Our team will use this number to contact you.",

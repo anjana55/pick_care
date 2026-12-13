@@ -143,6 +143,8 @@ export class CarePlansService {
       .orderBy(desc(bookings.startDate))
       .limit(10);
 
+    const hasRecords = await this.hasRecords(rows.map((r) => r.id));
+
     const live = rows.filter((r) => !r.effectiveTo || r.effectiveTo >= r.effectiveFrom);
     const current = activitiesInForce(live, inForceOn);
     const currentIds = new Set(current.map((r) => r.id));
@@ -168,7 +170,19 @@ export class CarePlansService {
       suggestedEffectiveFrom: suggested,
       careType: (request?.careType as CareType | null | undefined) ?? null,
       copyableBookings: copyable,
+      canDelete: Boolean(plan) && !hasRecords,
     };
+  }
+
+  /** Whether anything (client, caregiver, staff or the midnight sweep) has been recorded against these activities. */
+  private async hasRecords(activityIds: string[]): Promise<boolean> {
+    if (!activityIds.length) return false;
+    const [recorded] = await this.db
+      .select({ id: careActivityRecords.id })
+      .from(careActivityRecords)
+      .where(inArray(careActivityRecords.planActivityId, activityIds))
+      .limit(1);
+    return Boolean(recorded);
   }
 
   private async event(db: Database, bookingId: string, type: BookingEventType, actor: AuthenticatedUser, note: string) {
@@ -236,6 +250,38 @@ export class CarePlansService {
       if (isDuplicate(err)) throw new ConflictException('This booking already has a care plan');
       throw err;
     }
+    return this.getPlan(bookingId);
+  }
+
+  /**
+   * Removes a booking's care plan so staff can start it again - typically from
+   * a different template. Only while nothing has been recorded against it:
+   * once a client, caregiver, staff member or the midnight sweep has marked an
+   * activity, that is care history (the log, unconfirmed-critical alerts) and
+   * deleting the plan would erase it. Such a plan is changed from a date
+   * instead (updatePlan), which keeps earlier days as they were.
+   */
+  async deletePlan(bookingId: string, actor: AuthenticatedUser): Promise<CarePlanResponse> {
+    const booking = await this.bookingOrThrow(bookingId);
+    if (booking.status !== 'DRAFT' && booking.status !== 'CONFIRMED') throw new BadRequestException('This booking is closed and can no longer be changed');
+    const plan = await this.planFor(bookingId);
+    if (!plan) throw new NotFoundException('This booking has no care plan yet');
+
+    const activityIds = (await this.db.select({ id: carePlanActivities.id }).from(carePlanActivities).where(eq(carePlanActivities.planId, plan.id))).map(
+      (a) => a.id,
+    );
+    if (await this.hasRecords(activityIds)) {
+      throw new ConflictException(
+        'Care has already been recorded against this plan, so it cannot be deleted. Change the plan from a date instead - earlier days keep what was recorded.',
+      );
+    }
+
+    const label = plan.sourceTemplateName ? ` (from template "${plan.sourceTemplateName}")` : '';
+    await this.db.transaction(async (tx) => {
+      await tx.delete(carePlanActivities).where(eq(carePlanActivities.planId, plan.id));
+      await tx.delete(carePlans).where(eq(carePlans.id, plan.id));
+      await this.event(tx as unknown as Database, bookingId, 'CARE_PLAN_CHANGED', actor, `Care plan deleted${label}`);
+    });
     return this.getPlan(bookingId);
   }
 

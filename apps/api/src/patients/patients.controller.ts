@@ -1,10 +1,11 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Query, Req } from '@nestjs/common';
+import { Body, Controller, Delete, ForbiddenException, Get, Param, ParseUUIDPipe, Patch, Post, Query, Req } from '@nestjs/common';
 import type { Request } from 'express';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { PatientsService } from './patients.service';
 import { PatientQueryDto } from './dto/patient-query.dto';
 import { UpdateStatusDto } from './dto/update-status.dto';
 import { UpdatePatientDto } from './dto/update-patient.dto';
+import { UpdateCareNeedsDto } from './dto/update-care-needs.dto';
 import { Roles } from '../common/decorators/roles.decorator';
 import { Audit } from '../common/decorators/audit.decorator';
 import { CurrentUser, AuthenticatedUser } from '../common/decorators/current-user.decorator';
@@ -59,6 +60,15 @@ export class PatientsController {
     return this.patientsService.update(id, dto);
   }
 
+  // "Care needed" and "Where care is needed" on the client's page: the same
+  // edit a client can make for themselves at PATCH /me/care-needs.
+  @Patch(':id/care-needs')
+  @Audit({ action: 'UPDATE_CLIENT_CARE_NEEDS', entityType: 'Patient' })
+  async updateCareNeeds(@Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateCareNeedsDto) {
+    await this.patientsService.updateCareNeeds(id, dto);
+    return this.patientsService.findOne(id);
+  }
+
   @Patch(':id/status')
   @Audit({ action: 'UPDATE_CLIENT_STATUS', entityType: 'Patient' })
   updateStatus(@Param('id') id: string, @Body() dto: UpdateStatusDto) {
@@ -103,4 +113,31 @@ export class PatientsController {
     });
     return result;
   }
+}
+
+/** The signed-in client's own "Care needed" and "Where care is needed" (website My account > Settings). */
+@ApiTags('patients')
+@ApiBearerAuth()
+@Roles('PATIENT_GUARDIAN')
+@Controller('me/care-needs')
+export class MyCareNeedsController {
+  constructor(private readonly patientsService: PatientsService) {}
+
+  @Get()
+  get(@CurrentUser() user: AuthenticatedUser) {
+    return this.patientsService.careNeeds(requirePatient(user));
+  }
+
+  @Patch()
+  @Audit({ action: 'CLIENT_UPDATE_CARE_NEEDS', entityType: 'Patient' })
+  async update(@CurrentUser() user: AuthenticatedUser, @Body() dto: UpdateCareNeedsDto) {
+    const id = requirePatient(user);
+    await this.patientsService.updateCareNeeds(id, dto);
+    return this.patientsService.careNeeds(id);
+  }
+}
+
+function requirePatient(user: AuthenticatedUser): string {
+  if (!user.patientId) throw new ForbiddenException('You do not have permission to perform this action');
+  return user.patientId;
 }

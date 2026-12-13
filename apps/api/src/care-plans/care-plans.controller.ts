@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Put, Query, Req } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Post, Put, Query, Req } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { IsString, MaxLength, MinLength } from 'class-validator';
@@ -110,6 +110,14 @@ export class BookingCarePlanController {
   @Audit({ action: 'UPDATE_CARE_PLAN', entityType: 'Booking' })
   update(@Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateCarePlanDto, @CurrentUser() user: AuthenticatedUser) {
     return this.plans.updatePlan(id, dto, user);
+  }
+
+  /** Start over: removes a plan nothing has been recorded against, so a new one can be made (e.g. from another template). */
+  @Delete(':id/care-plan')
+  @HttpCode(200)
+  @Audit({ action: 'DELETE_CARE_PLAN', entityType: 'Booking' })
+  remove(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() user: AuthenticatedUser) {
+    return this.plans.deletePlan(id, user);
   }
 
   @Post(':id/care-plan/save-as-template')

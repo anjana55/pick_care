@@ -379,6 +379,8 @@ export interface CarePlanResponse {
   careType: CareType | null;
   /** Other bookings of the same client that have a plan, to copy from. */
   copyableBookings: { id: string; reference: string; startDate: string }[];
+  /** Whether the plan can be deleted and started again: there is one and nothing has been recorded against it yet. */
+  canDelete: boolean;
 }
 
 /** POST /bookings/:id/care-plan: start from a template, from another of the client's plans, or blank. */

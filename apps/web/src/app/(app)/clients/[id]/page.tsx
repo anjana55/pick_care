@@ -246,7 +246,7 @@ export default function ClientDetailPage() {
             </form>
           ) : (
             <>
-              <ClientOverview client={client} />
+              <ClientOverview client={client} canEdit={canEdit} />
               {canEdit && <CommunicationPreferencesCard subject={{ kind: 'CLIENT', id: client.id }} canEdit={canEdit} />}
             </>
           )}

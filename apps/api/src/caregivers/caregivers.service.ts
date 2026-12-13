@@ -13,6 +13,7 @@ import {
   cities,
   availability,
   caregiverDocuments,
+  users,
   CAREGIVER_STATUS_TRANSITIONS,
   type CaregiverStatus,
 } from '../database/schema';
@@ -222,6 +223,10 @@ export class CaregiversService {
           like(caregivers.fullName, term),
           like(caregivers.registrationNumber, term),
           like(caregivers.primaryPhone, term),
+          // Email lives on the caregiver's login account, not the profile, so
+          // match through the linked user. Caregivers with no account yet
+          // simply drop out of an email search and still match on the rest.
+          inArray(caregivers.userId, this.db.select({ id: users.id }).from(users).where(like(users.email, term))),
           ...caregiverRefCondition(query.search),
         )!,
       );

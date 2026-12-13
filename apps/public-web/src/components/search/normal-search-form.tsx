@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { careTypeValues, colomboToday, searchRequestSchema, type SearchRequest } from '@care-platform/shared';
 import { useTranslation } from '@/lib/i18n';
-import { LocateFixed, Loader2 } from 'lucide-react';
+import { AlertTriangle, LocateFixed, Loader2, Search } from 'lucide-react';
 import { useMetaSkills, useMetaLanguages, useLocationTree, useCities } from '@/lib/hooks/use-public-search';
 import { useDeviceLocation } from '@/lib/hooks/use-device-location';
 import { cn } from '@/lib/utils';
@@ -16,6 +16,8 @@ interface NormalSearchFormProps {
   initialValues?: SearchRequest;
   /** AI Search reuses this form to show what it understood; it labels the button its own way. */
   submitLabel?: string;
+  /** A search from this form is on its way: the button spins and cannot be pressed twice. */
+  searching?: boolean;
   /** Sized for a narrow side panel: no extra columns at wide screen widths. */
   compact?: boolean;
 }
@@ -77,11 +79,15 @@ function ChipToggle({ options, selected, onToggle }: { options: { id: string; la
   );
 }
 
-export function NormalSearchForm({ onSubmit, initialValues, submitLabel, compact = false }: NormalSearchFormProps) {
+export function NormalSearchForm({ onSubmit, initialValues, submitLabel, compact = false, searching = false }: NormalSearchFormProps) {
   const { t, locale } = useTranslation();
   const { data: skills = [] } = useMetaSkills(locale);
   const { data: languages = [] } = useMetaLanguages();
   const [conditionInput, setConditionInput] = useState('');
+  const formRef = useRef<HTMLFormElement>(null);
+  // Set when a submit was blocked by validation. The field messages can sit far
+  // above the button on a phone, so the button gets its own message too.
+  const [blocked, setBlocked] = useState(false);
 
   const {
     register,
@@ -208,7 +214,26 @@ export function NormalSearchForm({ onSubmit, initialValues, submitLabel, compact
   }
 
   return (
-    <form onSubmit={handleSubmit((values) => onSubmit({ ...values, page: 1 }))} className="space-y-6" aria-label={t('normalSearch.submit')}>
+    <form
+      ref={formRef}
+      onSubmit={handleSubmit(
+        (values) => {
+          setBlocked(false);
+          onSubmit({ ...values, page: 1 });
+        },
+        () => {
+          setBlocked(true);
+          // Bring the first field that needs attention into view (care type is
+          // a row of buttons, so react-hook-form cannot focus it by itself).
+          requestAnimationFrame(() => {
+            formRef.current?.querySelector('[aria-invalid="true"]')?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+          });
+        },
+      )}
+      className="space-y-6"
+      aria-label={t('normalSearch.submit')}
+      aria-busy={searching || undefined}
+    >
       {/* Type of care - first, because it decides who can be shown at all. */}
       <fieldset className="space-y-2" aria-describedby={careTypeError ? 'care-type-error' : undefined}>
         <legend className="text-sm font-semibold text-ink/80">
@@ -475,9 +500,21 @@ export function NormalSearchForm({ onSubmit, initialValues, submitLabel, compact
         </div>
       </fieldset>
 
+      {blocked && Object.keys(errorMessages).length > 0 && (
+        <p role="alert" className="flex items-start gap-2 rounded-DEFAULT border border-danger/30 bg-danger-light px-3 py-2 text-sm text-danger">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          {t('normalSearch.errors.fixAbove')}
+        </p>
+      )}
+
       <div className="flex flex-wrap gap-3 pt-2">
-        <button type="submit" className="rounded-DEFAULT bg-brand px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">
-          {submitLabel ?? t('normalSearch.submit')}
+        <button
+          type="submit"
+          disabled={searching}
+          className="inline-flex items-center gap-2 rounded-DEFAULT bg-brand px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark disabled:cursor-wait disabled:opacity-70"
+        >
+          {searching ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Search className="h-4 w-4" aria-hidden />}
+          {searching ? t('normalSearch.searching') : (submitLabel ?? t('normalSearch.submit'))}
         </button>
         <button
           type="button"
