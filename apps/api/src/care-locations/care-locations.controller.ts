@@ -5,7 +5,7 @@ import { Roles } from '../common/decorators/roles.decorator';
 import { Audit } from '../common/decorators/audit.decorator';
 import { CurrentUser, type AuthenticatedUser } from '../common/decorators/current-user.decorator';
 import { CareLocationsService } from './care-locations.service';
-import { CreateCareLocationDto, SetBookingCareLocationDto, UpdateCareLocationDto } from './care-locations.dto';
+import { CreateCareLocationDto, SetBookingCareLocationDto, LocationSharingDto, UpdateCareLocationDto } from './care-locations.dto';
 
 /** The client's own places on the map ("Where care happens"). */
 @ApiTags('care-locations')
@@ -47,6 +47,14 @@ export class MyCareLocationsController {
   async setForBooking(@Param('id', ParseUUIDPipe) id: string, @Body() dto: SetBookingCareLocationDto, @CurrentUser() user: AuthenticatedUser) {
     await this.places.setForBooking(id, dto.careLocationId, { patientId: this.places.requirePatient(user.patientId) });
     return { ok: true };
+  }
+
+  /** Show the caregivers on this booking where the care is - the pin and the care address - or stop showing them. */
+  @Put('bookings/:id/location-sharing')
+  @HttpCode(200)
+  @Audit({ action: 'CLIENT_SET_LOCATION_SHARING', entityType: 'Booking' })
+  setSharing(@Param('id', ParseUUIDPipe) id: string, @Body() dto: LocationSharingDto, @CurrentUser() user: AuthenticatedUser) {
+    return this.places.setSharing(id, this.places.requirePatient(user.patientId), dto.share);
   }
 }
 

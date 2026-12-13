@@ -53,6 +53,10 @@ export const bookings = mysqlTable(
     // Where care happens on the map (care_locations), when this booking names
     // its own place. Null: the client's default place.
     careLocationId: varchar('care_location_id', { length: 36 }),
+    // When the client chose to show the booked caregiver (and any cover) where
+    // the care is - the pin and the care address - so they can find their way.
+    // Null: not shared; caregivers then see the area only.
+    locationSharedAt: datetime('location_shared_at'),
     // The booked caregiver. Individual shifts may be covered by someone else
     // (booking_shifts.caregiver_id) without changing this.
     caregiverId: varchar('caregiver_id', { length: 36 }).notNull(),

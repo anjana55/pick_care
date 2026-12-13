@@ -16,6 +16,7 @@ import { useClient } from '@/care/api';
 import { PayhereSheet, webViewAvailable, type PayhereOutcome } from '@/care/PayhereSheet';
 import { useMarkPathsRead } from '@/notifications/api';
 import { shareInvoicePdf } from '@/care/invoice-pdf';
+import { useBranding } from '@/branding/BrandingProvider';
 
 /** After a manual close, how long to keep checking whether a payment came through. */
 const QUIET_CHECK_MS = 60_000;
@@ -31,6 +32,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export default function InvoiceScreen() {
   const { t, locale } = useTranslation();
   const colors = useColors();
+  const { logoUrl } = useBranding();
   const router = useRouter();
   const { user } = useAuth();
   const client = useClient();
@@ -115,7 +117,7 @@ export default function InvoiceScreen() {
    */
   const downloadPdf = async () => {
     setPdf('busy');
-    setPdf(await shareInvoicePdf(invoice, t, locale, colors.brand).then((o) => (o === 'shared' ? 'idle' : o)));
+    setPdf(await shareInvoicePdf(invoice, t, locale, colors.brand, logoUrl).then((o) => (o === 'shared' ? 'idle' : o)));
   };
 
   return (

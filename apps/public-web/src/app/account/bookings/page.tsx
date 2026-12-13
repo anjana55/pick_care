@@ -15,6 +15,7 @@ import { TodaysCare } from '@/components/care/todays-care';
 import { BookingProposals } from '@/components/care/booking-proposals';
 import { ArrivalCodes } from '@/components/care/arrival-codes';
 import { OnTheWay } from '@/components/care/on-the-way';
+import { ShareLocation } from '@/components/care/share-location';
 import { BookingReviews, PendingReviewsBanner } from '@/components/reviews/booking-reviews';
 import { useMarkPathsRead } from '@/lib/hooks/use-notifications';
 
@@ -97,6 +98,7 @@ export default function MyBookingsPage() {
                     <PayNow invoice={b.paymentHold} why={t('payNow.whyPaused')} />
                   </div>
                 )}
+                <ShareLocation booking={b} />
                 <div className="mt-3 border-t border-border pt-2">
                   <p className="text-xs font-semibold text-muted">{t('account.bookings.shifts')}</p>
                   {b.shifts.length === 0 ? (

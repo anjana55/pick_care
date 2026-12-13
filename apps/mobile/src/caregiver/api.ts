@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
   CareChecklistShift,
+  CareRecordInput,
   CareOfferDeclineReason,
   CareType,
   CaregiverCareOffer,
@@ -58,7 +59,7 @@ export function useMyShifts() {
   });
 }
 
-/** What to do on one shift, from the booking's care plan - read-only for the caregiver. */
+/** What to do on one shift, from the booking's care plan; the caregiver marks items once it starts. */
 export function useShiftCarePlan(shiftId: string | null) {
   const me = useCaregiver();
   const { locale } = useTranslation();
@@ -66,6 +67,18 @@ export function useShiftCarePlan(shiftId: string | null) {
     queryKey: [...key(me?.userId), 'shift-care', shiftId, locale],
     queryFn: () => api.get<CareChecklistShift>(`/me/shifts/${encodeURIComponent(shiftId!)}/care`),
     enabled: Boolean(me && shiftId),
+  });
+}
+
+/** The caregiver marks an item on their shift's care plan Done or Not done (PUT /me/shifts/:id/care/records). */
+export function useMarkShiftCareItem(shiftId: string) {
+  const me = useCaregiver();
+  const { locale } = useTranslation();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Omit<CareRecordInput, 'shiftId'>) =>
+      api.put<CareChecklistShift>(`/me/shifts/${encodeURIComponent(shiftId)}/care/records`, { ...body, shiftId }),
+    onSuccess: (shift) => queryClient.setQueryData([...key(me?.userId), 'shift-care', shiftId, locale], shift),
   });
 }
 

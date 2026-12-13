@@ -27,6 +27,7 @@ beforeEach(async () => {
 const shift = (onMyWay: CaregiverShift['checkIn'] extends infer C ? (C extends { onMyWay: infer O } ? O : never) : never): CaregiverShift => ({
   id: 's-1',
   paused: false,
+  clientLocation: null,
   cantMake: null,
   startsAt: new Date(NOW + 40 * MIN).toISOString(),
   endsAt: new Date(NOW + 8 * 60 * MIN).toISOString(),

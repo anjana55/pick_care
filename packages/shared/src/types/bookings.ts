@@ -220,6 +220,8 @@ export interface ClientBooking {
   reviews: ReviewableCaregiver[];
   /** Visits paused until this invoice is paid; null when visits go ahead. */
   paymentHold: PayableInvoice | null;
+  /** The client shows their caregivers where the care is (PUT /me/bookings/:id/location-sharing). */
+  locationShared: boolean;
 }
 
 /** Where a draft stands with the client: waiting for them, accepted as it is, or they want something changed. */
@@ -262,6 +264,11 @@ export interface CaregiverShift extends PortalShift {
   scheduleType: ScheduleType;
   /** Where the care is, as a city/district - the address is shared by staff. */
   area: string | null;
+  /**
+   * Where the care is, when the client has chosen to share it with their
+   * caregivers - for directions. Null when they haven't, or the shift is over.
+   */
+  clientLocation: SharedClientLocation | null;
   /** The booking has a care plan the caregiver can open for this shift (GET /me/shifts/:id/care). */
   hasCarePlan: boolean;
   /** Where check-in stands for this shift; null when check-in is switched off. */
@@ -270,6 +277,30 @@ export interface CaregiverShift extends PortalShift {
   paused: boolean;
   /** The caregiver told the office they cannot make this shift; the office is finding cover. Null otherwise. */
   cantMake: ShiftCantMake | null;
+}
+
+/** The care address and map pin a client shares with the caregivers on a booking. */
+export interface SharedClientLocation {
+  /** The client's name for the place ("Home", "Amma's house"); null when unnamed or there is no pin. */
+  label: string | null;
+  /** The address they gave for care; null when none. */
+  address: string | null;
+  latitude: number | null;
+  longitude: number | null;
+}
+
+/** PUT /me/bookings/:id/location-sharing (client). */
+export interface LocationSharingInput {
+  share: boolean;
+}
+
+/** A map link for directions: the pin when there is one, else the address searched. Null when there is neither. */
+export function directionsUrl(loc: Pick<SharedClientLocation, 'address' | 'latitude' | 'longitude'>): string | null {
+  if (loc.latitude !== null && loc.longitude !== null) {
+    return `https://www.google.com/maps/dir/?api=1&destination=${loc.latitude},${loc.longitude}`;
+  }
+  if (loc.address) return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(loc.address)}`;
+  return null;
 }
 
 /** "I can't make this shift": when the caregiver said so, and their note. */

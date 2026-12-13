@@ -1,0 +1,1 @@
+ALTER TABLE `bookings` ADD `location_shared_at` datetime;

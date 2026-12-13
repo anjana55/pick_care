@@ -240,6 +240,15 @@
     "notGiven": "Not given yet",
     "choose": "Choose…"
   },
+  "shareLocation": {
+    "toggle": "Share my location with my caregiver",
+    "offTitle": "Your caregiver sees your area only",
+    "offBody": "Turn this on to show them your care address and your place on the map, so they can find the way.",
+    "onTitle": "Your location is shared with your caregiver",
+    "onBody": "They see your care address and your place on the map, with directions, until this booking ends. Turn it off at any time.",
+    "places": "Your places on the map",
+    "failed": "Could not change location sharing. Please try again."
+  },
   "patientIntake": {
     "phoneHint": "Our team will use this number to contact you.",
     "careNeedsPlaceholder": "e.g. help with bathing, meals and medication reminders; any medical conditions we should know about",
@@ -780,6 +789,7 @@
         "FLEXIBLE": "Flexible"
       },
       "availabilityTitle": "When you can work",
+      "clientLocation": { "directions": "Directions", "pinOnly": "Location on the map" },
       "bookedTitle": "Your booked shifts",
       "bookedSubtitle": "Shifts our team has confirmed for you, in Sri Lanka time. To change one, call us.",
       "noBooked": "No booked shifts yet. Our team will call you when a family books you.",
@@ -2420,7 +2430,8 @@
       "done": "Done",
       "auto": "Done (not reviewed)",
       "staff": "Updated by our team",
-      "notDone": "Not done"
+      "notDone": "Not done",
+      "caregiver": "Done (by caregiver)"
     },
     "reminders": "Remind me at 8 pm if anything is still unmarked",
     "remindersHint": "By email or WhatsApp, whichever you prefer.",
@@ -2428,7 +2439,13 @@
     "retry": "Try again",
     "showPlan": "Care plan",
     "hidePlan": "Hide care plan",
-    "caregiverTitle": "Care plan for this shift"
+    "caregiverTitle": "Care plan for this shift",
+    "caregiverMarkHint": "Mark each item Done or Not done as you go. The family can confirm or change what you mark.",
+    "caregiverNotStarted": "You can mark items once the shift starts.",
+    "markedByFamily": "Marked by the family",
+    "caregiverMarkedDone": "The caregiver marked this done.",
+    "caregiverMarkedNotDone": "The caregiver marked this not done.",
+    "confirmOrChange": "Tap an answer to confirm or change it."
   },
   "deleteAccount": {
     "title": "Delete your account",

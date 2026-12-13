@@ -5,6 +5,7 @@ import { useTranslation } from '@/lib/i18n/provider';
 import { fmtDate } from '@/lib/colombo-time';
 import type { InvoiceDetail } from '@/lib/api/types';
 import { TotalsBlock } from './line-editor';
+import { useBranding } from '@/lib/branding/provider';
 
 /**
  * The invoice as the client receives it - what Print (and "Save as PDF" in the
@@ -14,6 +15,7 @@ import { TotalsBlock } from './line-editor';
  */
 export function InvoiceDocument({ invoice }: { invoice: InvoiceDetail }) {
   const { t, locale } = useTranslation();
+  const { logoUrl } = useBranding();
   const s = invoice.seller;
   const taxed = Boolean(invoice.taxRate);
   const discountLabel =
@@ -32,6 +34,11 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceDetail }) {
 
       <header className="flex flex-wrap items-start justify-between gap-6 border-b border-border pb-6">
         <div className="max-w-xs">
+          {logoUrl && (
+            // The company logo from Settings > Branding heads the invoice, on screen and in print.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={logoUrl} alt="" className="mb-3 h-12 w-auto max-w-[12rem] object-contain object-left" />
+          )}
           <p className="text-lg font-semibold">{s.name}</p>
           {s.address && <p className="whitespace-pre-line text-muted">{s.address}</p>}
           <p className="text-muted">{[s.phone, s.email].filter(Boolean).join(' · ')}</p>

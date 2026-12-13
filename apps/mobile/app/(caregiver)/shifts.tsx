@@ -12,6 +12,7 @@ import { useMyShiftIssues, useMyShifts, useReportShiftIssue } from '@/caregiver/
 import { ShiftCarePlan } from '@/caregiver/ShiftCarePlan';
 import { ShiftCheckIn } from '@/caregiver/ShiftCheckIn';
 import { CantMake } from '@/caregiver/CantMake';
+import { ClientLocation } from '@/caregiver/ClientLocation';
 import { Redirect } from 'expo-router';
 import { useAuth } from '@/auth/AuthProvider';
 import { caregiverOnly } from '@/auth/sides';
@@ -19,8 +20,9 @@ import { useMarkPathsRead } from '@/notifications/api';
 
 /**
  * The caregiver's confirmed shifts, as on the website - read-only: staff
- * arrange them and any change by phone. Where (by area) and which booking,
- * never the client's name or address. Each shift with a care plan can show
+ * arrange them and any change by phone. Where (by area, or the address and
+ * directions when the client shares their location) and which booking,
+ * never the client's name. Each shift with a care plan can show
  * it; each that has started (or was cancelled) has "Report a problem"; their
  * reports and our answers are listed underneath.
  */
@@ -56,6 +58,7 @@ export default function Shifts() {
             const canReport = new Date(s.startsAt).getTime() <= now || s.status === 'CANCELLED';
             return (
               <ShiftRow key={s.id} shift={s} coverLabel={t('portal.shifts.cover')} extra={[s.bookingReference, s.area].filter(Boolean).join(' · ')}>
+                {s.clientLocation ? <ClientLocation location={s.clientLocation} /> : null}
                 {s.cantMake ? null : <ShiftCheckIn shift={s} />}
                 <CantMake shift={s} />
                 <View style={styles.actions}>

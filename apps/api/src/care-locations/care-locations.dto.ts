@@ -73,3 +73,10 @@ export class SetBookingCareLocationDto {
   @IsUUID()
   careLocationId: string | null;
 }
+
+/** PUT /me/bookings/:id/location-sharing */
+export class LocationSharingDto {
+  @ApiProperty({ description: 'Show the caregivers on this booking where the care is (pin and care address)' })
+  @IsBoolean({ message: 'Choose whether to share your location' })
+  share: boolean;
+}

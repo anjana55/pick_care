@@ -55,6 +55,7 @@ import type { AuthenticatedUser } from '../common/decorators/current-user.decora
 import { PublicSearchService } from '../public-search/public-search.service';
 import { BookingNotifier } from './booking-notifier.service';
 import { JobsService } from '../jobs/jobs.service';
+import { CareLocationsService } from '../care-locations/care-locations.service';
 import { CheckInService } from './check-in.service';
 import { AutomationService } from '../automation/automation.service';
 import { nudgeBookingConfirm } from './booking-agent-jobs';
@@ -154,6 +155,7 @@ export class BookingsService {
     private readonly jobs: JobsService,
     private readonly automation: AutomationService,
     private readonly checkIns: CheckInService,
+    private readonly careLocations: CareLocationsService,
   ) {}
 
   /**
@@ -1595,6 +1597,7 @@ export class BookingsService {
         caregiverId: bookings.caregiverId,
         caregiverPublicId: caregivers.publicId,
         holdInvoiceId: bookings.paymentHoldInvoiceId,
+        locationSharedAt: bookings.locationSharedAt,
       })
       .from(bookings)
       .innerJoin(caregivers, eq(bookings.caregiverId, caregivers.id))
@@ -1635,6 +1638,7 @@ export class BookingsService {
     const held = await this.payable(rows.map((r) => r.holdInvoiceId).filter((v): v is string => Boolean(v)));
     return rows.map((r) => ({
       paymentHold: r.holdInvoiceId ? (held.get(r.holdInvoiceId) ?? null) : null,
+      locationShared: Boolean(r.locationSharedAt),
       id: r.id,
       reference: r.reference,
       status: r.status,
@@ -1662,8 +1666,8 @@ export class BookingsService {
 
   /**
    * A caregiver's own shifts - covers included - from a week ago to two months
-   * ahead, from confirmed bookings only. The client is named by area only;
-   * staff share the address when they arrange it.
+   * ahead, from confirmed bookings only. The client is named by area only,
+   * unless they chose to share where the care is (clientLocation).
    */
   async listForCaregiver(user: AuthenticatedUser): Promise<CaregiverShift[]> {
     if (user.role !== 'CAREGIVER' || !user.caregiverId) throw new ForbiddenException('You do not have permission to perform this action');
@@ -1671,6 +1675,7 @@ export class BookingsService {
     const rows = await this.db
       .select({
         id: bookingShifts.id,
+        bookingId: bookingShifts.bookingId,
         startsAt: bookingShifts.startsAt,
         endsAt: bookingShifts.endsAt,
         status: bookingShifts.status,
@@ -1705,6 +1710,10 @@ export class BookingsService {
       rows.map((r) => r.id),
     );
     const checkIns = await this.checkIns.forCaregiver(rows);
+    // Where the care is, for the shifts still to come, when the client has chosen to share it.
+    const upcoming = rows.filter((r) => new Date(r.endsAt).getTime() >= now && r.status !== 'CANCELLED');
+    const shared = await this.careLocations.sharedForCaregivers(upcoming.map((r) => r.bookingId));
+    const upcomingIds = new Set(upcoming.map((r) => r.id));
     return rows.map((r) => ({
       id: r.id,
       startsAt: new Date(r.startsAt).toISOString(),
@@ -1714,6 +1723,7 @@ export class BookingsService {
       bookingReference: r.reference,
       scheduleType: r.scheduleType,
       area: [r.city, r.district].filter(Boolean).join(', ') || null,
+      clientLocation: upcomingIds.has(r.id) ? (shared.get(r.bookingId) ?? null) : null,
       hasCarePlan: withPlan.has(r.id),
       checkIn: checkIns.get(r.id) ?? null,
       paused: Boolean(r.held),

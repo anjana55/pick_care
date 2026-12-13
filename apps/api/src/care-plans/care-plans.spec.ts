@@ -25,6 +25,14 @@ describe('care occurrences', () => {
     expect(keys(careOccurrences([act({ id: 'a' })], night))).toEqual(['a@ANY']);
   });
 
+  it('lists items in the order they happen: set times and parts of the day by time, any-time items last', () => {
+    const anyTime = act({ id: 'any', sortOrder: 0 });
+    const afternoon = act({ id: 'pm', sortOrder: 1, timing: 'SLOT', slot: 'AFTERNOON' });
+    const meds = act({ id: 'm', sortOrder: 2, timing: 'AT_TIMES', times: ['14:00', '08:00'] });
+    const morning = act({ id: 'am', sortOrder: 3, timing: 'SLOT', slot: 'MORNING' });
+    expect(keys(careOccurrences([anyTime, afternoon, meds, morning], day))).toEqual(['m@08:00', 'am@MORNING', 'pm@AFTERNOON', 'm@14:00', 'any@ANY']);
+  });
+
   it('keeps only the set times that fall inside the shift, in time order', () => {
     const meds = act({ id: 'm', timing: 'AT_TIMES', times: ['20:00', '08:00', '14:00'] });
     expect(keys(careOccurrences([meds], day))).toEqual(['m@08:00', 'm@14:00']);

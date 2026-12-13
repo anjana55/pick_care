@@ -46,13 +46,13 @@ export function pdfFileName(inv: Pick<ClientInvoice, 'number' | 'id'>): string {
 export type PdfOutcome = 'shared' | 'unsupported' | 'failed';
 
 /** Makes the PDF and opens the share sheet. Never throws: says how it went. */
-export async function shareInvoicePdf(inv: ClientInvoice, t: T, locale: string, brandColor: string): Promise<PdfOutcome> {
+export async function shareInvoicePdf(inv: ClientInvoice, t: T, locale: string, brandColor: string, logoUrl: string | null = null): Promise<PdfOutcome> {
   const mods = load();
   if (!mods) return 'unsupported';
   const { print, sharing, fs } = mods;
   try {
     if (!(await sharing.isAvailableAsync())) return 'unsupported';
-    const { uri } = await print.printToFileAsync({ html: invoiceHtml(inv, t, locale, brandColor), width: 595, height: 842 });
+    const { uri } = await print.printToFileAsync({ html: invoiceHtml(inv, t, locale, brandColor, logoUrl), width: 595, height: 842 });
 
     // A file named after the invoice, not the printer's random name.
     const dir = new fs.Directory(fs.Paths.cache, DIR);
@@ -78,8 +78,13 @@ const esc = (v: string | null | undefined) =>
 /** Text with its line breaks kept (addresses, notes, the footer). */
 const lines = (v: string | null | undefined) => esc(v).replace(/\r?\n/g, '<br>');
 
-/** The invoice as one A4 HTML page - the same content and order as the website's printed invoice. */
-export function invoiceHtml(inv: ClientInvoice, t: T, locale: string, brandColor: string): string {
+/**
+ * The invoice as one A4 HTML page - the same content and order as the website's
+ * printed invoice, headed by the company logo from Settings > Branding when
+ * there is one (an http(s) PNG the print view loads; never an SVG, which some
+ * phones' print engines don't draw).
+ */
+export function invoiceHtml(inv: ClientInvoice, t: T, locale: string, brandColor: string, logoUrl: string | null = null): string {
   const s = inv.seller;
   const taxed = Boolean(inv.taxRate);
   const money = (v: string) => esc(formatLkr(v).replace('LKR ', ''));
@@ -147,6 +152,7 @@ export function invoiceHtml(inv: ClientInvoice, t: T, locale: string, brandColor
   .small { font-size: 8.5pt; }
   .nowrap { white-space: nowrap; }
   .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .logo { display: block; height: 40px; width: auto; max-width: 180px; object-fit: contain; margin-bottom: 8px; }
   header { display: flex; justify-content: space-between; gap: 24px; padding-bottom: 16px; border-bottom: 1px solid #e5e7eb; }
   .seller-name { font-size: 13pt; font-weight: 600; margin: 0 0 2px; }
   .title { margin: 0; font-size: 18pt; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: ${esc(brandColor)}; text-align: right; }
@@ -177,6 +183,7 @@ export function invoiceHtml(inv: ClientInvoice, t: T, locale: string, brandColor
   ${inv.status === 'VOID' ? `<p class="void">${esc(t('invoices.doc.void'))}</p>` : ''}
   <header>
     <div>
+      ${logoUrl && /^https?:\/\//.test(logoUrl) ? `<img class="logo" src="${esc(logoUrl)}" alt="">` : ''}
       <p class="seller-name">${esc(s.name)}</p>
       ${s.address ? `<p class="muted">${lines(s.address)}</p>` : ''}
       ${s.phone || s.email ? `<p class="muted">${join(s.phone, s.email)}</p>` : ''}

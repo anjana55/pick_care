@@ -13,7 +13,8 @@ import { LOCALES, type Locale } from './locale';
  * - An OCCURRENCE is one activity due on one shift (once, or once per set time).
  *   Occurrences are worked out here, from the plan and the shift; only outcomes
  *   are stored.
- * - The client marks each occurrence Done or Not done until the CUT-OFF:
+ * - The caregiver marks what they have done as they go; the client marks each
+ *   occurrence Done or Not done (confirming or changing the caregiver's mark) until the CUT-OFF:
  *   midnight (Colombo) at the end of the day the shift ends. Anything still
  *   unmarked then is recorded as Done, by the system (source AUTO).
  *
@@ -48,8 +49,11 @@ export const CARE_SLOT_WINDOWS: Record<CareSlot, { start: string; end: string }>
 };
 
 export const careRecordStatusValues = ['DONE', 'NOT_DONE', 'VOID'] as const;
-/** Who recorded the outcome: the client, the midnight sweep, or staff correcting it. */
-export const careRecordSourceValues = ['CLIENT', 'AUTO', 'STAFF'] as const;
+/**
+ * Who recorded the outcome: the client, the caregiver (as they go - the family
+ * can still confirm or change it), the midnight sweep, or staff correcting it.
+ */
+export const careRecordSourceValues = ['CLIENT', 'AUTO', 'STAFF', 'CAREGIVER'] as const;
 export type CareRecordSource = (typeof careRecordSourceValues)[number];
 
 export const carePlanTemplateStatusValues = ['ACTIVE', 'ARCHIVED'] as const;
@@ -262,7 +266,11 @@ export function careActivityAppliesOn(a: Pick<CareActivityForShift, 'effectiveFr
  * - SLOT: one item when the slot's window overlaps the shift at all.
  * - AT_TIMES: one item per time that falls in [start, end) - so a 24-hour
  *   live-in shift from 08:00 has an 08:00 item once, at its start.
- * Ordered by when each is due, then by the plan's order.
+ * Ordered by the time each happens - the way the client and the caregiver
+ * read it down the shift: set times and parts of the day by when they fall
+ * (a set time before a part of the day that opens at the same moment), then
+ * "any time" items last, since they have no time of their own. Ties keep the
+ * plan's order.
  */
 export function careOccurrences(activities: CareActivityForShift[], shift: { startsAt: Date | string; endsAt: Date | string }): CareOccurrence[] {
   const start = ms(shift.startsAt);
@@ -312,7 +320,18 @@ export function careOccurrences(activities: CareActivityForShift[], shift: { sta
       }
     }
   }
-  return out.sort((x, y) => x.dueAt.getTime() - y.dueAt.getTime() || x.order - y.order || x.dueKey.localeCompare(y.dueKey)).map(({ order: _order, ...o }) => o);
+  // AT_TIMES first, then SLOT, then ANY - by rank at the same moment, and ANY always after the rest.
+  const rank = (o: CareOccurrence) => (o.dueKey === 'ANY' ? 2 : isValidTime(o.dueKey) ? 0 : 1);
+  return out
+    .sort(
+      (x, y) =>
+        Number(rank(x) === 2) - Number(rank(y) === 2) ||
+        x.dueAt.getTime() - y.dueAt.getTime() ||
+        rank(x) - rank(y) ||
+        x.order - y.order ||
+        x.dueKey.localeCompare(y.dueKey),
+    )
+    .map(({ order: _order, ...o }) => o);
 }
 
 // --- API shapes --------------------------------------------------------------------
@@ -432,7 +451,7 @@ export interface CareChecklistShift {
   cutOffAt: string;
   /** Past the cut-off: read-only for the client. */
   locked: boolean;
-  /** Whether the client may mark it now (started, not locked, still due). */
+  /** Whether the viewer (client, or the caregiver on the shift) may mark it now: started and not locked. */
   canMark: boolean;
   isCover: boolean;
   caregiverName: string | null;
@@ -451,7 +470,10 @@ export interface ClientCareDay {
   shifts: CareChecklistShift[];
 }
 
-/** PUT /me/care/records (client) and PUT /bookings/:id/care-log/records (staff, reason required). */
+/**
+ * PUT /me/care/records (client), PUT /me/shifts/:id/care/records (caregiver;
+ * shiftId must match) and PUT /bookings/:id/care-log/records (staff, reason required).
+ */
 export interface CareRecordInput {
   shiftId: string;
   activityId: string;

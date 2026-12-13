@@ -7,7 +7,8 @@ import { verificationEmail } from './templates/verification-email';
 import { claimCodeEmail } from './templates/claim-code-email';
 import { testEmail } from './templates/test-email';
 import { notificationEmail, type NotificationEmailParams } from './templates/notification-email';
-import { DEFAULT_EMAIL_BRAND, emailBrand, type EmailBrand } from './templates/brand';
+import sharp from 'sharp';
+import { DEFAULT_EMAIL_BRAND, EMAIL_LOGO_CID, emailBrand, type EmailBrand } from './templates/brand';
 import { BrandingSettingsService } from '../branding/branding-settings.service';
 import { withBrand } from '../common/branding/brand-text';
 
@@ -49,15 +50,48 @@ export class EmailService implements OnModuleInit, OnModuleDestroy {
     @Optional() private readonly branding?: BrandingSettingsService,
   ) {}
 
-  /** The company name and colour from Settings > Branding. Never throws: an email is not worth failing over its header. */
+  /** The logo PNG last prepared for email, keyed by asset and version so a new upload is picked up. */
+  private logoCache: { key: string; png: Buffer; width: number; height: number; onBrand: boolean } | null = null;
+
+  /**
+   * The company name, colour and logo from Settings > Branding. Never throws:
+   * an email is not worth failing over its header, and a logo that can't be
+   * read just leaves the name in its place.
+   */
   private async brand(): Promise<EmailBrand> {
     try {
       if (!this.branding) return DEFAULT_EMAIL_BRAND;
       const b = await this.branding.getPublic();
-      return emailBrand(b.companyName, b.primaryColor);
+      const logo = await this.emailLogo(b.assets.logoReverse ? 'logoReverse' : b.assets.logo ? 'logo' : null).catch((err: Error) => {
+        this.logger.warn(`The logo could not be prepared for email, so the company name is used instead: ${err.message}`);
+        return null;
+      });
+      return emailBrand(b.companyName, b.primaryColor, logo ? { cid: EMAIL_LOGO_CID, width: logo.width, height: logo.height, onBrand: logo.onBrand } : null);
     } catch {
       return DEFAULT_EMAIL_BRAND;
     }
+  }
+
+  /**
+   * The logo as a PNG for the email header. The reverse logo is preferred - it
+   * is made for a coloured background, which is what the header is. Email
+   * clients can't show SVG or (reliably) WebP, so it is always a PNG.
+   */
+  private async emailLogo(asset: 'logo' | 'logoReverse' | null) {
+    if (!asset || !this.branding) return null;
+    const { buffer, version } = await this.branding.getAssetPng(asset, 384);
+    const key = `${asset}:${version}`;
+    if (this.logoCache?.key !== key) {
+      const meta = await sharp(buffer).metadata();
+      this.logoCache = { key, png: buffer, width: meta.width ?? 1, height: meta.height ?? 1, onBrand: asset === 'logoReverse' };
+    }
+    return this.logoCache;
+  }
+
+  /** The inline logo attachment, for a message whose header shows it. */
+  private logoAttachments(html: string | undefined) {
+    if (!html?.includes(`cid:${EMAIL_LOGO_CID}`) || !this.logoCache) return undefined;
+    return [{ filename: 'logo.png', content: this.logoCache.png, contentType: 'image/png', cid: EMAIL_LOGO_CID, contentDisposition: 'inline' as const }];
   }
 
   /**
@@ -145,7 +179,13 @@ export class EmailService implements OnModuleInit, OnModuleDestroy {
     }
 
     try {
-      await this.transporterFor(s).sendMail({ from: EmailService.from(s, await this.brand()), replyTo: s.replyTo || undefined, to, ...message });
+      await this.transporterFor(s).sendMail({
+        from: EmailService.from(s, await this.brand()),
+        replyTo: s.replyTo || undefined,
+        to,
+        ...message,
+        attachments: this.logoAttachments(message.html),
+      });
       this.logger.log(`${label[0].toUpperCase()}${label.slice(1)} sent to ${to}`);
     } catch (err) {
       this.logger.error(`Failed to send ${label} to ${to}: ${(err as Error).message}`);
@@ -215,11 +255,13 @@ export class EmailService implements OnModuleInit, OnModuleDestroy {
     const brand = await this.brand();
     const transporter = nodemailer.createTransport(EmailService.transportOptions(s));
     try {
+      const message = testEmail({ host: s.host, port: s.port, deliveryEnabled: s.usable, brand });
       const info = await transporter.sendMail({
         from: EmailService.from(s, brand),
         replyTo: s.replyTo || undefined,
         to,
-        ...testEmail({ host: s.host, port: s.port, deliveryEnabled: s.usable, brand }),
+        ...message,
+        attachments: this.logoAttachments(message.html),
       });
       return { accepted: info.accepted.length > 0, response: String(info.response ?? '') };
     } finally {

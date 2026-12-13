@@ -159,6 +159,13 @@ function ChecklistItem({ shift, item: i, date }: { shift: CareChecklistShift; it
           </p>
           {i.instructions && <p className="mt-0.5 whitespace-pre-wrap text-xs text-muted">{i.instructions}</p>}
           {i.status === 'NOT_DONE' && i.reason && !reasonOpen && <p className="mt-0.5 text-xs text-muted">“{i.reason}”</p>}
+          {/* The caregiver marked it as they went: the family confirms (tap the same answer) or changes it. */}
+          {i.source === 'CAREGIVER' && i.status && (
+            <p className="mt-0.5 text-xs font-medium text-amber-800">
+              {t(i.status === 'DONE' ? 'carePlan.caregiverMarkedDone' : 'carePlan.caregiverMarkedNotDone')}
+              {shift.canMark && ` ${t('carePlan.confirmOrChange')}`}
+            </p>
+          )}
         </div>
         {shift.canMark ? (
           <div className="ml-auto flex shrink-0 gap-1.5" role="group" aria-label={i.title}>
@@ -227,11 +234,13 @@ function ChecklistItem({ shift, item: i, date }: { shift: CareChecklistShift; it
 function Outcome({ item: i }: { item: CareChecklistItem }) {
   const { t } = useTranslation();
   if (!i.status) return <span className="shrink-0 rounded-full bg-paper px-2.5 py-0.5 text-xs text-muted">{t('carePlan.outcome.open')}</span>;
-  const key = i.status === 'NOT_DONE' ? 'notDone' : i.source === 'AUTO' ? 'auto' : i.source === 'STAFF' ? 'staff' : 'done';
+  const key =
+    i.status === 'NOT_DONE' ? 'notDone' : i.source === 'AUTO' ? 'auto' : i.source === 'STAFF' ? 'staff' : i.source === 'CAREGIVER' ? 'caregiver' : 'done';
   const tone = {
     done: 'bg-brand-light text-brand-dark',
     auto: 'bg-paper text-muted',
     staff: 'bg-brand-light text-brand-dark',
+    caregiver: 'bg-brand-light text-brand-dark',
     notDone: 'bg-red-100 text-red-800',
   }[key];
   return <span className={cn('shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium', tone)}>{t(`carePlan.outcome.${key}`)}</span>;

@@ -1,0 +1,1 @@
+ALTER TABLE `care_activity_records` MODIFY COLUMN `source` enum('CLIENT','AUTO','STAFF','CAREGIVER') NOT NULL;

@@ -31,6 +31,7 @@ import { LineEditor, TotalsBlock, liveTotals, rowProblem, rowsFrom, toInput, typ
 import type { PayoutDetail } from '@/lib/api/types';
 import { CaseAutomationPanel } from '@/components/automation/case-automation-panel';
 import { HelpHint } from '@/components/help/help-button';
+import { BrandMark } from '@/components/layout/brand-mark';
 
 const errorText = (err: unknown, fallback: string) => (err instanceof ApiError && err.message ? err.message : fallback);
 
@@ -71,6 +72,8 @@ export default function PayoutPage() {
       <CaseAutomationPanel caseType="PAYOUT" caseId={id} />
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
+          {/* The printed statement goes to the caregiver: it carries the company mark like the invoice does. */}
+          <BrandMark size="lg" className="mb-3 hidden print:flex" />
           <p className="hidden text-xs text-muted print:block">{t('billing.payout.printTitle')}</p>
           <div className="flex items-center gap-1.5">
             <h1 className="flex items-center gap-3 text-xl font-semibold tabular-nums text-ink">

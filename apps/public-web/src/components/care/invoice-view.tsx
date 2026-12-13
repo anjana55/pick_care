@@ -3,6 +3,7 @@
 import { formatLkr, type ClientInvoice } from '@care-platform/shared';
 import { useTranslation } from '@/lib/i18n';
 import { fmtDate } from '@/lib/colombo-time';
+import { useBranding } from '@/lib/branding/provider';
 
 /**
  * An issued invoice as the client reads and prints it. The account layout
@@ -11,6 +12,7 @@ import { fmtDate } from '@/lib/colombo-time';
  */
 export function InvoiceView({ invoice }: { invoice: ClientInvoice }) {
   const { t, locale } = useTranslation();
+  const { logoUrl } = useBranding();
   const s = invoice.seller;
   const taxed = Boolean(invoice.taxRate);
   const money = (v: string) => formatLkr(v).replace('LKR ', '');
@@ -22,6 +24,11 @@ export function InvoiceView({ invoice }: { invoice: ClientInvoice }) {
       )}
       <header className="flex flex-col gap-6 border-b border-border pb-6 sm:flex-row sm:items-start sm:justify-between print:flex-row">
         <div className="max-w-xs">
+          {logoUrl && (
+            // The company logo from Settings > Branding heads the invoice, on screen and in print.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={logoUrl} alt="" className="mb-3 h-12 w-auto max-w-[12rem] object-contain object-left" />
+          )}
           <p className="text-lg font-semibold">{s.name}</p>
           {s.address && <p className="whitespace-pre-line text-muted">{s.address}</p>}
           <p className="text-muted">{[s.phone, s.email].filter(Boolean).join(' · ')}</p>
