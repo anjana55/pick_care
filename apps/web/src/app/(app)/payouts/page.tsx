@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Search, Wallet } from 'lucide-react';
+import { ArrowDownUp, Search, Wallet } from 'lucide-react';
 import { addDays, colomboToday, formatLkr } from '@care-platform/shared';
 import { useRecordTrail } from '@/lib/record-trail';
 import { useTranslation } from '@/lib/i18n/provider';
@@ -68,9 +68,20 @@ export default function PayoutsPage() {
 
   return (
     <div>
-      <div className="flex items-center gap-1.5 mb-2">
-        <h1 className="text-xl font-semibold text-ink">{t('billing.payouts.title')}</h1>
-        <HelpHint topic="pay-caregivers" />
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-1.5">
+          <h1 className="text-xl font-semibold text-ink">{t('billing.payouts.title')}</h1>
+          <HelpHint topic="pay-caregivers" />
+        </div>
+        {user?.role === 'ADMIN' && (
+          <Link
+            href="/settings/import-export?type=payouts"
+            className="inline-flex h-9 items-center gap-1.5 rounded px-2 text-sm font-medium text-brand-dark hover:bg-paper"
+          >
+            <ArrowDownUp size={16} aria-hidden />
+            {t('dataTransfer.payouts.button')}
+          </Link>
+        )}
       </div>
       <p className="mb-6 text-sm text-muted">{t('billing.payouts.subtitle')}</p>
 

@@ -1,7 +1,7 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform, Type } from 'class-transformer';
 import { IsBoolean, IsIn, IsInt, IsOptional, IsString, Matches, MaxLength, Min } from 'class-validator';
-import { bookingStatusEnum, caregiverStatusEnum, clientStatusEnum, invoiceStatusEnum } from '../../database/schema';
+import { bookingStatusEnum, caregiverStatusEnum, clientStatusEnum, invoiceStatusEnum, payoutStatusEnum } from '../../database/schema';
 
 /** The filters an export can take - the ones the caregivers and clients lists already offer. */
 export class TransferFilterDto {
@@ -81,6 +81,30 @@ export class BillingExportDto {
   @IsOptional()
   @IsIn(invoiceStatusEnum)
   status?: (typeof invoiceStatusEnum)[number];
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  search?: string;
+
+  @ApiPropertyOptional({ example: '2026-12-01' })
+  @IsOptional()
+  @Matches(/^\d{4}-\d{2}-\d{2}$/, { message: 'Enter the from date' })
+  from?: string;
+
+  @ApiPropertyOptional({ example: '2026-12-31' })
+  @IsOptional()
+  @Matches(/^\d{4}-\d{2}-\d{2}$/, { message: 'Enter the to date' })
+  to?: string;
+}
+
+/** Pay statements: status (APPROVED = waiting to be paid), search, and the pay period ending from..to. */
+export class PayoutExportDto {
+  @ApiPropertyOptional({ enum: payoutStatusEnum })
+  @IsOptional()
+  @IsIn(payoutStatusEnum)
+  status?: (typeof payoutStatusEnum)[number];
 
   @ApiPropertyOptional()
   @IsOptional()

@@ -445,3 +445,24 @@ export const invoiceReminders = mysqlTable(
     pk: primaryKey({ columns: [table.invoiceId, table.stage] }),
   }),
 );
+
+/**
+ * A caregiver's own bank account, where their pay goes - used for the bulk
+ * transfer list. Kept apart from the caregivers table so it never travels with
+ * the caregiver record (lists, exports, the public profile); only the payout
+ * endpoints read it. One per caregiver; every change is in the audit log.
+ */
+export const caregiverPayoutAccounts = mysqlTable('caregiver_payout_accounts', {
+  caregiverId: varchar('caregiver_id', { length: 36 }).primaryKey(),
+  bankName: varchar('bank_name', { length: 120 }).notNull(),
+  branch: varchar('branch', { length: 120 }),
+  accountName: varchar('account_name', { length: 200 }).notNull(),
+  accountNumber: varchar('account_number', { length: 40 }).notNull(),
+  updatedByUserId: varchar('updated_by_user_id', { length: 36 }),
+  createdAt: datetime('created_at')
+    .notNull()
+    .default(sql`CURRENT_TIMESTAMP`),
+  updatedAt: datetime('updated_at')
+    .notNull()
+    .default(sql`CURRENT_TIMESTAMP`),
+});

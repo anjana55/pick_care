@@ -20,8 +20,10 @@ import {
   InvoicesController,
   MyBillingController,
   PayhereNotifyController,
+  PayoutAccountController,
   PayoutsController,
 } from './billing.controller';
+import { PayoutAccountsService } from './payout-accounts.service';
 
 @Module({
   imports: [EmailModule, WhatsappModule, BookingsModule],
@@ -30,6 +32,7 @@ import {
     BankAccountsController,
     InvoicesController,
     PayoutsController,
+    PayoutAccountController,
     BillingAdjustmentsController,
     MyBillingController,
     PayhereNotifyController,
@@ -44,12 +47,13 @@ import {
     PayhereService,
     AdjustmentsService,
     BankAccountsService,
+    PayoutAccountsService,
     BillingAgentService,
     AdvancePaymentService,
     PaymentRemindersService,
   ],
   // Booking corrections adjust invoices and pay statements through these;
   // placement fee invoices (international) take the business details and PayHere merchant from the settings.
-  exports: [InvoicesService, PayoutsService, AdjustmentsService, BillingSettingsService, BillingAgentService, AdvancePaymentService],
+  exports: [InvoicesService, PayoutsService, PayoutAccountsService, AdjustmentsService, BillingSettingsService, BillingAgentService, AdvancePaymentService],
 })
 export class BillingModule {}

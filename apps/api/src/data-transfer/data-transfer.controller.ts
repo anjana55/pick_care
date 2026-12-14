@@ -9,7 +9,16 @@ import { CaregiverTransferService } from './caregiver-transfer.service';
 import { ClientTransferService } from './client-transfer.service';
 import { BookingTransferService } from './booking-transfer.service';
 import { BillingTransferService } from './billing-transfer.service';
-import { BillingExportDto, BookingExportDto, CaregiverExportDto, ClientExportDto, ImportOptionsDto, PaymentImportOptionsDto } from './dto/transfer.dto';
+import { PayoutTransferService } from './payout-transfer.service';
+import {
+  BillingExportDto,
+  BookingExportDto,
+  CaregiverExportDto,
+  ClientExportDto,
+  ImportOptionsDto,
+  PaymentImportOptionsDto,
+  PayoutExportDto,
+} from './dto/transfer.dto';
 import { MAX_IMPORT_BYTES, MAX_IMPORT_ROWS, type ImportReport } from './import-types';
 
 /** Reads an uploaded spreadsheet export as text: UTF-8 (with or without BOM), UTF-16 or, failing that, Windows-1252. */
@@ -20,8 +29,8 @@ export function decodeUpload(buffer: Buffer): string {
 }
 
 /**
- * Spreadsheet import and export of caregivers, clients, bookings, and
- * invoices and payments.
+ * Spreadsheet import and export of caregivers, clients, bookings, invoices
+ * and payments, and caregiver payouts.
  *
  * Admin only: an export holds every NIC, phone number and address on the
  * platform (and, for bookings, client rates and caregiver pay), and an import
@@ -39,6 +48,7 @@ export class DataTransferController {
     private readonly clientTransfer: ClientTransferService,
     private readonly bookingTransfer: BookingTransferService,
     private readonly billingTransfer: BillingTransferService,
+    private readonly payoutTransfer: PayoutTransferService,
     private readonly audit: AuditService,
   ) {}
 
@@ -226,6 +236,45 @@ export class DataTransferController {
   ) {
     const report = await this.billingTransfer.importPayments(this.readFile(file), options.dryRun !== false, user, options.notify !== false);
     await this.recordImport(report, 'IMPORT_PAYMENTS', 'Invoice', user, req, file);
+    return this.checkReport(report);
+  }
+
+  /** The transfer list: approved pay statements with each caregiver's bank account, for the bank's bulk payment. */
+  @Get('payouts/export')
+  async exportPayouts(
+    @Query() filter: PayoutExportDto,
+    @CurrentUser() user: AuthenticatedUser,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const { csv, count } = await this.payoutTransfer.export(filter);
+    await this.audit.record({
+      userId: user.userId,
+      action: 'EXPORT_PAYOUTS',
+      entityType: 'PayoutStatement',
+      metadata: { count, filter: { ...filter } },
+      ipAddress: req.ip ?? null,
+    });
+    return this.csvFile(res, csv, `payouts-${this.today()}.csv`);
+  }
+
+  @Get('payouts/template')
+  payoutTemplate(@Res({ passthrough: true }) res: Response) {
+    return this.csvFile(res, this.payoutTransfer.resultTemplate(), 'payouts-template.csv');
+  }
+
+  /** The bank's results: marks the statements paid, as the Mark paid button does. */
+  @Post('payouts/import')
+  @ApiConsumes('multipart/form-data')
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: MAX_IMPORT_BYTES + 1024 } }))
+  async importPayouts(
+    @UploadedFile() file: Express.Multer.File,
+    @Body() options: PaymentImportOptionsDto,
+    @CurrentUser() user: AuthenticatedUser,
+    @Req() req: Request,
+  ) {
+    const report = await this.payoutTransfer.importResults(this.readFile(file), options.dryRun !== false, user, options.notify !== false);
+    await this.recordImport(report, 'IMPORT_PAYOUT_RESULTS', 'PayoutStatement', user, req, file);
     return this.checkReport(report);
   }
 

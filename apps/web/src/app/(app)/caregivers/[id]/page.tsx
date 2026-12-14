@@ -66,6 +66,7 @@ import { usePendingAccountDeletion } from '@/lib/hooks/use-account-deletions';
 import { PendingDeletionBanner } from '@/components/accounts/pending-deletion-banner';
 import { CaseAutomationPanel } from '@/components/automation/case-automation-panel';
 import { CaregiverRatesCard } from '@/components/caregivers/rates-card';
+import { PayoutAccountCard } from '@/components/caregivers/payout-account-card';
 import { CaregiverPhoto } from '@/components/caregivers/caregiver-photo';
 import { HelpHint } from '@/components/help/help-button';
 
@@ -614,6 +615,11 @@ export default function CaregiverProfilePage() {
           {isAdminOrStaff && (
             <div className="mt-4">
               <CaregiverRatesCard caregiverId={id} canEdit />
+            </div>
+          )}
+          {isAdminOrStaff && (
+            <div className="mt-4">
+              <PayoutAccountCard caregiverId={id} canEdit={user?.role === 'ADMIN'} />
             </div>
           )}
         </TabsContent>

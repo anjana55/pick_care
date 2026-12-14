@@ -1771,6 +1771,13 @@ const ENTRIES: Triple[] = [
   ['This request is closed', 'මෙම ඉල්ලීම වසා ඇත', 'இந்தக் கோரிக்கை மூடப்பட்டுள்ளது'],
   ['Enter the from date', 'සිට දිනය ඇතුළත් කරන්න', 'தொடக்கத் தேதியை உள்ளிடவும்'],
   ['Enter the to date', 'දක්වා දිනය ඇතුළත් කරන්න', 'இறுதித் தேதியை உள்ளிடவும்'],
+  ['Enter the bank', 'බැංකුව ඇතුළත් කරන්න', 'வங்கியை உள்ளிடவும்'],
+  ['Enter the name on the account', 'ගිණුමේ ඇති නම ඇතුළත් කරන්න', 'கணக்கில் உள்ள பெயரை உள்ளிடவும்'],
+  [
+    'Enter the account number (digits; spaces and dashes are fine)',
+    'ගිණුම් අංකය ඇතුළත් කරන්න (ඉලක්කම්; හිස්තැන් සහ ඉරි කමක් නැත)',
+    'கணக்கு எண்ணை உள்ளிடவும் (இலக்கங்கள்; இடைவெளிகளும் கோடுகளும் பரவாயில்லை)',
+  ],
   ['This booking has no care plan yet', 'මෙම වෙන්කිරීමට තවම රැකවරණ සැලැස්මක් නැත', 'இந்த முன்பதிவுக்கு இன்னும் பராமரிப்புத் திட்டம் இல்லை'],
   [
     'This day is closed - report a problem if something is wrong',

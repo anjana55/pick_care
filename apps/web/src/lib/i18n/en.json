@@ -600,6 +600,22 @@
       "searchPlaceholder": "Search…",
       "noMatches": "No matches",
       "clear": "Clear"
+    },
+    "payoutAccount": {
+      "title": "Payout bank account",
+      "add": "Add bank account",
+      "remove": "Remove",
+      "bank": "Bank",
+      "bankPlaceholder": "e.g. Sampath Bank",
+      "branch": "Branch",
+      "accountName": "Name on the account",
+      "accountNumber": "Account number",
+      "numberHint": "Digits only; spaces and dashes are fine.",
+      "maskedHint": "Only admins see the whole number.",
+      "updated": "Last changed",
+      "none": "No bank account yet - this caregiver's pay shows as MISSING on the transfer list.",
+      "removeTitle": "Remove the bank account?",
+      "removeMessage": "Their pay will show as MISSING on the transfer list until a new account is added."
     }
   },
   "clients": {
@@ -3456,7 +3472,8 @@
       "caregivers": "Caregivers",
       "clients": "Clients",
       "bookings": "Bookings",
-      "billing": "Invoices & payments"
+      "billing": "Invoices & payments",
+      "payouts": "Caregiver payouts"
     },
     "status": "Status",
     "allStatuses": "All statuses",
@@ -3534,7 +3551,9 @@
       "alreadyPaid": "Invoice {value} is already paid in full.",
       "overBalance": "More than is still due ({balance}, after the rows above).",
       "futureDate": "{column}: {value} is in the future.",
-      "noAccount": "No bank account given - the payment won't show which account it went into."
+      "noAccount": "No bank account given - the payment won't show which account it went into.",
+      "amountDiffers": "{column}: {value} is not the statement total ({total}).",
+      "notPaidYet": "No \"Paid on\" date - left unpaid."
     },
     "caregivers": {
       "exportTitle": "Export caregivers",
@@ -3591,6 +3610,33 @@
         "ISSUED": "Issued",
         "PAID": "Paid",
         "VOID": "Void"
+      }
+    },
+    "payouts": {
+      "button": "Transfer list",
+      "exportTitle": "Export the payouts transfer list",
+      "exportHint": "One row per pay statement with the caregiver's bank account and the amount - ready to hand to the bank or key into its bulk-payment screen. Approved statements are the ones waiting to be paid. Dates pick the end of the pay period. A row marked MISSING has no bank details yet: add them on the caregiver's page.",
+      "from": "Period ending from",
+      "to": "Period ending to",
+      "download": "Download transfer list",
+      "exportPrivacy": "The file holds caregivers' full bank account numbers, NIC and phone numbers. Keep it safe, delete it once the bank has it, and note every export is recorded in the audit log.",
+      "searchPlaceholder": "Statement ref., caregiver or reg. no.",
+      "importTitle": "Import payment results",
+      "step2": "One row per statement paid: its reference, the day the bank paid it and the bank's reference. The transfer list itself works - fill in \"Paid on\" and send it back.",
+      "guideWho": "Statements are found by reference. Only approved statements can be marked paid. An Amount, when given, must be the statement total. Rows without a \"Paid on\" date are left as they are.",
+      "guideDuplicates": "A statement already marked paid on that day is skipped, so importing the same results twice never pays anyone twice.",
+      "guideResult": "Each statement is marked paid as if done on its page: it moves to Paid, records the day, account and reference, and can tell the caregiver they have been paid.",
+      "notify": "Tell caregivers they have been paid",
+      "status": {
+        "DRAFT": "Draft",
+        "APPROVED": "Approved",
+        "PAID": "Paid",
+        "VOID": "Void"
+      },
+      "issues": {
+        "notPayable": "Statement {value} is {status} - only an approved statement can be marked paid.",
+        "alreadyPaid": "Statement {value} was already paid on another day.",
+        "noAccount": "No \"Paid from\" account given - the statement won't show which account paid it."
       }
     }
   },

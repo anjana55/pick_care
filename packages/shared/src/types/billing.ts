@@ -66,6 +66,30 @@ export interface BankAccount {
 export function bankAccountLabel(a: Pick<BankAccount, 'bankName' | 'accountNumber' | 'accountName'>): string {
   return `${a.bankName} - ${a.accountNumber} (${a.accountName})`;
 }
+/**
+ * Where a caregiver's pay goes: their own bank account, for the bulk
+ * transfer list (Settings > Import & export > Payouts). Admins see and edit
+ * the full number; other staff see the last four digits.
+ */
+export interface CaregiverPayoutAccount {
+  bankName: string;
+  branch: string | null;
+  accountName: string;
+  /** Masked ("******7890") unless the reader is an admin. */
+  accountNumber: string;
+  masked: boolean;
+  updatedAt: string;
+  updatedByName: string | null;
+}
+
+/** PUT /caregivers/:id/payout-account (admins). */
+export interface CaregiverPayoutAccountInput {
+  bankName: string;
+  branch?: string | null;
+  accountName: string;
+  accountNumber: string;
+}
+
 export const BILLING_UNITS: BillingUnit[] = ['HOUR', 'DAY', 'MONTH', 'ITEM'];
 
 /** The most lines one invoice or payout may carry - a year of daily shifts plus room for extras. */
