@@ -23,6 +23,9 @@ import { cn } from '@/lib/utils';
 const CLIENT_STATUSES = ['PENDING_REVIEW', 'ACTIVE', 'INACTIVE', 'SUSPENDED'];
 const BOOKING_STATUSES = ['DRAFT', 'CONFIRMED', 'COMPLETED', 'CANCELLED'];
 const INVOICE_STATUSES = ['DRAFT', 'ISSUED', 'PAID', 'VOID'];
+const PAYOUT_STATUSES = ['DRAFT', 'APPROVED', 'PAID', 'VOID'];
+/** Issues whose words differ for a pay statement (the shared ones talk about invoices). */
+const PAYOUT_WORDING = new Set(['notPayable', 'alreadyPaid', 'noAccount']);
 
 /**
  * The columns an import needs, and the codes the option columns take - the
@@ -82,6 +85,15 @@ const GUIDE: Record<TransferKind, { required: string[]; options: [string, string
       ['Amount', '15000 · 15,000.00 · Rs. 15,000'],
     ],
   },
+  payouts: {
+    required: ['Statement reference', 'Paid on'],
+    options: [
+      ['Payment type', 'BANK (the default), CASH, ONLINE'],
+      ['Amount', 'Optional - when given, must be the statement total'],
+      ['Paid from', 'The account number, as in Settings > Billing'],
+      ['Payment reference', "The bank's transfer reference"],
+    ],
+  },
 };
 
 type RowFilter = 'all' | 'problems';
@@ -109,13 +121,14 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
   const { data: tree = [] } = useLocationTree(locale);
   const districts = useMemo(() => tree.flatMap((p) => p.districts).sort((a, b) => a.name.localeCompare(b.name)), [tree]);
   // The main export of each tab, and a second one for bookings (shifts) and billing (payments).
-  const exporter = useExportCsv(kind === 'billing' ? 'invoices' : kind);
+  const exporter = useExportCsv(kind === 'billing' ? 'invoices' : kind, kind === 'payouts' ? 'payout-transfer-list' : undefined);
   const shiftExporter = useExportCsv(kind === 'billing' ? 'payments' : 'bookings/shifts', kind === 'billing' ? 'payments' : 'booking-shifts');
   const [notify, setNotify] = useState(true);
   const template = useDownloadTemplate(kind);
   const importer = useImportCsv(kind);
 
-  const [status, setStatus] = useState('');
+  // Payouts open on approved statements: the ones waiting to be paid.
+  const [status, setStatus] = useState(kind === 'payouts' ? 'APPROVED' : '');
   const [districtId, setDistrictId] = useState('');
   const [search, setSearch] = useState('');
   const [from, setFrom] = useState('');
@@ -126,10 +139,25 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
   const fileInput = useRef<HTMLInputElement>(null);
 
   const statuses =
-    kind === 'caregivers' ? CAREGIVER_STATUS_OPTIONS : kind === 'bookings' ? BOOKING_STATUSES : kind === 'billing' ? INVOICE_STATUSES : CLIENT_STATUSES;
+    kind === 'caregivers'
+      ? CAREGIVER_STATUS_OPTIONS
+      : kind === 'bookings'
+        ? BOOKING_STATUSES
+        : kind === 'billing'
+          ? INVOICE_STATUSES
+          : kind === 'payouts'
+            ? PAYOUT_STATUSES
+            : CLIENT_STATUSES;
   const isBilling = kind === 'billing';
-  // Bookings and billing filter by dates instead of district.
-  const isBookings = kind === 'bookings' || isBilling;
+  const isPayouts = kind === 'payouts';
+  // Billing and payouts import payments, and can tell the people paid.
+  const isMoney = isBilling || isPayouts;
+  // Bookings, billing and payouts filter by dates instead of district.
+  const isBookings = kind === 'bookings' || isMoney;
+  // Bookings (shifts) and billing (payments) have a second export.
+  const hasSecondExport = kind === 'bookings' || isBilling;
+  const statusLabel = (s: string) =>
+    isBilling ? t(`dataTransfer.billing.invoiceStatus.${s}`) : isPayouts ? t(`dataTransfer.payouts.status.${s}`) : t(`${kind}.status.${s}`);
   const filter = () => ({
     status: status || undefined,
     search: search.trim() || undefined,
@@ -139,7 +167,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
 
   const run = (dryRun: boolean) => {
     if (!file) return;
-    importer.mutate({ file, dryRun, ...(isBilling ? { notify } : {}) }, { onSuccess: (r) => setReport(r) });
+    importer.mutate({ file, dryRun, ...(isMoney ? { notify } : {}) }, { onSuccess: (r) => setReport(r) });
   };
 
   const reset = () => {
@@ -151,7 +179,8 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
 
   const describe = (issue: ImportIssue) => {
     const code = issue.code === 'duplicate' && !issue.params?.match ? 'duplicateBare' : issue.code;
-    const text = t(`dataTransfer.issues.${code}`, {
+    const key = isPayouts && PAYOUT_WORDING.has(code) ? `dataTransfer.payouts.issues.${code}` : `dataTransfer.issues.${code}`;
+    const text = t(key, {
       column: issue.column ?? '',
       value: issue.value ?? '',
       max: issue.params?.max ?? '',
@@ -160,7 +189,8 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
       message: issue.params?.message ?? '',
       names: issue.params?.names ?? '',
       balance: issue.params?.balance ?? '',
-      status: issue.params?.status ? t(`dataTransfer.billing.invoiceStatus.${issue.params.status}`) : '',
+      total: issue.params?.total ?? '',
+      status: issue.params?.status ? statusLabel(String(issue.params.status)) : '',
     });
     return issue.params?.allowed ? `${text} ${t('dataTransfer.issues.allowed', { allowed: issue.params.allowed })}` : text;
   };
@@ -168,7 +198,15 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
   const rows = report ? report.rows.filter((r) => rowFilter === 'all' || r.outcome === 'ERROR' || r.outcome === 'DUPLICATE' || r.warnings.length > 0) : [];
   const committed = report && !report.dryRun;
   const detailHref = (r: ImportRowResult) =>
-    kind === 'caregivers' ? `/caregivers/${r.id}` : kind === 'bookings' ? `/bookings/${r.id}` : kind === 'billing' ? `/invoices/${r.id}` : `/clients/${r.id}`;
+    kind === 'caregivers'
+      ? `/caregivers/${r.id}`
+      : kind === 'bookings'
+        ? `/bookings/${r.id}`
+        : kind === 'billing'
+          ? `/invoices/${r.id}`
+          : kind === 'payouts'
+            ? `/payouts/${r.id}`
+            : `/clients/${r.id}`;
 
   return (
     <div className="space-y-6">
@@ -188,7 +226,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
                 <option value="">{t('dataTransfer.allStatuses')}</option>
                 {statuses.map((s) => (
                   <option key={s} value={s}>
-                    {isBilling ? t(`dataTransfer.billing.invoiceStatus.${s}`) : t(`${kind}.status.${s}`)}
+                    {statusLabel(s)}
                   </option>
                 ))}
               </Select>
@@ -196,11 +234,11 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
             {isBookings ? (
               <>
                 <div>
-                  <Label htmlFor="bookings-from">{t(isBilling ? 'dataTransfer.billing.from' : 'dataTransfer.bookings.from')}</Label>
+                  <Label htmlFor="bookings-from">{t(`dataTransfer.${kind}.from`)}</Label>
                   <Input id="bookings-from" type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} />
                 </div>
                 <div>
-                  <Label htmlFor="bookings-to">{t(isBilling ? 'dataTransfer.billing.to' : 'dataTransfer.bookings.to')}</Label>
+                  <Label htmlFor="bookings-to">{t(`dataTransfer.${kind}.to`)}</Label>
                   <Input id="bookings-to" type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} />
                 </div>
               </>
@@ -233,13 +271,15 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
               <Download size={16} aria-hidden className="mr-1.5" />
               {exporter.isPending
                 ? t('dataTransfer.preparing')
-                : isBilling
-                  ? t('dataTransfer.billing.downloadInvoices')
-                  : isBookings
-                    ? t('dataTransfer.bookings.downloadBookings')
-                    : t('dataTransfer.downloadCsv')}
+                : isPayouts
+                  ? t('dataTransfer.payouts.download')
+                  : isBilling
+                    ? t('dataTransfer.billing.downloadInvoices')
+                    : isBookings
+                      ? t('dataTransfer.bookings.downloadBookings')
+                      : t('dataTransfer.downloadCsv')}
             </Button>
-            {isBookings && (
+            {hasSecondExport && (
               <Button variant="secondary" onClick={() => shiftExporter.mutate(filter())} disabled={shiftExporter.isPending}>
                 <Download size={16} aria-hidden className="mr-1.5" />
                 {shiftExporter.isPending
@@ -334,10 +374,10 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
                 <span className="shrink-0 font-medium text-brand-dark">{file ? t('dataTransfer.changeFile') : t('dataTransfer.chooseFile')}</span>
               </button>
             </div>
-            {isBilling && (
+            {isMoney && (
               <label className="flex h-10 items-center gap-2 text-sm text-ink">
                 <input type="checkbox" className="h-4 w-4 accent-brand" checked={notify} onChange={(e) => setNotify(e.target.checked)} />
-                {t('dataTransfer.billing.notify')}
+                {t(`dataTransfer.${kind}.notify`)}
               </label>
             )}
             <Button variant="secondary" onClick={() => run(true)} disabled={!file || importer.isPending}>
@@ -418,7 +458,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
                       <tr key={r.row} className="align-top">
                         <td className="px-3 py-2 tabular-nums text-muted">{r.row}</td>
                         <td className="px-3 py-2 text-ink">
-                          {(r.outcome === 'CREATED' || (kind === 'billing' && r.outcome !== 'ERROR')) && r.id ? (
+                          {(r.outcome === 'CREATED' || (isMoney && r.outcome !== 'ERROR')) && r.id ? (
                             <Link href={detailHref(r)} className="font-medium text-brand-dark hover:underline">
                               {r.name || '-'}
                             </Link>

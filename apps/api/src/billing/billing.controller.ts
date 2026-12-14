@@ -14,6 +14,8 @@ import { PayhereService } from './payhere.service';
 import type { PayhereNotification } from './payhere';
 import { UpdateBillingSettingsDto } from './dto/billing-settings.dto';
 import { BankAccountsService } from './bank-accounts.service';
+import { PayoutAccountsService } from './payout-accounts.service';
+import { PayoutAccountDto } from './dto/payout-account.dto';
 import { CreateBankAccountDto, UpdateBankAccountDto } from './dto/bank-account.dto';
 import {
   CreateInvoiceDto,
@@ -193,6 +195,37 @@ export class InvoicesController {
 /** Staff caregiver payouts. ADMIN and STAFF. */
 @ApiTags('payouts')
 @ApiBearerAuth()
+/**
+ * A caregiver's own bank account, where their pay goes. Staff see the last
+ * four digits; only admins see the full number or change it. Every change is
+ * audited (never with the number itself).
+ */
+@Roles('ADMIN', 'STAFF')
+@Controller('caregivers')
+export class PayoutAccountController {
+  constructor(private readonly accounts: PayoutAccountsService) {}
+
+  @Get(':id/payout-account')
+  /** Wrapped, so "no account yet" is { account: null } rather than an empty body. */
+  async get(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() user: AuthenticatedUser) {
+    return { account: await this.accounts.get(id, user) };
+  }
+
+  @Put(':id/payout-account')
+  @Roles('ADMIN')
+  @Audit({ action: 'SET_CAREGIVER_PAYOUT_ACCOUNT', entityType: 'Caregiver' })
+  set(@Param('id', ParseUUIDPipe) id: string, @Body() dto: PayoutAccountDto, @CurrentUser() user: AuthenticatedUser) {
+    return this.accounts.set(id, dto, user);
+  }
+
+  @Delete(':id/payout-account')
+  @Roles('ADMIN')
+  @Audit({ action: 'REMOVE_CAREGIVER_PAYOUT_ACCOUNT', entityType: 'Caregiver' })
+  remove(@Param('id', ParseUUIDPipe) id: string) {
+    return this.accounts.remove(id);
+  }
+}
+
 @Roles('ADMIN', 'STAFF')
 @Controller('payouts')
 export class PayoutsController {

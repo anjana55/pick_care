@@ -9,10 +9,10 @@ import { TransferPanel } from '@/components/data-transfer/transfer-panel';
 import type { TransferKind } from '@/lib/hooks/use-data-transfer';
 import { cn } from '@/lib/utils';
 
-const KINDS = ['caregivers', 'clients', 'bookings', 'billing'] as const;
+const KINDS = ['caregivers', 'clients', 'bookings', 'billing', 'payouts'] as const;
 
 /**
- * Settings > Import & export (admins only): spreadsheet export of caregivers, clients, bookings and invoices/payments (with the list
+ * Settings > Import & export (admins only): spreadsheet export of caregivers, clients, bookings, invoices/payments and caregiver payouts (with the list
  * filters), and bulk import from a filled-in template. `?type=clients` opens
  * on clients - the lists link here that way.
  */

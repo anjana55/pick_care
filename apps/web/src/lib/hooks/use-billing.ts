@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api/client';
-import type { BankAccount, PaymentType } from '@care-platform/shared';
+import type { BankAccount, CaregiverPayoutAccount, CaregiverPayoutAccountInput, PaymentType } from '@care-platform/shared';
 import type {
   BillingLineInput,
   BillingSettings,
@@ -255,5 +255,34 @@ export function useDeleteBankAccount() {
   return useMutation({
     mutationFn: (id: string) => api.delete<void>(`/billing/bank-accounts/${id}`),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['bank-accounts'] }),
+  });
+}
+
+// --- caregiver payout bank account -----------------------------------------
+
+const payoutAccountKey = (caregiverId: string) => ['caregivers', caregiverId, 'payout-account'];
+
+/** Where a caregiver's pay goes. Staff see the number masked; only admins see it whole. */
+export function useCaregiverPayoutAccount(caregiverId: string, enabled = true) {
+  return useQuery({
+    queryKey: payoutAccountKey(caregiverId),
+    queryFn: () => api.get<{ account: CaregiverPayoutAccount | null }>(`/caregivers/${caregiverId}/payout-account`).then((r) => r.account),
+    enabled: enabled && Boolean(caregiverId),
+  });
+}
+
+export function useSaveCaregiverPayoutAccount(caregiverId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CaregiverPayoutAccountInput) => api.put<CaregiverPayoutAccount>(`/caregivers/${caregiverId}/payout-account`, input),
+    onSuccess: (account) => queryClient.setQueryData(payoutAccountKey(caregiverId), account),
+  });
+}
+
+export function useRemoveCaregiverPayoutAccount(caregiverId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.delete<{ ok: true }>(`/caregivers/${caregiverId}/payout-account`),
+    onSuccess: () => queryClient.setQueryData(payoutAccountKey(caregiverId), null),
   });
 }

@@ -3,7 +3,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api/client';
 
-export type TransferKind = 'caregivers' | 'clients' | 'bookings' | 'billing';
+export type TransferKind = 'caregivers' | 'clients' | 'bookings' | 'billing' | 'payouts';
 
 /** What a tab imports: the record itself, except Invoices & payments, which imports payments. */
 export const importPath = (kind: TransferKind) => (kind === 'billing' ? 'payments' : kind);
@@ -120,6 +120,7 @@ export function useImportCsv(kind: TransferKind) {
       if (!report.dryRun && report.created > 0) {
         queryClient.invalidateQueries({ queryKey: [kind] });
         if (kind === 'billing') queryClient.invalidateQueries({ queryKey: ['invoices'] });
+        if (kind === 'payouts') queryClient.invalidateQueries({ queryKey: ['payout-summary'] });
         queryClient.invalidateQueries({ queryKey: ['dashboard'] });
       }
     },

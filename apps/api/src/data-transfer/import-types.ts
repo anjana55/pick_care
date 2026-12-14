@@ -33,6 +33,8 @@ export const MAX_IMPORT_ROWS = 2000;
  *  overBalance   - more than is still due, after the rows above (param: balance)
  *  futureDate    - a payment dated in the future
  *  noAccount     - a bank payment without the account it went into (warning)
+ *  amountDiffers - a payout result whose amount isn't the statement's total (param: total)
+ *  notPaidYet    - a transfer-list row sent back without a "Paid on" date: left as it is
  */
 export type IssueCode =
   | 'required'
@@ -55,7 +57,9 @@ export type IssueCode =
   | 'alreadyPaid'
   | 'overBalance'
   | 'futureDate'
-  | 'noAccount';
+  | 'noAccount'
+  | 'amountDiffers'
+  | 'notPaidYet';
 
 export interface ImportIssue {
   code: IssueCode;
