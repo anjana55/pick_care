@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FilePlus2, Search } from 'lucide-react';
+import { ArrowDownUp, FilePlus2, Search } from 'lucide-react';
 import { formatLkr } from '@care-platform/shared';
 import { useRecordTrail } from '@/lib/record-trail';
 import { useTranslation } from '@/lib/i18n/provider';
@@ -59,10 +59,21 @@ export default function InvoicesPage() {
           <h1 className="text-xl font-semibold text-ink">{t('billing.invoices.title')}</h1>
           <HelpHint topic="create-invoice" />
         </div>
-        <Link href="/invoices/new" className="inline-flex h-9 items-center gap-2 rounded bg-brand px-4 text-sm font-medium text-white hover:bg-brand-dark">
-          <FilePlus2 size={16} aria-hidden />
-          {t('billing.invoices.new')}
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          {user?.role === 'ADMIN' && (
+            <Link
+              href="/settings/import-export?type=billing"
+              className="inline-flex h-9 items-center gap-1.5 rounded px-2 text-sm font-medium text-brand-dark hover:bg-paper"
+            >
+              <ArrowDownUp size={16} aria-hidden />
+              {t('dataTransfer.button')}
+            </Link>
+          )}
+          <Link href="/invoices/new" className="inline-flex h-9 items-center gap-2 rounded bg-brand px-4 text-sm font-medium text-white hover:bg-brand-dark">
+            <FilePlus2 size={16} aria-hidden />
+            {t('billing.invoices.new')}
+          </Link>
+        </div>
       </div>
       <p className="mb-6 text-sm text-muted">{t('billing.invoices.subtitle')}</p>
 

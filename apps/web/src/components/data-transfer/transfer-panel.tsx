@@ -22,6 +22,7 @@ import { cn } from '@/lib/utils';
 
 const CLIENT_STATUSES = ['PENDING_REVIEW', 'ACTIVE', 'INACTIVE', 'SUSPENDED'];
 const BOOKING_STATUSES = ['DRAFT', 'CONFIRMED', 'COMPLETED', 'CANCELLED'];
+const INVOICE_STATUSES = ['DRAFT', 'ISSUED', 'PAID', 'VOID'];
 
 /**
  * The columns an import needs, and the codes the option columns take - the
@@ -72,6 +73,15 @@ const GUIDE: Record<TransferKind, { required: string[]; options: [string, string
       ['Language', 'en, si, ta'],
     ],
   },
+  billing: {
+    required: ['Invoice number', 'Amount', 'Paid on', 'Payment type'],
+    options: [
+      ['Payment type', 'CASH, BANK, ONLINE'],
+      ['Detail', 'CASH, BANK_TRANSFER, CHEQUE, CARD, OTHER (must suit the type)'],
+      ['Bank account', 'The account number, as in Settings > Billing'],
+      ['Amount', '15000 · 15,000.00 · Rs. 15,000'],
+    ],
+  },
 };
 
 type RowFilter = 'all' | 'problems';
@@ -98,8 +108,10 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
   const { t, locale } = useTranslation();
   const { data: tree = [] } = useLocationTree(locale);
   const districts = useMemo(() => tree.flatMap((p) => p.districts).sort((a, b) => a.name.localeCompare(b.name)), [tree]);
-  const exporter = useExportCsv(kind);
-  const shiftExporter = useExportCsv(kind, true);
+  // The main export of each tab, and a second one for bookings (shifts) and billing (payments).
+  const exporter = useExportCsv(kind === 'billing' ? 'invoices' : kind);
+  const shiftExporter = useExportCsv(kind === 'billing' ? 'payments' : 'bookings/shifts', kind === 'billing' ? 'payments' : 'booking-shifts');
+  const [notify, setNotify] = useState(true);
   const template = useDownloadTemplate(kind);
   const importer = useImportCsv(kind);
 
@@ -113,8 +125,11 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
   const [rowFilter, setRowFilter] = useState<RowFilter>('all');
   const fileInput = useRef<HTMLInputElement>(null);
 
-  const statuses = kind === 'caregivers' ? CAREGIVER_STATUS_OPTIONS : kind === 'bookings' ? BOOKING_STATUSES : CLIENT_STATUSES;
-  const isBookings = kind === 'bookings';
+  const statuses =
+    kind === 'caregivers' ? CAREGIVER_STATUS_OPTIONS : kind === 'bookings' ? BOOKING_STATUSES : kind === 'billing' ? INVOICE_STATUSES : CLIENT_STATUSES;
+  const isBilling = kind === 'billing';
+  // Bookings and billing filter by dates instead of district.
+  const isBookings = kind === 'bookings' || isBilling;
   const filter = () => ({
     status: status || undefined,
     search: search.trim() || undefined,
@@ -124,7 +139,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
 
   const run = (dryRun: boolean) => {
     if (!file) return;
-    importer.mutate({ file, dryRun }, { onSuccess: (r) => setReport(r) });
+    importer.mutate({ file, dryRun, ...(isBilling ? { notify } : {}) }, { onSuccess: (r) => setReport(r) });
   };
 
   const reset = () => {
@@ -144,13 +159,16 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
       match: issue.params?.match ?? '',
       message: issue.params?.message ?? '',
       names: issue.params?.names ?? '',
+      balance: issue.params?.balance ?? '',
+      status: issue.params?.status ? t(`dataTransfer.billing.invoiceStatus.${issue.params.status}`) : '',
     });
     return issue.params?.allowed ? `${text} ${t('dataTransfer.issues.allowed', { allowed: issue.params.allowed })}` : text;
   };
 
   const rows = report ? report.rows.filter((r) => rowFilter === 'all' || r.outcome === 'ERROR' || r.outcome === 'DUPLICATE' || r.warnings.length > 0) : [];
   const committed = report && !report.dryRun;
-  const detailHref = (r: ImportRowResult) => (kind === 'caregivers' ? `/caregivers/${r.id}` : kind === 'bookings' ? `/bookings/${r.id}` : `/clients/${r.id}`);
+  const detailHref = (r: ImportRowResult) =>
+    kind === 'caregivers' ? `/caregivers/${r.id}` : kind === 'bookings' ? `/bookings/${r.id}` : kind === 'billing' ? `/invoices/${r.id}` : `/clients/${r.id}`;
 
   return (
     <div className="space-y-6">
@@ -170,7 +188,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
                 <option value="">{t('dataTransfer.allStatuses')}</option>
                 {statuses.map((s) => (
                   <option key={s} value={s}>
-                    {t(`${kind}.status.${s}`)}
+                    {isBilling ? t(`dataTransfer.billing.invoiceStatus.${s}`) : t(`${kind}.status.${s}`)}
                   </option>
                 ))}
               </Select>
@@ -178,11 +196,11 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
             {isBookings ? (
               <>
                 <div>
-                  <Label htmlFor="bookings-from">{t('dataTransfer.bookings.from')}</Label>
+                  <Label htmlFor="bookings-from">{t(isBilling ? 'dataTransfer.billing.from' : 'dataTransfer.bookings.from')}</Label>
                   <Input id="bookings-from" type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} />
                 </div>
                 <div>
-                  <Label htmlFor="bookings-to">{t('dataTransfer.bookings.to')}</Label>
+                  <Label htmlFor="bookings-to">{t(isBilling ? 'dataTransfer.billing.to' : 'dataTransfer.bookings.to')}</Label>
                   <Input id="bookings-to" type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} />
                 </div>
               </>
@@ -213,15 +231,23 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
           <div className="flex flex-wrap items-center gap-3">
             <Button onClick={() => exporter.mutate(filter())} disabled={exporter.isPending}>
               <Download size={16} aria-hidden className="mr-1.5" />
-              {exporter.isPending ? t('dataTransfer.preparing') : isBookings ? t('dataTransfer.bookings.downloadBookings') : t('dataTransfer.downloadCsv')}
+              {exporter.isPending
+                ? t('dataTransfer.preparing')
+                : isBilling
+                  ? t('dataTransfer.billing.downloadInvoices')
+                  : isBookings
+                    ? t('dataTransfer.bookings.downloadBookings')
+                    : t('dataTransfer.downloadCsv')}
             </Button>
             {isBookings && (
               <Button variant="secondary" onClick={() => shiftExporter.mutate(filter())} disabled={shiftExporter.isPending}>
                 <Download size={16} aria-hidden className="mr-1.5" />
-                {shiftExporter.isPending ? t('dataTransfer.preparing') : t('dataTransfer.bookings.downloadShifts')}
+                {shiftExporter.isPending
+                  ? t('dataTransfer.preparing')
+                  : t(isBilling ? 'dataTransfer.billing.downloadPayments' : 'dataTransfer.bookings.downloadShifts')}
               </Button>
             )}
-            <span className="text-xs text-muted">{isBookings ? t('dataTransfer.bookings.exportPrivacy') : t('dataTransfer.exportPrivacy')}</span>
+            <span className="text-xs text-muted">{t(isBookings ? `dataTransfer.${kind}.exportPrivacy` : 'dataTransfer.exportPrivacy')}</span>
           </div>
           {(exporter.isError || shiftExporter.isError) && (
             <p className="text-sm text-danger">
@@ -274,7 +300,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
               </dl>
               <ul className="list-disc space-y-1 pl-5">
                 <li>{t('dataTransfer.guideDates')}</li>
-                <li>{isBookings ? t('dataTransfer.bookings.guideWho') : t('dataTransfer.guideLocation')}</li>
+                <li>{isBookings ? t(`dataTransfer.${kind}.guideWho`) : t('dataTransfer.guideLocation')}</li>
                 <li>{t(`dataTransfer.${kind}.guideDuplicates`)}</li>
                 <li>{t(`dataTransfer.${kind}.guideResult`)}</li>
               </ul>
@@ -308,6 +334,12 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
                 <span className="shrink-0 font-medium text-brand-dark">{file ? t('dataTransfer.changeFile') : t('dataTransfer.chooseFile')}</span>
               </button>
             </div>
+            {isBilling && (
+              <label className="flex h-10 items-center gap-2 text-sm text-ink">
+                <input type="checkbox" className="h-4 w-4 accent-brand" checked={notify} onChange={(e) => setNotify(e.target.checked)} />
+                {t('dataTransfer.billing.notify')}
+              </label>
+            )}
             <Button variant="secondary" onClick={() => run(true)} disabled={!file || importer.isPending}>
               {importer.isPending && importer.variables?.dryRun ? t('dataTransfer.checking') : t('dataTransfer.check')}
             </Button>
@@ -386,7 +418,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
                       <tr key={r.row} className="align-top">
                         <td className="px-3 py-2 tabular-nums text-muted">{r.row}</td>
                         <td className="px-3 py-2 text-ink">
-                          {r.outcome === 'CREATED' && r.id ? (
+                          {(r.outcome === 'CREATED' || (kind === 'billing' && r.outcome !== 'ERROR')) && r.id ? (
                             <Link href={detailHref(r)} className="font-medium text-brand-dark hover:underline">
                               {r.name || '-'}
                             </Link>

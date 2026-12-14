@@ -3,7 +3,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api/client';
 
-export type TransferKind = 'caregivers' | 'clients' | 'bookings';
+export type TransferKind = 'caregivers' | 'clients' | 'bookings' | 'billing';
+
+/** What a tab imports: the record itself, except Invoices & payments, which imports payments. */
+export const importPath = (kind: TransferKind) => (kind === 'billing' ? 'payments' : kind);
 
 export interface ImportIssue {
   code:
@@ -22,7 +25,12 @@ export interface ImportIssue {
     | 'ambiguous'
     | 'clientMismatch'
     | 'nameDiffers'
-    | 'rule';
+    | 'rule'
+    | 'notPayable'
+    | 'alreadyPaid'
+    | 'overBalance'
+    | 'futureDate'
+    | 'noAccount';
   column?: string;
   value?: string;
   params?: Record<string, string | number>;
@@ -38,6 +46,8 @@ export interface ImportRowResult {
   reference?: string;
   /** Bookings: the shifts the row makes. */
   shifts?: number;
+  /** Payments: the row pays its invoice in full. */
+  settles?: boolean;
 }
 
 export interface ImportReport {
@@ -75,19 +85,23 @@ export type ExportFilter = {
   to?: string;
 };
 
-/** `shifts`: bookings only - one row per shift instead of one per booking. */
-export function useExportCsv(kind: TransferKind, shifts = false) {
+/**
+ * One export: `path` under /data-transfer (e.g. 'bookings/shifts', 'invoices'),
+ * saved as `<name>-<today>.csv`.
+ */
+export function useExportCsv(path: string, name = path.replace('/', '-')) {
   return useMutation({
     mutationFn: async (filter: ExportFilter) => {
-      const blob = await api.download(shifts ? `/data-transfer/${kind}/shifts/export` : `/data-transfer/${kind}/export`, filter);
-      saveBlob(blob, shifts ? `booking-shifts-${today()}.csv` : `${kind}-${today()}.csv`);
+      const blob = await api.download(`/data-transfer/${path}/export`, filter);
+      saveBlob(blob, `${name}-${today()}.csv`);
     },
   });
 }
 
 export function useDownloadTemplate(kind: TransferKind) {
+  const path = importPath(kind);
   return useMutation({
-    mutationFn: async () => saveBlob(await api.download(`/data-transfer/${kind}/template`), `${kind}-template.csv`),
+    mutationFn: async () => saveBlob(await api.download(`/data-transfer/${path}/template`), `${path}-template.csv`),
   });
 }
 
@@ -95,15 +109,17 @@ export function useDownloadTemplate(kind: TransferKind) {
 export function useImportCsv(kind: TransferKind) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ file, dryRun }: { file: File; dryRun: boolean }) => {
+    mutationFn: ({ file, dryRun, notify }: { file: File; dryRun: boolean; notify?: boolean }) => {
       const form = new FormData();
       form.append('dryRun', String(dryRun));
+      if (notify !== undefined) form.append('notify', String(notify));
       form.append('file', file);
-      return api.upload<ImportReport>(`/data-transfer/${kind}/import`, form);
+      return api.upload<ImportReport>(`/data-transfer/${importPath(kind)}/import`, form);
     },
     onSuccess: (report) => {
       if (!report.dryRun && report.created > 0) {
         queryClient.invalidateQueries({ queryKey: [kind] });
+        if (kind === 'billing') queryClient.invalidateQueries({ queryKey: ['invoices'] });
         queryClient.invalidateQueries({ queryKey: ['dashboard'] });
       }
     },
