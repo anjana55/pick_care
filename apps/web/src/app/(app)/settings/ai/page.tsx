@@ -26,6 +26,7 @@ type Draft = {
   publicSearchEnabled: boolean;
   staffMatchingEnabled: boolean;
   staffAssistantEnabled: boolean;
+  carePlanDraftsEnabled: boolean;
   searchPrompt: string;
   assistantPrompt: string;
 };
@@ -52,6 +53,7 @@ function toDraft(s: AdminAiSettings): Draft {
     publicSearchEnabled: s.publicSearchEnabled,
     staffMatchingEnabled: s.staffMatchingEnabled,
     staffAssistantEnabled: s.staffAssistantEnabled,
+    carePlanDraftsEnabled: s.carePlanDraftsEnabled,
     searchPrompt: s.searchPrompt ?? '',
     assistantPrompt: s.assistantPrompt ?? '',
   };
@@ -213,6 +215,14 @@ export default function AiSettingsPage() {
                 onChange={(v) => set('staffAssistantEnabled', v)}
                 label={t('aiAdmin.assistant')}
                 hint={t('aiAdmin.assistantHint')}
+              />
+              <Toggle
+                id="carePlanDrafts"
+                disabled={!draft.enabled}
+                checked={draft.carePlanDraftsEnabled}
+                onChange={(v) => set('carePlanDraftsEnabled', v)}
+                label={t('aiAdmin.carePlanDrafts')}
+                hint={t('aiAdmin.carePlanDraftsHint')}
               />
             </div>
           </CardContent>

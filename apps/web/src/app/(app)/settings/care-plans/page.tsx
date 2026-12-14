@@ -40,13 +40,21 @@ export default function CarePlanTemplatesPage() {
           <h2 className="text-lg font-semibold text-ink">{t('carePlans.templates.title')}</h2>
           <HelpHint topic="care-plan" />
         </div>
-        <Link
-          href="/settings/care-plans/new"
-          className="inline-flex h-9 items-center gap-2 rounded bg-brand px-4 text-sm font-medium text-white hover:bg-brand-dark"
-        >
-          <Plus size={16} aria-hidden />
-          {t('carePlans.templates.new')}
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/settings/care-plans/rules"
+            className="inline-flex h-9 items-center gap-2 rounded border border-border bg-white px-4 text-sm font-medium text-ink hover:bg-paper"
+          >
+            {t('draftRules.title')}
+          </Link>
+          <Link
+            href="/settings/care-plans/new"
+            className="inline-flex h-9 items-center gap-2 rounded bg-brand px-4 text-sm font-medium text-white hover:bg-brand-dark"
+          >
+            <Plus size={16} aria-hidden />
+            {t('carePlans.templates.new')}
+          </Link>
+        </div>
       </div>
       <p className="mb-6 max-w-3xl text-sm text-muted">{t('carePlans.templates.subtitle')}</p>
 

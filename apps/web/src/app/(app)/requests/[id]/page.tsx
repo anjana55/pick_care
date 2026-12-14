@@ -32,6 +32,7 @@ import { CaregiverRef } from '@/components/caregivers/caregiver-ref';
 import type { CareRequestCloseReason, CareRequestDetail, CareRequestEvent, CareRequestStatus } from '@/lib/api/types';
 import { CaseAutomationPanel } from '@/components/automation/case-automation-panel';
 import { HelpHint } from '@/components/help/help-button';
+import { RequestDraftPanel } from '@/components/care-plans/request-draft-panel';
 
 const CLOSE_REASONS: CareRequestCloseReason[] = [
   'PLACED',
@@ -167,6 +168,10 @@ export default function RequestDetailPage() {
           )}
         </CardContent>
       </Card>
+
+      {/* The client's day, drafted as a care plan: their answers after sending the request, or
+          staff's with them on the phone. The booking's plan is started from it. */}
+      <RequestDraftPanel requestId={request.id} editable={request.status !== 'CANCELLED'} />
 
       {/* Matching: while the request is open and the caregiver can still change. */}
       {request.canChangeCaregiver && <CaregiverSuggestions request={request} />}

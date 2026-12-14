@@ -1,5 +1,12 @@
 import { useCallback, useSyncExternalStore } from 'react';
-import { careNeedsFromSearch as sharedCareNeeds, colomboToday, intakeFromSearch, type SearchRequest } from '@care-platform/shared';
+import {
+  careNeedsFromSearch as sharedCareNeeds,
+  colomboToday,
+  intakeFromSearch,
+  type CarePlanDraftContext,
+  type CareType,
+  type SearchRequest,
+} from '@care-platform/shared';
 import type { PatientIntakeValues } from './schemas/patient-intake';
 
 /**
@@ -205,3 +212,21 @@ const wordingFor = (t: (key: string, params?: Record<string, string | number>) =
   help: (list: string) => t('careIntent.needs.help', { list }),
   conditions: (list: string) => t('careIntent.needs.conditions', { list }),
 });
+
+/**
+ * What the last search says about the client's day, as the context a draft
+ * care plan is made from (CarePlanDraftContext): care type, shift, the help
+ * they picked, conditions, and what they typed into AI Search.
+ */
+export function draftContextFromSearch(fallback: { careType?: CareType | null } = {}): CarePlanDraftContext {
+  const context = loadSearch();
+  const r = context?.request;
+  return {
+    careType: r?.careType ?? fallback.careType ?? null,
+    shift: r?.shift ?? null,
+    skillIds: [...new Set([...(r?.mandatorySkillIds ?? []), ...(r?.optionalSkillIds ?? [])])],
+    skillNames: context?.skillNames ?? [],
+    conditions: r?.patient?.medicalConditions ?? [],
+    freeText: context?.aiQuery?.trim() || null,
+  };
+}

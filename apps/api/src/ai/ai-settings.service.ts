@@ -25,12 +25,13 @@ export interface ResolvedAiSettings {
   publicSearchEnabled: boolean;
   staffMatchingEnabled: boolean;
   staffAssistantEnabled: boolean;
+  carePlanDraftsEnabled: boolean;
   searchPrompt: string | null;
   assistantPrompt: string | null;
   updatedAt: Date | null;
 }
 
-export type AiFeature = 'publicSearch' | 'staffMatching' | 'staffAssistant';
+export type AiFeature = 'publicSearch' | 'staffMatching' | 'staffAssistant' | 'carePlanDrafts';
 
 /**
  * Owns the single Settings > AI row. Read per use, uncached, like the other
@@ -74,6 +75,7 @@ export class AiSettingsService {
       publicSearchEnabled: row.publicSearchEnabled,
       staffMatchingEnabled: row.staffMatchingEnabled,
       staffAssistantEnabled: row.staffAssistantEnabled,
+      carePlanDraftsEnabled: row.carePlanDraftsEnabled,
       searchPrompt: row.searchPrompt,
       assistantPrompt: row.assistantPrompt,
       updatedAt: row.updatedAt ?? null,
@@ -88,7 +90,14 @@ export class AiSettingsService {
   async forFeature(feature: AiFeature): Promise<ResolvedAiSettings | null> {
     const s = await this.getResolved();
     if (!s.enabled) return null;
-    const on = feature === 'publicSearch' ? s.publicSearchEnabled : feature === 'staffMatching' ? s.staffMatchingEnabled : s.staffAssistantEnabled;
+    const on =
+      feature === 'publicSearch'
+        ? s.publicSearchEnabled
+        : feature === 'staffMatching'
+          ? s.staffMatchingEnabled
+          : feature === 'carePlanDrafts'
+            ? s.carePlanDraftsEnabled
+            : s.staffAssistantEnabled;
     return on ? s : null;
   }
 
@@ -134,6 +143,7 @@ export class AiSettingsService {
     if (changes.publicSearchEnabled !== undefined) patch.publicSearchEnabled = changes.publicSearchEnabled;
     if (changes.staffMatchingEnabled !== undefined) patch.staffMatchingEnabled = changes.staffMatchingEnabled;
     if (changes.staffAssistantEnabled !== undefined) patch.staffAssistantEnabled = changes.staffAssistantEnabled;
+    if (changes.carePlanDraftsEnabled !== undefined) patch.carePlanDraftsEnabled = changes.carePlanDraftsEnabled;
     if (dto.searchPrompt !== undefined) patch.searchPrompt = dto.searchPrompt?.trim() || null;
     if (dto.assistantPrompt !== undefined) patch.assistantPrompt = dto.assistantPrompt?.trim() || null;
     if (clearApiKey) patch.apiKeyEncrypted = null;

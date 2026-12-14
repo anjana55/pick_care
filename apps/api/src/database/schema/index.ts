@@ -17,6 +17,7 @@ export * from './email.schema';
 export * from './care-requests.schema';
 export * from './bookings.schema';
 export * from './care-plans.schema';
+export * from './care-plan-drafts.schema';
 export * from './check-in.schema';
 export * from './care-locations.schema';
 export * from './location-shares.schema';

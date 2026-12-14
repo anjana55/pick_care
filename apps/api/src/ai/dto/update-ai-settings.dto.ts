@@ -70,6 +70,7 @@ export class UpdateAiSettingsDto implements UpdateAiSettingsInput {
   @ApiPropertyOptional() @IsOptional() @IsBoolean() publicSearchEnabled?: boolean;
   @ApiPropertyOptional() @IsOptional() @IsBoolean() staffMatchingEnabled?: boolean;
   @ApiPropertyOptional() @IsOptional() @IsBoolean() staffAssistantEnabled?: boolean;
+  @ApiPropertyOptional() @IsOptional() @IsBoolean() carePlanDraftsEnabled?: boolean;
 
   @ApiPropertyOptional({ nullable: true })
   @IsOptional()

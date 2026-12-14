@@ -100,7 +100,7 @@ export function BookingCarePlan({ bookingId, editable }: { bookingId: string; ed
       <CardContent>
         {!data.plan ? (
           editable ? (
-            <StartPlan bookingId={bookingId} careType={data.careType} copyable={data.copyableBookings} />
+            <StartPlan bookingId={bookingId} careType={data.careType} copyable={data.copyableBookings} requestDraft={data.requestDraft} />
           ) : (
             <p className="text-sm text-muted">{t('carePlans.plan.none')}</p>
           )
@@ -172,10 +172,13 @@ function StartPlan({
   bookingId,
   careType,
   copyable,
+  requestDraft,
 }: {
   bookingId: string;
   careType: string | null;
   copyable: { id: string; reference: string; startDate: string }[];
+  /** The client's draft on the request this booking came from: offered first when there is one. */
+  requestDraft: { activityCount: number } | null;
 }) {
   const { t, locale } = useTranslation();
   const { data: templates } = useCarePlanTemplates('ACTIVE');
@@ -188,11 +191,11 @@ function StartPlan({
       ),
     [templates, careType],
   );
-  const [source, setSource] = useState('');
+  const [source, setSource] = useState(requestDraft ? 'draft:' : '');
 
   const start = () => {
     const [kind, id] = source.split(':');
-    create.mutate(kind === 'template' ? { templateId: id } : kind === 'booking' ? { fromBookingId: id } : {});
+    create.mutate(kind === 'draft' ? { fromRequestDraft: true } : kind === 'template' ? { templateId: id } : kind === 'booking' ? { fromBookingId: id } : {});
   };
 
   return (
@@ -202,6 +205,7 @@ function StartPlan({
         <div className="min-w-[16rem] flex-1">
           <Label htmlFor="planSource">{t('carePlans.plan.startFrom')}</Label>
           <Select id="planSource" value={source} onChange={(e) => setSource(e.target.value)}>
+            {requestDraft && <option value="draft:">{t('carePlans.plan.fromDraft', { count: requestDraft.activityCount })}</option>}
             <option value="">{t('carePlans.plan.blank')}</option>
             {sorted.length > 0 && (
               <optgroup label={t('carePlans.plan.templates')}>

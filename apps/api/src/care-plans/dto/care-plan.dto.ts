@@ -149,6 +149,11 @@ export class CreateCarePlanDto {
   @IsOptional()
   @IsUUID('all')
   fromBookingId?: string;
+
+  @ApiPropertyOptional({ description: 'Start from the draft care plan on the care request this booking came from' })
+  @IsOptional()
+  @IsBoolean()
+  fromRequestDraft?: boolean;
 }
 
 export class UpdateCarePlanDto {

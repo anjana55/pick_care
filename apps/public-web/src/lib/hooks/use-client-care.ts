@@ -2,6 +2,10 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
+  CarePlanDraft,
+  DraftQuestion,
+  DraftQuestionsInput,
+  GenerateCarePlanDraftInput,
   ClientBookingProposal,
   CaregiverRelation,
   ClientCareRequest,
@@ -298,5 +302,37 @@ export function useBookingLive(bookingId: string) {
     queryFn: () => api.get<ClientLive>(`/me/bookings/${bookingId}/live`),
     enabled: Boolean(client),
     refetchInterval: (q) => (q.state.data?.status === 'ON_THE_WAY' ? 15_000 : false),
+  });
+}
+
+/* ------------------------------------------------------------------------ */
+/* Draft care plan on a request                                             */
+/* ------------------------------------------------------------------------ */
+
+/** The draft care plan on one of the client's requests, or null (GET /me/care-requests/:id/care-plan-draft). */
+export function useCarePlanDraft(requestId: string | null) {
+  const client = useIsClient();
+  const key = useClientKey();
+  return useQuery({
+    queryKey: [...key, 'care-plan-draft', requestId],
+    queryFn: () => api.get<CarePlanDraft | null>(`/me/care-requests/${requestId}/care-plan-draft`),
+    enabled: !!client && !!requestId,
+  });
+}
+
+/** What to ask about the client's day, from what they searched for. */
+export function useDraftQuestions(requestId: string) {
+  return useMutation({
+    mutationFn: (body: DraftQuestionsInput) => api.post<DraftQuestion[]>(`/me/care-requests/${requestId}/care-plan-draft/questions`, body),
+  });
+}
+
+/** Their answers -> the draft (rules, then AI suggestions for their own words). */
+export function useGenerateDraft(requestId: string) {
+  const queryClient = useQueryClient();
+  const key = useClientKey();
+  return useMutation({
+    mutationFn: (body: GenerateCarePlanDraftInput) => api.put<CarePlanDraft>(`/me/care-requests/${requestId}/care-plan-draft`, body),
+    onSuccess: (draft) => queryClient.setQueryData([...key, 'care-plan-draft', requestId], draft),
   });
 }

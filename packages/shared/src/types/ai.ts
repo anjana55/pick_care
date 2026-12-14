@@ -36,6 +36,8 @@ export interface AdminAiSettings {
   staffMatchingEnabled: boolean;
   /** Staff: the assistant chat. */
   staffAssistantEnabled: boolean;
+  /** Draft care plans: suggestions for what the family described in their own words. */
+  carePlanDraftsEnabled: boolean;
   /** Extra instructions appended to the built-in search/matching prompt. Optional. */
   searchPrompt: string | null;
   /** Extra instructions appended to the built-in assistant prompt. Optional. */
@@ -57,6 +59,7 @@ export interface UpdateAiSettingsInput {
   publicSearchEnabled?: boolean;
   staffMatchingEnabled?: boolean;
   staffAssistantEnabled?: boolean;
+  carePlanDraftsEnabled?: boolean;
   searchPrompt?: string | null;
   assistantPrompt?: string | null;
 }
