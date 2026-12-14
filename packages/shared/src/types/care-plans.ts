@@ -400,12 +400,16 @@ export interface CarePlanResponse {
   copyableBookings: { id: string; reference: string; startDate: string }[];
   /** Whether the plan can be deleted and started again: there is one and nothing has been recorded against it yet. */
   canDelete: boolean;
+  /** The draft on the care request this booking came from, to start the plan from; null when there is none (or it is empty). */
+  requestDraft: { activityCount: number; updatedAt: string; usedForBookingId: string | null } | null;
 }
 
 /** POST /bookings/:id/care-plan: start from a template, from another of the client's plans, or blank. */
 export interface CreateCarePlanInput {
   templateId?: string;
   fromBookingId?: string;
+  /** Start from the draft on the care request the booking came from. */
+  fromRequestDraft?: boolean;
 }
 
 /** PUT /bookings/:id/care-plan: the whole list as it should be from `effectiveFrom` on. An `id` keeps an existing activity. */

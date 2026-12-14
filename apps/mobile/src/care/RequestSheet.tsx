@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import {
+  type CarePlanDraft,
+  type CarePlanDraftContext,
   CARE_REQUEST_MESSAGE_MAX,
   careTypeValues,
   colomboToday,
@@ -19,7 +21,8 @@ import { useCities, useDistricts } from '@/search/api';
 import { addDays, START_WINDOW_DAYS } from '@/search/NormalSearchForm';
 import { DateField } from '@/ui/Calendar';
 import { useSendRequest } from './api';
-import { detailsFromLastSearch } from './last-search';
+import { detailsFromLastSearch, draftContextFromLastSearch } from './last-search';
+import { DraftCarePlanStep, DraftCarePlanView } from './DraftCarePlan';
 
 /**
  * Sends a care request for a signed-in client, as on the website. Contact goes
@@ -54,6 +57,9 @@ export function RequestSheet({
   const [startDate, setStartDate] = useState<string | null>(null);
   const [tried, setTried] = useState(false);
   const [sent, setSent] = useState<ClientCareRequest | null>(null);
+  // After sending: the optional "help us plan the care" step, and the draft it made.
+  const [planning, setPlanning] = useState<CarePlanDraftContext | null>(null);
+  const [draft, setDraft] = useState<CarePlanDraft | null>(null);
   const districts = useDistricts(locale);
   const cities = useCities(findForMe ? districtId : null, locale);
 
@@ -68,6 +74,8 @@ export function RequestSheet({
     setStartDate(last.desiredStartDate ?? null);
     setTried(false);
     setSent(null);
+    setPlanning(null);
+    setDraft(null);
     send.reset();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
@@ -97,16 +105,36 @@ export function RequestSheet({
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, backgroundColor: colors.background }}>
-        {sent ? (
-          <View accessibilityLiveRegion="polite" style={styles.done}>
+        {sent && planning ? (
+          <ScrollView contentContainerStyle={styles.sheet} keyboardShouldPersistTaps="handled">
+            <DraftCarePlanStep
+              requestId={sent.id}
+              context={planning}
+              onDone={(d) => {
+                setDraft(d);
+                setPlanning(null);
+              }}
+              onSkip={() => setPlanning(null)}
+            />
+          </ScrollView>
+        ) : sent ? (
+          <ScrollView contentContainerStyle={styles.done}>
             <Text style={{ fontSize: 44, color: colors.brand }}>✓</Text>
             <Text accessibilityRole="header" style={[styles.title, { color: colors.ink, textAlign: 'center' }]}>
               {t(`${prefix}.successTitle`)}
             </Text>
             <Text style={[styles.body, { color: colors.muted, textAlign: 'center' }]}>{t(`${prefix}.successBody`, { reference: sent.reference })}</Text>
+            {draft ? (
+              <DraftCarePlanView draft={draft} />
+            ) : (
+              <View style={[styles.offer, { borderColor: colors.border }]}>
+                <Text style={[styles.body, { color: colors.ink }]}>{t('draftPlan.offer')}</Text>
+                <Button label={t('draftPlan.start')} onPress={() => setPlanning(draftContextFromLastSearch(sent.careType ?? careType))} />
+              </View>
+            )}
             <Button label={t('care.viewRequests')} onPress={onViewRequests} />
             <Button variant="secondary" label={t('care.dialog.close')} onPress={onClose} />
-          </View>
+          </ScrollView>
         ) : (
           <ScrollView contentContainerStyle={styles.sheet} keyboardShouldPersistTaps="handled">
             <Text accessibilityRole="header" style={[styles.title, { color: colors.ink }]}>
@@ -190,7 +218,8 @@ export function RequestSheet({
 
 const styles = StyleSheet.create({
   sheet: { paddingHorizontal: 24, paddingTop: 56, paddingBottom: 40, gap: 18 },
-  done: { flex: 1, justifyContent: 'center', paddingHorizontal: 24, gap: 14 },
+  done: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 24, paddingVertical: 40, gap: 14 },
+  offer: { borderWidth: 1, borderRadius: 10, padding: 12, gap: 10, alignSelf: 'stretch' },
   title: { fontSize: SIZE.title, fontWeight: '700' },
   body: { fontSize: SIZE.label, lineHeight: 24 },
   label: { fontSize: SIZE.body, fontWeight: '600' },

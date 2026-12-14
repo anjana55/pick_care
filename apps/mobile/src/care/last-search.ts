@@ -1,4 +1,4 @@
-import type { CreateCareRequestBody, SearchIntakeContext, SearchRequest } from '@care-platform/shared';
+import type { CarePlanDraftContext, CareType, CreateCareRequestBody, SearchIntakeContext, SearchRequest } from '@care-platform/shared';
 
 /**
  * What the client last searched for, carried into a request so they aren't
@@ -25,5 +25,16 @@ export function detailsFromLastSearch(): Pick<CreateCareRequestBody, 'careType' 
     ...(last.location?.districtId ? { districtId: last.location.districtId } : {}),
     ...(last.location?.cityId ? { cityId: last.location.cityId } : {}),
     ...(last.desiredStartDate ? { desiredStartDate: last.desiredStartDate } : {}),
+  };
+}
+
+/** The last search as the context a draft care plan is made from (as the website's draftContextFromSearch). */
+export function draftContextFromLastSearch(fallbackCareType: CareType | null = null): CarePlanDraftContext {
+  return {
+    careType: last?.careType ?? fallbackCareType,
+    shift: last?.shift ?? null,
+    skillIds: [...new Set([...(last?.mandatorySkillIds ?? []), ...(last?.optionalSkillIds ?? [])])],
+    conditions: last?.patient?.medicalConditions ?? [],
+    freeText: lastQuery?.trim() || null,
   };
 }

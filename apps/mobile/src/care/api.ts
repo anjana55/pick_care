@@ -1,5 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { CaregiverRelation, ClientCareRequest, ClientRequestDetailsInput, CreateCareRequestBody, SavedCaregiverItem } from '@care-platform/shared';
+import type {
+  CaregiverRelation,
+  CarePlanDraft,
+  ClientCareRequest,
+  ClientRequestDetailsInput,
+  CreateCareRequestBody,
+  DraftQuestion,
+  DraftQuestionsInput,
+  GenerateCarePlanDraftInput,
+  SavedCaregiverItem,
+} from '@care-platform/shared';
 import { api } from '@/api';
 import { useAuth } from '@/auth/AuthProvider';
 import { useTranslation } from '@/i18n';
@@ -85,5 +95,32 @@ export function useCancelRequest() {
   return useMutation({
     mutationFn: (id: string) => api.post(`/me/care-requests/${encodeURIComponent(id)}/cancel`),
     onSettled: refresh,
+  });
+}
+
+/** The draft care plan on one of the client's requests, or null. */
+export function useCarePlanDraft(requestId: string | null) {
+  const client = useClient();
+  return useQuery({
+    queryKey: [...careKey(client?.userId), 'care-plan-draft', requestId],
+    queryFn: () => api.get<CarePlanDraft | null>(`/me/care-requests/${requestId}/care-plan-draft`),
+    enabled: !!client && !!requestId,
+  });
+}
+
+/** What to ask about the client's day, from what they searched for. */
+export function useDraftQuestions(requestId: string) {
+  return useMutation({
+    mutationFn: (body: DraftQuestionsInput) => api.post<DraftQuestion[]>(`/me/care-requests/${requestId}/care-plan-draft/questions`, body),
+  });
+}
+
+/** Their answers -> the draft (rules, then AI suggestions for their own words). */
+export function useGenerateDraft(requestId: string) {
+  const client = useClient();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: GenerateCarePlanDraftInput) => api.put<CarePlanDraft>(`/me/care-requests/${requestId}/care-plan-draft`, body),
+    onSuccess: (draft) => queryClient.setQueryData([...careKey(client?.userId), 'care-plan-draft', requestId], draft),
   });
 }

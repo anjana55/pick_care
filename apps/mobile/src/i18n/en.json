@@ -1377,6 +1377,32 @@
     "consentClient": "I agree to the data processing consent and terms of use.",
     "consentCaregiver": "I consent to my personal and health information being processed for caregiver registration and verification purposes."
   },
+  "draftPlan": {
+    "title": "Help us plan the care",
+    "intro": "From what you searched for, here is what the caregiver would do. Untick anything you don't need and change the times to fit your day.",
+    "introNoQuestions": "Tell us what the caregiver should do each day, in your own words.",
+    "askTimes": "At what times?",
+    "askSlot": "Which part of the day?",
+    "askNone": "Through the shift.",
+    "notNeeded": "Not needed",
+    "timeN": "Time {n}",
+    "removeTime": "Remove {time}",
+    "addTime": "Add a time",
+    "notesLabel": "Anything else the caregiver should do?",
+    "notesPlaceholder": "For example: eye drops after lunch, a short walk in the evening, no sugar in tea",
+    "skip": "Not now",
+    "make": "Make my draft care plan",
+    "making": "Making your draft…",
+    "error": "We couldn't make your draft. Please try again.",
+    "offer": "Answer a few questions about the day and we'll draft a care plan for you to go through with our team.",
+    "start": "Help us plan the care",
+    "yourDraft": "Your draft care plan",
+    "isDraft": "This is a draft. Our team will go through it with you before care starts.",
+    "staffWorking": "Our team is working on this with you.",
+    "empty": "Nothing in the draft yet - our team will go through it with you.",
+    "suggested": "Suggested",
+    "changeAnswers": "Change my answers"
+  },
   "patientIntake": {
     "careNeedsPlaceholder": "e.g. help with bathing, meals and medication reminders; any medical conditions we should know about",
     "sections": {

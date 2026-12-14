@@ -13,6 +13,7 @@ import { CaregiverSummary } from '@/components/care/caregiver-summary';
 import { Button } from '@/components/ui/button';
 import { ContactDialog } from '@/components/care/contact-dialog';
 import { RequestDetailsForm } from '@/components/care/request-details-form';
+import { RequestDraftSection } from '@/components/care/care-plan-draft';
 
 const TONE: Record<CareRequestStatus, string> = {
   NEW: 'bg-amber-100 text-amber-800',
@@ -121,6 +122,7 @@ function RequestRow({ request }: { request: ClientCareRequest }) {
       )}
 
       <RequestDetailsForm request={request} />
+      <RequestDraftSection request={request} />
 
       <p className="mt-3 text-sm text-muted">{t(`account.requests.statusHelp.${request.status}`)}</p>
 

@@ -29,6 +29,8 @@ export const aiSettings = mysqlTable('ai_settings', {
   publicSearchEnabled: boolean('public_search_enabled').notNull().default(true),
   staffMatchingEnabled: boolean('staff_matching_enabled').notNull().default(true),
   staffAssistantEnabled: boolean('staff_assistant_enabled').notNull().default(true),
+  // Draft care plans: AI adds suggestions for what the family described in their own words.
+  carePlanDraftsEnabled: boolean('care_plan_drafts_enabled').notNull().default(true),
 
   searchPrompt: text('search_prompt'),
   assistantPrompt: text('assistant_prompt'),

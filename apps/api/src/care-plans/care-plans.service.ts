@@ -2,6 +2,7 @@ import { BadRequestException, ConflictException, ForbiddenException, Inject, Inj
 import { randomUUID as uuid } from 'crypto';
 import { and, asc, desc, eq, gte, inArray, lt, ne, sql } from 'drizzle-orm';
 import {
+  normalizeCareActivity,
   CAREGIVER_PLAN_LEAD_HOURS,
   CARE_DUE_SHIFT_STATUSES,
   addDays,
@@ -32,6 +33,7 @@ import {
   careActivityRecords,
   carePlanActivities,
   carePlans,
+  carePlanDrafts,
   careRequests,
   caregivers,
   patients,
@@ -144,6 +146,7 @@ export class CarePlansService {
       .limit(10);
 
     const hasRecords = await this.hasRecords(rows.map((r) => r.id));
+    const draft = booking.careRequestId ? await this.requestDraft(booking.careRequestId) : null;
 
     const live = rows.filter((r) => !r.effectiveTo || r.effectiveTo >= r.effectiveFrom);
     const current = activitiesInForce(live, inForceOn);
@@ -171,7 +174,17 @@ export class CarePlansService {
       careType: (request?.careType as CareType | null | undefined) ?? null,
       copyableBookings: copyable,
       canDelete: Boolean(plan) && !hasRecords,
+      requestDraft:
+        draft && draft.activities.length
+          ? { activityCount: draft.activities.length, updatedAt: new Date(draft.updatedAt).toISOString(), usedForBookingId: draft.usedForBookingId }
+          : null,
     };
+  }
+
+  /** The draft care plan on a care request (care-plan-drafts), if any. */
+  private async requestDraft(careRequestId: string) {
+    const [row] = await this.db.select().from(carePlanDrafts).where(eq(carePlanDrafts.careRequestId, careRequestId)).limit(1);
+    return row ?? null;
   }
 
   /** Whether anything (client, caregiver, staff or the midnight sweep) has been recorded against these activities. */
@@ -193,7 +206,9 @@ export class CarePlansService {
   async createPlan(bookingId: string, dto: CreateCarePlanDto, actor: AuthenticatedUser): Promise<CarePlanResponse> {
     const booking = await this.bookingOrThrow(bookingId);
     if (booking.status !== 'DRAFT' && booking.status !== 'CONFIRMED') throw new BadRequestException('This booking is closed and can no longer be changed');
-    if (dto.templateId && dto.fromBookingId) throw new BadRequestException('Start from a template or another plan, not both');
+    if ([dto.templateId, dto.fromBookingId, dto.fromRequestDraft].filter(Boolean).length > 1) {
+      throw new BadRequestException('Start from a template, another plan or the draft - one of them');
+    }
     if (await this.planFor(bookingId)) throw new ConflictException('This booking already has a care plan');
 
     const today = colomboToday();
@@ -205,6 +220,7 @@ export class CarePlansService {
       activities: [],
     };
     let note = 'Care plan started blank';
+    let usedDraftId: string | null = null;
 
     if (dto.templateId) {
       const t = await this.templates.get(dto.templateId);
@@ -225,6 +241,17 @@ export class CarePlansService {
         activities: activitiesInForce(rows, latest).map((r) => rowToFields(r as unknown as ActivityRow)),
       };
       note = `Care plan copied from booking ${other.reference}`;
+    } else if (dto.fromRequestDraft) {
+      const draft = booking.careRequestId ? await this.requestDraft(booking.careRequestId) : null;
+      if (!draft || !draft.activities.length) throw new NotFoundException("This booking's request has no draft care plan");
+      source = {
+        id: null,
+        name: null,
+        notes: draft.notes,
+        activities: draft.activities.map(({ origin: _o, ruleId: _r, ...a }) => normalizeCareActivity(a)),
+      };
+      usedDraftId = draft.id;
+      note = "Care plan started from the client's draft";
     }
 
     const planId = uuid();
@@ -245,6 +272,7 @@ export class CarePlansService {
             .values(source.activities.map((a, i) => ({ id: uuid(), planId, sortOrder: i, effectiveFrom: from, ...fieldsToColumns(a) })));
         }
         await this.event(tx as unknown as Database, bookingId, 'CARE_PLAN_SET', actor, note);
+        if (usedDraftId) await tx.update(carePlanDrafts).set({ usedForBookingId: bookingId, updatedAt: new Date() }).where(eq(carePlanDrafts.id, usedDraftId));
       });
     } catch (err) {
       if (isDuplicate(err)) throw new ConflictException('This booking already has a care plan');

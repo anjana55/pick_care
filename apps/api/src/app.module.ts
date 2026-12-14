@@ -40,6 +40,7 @@ import { BookingsModule } from './bookings/bookings.module';
 import { BillingModule } from './billing/billing.module';
 import { CorrectionsModule } from './corrections/corrections.module';
 import { CarePlansModule } from './care-plans/care-plans.module';
+import { CarePlanDraftsModule } from './care-plan-drafts/care-plan-drafts.module';
 import { InsightsModule } from './insights/insights.module';
 import { BrandingModule } from './branding/branding.module';
 import { AdsModule } from './ads/ads.module';
@@ -119,6 +120,7 @@ import { CommunicationPreferencesModule } from './communication-preferences/comm
     NotificationsModule,
     CommunicationPreferencesModule,
     CarePlansModule,
+    CarePlanDraftsModule,
     InsightsModule,
     AiModule,
     AutomationModule,

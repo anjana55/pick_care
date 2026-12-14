@@ -3,12 +3,21 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, X } from 'lucide-react';
-import { CARE_REQUEST_MESSAGE_MAX, careTypeValues, type CareType, type ClientCareRequest, type CreateCareRequestBody } from '@care-platform/shared';
+import {
+  CARE_REQUEST_MESSAGE_MAX,
+  careTypeValues,
+  type CarePlanDraft,
+  type CarePlanDraftContext,
+  type CareType,
+  type ClientCareRequest,
+  type CreateCareRequestBody,
+} from '@care-platform/shared';
 import { useTranslation } from '@/lib/i18n';
 import { ApiError } from '@/lib/api/client';
 import { useSendRequest } from '@/lib/hooks/use-client-care';
 import { useCities, useLocationTree } from '@/lib/hooks/use-public-search';
-import { loadSearch } from '@/lib/care-intent';
+import { draftContextFromSearch, loadSearch } from '@/lib/care-intent';
+import { DraftCarePlanStep, DraftCarePlanView } from './care-plan-draft';
 import { Button } from '@/components/ui/button';
 import { Input, Label, Select, Textarea } from '@/components/ui/input';
 
@@ -52,6 +61,9 @@ export function ContactDialog({ open, caregiverPublicId, onClose }: ContactDialo
   const [startDate, setStartDate] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [sent, setSent] = useState<ClientCareRequest | null>(null);
+  // After sending: the optional "help us plan the care" step, and the draft it made.
+  const [planning, setPlanning] = useState<CarePlanDraftContext | null>(null);
+  const [draft, setDraft] = useState<CarePlanDraft | null>(null);
   const firstField = useRef<HTMLTextAreaElement>(null);
   const careTypeField = useRef<HTMLSelectElement>(null);
 
@@ -63,6 +75,8 @@ export function ContactDialog({ open, caregiverPublicId, onClose }: ContactDialo
   useEffect(() => {
     if (!open) return;
     setSent(null);
+    setPlanning(null);
+    setDraft(null);
     setMessage('');
     setSubmitted(false);
     const last = detailsFromLastSearch();
@@ -122,13 +136,36 @@ export function ContactDialog({ open, caregiverPublicId, onClose }: ContactDialo
       onClick={onClose}
     >
       <div className="max-h-[95vh] w-full max-w-md overflow-y-auto rounded-t-lg bg-white p-6 shadow-xl sm:rounded-lg" onClick={(e) => e.stopPropagation()}>
-        {sent ? (
+        {sent && planning ? (
+          <DraftCarePlanStep
+            requestId={sent.id}
+            context={planning}
+            onDone={(d) => {
+              setDraft(d);
+              setPlanning(null);
+            }}
+            onSkip={() => setPlanning(null)}
+          />
+        ) : sent ? (
           <div className="text-center" role="status" aria-live="polite">
             <CheckCircle2 className="mx-auto h-10 w-10 text-brand" aria-hidden />
             <h2 id="contact-dialog-title" className="mt-3 text-lg font-semibold text-ink">
               {t(`${prefix}.successTitle`)}
             </h2>
             <p className="mt-2 text-sm text-muted">{t(`${prefix}.successBody`, { reference: sent.reference })}</p>
+            {draft ? (
+              <div className="mt-4 text-left">
+                <p className="mb-1 text-sm font-semibold text-ink">{t('draftPlan.yourDraft')}</p>
+                <DraftCarePlanView draft={draft} />
+              </div>
+            ) : (
+              <div className="mt-4 rounded border border-border bg-paper/50 p-3 text-left">
+                <p className="text-sm text-ink">{t('draftPlan.offer')}</p>
+                <Button className="mt-2 w-full" onClick={() => setPlanning(draftContextFromSearch({ careType: sent.careType ?? (careType || null) }))}>
+                  {t('draftPlan.start')}
+                </Button>
+              </div>
+            )}
             <div className="mt-6 flex flex-col gap-2 sm:flex-row">
               <Link
                 href="/account/requests"
