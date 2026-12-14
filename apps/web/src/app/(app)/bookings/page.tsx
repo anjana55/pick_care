@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { CalendarPlus, ChartGantt, ClipboardList, MapPinCheck, MessageSquareWarning, Search } from 'lucide-react';
+import { ArrowDownUp, CalendarPlus, ChartGantt, ClipboardList, MapPinCheck, MessageSquareWarning, Search } from 'lucide-react';
 import { useRecordTrail } from '@/lib/record-trail';
 import { useTranslation } from '@/lib/i18n/provider';
 import { useAuth } from '@/lib/api/auth-context';
@@ -76,6 +76,15 @@ export default function BookingsPage() {
             <ClipboardList size={16} aria-hidden />
             {t('carePlans.templates.title')}
           </Link>
+          {user?.role === 'ADMIN' && (
+            <Link
+              href="/settings/import-export?type=bookings"
+              className="inline-flex h-9 items-center gap-1.5 rounded px-2 text-sm font-medium text-brand-dark hover:bg-paper"
+            >
+              <ArrowDownUp size={16} aria-hidden />
+              {t('dataTransfer.button')}
+            </Link>
+          )}
           <Link href="/bookings/new" className="inline-flex h-9 items-center gap-2 rounded bg-brand px-4 text-sm font-medium text-white hover:bg-brand-dark">
             <CalendarPlus size={16} aria-hidden />
             {t('bookings.newBooking')}

@@ -3450,11 +3450,12 @@
   },
   "dataTransfer": {
     "title": "Import & export",
-    "subtitle": "Download caregivers and clients as a spreadsheet, or add many at once from one.",
+    "subtitle": "Download caregivers, clients and bookings as a spreadsheet, or add many at once from one.",
     "button": "Import / export",
     "tabs": {
       "caregivers": "Caregivers",
-      "clients": "Clients"
+      "clients": "Clients",
+      "bookings": "Bookings"
     },
     "status": "Status",
     "allStatuses": "All statuses",
@@ -3522,7 +3523,12 @@
       "notNumber": "{column}: \"{value}\" isn't a number, so it was left blank.",
       "failed": "Couldn't be saved: {message}",
       "allowed": "Use one of: {allowed}.",
-      "duplicateBare": "Already on the platform ({column} is in use)."
+      "duplicateBare": "Already on the platform ({column} is in use).",
+      "needsClient": "Give the client's email or phone so the booking can be matched to them.",
+      "ambiguous": "{column} matches more than one client ({names}). Use the other column to say which.",
+      "clientMismatch": "The client email and phone belong to different clients.",
+      "nameDiffers": "{column} \"{value}\" doesn't match the client found ({match}) - check it's the right person.",
+      "rule": "{message}"
     },
     "caregivers": {
       "exportTitle": "Export caregivers",
@@ -3541,6 +3547,22 @@
       "step2": "Fill in one client per row, with an email address or a phone number (or both).",
       "guideDuplicates": "A row whose email address or phone number already belongs to anyone on the platform is skipped.",
       "guideResult": "Imported clients get a client account with no password. Those with a phone number sign in on the WhatsApp login page with a code sent to that number."
+    },
+    "bookings": {
+      "exportTitle": "Export bookings",
+      "exportHint": "One row per booking: client, caregiver, the repeating schedule, rates and billing, with shift counts. Or download every shift on its own row - for payroll and billing checks. Dates pick bookings running on any day between them.",
+      "from": "Running from",
+      "to": "Running to",
+      "downloadBookings": "Download bookings",
+      "downloadShifts": "Download shifts",
+      "exportPrivacy": "The files hold clients' contact details, client rates and caregiver pay. Every export is recorded in the audit log.",
+      "searchPlaceholder": "Reference, client or caregiver",
+      "importTitle": "Import bookings",
+      "step2": "Fill in one booking per row: the client (email or phone, as in the clients export), the caregiver's registration number and the repeating schedule.",
+      "guideDuplicates": "A row for a booking that already exists - same client and caregiver, first day and start time, not cancelled - is skipped.",
+      "guideResult": "Imported bookings start as Draft with their draft shifts. Nobody is told and nothing is billed until staff check and confirm each one.",
+      "guideWho": "The client is found by email or phone, the caregiver by registration number. Request reference is optional and links the booking to that care request.",
+      "shiftCount": "{n} shifts"
     }
   },
   "passwordHelp": {

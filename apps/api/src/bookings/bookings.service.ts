@@ -212,7 +212,8 @@ export class BookingsService {
 
   // --- pattern ---------------------------------------------------------------
 
-  private validatePattern(p: BookingPatternDto) {
+  /** The shifts a new pattern makes, or the reason it can't be booked. Also used by the bookings import (data-transfer) to check a row. */
+  validatePattern(p: BookingPatternDto) {
     if (!isValidDate(p.startDate) || !isValidDate(p.endDate)) throw new BadRequestException('Enter valid start and end dates');
     if (p.endDate < p.startDate) throw new BadRequestException('The end date must be on or after the start date');
     const days = (Date.parse(`${p.endDate}T00:00:00Z`) - Date.parse(`${p.startDate}T00:00:00Z`)) / 86_400_000 + 1;

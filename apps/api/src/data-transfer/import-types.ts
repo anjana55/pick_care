@@ -23,9 +23,29 @@ export const MAX_IMPORT_ROWS = 2000;
  *  fixedPhone    - a phone number that lost its leading 0 in a spreadsheet, restored (warning)
  *  notNumber     - height or weight that isn't a number, left blank (warning)
  *  failed        - the database refused the row at import time
+ *  needsClient   - a booking row with neither a client email nor phone
+ *  ambiguous     - the client email/phone matches more than one client (param: names)
+ *  clientMismatch - the client email and phone belong to different clients
+ *  nameDiffers   - the client name in the file isn't the matched client's (warning; param: match)
+ *  rule          - a booking rule refused the row (param: message - the booking form's own wording)
  */
 export type IssueCode =
-  'required' | 'invalid' | 'tooLong' | 'duplicate' | 'duplicateFile' | 'notFound' | 'needsEmail' | 'needsContact' | 'fixedPhone' | 'notNumber' | 'failed';
+  | 'required'
+  | 'invalid'
+  | 'tooLong'
+  | 'duplicate'
+  | 'duplicateFile'
+  | 'notFound'
+  | 'needsEmail'
+  | 'needsContact'
+  | 'fixedPhone'
+  | 'notNumber'
+  | 'failed'
+  | 'needsClient'
+  | 'ambiguous'
+  | 'clientMismatch'
+  | 'nameDiffers'
+  | 'rule';
 
 export interface ImportIssue {
   code: IssueCode;
@@ -45,6 +65,8 @@ export interface ImportRowResult {
   /** The new record, once created. */
   id?: string;
   reference?: string;
+  /** Bookings: how many shifts the row makes. */
+  shifts?: number;
 }
 
 export interface ImportReport {
