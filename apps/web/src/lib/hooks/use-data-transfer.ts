@@ -3,10 +3,26 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api/client';
 
-export type TransferKind = 'caregivers' | 'clients';
+export type TransferKind = 'caregivers' | 'clients' | 'bookings';
 
 export interface ImportIssue {
-  code: 'required' | 'invalid' | 'tooLong' | 'duplicate' | 'duplicateFile' | 'notFound' | 'needsEmail' | 'needsContact' | 'fixedPhone' | 'notNumber' | 'failed';
+  code:
+    | 'required'
+    | 'invalid'
+    | 'tooLong'
+    | 'duplicate'
+    | 'duplicateFile'
+    | 'notFound'
+    | 'needsEmail'
+    | 'needsContact'
+    | 'fixedPhone'
+    | 'notNumber'
+    | 'failed'
+    | 'needsClient'
+    | 'ambiguous'
+    | 'clientMismatch'
+    | 'nameDiffers'
+    | 'rule';
   column?: string;
   value?: string;
   params?: Record<string, string | number>;
@@ -20,6 +36,8 @@ export interface ImportRowResult {
   warnings: ImportIssue[];
   id?: string;
   reference?: string;
+  /** Bookings: the shifts the row makes. */
+  shifts?: number;
 }
 
 export interface ImportReport {
@@ -48,11 +66,21 @@ export function saveBlob(blob: Blob, filename: string) {
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-export function useExportCsv(kind: TransferKind) {
+export type ExportFilter = {
+  status?: string;
+  districtId?: number;
+  search?: string;
+  /** Bookings: running on any day from..to (YYYY-MM-DD). */
+  from?: string;
+  to?: string;
+};
+
+/** `shifts`: bookings only - one row per shift instead of one per booking. */
+export function useExportCsv(kind: TransferKind, shifts = false) {
   return useMutation({
-    mutationFn: async (filter: { status?: string; districtId?: number; search?: string }) => {
-      const blob = await api.download(`/data-transfer/${kind}/export`, filter);
-      saveBlob(blob, `${kind}-${today()}.csv`);
+    mutationFn: async (filter: ExportFilter) => {
+      const blob = await api.download(shifts ? `/data-transfer/${kind}/shifts/export` : `/data-transfer/${kind}/export`, filter);
+      saveBlob(blob, shifts ? `booking-shifts-${today()}.csv` : `${kind}-${today()}.csv`);
     },
   });
 }

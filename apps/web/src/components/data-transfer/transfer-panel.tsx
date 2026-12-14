@@ -21,6 +21,7 @@ import { Input, Label, Select } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 
 const CLIENT_STATUSES = ['PENDING_REVIEW', 'ACTIVE', 'INACTIVE', 'SUSPENDED'];
+const BOOKING_STATUSES = ['DRAFT', 'CONFIRMED', 'COMPLETED', 'CANCELLED'];
 
 /**
  * The columns an import needs, and the codes the option columns take - the
@@ -60,6 +61,17 @@ const GUIDE: Record<TransferKind, { required: string[]; options: [string, string
       ['Preferred caregiver gender', 'NO_PREFERENCE, MALE, FEMALE'],
     ],
   },
+  bookings: {
+    required: ['Client email / Client phone', 'Caregiver registration number', 'Schedule type', 'Days', 'Shift start', 'Shift end', 'Start date', 'End date'],
+    options: [
+      ['Schedule type', 'DAY, NIGHT, LIVE_IN, CUSTOM'],
+      ['Days', 'Mon, Wed, Fri · Mon-Fri · 1,3,5 · Every day · Weekdays'],
+      ['Shift start / end', '08:00, 17:00 (an end at or before the start ends the next day)'],
+      ['Client rate type / Caregiver pay type', 'HOURLY, DAILY, MONTHLY'],
+      ['Billing', 'AFTER, ADVANCE'],
+      ['Language', 'en, si, ta'],
+    ],
+  },
 };
 
 type RowFilter = 'all' | 'problems';
@@ -87,18 +99,27 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
   const { data: tree = [] } = useLocationTree(locale);
   const districts = useMemo(() => tree.flatMap((p) => p.districts).sort((a, b) => a.name.localeCompare(b.name)), [tree]);
   const exporter = useExportCsv(kind);
+  const shiftExporter = useExportCsv(kind, true);
   const template = useDownloadTemplate(kind);
   const importer = useImportCsv(kind);
 
   const [status, setStatus] = useState('');
   const [districtId, setDistrictId] = useState('');
   const [search, setSearch] = useState('');
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
   const [file, setFile] = useState<File | null>(null);
   const [report, setReport] = useState<ImportReport | null>(null);
   const [rowFilter, setRowFilter] = useState<RowFilter>('all');
   const fileInput = useRef<HTMLInputElement>(null);
 
-  const statuses = kind === 'caregivers' ? CAREGIVER_STATUS_OPTIONS : CLIENT_STATUSES;
+  const statuses = kind === 'caregivers' ? CAREGIVER_STATUS_OPTIONS : kind === 'bookings' ? BOOKING_STATUSES : CLIENT_STATUSES;
+  const isBookings = kind === 'bookings';
+  const filter = () => ({
+    status: status || undefined,
+    search: search.trim() || undefined,
+    ...(isBookings ? { from: from || undefined, to: to || undefined } : { districtId: districtId ? Number(districtId) : undefined }),
+  });
   const guide = GUIDE[kind];
 
   const run = (dryRun: boolean) => {
@@ -122,13 +143,14 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
       row: issue.params?.row ?? '',
       match: issue.params?.match ?? '',
       message: issue.params?.message ?? '',
+      names: issue.params?.names ?? '',
     });
     return issue.params?.allowed ? `${text} ${t('dataTransfer.issues.allowed', { allowed: issue.params.allowed })}` : text;
   };
 
   const rows = report ? report.rows.filter((r) => rowFilter === 'all' || r.outcome === 'ERROR' || r.outcome === 'DUPLICATE' || r.warnings.length > 0) : [];
   const committed = report && !report.dryRun;
-  const detailHref = (r: ImportRowResult) => (kind === 'caregivers' ? `/caregivers/${r.id}` : `/clients/${r.id}`);
+  const detailHref = (r: ImportRowResult) => (kind === 'caregivers' ? `/caregivers/${r.id}` : kind === 'bookings' ? `/bookings/${r.id}` : `/clients/${r.id}`);
 
   return (
     <div className="space-y-6">
@@ -141,7 +163,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted">{t(`dataTransfer.${kind}.exportHint`)}</p>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className={cn('grid gap-4', isBookings ? 'sm:grid-cols-4' : 'sm:grid-cols-3')}>
             <div>
               <Label htmlFor={`${kind}-status`}>{t('dataTransfer.status')}</Label>
               <Select id={`${kind}-status`} value={status} onChange={(e) => setStatus(e.target.value)}>
@@ -153,17 +175,30 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
                 ))}
               </Select>
             </div>
-            <div>
-              <Label htmlFor={`${kind}-district`}>{t('dataTransfer.district')}</Label>
-              <Select id={`${kind}-district`} value={districtId} onChange={(e) => setDistrictId(e.target.value)}>
-                <option value="">{t('dataTransfer.allDistricts')}</option>
-                {districts.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.name}
-                  </option>
-                ))}
-              </Select>
-            </div>
+            {isBookings ? (
+              <>
+                <div>
+                  <Label htmlFor="bookings-from">{t('dataTransfer.bookings.from')}</Label>
+                  <Input id="bookings-from" type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} />
+                </div>
+                <div>
+                  <Label htmlFor="bookings-to">{t('dataTransfer.bookings.to')}</Label>
+                  <Input id="bookings-to" type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} />
+                </div>
+              </>
+            ) : (
+              <div>
+                <Label htmlFor={`${kind}-district`}>{t('dataTransfer.district')}</Label>
+                <Select id={`${kind}-district`} value={districtId} onChange={(e) => setDistrictId(e.target.value)}>
+                  <option value="">{t('dataTransfer.allDistricts')}</option>
+                  {districts.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      {d.name}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+            )}
             <div>
               <Label htmlFor={`${kind}-search`}>{t('dataTransfer.search')}</Label>
               <Input
@@ -176,18 +211,23 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <Button
-              onClick={() =>
-                exporter.mutate({ status: status || undefined, districtId: districtId ? Number(districtId) : undefined, search: search.trim() || undefined })
-              }
-              disabled={exporter.isPending}
-            >
+            <Button onClick={() => exporter.mutate(filter())} disabled={exporter.isPending}>
               <Download size={16} aria-hidden className="mr-1.5" />
-              {exporter.isPending ? t('dataTransfer.preparing') : t('dataTransfer.downloadCsv')}
+              {exporter.isPending ? t('dataTransfer.preparing') : isBookings ? t('dataTransfer.bookings.downloadBookings') : t('dataTransfer.downloadCsv')}
             </Button>
-            <span className="text-xs text-muted">{t('dataTransfer.exportPrivacy')}</span>
+            {isBookings && (
+              <Button variant="secondary" onClick={() => shiftExporter.mutate(filter())} disabled={shiftExporter.isPending}>
+                <Download size={16} aria-hidden className="mr-1.5" />
+                {shiftExporter.isPending ? t('dataTransfer.preparing') : t('dataTransfer.bookings.downloadShifts')}
+              </Button>
+            )}
+            <span className="text-xs text-muted">{isBookings ? t('dataTransfer.bookings.exportPrivacy') : t('dataTransfer.exportPrivacy')}</span>
           </div>
-          {exporter.isError && <p className="text-sm text-danger">{exporter.error instanceof Error ? exporter.error.message : t('common.actionFailed')}</p>}
+          {(exporter.isError || shiftExporter.isError) && (
+            <p className="text-sm text-danger">
+              {(exporter.error ?? shiftExporter.error) instanceof Error ? (exporter.error ?? shiftExporter.error)!.message : t('common.actionFailed')}
+            </p>
+          )}
         </CardContent>
       </Card>
 
@@ -234,7 +274,7 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
               </dl>
               <ul className="list-disc space-y-1 pl-5">
                 <li>{t('dataTransfer.guideDates')}</li>
-                <li>{t('dataTransfer.guideLocation')}</li>
+                <li>{isBookings ? t('dataTransfer.bookings.guideWho') : t('dataTransfer.guideLocation')}</li>
                 <li>{t(`dataTransfer.${kind}.guideDuplicates`)}</li>
                 <li>{t(`dataTransfer.${kind}.guideResult`)}</li>
               </ul>
@@ -354,6 +394,9 @@ export function TransferPanel({ kind }: { kind: TransferKind }) {
                             r.name || <span className="text-muted">-</span>
                           )}
                           {r.reference && <div className="text-xs text-muted">{r.reference}</div>}
+                          {r.shifts !== undefined && r.outcome !== 'ERROR' && (
+                            <div className="text-xs text-muted">{t('dataTransfer.bookings.shiftCount', { n: r.shifts })}</div>
+                          )}
                         </td>
                         <td className="px-3 py-2">
                           <OutcomeBadge outcome={r.outcome} />

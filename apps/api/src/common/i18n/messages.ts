@@ -1769,6 +1769,8 @@ const ENTRIES: Triple[] = [
   ],
   ["This booking's request has no draft care plan", 'මෙම වෙන්කිරීමේ ඉල්ලීමට කෙටුම්පත් රැකවරණ සැලැස්මක් නැත', 'இந்த முன்பதிவின் கோரிக்கைக்கு வரைவுப் பராமரிப்புத் திட்டம் இல்லை'],
   ['This request is closed', 'මෙම ඉල්ලීම වසා ඇත', 'இந்தக் கோரிக்கை மூடப்பட்டுள்ளது'],
+  ['Enter the from date', 'සිට දිනය ඇතුළත් කරන්න', 'தொடக்கத் தேதியை உள்ளிடவும்'],
+  ['Enter the to date', 'දක්වා දිනය ඇතුළත් කරන්න', 'இறுதித் தேதியை உள்ளிடவும்'],
   ['This booking has no care plan yet', 'මෙම වෙන්කිරීමට තවම රැකවරණ සැලැස්මක් නැත', 'இந்த முன்பதிவுக்கு இன்னும் பராமரிப்புத் திட்டம் இல்லை'],
   [
     'This day is closed - report a problem if something is wrong',

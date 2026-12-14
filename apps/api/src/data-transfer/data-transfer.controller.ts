@@ -7,7 +7,8 @@ import { CurrentUser, AuthenticatedUser } from '../common/decorators/current-use
 import { AuditService } from '../audit/audit.service';
 import { CaregiverTransferService } from './caregiver-transfer.service';
 import { ClientTransferService } from './client-transfer.service';
-import { CaregiverExportDto, ClientExportDto, ImportOptionsDto } from './dto/transfer.dto';
+import { BookingTransferService } from './booking-transfer.service';
+import { BookingExportDto, CaregiverExportDto, ClientExportDto, ImportOptionsDto } from './dto/transfer.dto';
 import { MAX_IMPORT_BYTES, MAX_IMPORT_ROWS, type ImportReport } from './import-types';
 
 /** Reads an uploaded spreadsheet export as text: UTF-8 (with or without BOM), UTF-16 or, failing that, Windows-1252. */
@@ -18,10 +19,11 @@ export function decodeUpload(buffer: Buffer): string {
 }
 
 /**
- * Spreadsheet import and export of caregivers and clients.
+ * Spreadsheet import and export of caregivers, clients and bookings.
  *
  * Admin only: an export holds every NIC, phone number and address on the
- * platform, and an import creates records in bulk. Every export and every
+ * platform (and, for bookings, client rates and caregiver pay), and an import
+ * creates records in bulk. Every export and every
  * import that changes something is in the audit log, with its filters and
  * counts (never the data itself).
  */
@@ -33,6 +35,7 @@ export class DataTransferController {
   constructor(
     private readonly caregiverTransfer: CaregiverTransferService,
     private readonly clientTransfer: ClientTransferService,
+    private readonly bookingTransfer: BookingTransferService,
     private readonly audit: AuditService,
   ) {}
 
@@ -107,6 +110,63 @@ export class DataTransferController {
   ) {
     const report = await this.clientTransfer.import(this.readFile(file), options.dryRun !== false);
     await this.recordImport(report, 'IMPORT_CLIENTS', 'Patient', user, req, file);
+    return this.checkReport(report);
+  }
+
+  @Get('bookings/template')
+  bookingTemplate(@Res({ passthrough: true }) res: Response) {
+    return this.csvFile(res, this.bookingTransfer.template(), 'bookings-template.csv');
+  }
+
+  @Get('bookings/export')
+  async exportBookings(
+    @Query() filter: BookingExportDto,
+    @CurrentUser() user: AuthenticatedUser,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const { csv, count } = await this.bookingTransfer.export(filter);
+    await this.audit.record({
+      userId: user.userId,
+      action: 'EXPORT_BOOKINGS',
+      entityType: 'Booking',
+      metadata: { count, filter: { ...filter } },
+      ipAddress: req.ip ?? null,
+    });
+    return this.csvFile(res, csv, `bookings-${this.today()}.csv`);
+  }
+
+  /** One row per shift of the bookings the filter selects - for payroll and billing checks. */
+  @Get('bookings/shifts/export')
+  async exportBookingShifts(
+    @Query() filter: BookingExportDto,
+    @CurrentUser() user: AuthenticatedUser,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const { csv, count } = await this.bookingTransfer.exportShifts(filter);
+    await this.audit.record({
+      userId: user.userId,
+      action: 'EXPORT_BOOKING_SHIFTS',
+      entityType: 'Booking',
+      metadata: { count, filter: { ...filter } },
+      ipAddress: req.ip ?? null,
+    });
+    return this.csvFile(res, csv, `booking-shifts-${this.today()}.csv`);
+  }
+
+  /** Rows become DRAFT bookings (with draft shifts) for staff to check and confirm. */
+  @Post('bookings/import')
+  @ApiConsumes('multipart/form-data')
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: MAX_IMPORT_BYTES + 1024 } }))
+  async importBookings(
+    @UploadedFile() file: Express.Multer.File,
+    @Body() options: ImportOptionsDto,
+    @CurrentUser() user: AuthenticatedUser,
+    @Req() req: Request,
+  ) {
+    const report = await this.bookingTransfer.import(this.readFile(file), options.dryRun !== false, user);
+    await this.recordImport(report, 'IMPORT_BOOKINGS', 'Booking', user, req, file);
     return this.checkReport(report);
   }
 
