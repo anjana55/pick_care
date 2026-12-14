@@ -3450,12 +3450,13 @@
   },
   "dataTransfer": {
     "title": "Import & export",
-    "subtitle": "Download caregivers, clients and bookings as a spreadsheet, or add many at once from one.",
+    "subtitle": "Download caregivers, clients, bookings, invoices and payments as a spreadsheet, or add many at once from one.",
     "button": "Import / export",
     "tabs": {
       "caregivers": "Caregivers",
       "clients": "Clients",
-      "bookings": "Bookings"
+      "bookings": "Bookings",
+      "billing": "Invoices & payments"
     },
     "status": "Status",
     "allStatuses": "All statuses",
@@ -3528,7 +3529,12 @@
       "ambiguous": "{column} matches more than one client ({names}). Use the other column to say which.",
       "clientMismatch": "The client email and phone belong to different clients.",
       "nameDiffers": "{column} \"{value}\" doesn't match the client found ({match}) - check it's the right person.",
-      "rule": "{message}"
+      "rule": "{message}",
+      "notPayable": "Invoice {value} is {status} - payments go on an issued invoice.",
+      "alreadyPaid": "Invoice {value} is already paid in full.",
+      "overBalance": "More than is still due ({balance}, after the rows above).",
+      "futureDate": "{column}: {value} is in the future.",
+      "noAccount": "No bank account given - the payment won't show which account it went into."
     },
     "caregivers": {
       "exportTitle": "Export caregivers",
@@ -3563,6 +3569,29 @@
       "guideResult": "Imported bookings start as Draft with their draft shifts. Nobody is told and nothing is billed until staff check and confirm each one.",
       "guideWho": "The client is found by email or phone, the caregiver by registration number. Request reference is optional and links the booking to that care request.",
       "shiftCount": "{n} shifts"
+    },
+    "billing": {
+      "exportTitle": "Export invoices and payments",
+      "exportHint": "Invoices: one row per invoice with totals, tax, what's paid, the balance and days overdue - dates pick the issue date. Payments: every payment and refund (as a negative amount) with how it came in - dates pick the day it was paid.",
+      "from": "From",
+      "to": "To",
+      "downloadInvoices": "Download invoices",
+      "downloadPayments": "Download payments",
+      "exportPrivacy": "The files hold clients' names and contact details and every amount billed and paid. Every export is recorded in the audit log.",
+      "searchPlaceholder": "Invoice no., client or booking",
+      "importTitle": "Import payments",
+      "step2": "One payment per row: the invoice number, amount, the day it was paid and how - e.g. copied from a bank statement or the cash book.",
+      "guideDuplicates": "A payment already on the invoice (same amount, day and reference) is skipped, so importing the same statement twice never counts it twice.",
+      "guideResult": "Each payment is recorded as if entered on the invoice page: it's checked against the balance, added to the invoice history, and settles the invoice when it covers the balance.",
+      "guideWho": "Invoices are found by number. Part-payments of one invoice can sit in one file - each row is checked against what's left after the rows above it. Refunds are recorded on the invoice page, not imported.",
+      "notify": "Send the \"paid\" receipt to clients whose invoice is settled",
+      "settles": "Pays the invoice in full",
+      "invoiceStatus": {
+        "DRAFT": "Draft",
+        "ISSUED": "Issued",
+        "PAID": "Paid",
+        "VOID": "Void"
+      }
     }
   },
   "passwordHelp": {

@@ -1,7 +1,7 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform, Type } from 'class-transformer';
 import { IsBoolean, IsIn, IsInt, IsOptional, IsString, Matches, MaxLength, Min } from 'class-validator';
-import { bookingStatusEnum, caregiverStatusEnum, clientStatusEnum } from '../../database/schema';
+import { bookingStatusEnum, caregiverStatusEnum, clientStatusEnum, invoiceStatusEnum } from '../../database/schema';
 
 /** The filters an export can take - the ones the caregivers and clients lists already offer. */
 export class TransferFilterDto {
@@ -64,4 +64,37 @@ export class ImportOptionsDto {
   @Transform(({ value }) => value === true || value === 'true' || value === '1')
   @IsBoolean()
   dryRun?: boolean;
+}
+
+/** Payments: also whether clients get the "paid" receipt when an invoice is settled (default yes, as on the invoice page). */
+export class PaymentImportOptionsDto extends ImportOptionsDto {
+  @ApiPropertyOptional({ default: true })
+  @IsOptional()
+  @Transform(({ value }) => !(value === false || value === 'false' || value === '0'))
+  @IsBoolean()
+  notify?: boolean;
+}
+
+/** Invoices and payments: status and search; from/to are the issue date (invoices) or the day paid (payments). */
+export class BillingExportDto {
+  @ApiPropertyOptional({ enum: invoiceStatusEnum })
+  @IsOptional()
+  @IsIn(invoiceStatusEnum)
+  status?: (typeof invoiceStatusEnum)[number];
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  search?: string;
+
+  @ApiPropertyOptional({ example: '2026-12-01' })
+  @IsOptional()
+  @Matches(/^\d{4}-\d{2}-\d{2}$/, { message: 'Enter the from date' })
+  from?: string;
+
+  @ApiPropertyOptional({ example: '2026-12-31' })
+  @IsOptional()
+  @Matches(/^\d{4}-\d{2}-\d{2}$/, { message: 'Enter the to date' })
+  to?: string;
 }

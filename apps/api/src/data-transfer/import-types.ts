@@ -27,7 +27,12 @@ export const MAX_IMPORT_ROWS = 2000;
  *  ambiguous     - the client email/phone matches more than one client (param: names)
  *  clientMismatch - the client email and phone belong to different clients
  *  nameDiffers   - the client name in the file isn't the matched client's (warning; param: match)
- *  rule          - a booking rule refused the row (param: message - the booking form's own wording)
+ *  rule          - a booking or billing rule refused the row (param: message - the form's own wording)
+ *  notPayable    - the invoice is a draft or void (param: status)
+ *  alreadyPaid   - the invoice is already paid in full
+ *  overBalance   - more than is still due, after the rows above (param: balance)
+ *  futureDate    - a payment dated in the future
+ *  noAccount     - a bank payment without the account it went into (warning)
  */
 export type IssueCode =
   | 'required'
@@ -45,7 +50,12 @@ export type IssueCode =
   | 'ambiguous'
   | 'clientMismatch'
   | 'nameDiffers'
-  | 'rule';
+  | 'rule'
+  | 'notPayable'
+  | 'alreadyPaid'
+  | 'overBalance'
+  | 'futureDate'
+  | 'noAccount';
 
 export interface ImportIssue {
   code: IssueCode;
@@ -67,6 +77,8 @@ export interface ImportRowResult {
   reference?: string;
   /** Bookings: how many shifts the row makes. */
   shifts?: number;
+  /** Payments: this row pays the invoice in full. */
+  settles?: boolean;
 }
 
 export interface ImportReport {

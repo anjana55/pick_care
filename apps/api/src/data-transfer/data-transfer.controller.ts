@@ -8,7 +8,8 @@ import { AuditService } from '../audit/audit.service';
 import { CaregiverTransferService } from './caregiver-transfer.service';
 import { ClientTransferService } from './client-transfer.service';
 import { BookingTransferService } from './booking-transfer.service';
-import { BookingExportDto, CaregiverExportDto, ClientExportDto, ImportOptionsDto } from './dto/transfer.dto';
+import { BillingTransferService } from './billing-transfer.service';
+import { BillingExportDto, BookingExportDto, CaregiverExportDto, ClientExportDto, ImportOptionsDto, PaymentImportOptionsDto } from './dto/transfer.dto';
 import { MAX_IMPORT_BYTES, MAX_IMPORT_ROWS, type ImportReport } from './import-types';
 
 /** Reads an uploaded spreadsheet export as text: UTF-8 (with or without BOM), UTF-16 or, failing that, Windows-1252. */
@@ -19,7 +20,8 @@ export function decodeUpload(buffer: Buffer): string {
 }
 
 /**
- * Spreadsheet import and export of caregivers, clients and bookings.
+ * Spreadsheet import and export of caregivers, clients, bookings, and
+ * invoices and payments.
  *
  * Admin only: an export holds every NIC, phone number and address on the
  * platform (and, for bookings, client rates and caregiver pay), and an import
@@ -36,6 +38,7 @@ export class DataTransferController {
     private readonly caregiverTransfer: CaregiverTransferService,
     private readonly clientTransfer: ClientTransferService,
     private readonly bookingTransfer: BookingTransferService,
+    private readonly billingTransfer: BillingTransferService,
     private readonly audit: AuditService,
   ) {}
 
@@ -167,6 +170,62 @@ export class DataTransferController {
   ) {
     const report = await this.bookingTransfer.import(this.readFile(file), options.dryRun !== false, user);
     await this.recordImport(report, 'IMPORT_BOOKINGS', 'Booking', user, req, file);
+    return this.checkReport(report);
+  }
+
+  @Get('invoices/export')
+  async exportInvoices(
+    @Query() filter: BillingExportDto,
+    @CurrentUser() user: AuthenticatedUser,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const { csv, count } = await this.billingTransfer.exportInvoices(filter);
+    await this.audit.record({
+      userId: user.userId,
+      action: 'EXPORT_INVOICES',
+      entityType: 'Invoice',
+      metadata: { count, filter: { ...filter } },
+      ipAddress: req.ip ?? null,
+    });
+    return this.csvFile(res, csv, `invoices-${this.today()}.csv`);
+  }
+
+  @Get('payments/template')
+  paymentTemplate(@Res({ passthrough: true }) res: Response) {
+    return this.csvFile(res, this.billingTransfer.paymentTemplate(), 'payments-template.csv');
+  }
+
+  @Get('payments/export')
+  async exportPayments(
+    @Query() filter: BillingExportDto,
+    @CurrentUser() user: AuthenticatedUser,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const { csv, count } = await this.billingTransfer.exportPayments(filter);
+    await this.audit.record({
+      userId: user.userId,
+      action: 'EXPORT_PAYMENTS',
+      entityType: 'Invoice',
+      metadata: { count, filter: { ...filter } },
+      ipAddress: req.ip ?? null,
+    });
+    return this.csvFile(res, csv, `payments-${this.today()}.csv`);
+  }
+
+  /** Records many payments at once (a bank statement, a cash book), each as if entered on its invoice. */
+  @Post('payments/import')
+  @ApiConsumes('multipart/form-data')
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: MAX_IMPORT_BYTES + 1024 } }))
+  async importPayments(
+    @UploadedFile() file: Express.Multer.File,
+    @Body() options: PaymentImportOptionsDto,
+    @CurrentUser() user: AuthenticatedUser,
+    @Req() req: Request,
+  ) {
+    const report = await this.billingTransfer.importPayments(this.readFile(file), options.dryRun !== false, user, options.notify !== false);
+    await this.recordImport(report, 'IMPORT_PAYMENTS', 'Invoice', user, req, file);
     return this.checkReport(report);
   }
 
