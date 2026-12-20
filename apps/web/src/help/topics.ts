@@ -171,6 +171,35 @@ export const HELP_TOPICS: HelpTopicDef[] = [
     },
   },
   {
+    id: 'email-inbox',
+    area: 'care',
+    audiences: OFFICE,
+    contexts: ['/email'],
+    steps: 4,
+    tips: 2,
+    related: ['handle-request'],
+    diagram: {
+      frame: 'staff',
+      nav: 'nav.email',
+      heading: { ui: 'inbox.title' },
+      blocks: [
+        {
+          kind: 'row',
+          children: [
+            { kind: 'search', text: { ui: 'inbox.search' } },
+            { kind: 'button', text: { ui: 'inbox.check' }, variant: 'secondary', callout: 1 },
+            { kind: 'button', text: { ui: 'inbox.compose' }, callout: 4 },
+          ],
+        },
+        { kind: 'list', rows: 3, badge: { ui: 'inbox.unread' }, callout: 2 },
+        {
+          kind: 'buttons',
+          items: [{ text: { ui: 'inbox.reply' }, callout: 3 }, { text: { ui: 'inbox.archive' } }],
+        },
+      ],
+    },
+  },
+  {
     id: 'create-booking',
     area: 'care',
     audiences: OFFICE,

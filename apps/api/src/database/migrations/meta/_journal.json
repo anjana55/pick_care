@@ -470,6 +470,13 @@
       "when": 1797239945980,
       "tag": "0066_caregiver_payout_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "5",
+      "when": 1797784345281,
+      "tag": "0067_email_inbox",
+      "breakpoints": true
     }
   ]
 }

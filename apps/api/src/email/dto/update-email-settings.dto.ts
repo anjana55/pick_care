@@ -80,6 +80,49 @@ export class UpdateEmailSettingsDto {
     message: 'Enter one or more email addresses, separated by commas',
   })
   requestAlertsTo?: string;
+
+  // --- Inbox (incoming mail over IMAP) ---
+
+  @ApiPropertyOptional({ description: 'Read incoming mail into the staff Email inbox' })
+  @IsOptional()
+  @IsBoolean()
+  inboxEnabled?: boolean;
+
+  @ApiPropertyOptional({ example: 'imap.gmail.com' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(255)
+  @Matches(/^$|^[A-Za-z0-9.-]+$/, { message: 'Enter a host name such as imap.example.com, without http:// or a port' })
+  imapHost?: string;
+
+  @ApiPropertyOptional({ example: 993 })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(65535)
+  imapPort?: number;
+
+  @ApiPropertyOptional({ description: 'true = TLS from the first byte (usually 993); false = STARTTLS (usually 143)' })
+  @IsOptional()
+  @IsBoolean()
+  imapSecure?: boolean;
+
+  @ApiPropertyOptional({ description: 'Leave blank to sign in with the SMTP username and password' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(255)
+  imapUsername?: string;
+
+  @ApiPropertyOptional({ description: 'Write-only. Omit to keep the stored password.' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(1024)
+  imapPassword?: string;
+
+  @ApiPropertyOptional({ description: 'Remove the stored inbox password' })
+  @IsOptional()
+  @IsBoolean()
+  clearImapPassword?: boolean;
 }
 
 export class SendTestEmailDto {

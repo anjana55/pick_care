@@ -325,6 +325,19 @@ export interface EmailSettings {
   requestAlertsTo: string | null;
   /** Enabled and complete: emails are actually being sent. */
   usable: boolean;
+  /** Read incoming mail into the staff Email inbox (IMAP). */
+  inboxEnabled: boolean;
+  imapHost: string | null;
+  imapPort: number;
+  /** true = TLS from the first byte (usually 993); false = STARTTLS (usually 143). */
+  imapSecure: boolean;
+  /** null = sign in with the SMTP username and password. */
+  imapUsername: string | null;
+  imapPasswordSet: boolean;
+  /** Switched on and complete: mail is being read. */
+  inboxUsable: boolean;
+  inboxLastSyncAt: string | null;
+  inboxLastError: string | null;
   updatedAt: string;
 }
 

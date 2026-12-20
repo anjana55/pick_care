@@ -12,18 +12,59 @@ const DEFAULT_FROM_NAME = 'Pick Care';
 
 type Row = typeof emailSettings.$inferSelect;
 
-/** What EmailService works with: the row plus the decrypted password. */
-export interface ResolvedEmailSettings extends Omit<Row, 'passwordEncrypted'> {
-  password: string | null;
-  /** Enabled AND complete - the only state in which mail is actually sent. */
-  usable: boolean;
+type Secrets = 'passwordEncrypted' | 'imapPasswordEncrypted';
+/** Where the inbox sync has got to: kept out of the admin form. */
+type SyncState = 'inboxUidValidity' | 'inboxLastUid';
+
+/** The mailbox the inbox reads, with the sign-in it falls back to. */
+export interface ImapAccount {
+  host: string;
+  port: number;
+  secure: boolean;
+  user: string;
+  password: string;
 }
 
-/** What the admin UI sees: no password, only the fact that one is stored. */
-export type AdminEmailSettings = Omit<Row, 'passwordEncrypted'> & {
-  passwordSet: boolean;
+/** What EmailService works with: the row plus the decrypted passwords. */
+export interface ResolvedEmailSettings extends Omit<Row, Secrets> {
+  password: string | null;
+  /** The IMAP password itself; null = none of its own stored. */
+  imapPassword: string | null;
+  /** Enabled AND complete - the only state in which mail is actually sent. */
   usable: boolean;
+  /** The inbox's sign-in (its own, or the SMTP one), or null while incomplete. */
+  imap: ImapAccount | null;
+  /** Receiving is switched on AND complete. */
+  inboxUsable: boolean;
+}
+
+/** What the admin UI sees: no passwords, only the fact that they are stored. */
+export type AdminEmailSettings = Omit<Row, Secrets | SyncState> & {
+  passwordSet: boolean;
+  imapPasswordSet: boolean;
+  usable: boolean;
+  inboxUsable: boolean;
 };
+
+/**
+ * The inbox's sign-in. An empty IMAP username means "the same account as
+ * SMTP" (one Gmail address and app password for both), and only then does
+ * the SMTP password stand in: a password belongs to one account.
+ */
+export function imapAccount(s: {
+  imapHost: string | null;
+  imapPort: number;
+  imapSecure: boolean;
+  imapUsername: string | null;
+  imapPassword: string | null;
+  username: string | null;
+  password: string | null;
+}): ImapAccount | null {
+  const user = s.imapUsername || s.username;
+  const password = s.imapUsername ? s.imapPassword : (s.imapPassword ?? s.password);
+  if (!s.imapHost || !user || !password) return null;
+  return { host: s.imapHost, port: s.imapPort, secure: s.imapSecure, user, password };
+}
 
 /**
  * Splits an SMTP_FROM such as `Pick Care <no-reply@example.com>` (or a bare
@@ -108,9 +149,31 @@ export class EmailSettingsService {
   }
 
   private resolve(row: Row): ResolvedEmailSettings {
-    const { passwordEncrypted, ...rest } = row;
+    const { passwordEncrypted, imapPasswordEncrypted, ...rest } = row;
     const password = decryptSecret(passwordEncrypted, this.encryptionKey);
-    return { ...rest, password, usable: row.enabled && Boolean(row.host) && Boolean(row.fromAddress) };
+    const imapPassword = decryptSecret(imapPasswordEncrypted ?? null, this.encryptionKey);
+    const imap = imapAccount({ ...rest, password, imapPassword });
+    return {
+      ...rest,
+      password,
+      imapPassword,
+      usable: row.enabled && Boolean(row.host) && Boolean(row.fromAddress),
+      imap,
+      inboxUsable: Boolean(row.inboxEnabled) && Boolean(imap),
+    };
+  }
+
+  /** Records where the inbox check got to (EmailInboxSyncService). */
+  async recordInboxSync(patch: { uidValidity?: string; lastUid?: number; error: string | null; at: Date }) {
+    await this.db
+      .update(emailSettings)
+      .set({
+        ...(patch.uidValidity !== undefined ? { inboxUidValidity: patch.uidValidity } : {}),
+        ...(patch.lastUid !== undefined ? { inboxLastUid: patch.lastUid } : {}),
+        inboxLastSyncAt: patch.at,
+        inboxLastError: patch.error ? patch.error.slice(0, 500) : null,
+      })
+      .where(eq(emailSettings.id, SETTINGS_ID));
   }
 
   async getResolved(): Promise<ResolvedEmailSettings> {
@@ -138,10 +201,10 @@ export class EmailSettingsService {
   }
 
   async getForAdmin(): Promise<AdminEmailSettings> {
-    const { password, ...rest } = this.resolve(await this.getRow());
+    const { password, imapPassword, imap, inboxUidValidity, inboxLastUid, ...rest } = this.resolve(await this.getRow());
     // Unlike an API token, a mailbox password gets no "last characters" hint:
     // it may be one a person chose and reuses.
-    return { ...rest, passwordSet: Boolean(password) };
+    return { ...rest, passwordSet: Boolean(password), imapPasswordSet: Boolean(imapPassword) };
   }
 
   async update(dto: UpdateEmailSettingsDto, updatedBy: string): Promise<AdminEmailSettings> {
@@ -158,6 +221,11 @@ export class EmailSettingsService {
       fromAddress: text(dto.fromAddress, current.fromAddress),
       replyTo: text(dto.replyTo, current.replyTo),
       requestAlertsTo: dto.requestAlertsTo === undefined ? current.requestAlertsTo : normalizeAddressList(dto.requestAlertsTo),
+      inboxEnabled: dto.inboxEnabled ?? current.inboxEnabled,
+      imapHost: text(dto.imapHost, current.imapHost),
+      imapPort: dto.imapPort ?? current.imapPort,
+      imapSecure: dto.imapSecure ?? current.imapSecure,
+      imapUsername: text(dto.imapUsername, current.imapUsername),
     };
     const newPassword = dto.password ? dto.password : null; // not trimmed: spaces can be part of a password
     // A password only means something alongside a username, so clearing the
@@ -181,9 +249,43 @@ export class EmailSettingsService {
       if (next.username && !nextPassword) missing.push('password');
       if (missing.length) throw new BadRequestException(`Cannot turn on email delivery without: ${missing.join(', ')}`);
     }
+
+    // The inbox's own password, by the same rules as the SMTP one.
+    const newImapPassword = dto.imapPassword ? dto.imapPassword : null;
+    const clearImapPassword = Boolean(dto.clearImapPassword) || !next.imapUsername;
+    const nextImapPassword = clearImapPassword ? null : (newImapPassword ?? current.imapPassword);
+    if (
+      current.imapPassword &&
+      current.imapUsername &&
+      next.imapUsername &&
+      next.imapUsername !== current.imapUsername &&
+      !newImapPassword &&
+      !clearImapPassword
+    ) {
+      throw new BadRequestException('Enter the inbox password again when changing the inbox username');
+    }
+    if (next.inboxEnabled) {
+      const missing: string[] = [];
+      if (!next.imapHost) missing.push('IMAP server host');
+      if (next.imapUsername && !nextImapPassword) missing.push('inbox password');
+      if (!next.imapUsername && !(next.username && nextPassword)) missing.push('a username and password (here or for the SMTP server)');
+      if (!next.fromAddress) missing.push('sender address');
+      if (missing.length) throw new BadRequestException(`Cannot turn on the inbox without: ${missing.join(', ')}`);
+    }
+
     const patch: Partial<typeof emailSettings.$inferInsert> = { ...next, updatedBy, updatedAt: new Date() };
     if (clearPassword) patch.passwordEncrypted = null;
     else if (newPassword) patch.passwordEncrypted = encryptSecret(newPassword, this.encryptionKey);
+    if (clearImapPassword) patch.imapPasswordEncrypted = null;
+    else if (newImapPassword) patch.imapPasswordEncrypted = encryptSecret(newImapPassword, this.encryptionKey);
+
+    // Another mailbox: start its inbox afresh (the last few days) on the next check.
+    const mailbox = (h: string | null, u: string | null) => `${(h ?? '').toLowerCase()}|${(u ?? '').toLowerCase()}`;
+    if (mailbox(next.imapHost, next.imapUsername || next.username) !== mailbox(current.imapHost, current.imapUsername || current.username)) {
+      patch.inboxUidValidity = null;
+      patch.inboxLastUid = 0;
+      patch.inboxLastError = null;
+    }
 
     await this.db.update(emailSettings).set(patch).where(eq(emailSettings.id, SETTINGS_ID));
     return this.getForAdmin();
