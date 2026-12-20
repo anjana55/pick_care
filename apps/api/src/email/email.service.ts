@@ -240,6 +240,40 @@ export class EmailService implements OnModuleInit, OnModuleDestroy {
   }
 
   /**
+   * A message a member of staff wrote in the Email inbox, sent from the
+   * registered address. Plain text, as typed. Unlike the notices above this
+   * THROWS, with the server's reason, so the writer keeps their draft and
+   * can try again. Returns the Message-ID, which threads replies.
+   */
+  async sendInboxMessage(params: {
+    to: string[];
+    cc: string[];
+    subject: string;
+    text: string;
+    inReplyTo?: string | null;
+    references?: string | null;
+    attachments?: { filename: string; content: Buffer; contentType: string }[];
+  }): Promise<{ messageId: string; from: { name: string; address: string } }> {
+    const s = await this.settings.getResolved();
+    if (!s.usable) throw new Error('Email delivery is switched off. An admin can turn it on under Settings > Email.');
+    const from = EmailService.from(s, await this.brand());
+    const info = await this.transporterFor(s).sendMail({
+      from,
+      replyTo: s.replyTo || undefined,
+      to: params.to,
+      cc: params.cc.length ? params.cc : undefined,
+      subject: params.subject,
+      text: params.text,
+      inReplyTo: params.inReplyTo || undefined,
+      references: params.references || undefined,
+      attachments: params.attachments,
+    });
+    if (!(info.accepted ?? []).length) throw new Error(`The mail server did not accept the message${info.response ? ` (${String(info.response)})` : ''}.`);
+    this.logger.log(`Inbox message sent to ${[...params.to, ...params.cc].join(', ')}`);
+    return { messageId: String(info.messageId ?? ''), from };
+  }
+
+  /**
    * Settings > Email's "Send test email". Unlike the senders above this one
    * THROWS, with the server's own reason, because explaining a failure is the
    * whole point of the button. It uses the saved settings even while delivery

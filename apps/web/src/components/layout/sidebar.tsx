@@ -19,6 +19,7 @@ import {
   Star,
   Megaphone,
   Phone,
+  Mail,
   type LucideIcon,
 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
@@ -28,6 +29,7 @@ import { useCareRequestSummary } from '@/lib/hooks/use-care-requests';
 import { useInternationalSummary } from '@/lib/hooks/use-international';
 import { useAccountDeletionSummary } from '@/lib/hooks/use-account-deletions';
 import { useReviewCounts } from '@/lib/hooks/use-reviews';
+import { useInboxSummary } from '@/lib/hooks/use-inbox';
 import { useTranslation } from '@/lib/i18n/provider';
 import { useAuth } from '@/lib/api/auth-context';
 import { cn } from '@/lib/utils';
@@ -76,6 +78,7 @@ function useNavGroups(): NavGroup[] {
   const { data: overseas } = useInternationalSummary(office);
   const { data: deletions } = useAccountDeletionSummary(office);
   const { data: reviewCounts } = useReviewCounts(office);
+  const { data: inbox } = useInboxSummary(office);
   // People who asked to talk to a person and are still waiting (the same list the page shows).
   const { data: talk } = useQuery({
     queryKey: ['talk-requests', 'OPEN'],
@@ -148,7 +151,12 @@ function useNavGroups(): NavGroup[] {
     },
     {
       key: 'nav.groups.office',
-      items: [{ href: '/announcements', key: 'nav.announcements', icon: Megaphone }, SETTINGS],
+      items: [
+        // The registered address's mail; the badge is what has not been read.
+        { href: '/email', key: 'nav.email', icon: Mail, badge: inbox?.unread ?? 0, badgeLabel: t('inbox.unreadCount', { count: inbox?.unread ?? 0 }) },
+        { href: '/announcements', key: 'nav.announcements', icon: Megaphone },
+        SETTINGS,
+      ],
     },
   ];
 }

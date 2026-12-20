@@ -335,6 +335,20 @@
         "1": "The preview at the bottom shows how the website will look before you save.",
         "2": "The mobile app's icon and store name are part of each app build, so changing those needs a new app release."
       }
+    },
+    "email-inbox": {
+      "title": "Read and answer the office email",
+      "summary": "Mail sent to the company address shows under Email, and replies go out from the same address.",
+      "steps": {
+        "1": "Open [[ui:nav.email]]. New mail comes in on its own every two minutes; [[ui:inbox.check]] looks straight away.",
+        "2": "Unread messages are in bold. Click one to read it; files attached to it download when you click them.",
+        "3": "Click [[ui:inbox.reply]] to answer. The reply goes from the company address and shows under [[ui:inbox.folders.sent]].",
+        "4": "Use [[ui:inbox.compose]] to write to someone new. Separate more than one address with commas."
+      },
+      "tips": {
+        "1": "[[ui:inbox.archive]] and [[ui:inbox.delete]] only change Email here. The mailbox itself, for example in Gmail, keeps every message.",
+        "2": "Pictures in received mail are not loaded, so a message cannot tell its sender that you opened it."
+      }
     }
   }
 }

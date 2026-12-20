@@ -26,6 +26,16 @@ function make(env: Record<string, string | undefined> = {}, initial?: Record<str
         fromName: 'Pick Care',
         fromAddress: null,
         replyTo: null,
+        inboxEnabled: false,
+        imapHost: null,
+        imapPort: 993,
+        imapSecure: true,
+        imapUsername: null,
+        imapPasswordEncrypted: null,
+        inboxUidValidity: null,
+        inboxLastUid: 0,
+        inboxLastSyncAt: null,
+        inboxLastError: null,
         updatedBy: null,
         createdAt: new Date(),
         updatedAt: new Date(),
@@ -124,5 +134,35 @@ describe('EmailSettingsService', () => {
     const after = await service.update({ username: '' }, 'admin');
     expect(after).toMatchObject({ username: null, passwordSet: false, usable: true });
     expect(stored().passwordEncrypted).toBeNull();
+  });
+
+  describe('the inbox', () => {
+    const smtp = { host: 'smtp.gmail.com', fromAddress: 'office@x.lk', username: 'office@x.lk', passwordEncrypted: encryptSecret('app-pw', KEY) };
+
+    it('signs in with the SMTP account when it has none of its own', async () => {
+      const { service } = make({}, smtp);
+      const admin = await service.update({ inboxEnabled: true, imapHost: 'imap.gmail.com' }, 'admin');
+      expect(admin).toMatchObject({ inboxEnabled: true, inboxUsable: true, imapPasswordSet: false });
+      expect(admin).not.toHaveProperty('inboxLastUid');
+      expect((await service.getResolved()).imap).toEqual({ host: 'imap.gmail.com', port: 993, secure: true, user: 'office@x.lk', password: 'app-pw' });
+    });
+
+    it('needs its own password with its own username, and never returns it', async () => {
+      const { service, stored } = make({}, smtp);
+      await expect(service.update({ inboxEnabled: true, imapHost: 'imap.x.lk', imapUsername: 'inbox@x.lk' }, 'admin')).rejects.toThrow(/inbox password/);
+      const admin = await service.update({ inboxEnabled: true, imapHost: 'imap.x.lk', imapUsername: 'inbox@x.lk', imapPassword: 'own-pw' }, 'admin');
+      expect(admin.imapPasswordSet).toBe(true);
+      expect(JSON.stringify(admin)).not.toContain('own-pw');
+      expect(decryptSecret(stored().imapPasswordEncrypted as string, KEY)).toBe('own-pw');
+      await expect(service.update({ imapUsername: 'other@x.lk' }, 'admin')).rejects.toThrow(/inbox password again/);
+    });
+
+    it('starts a different mailbox afresh', async () => {
+      const { service, stored } = make({}, { ...smtp, imapHost: 'imap.gmail.com', inboxUidValidity: '123', inboxLastUid: 900 });
+      await service.update({ imapPort: 993 }, 'admin');
+      expect(stored()).toMatchObject({ inboxUidValidity: '123', inboxLastUid: 900 });
+      await service.update({ imapHost: 'imap.other.lk' }, 'admin');
+      expect(stored()).toMatchObject({ inboxUidValidity: null, inboxLastUid: 0 });
+    });
   });
 });

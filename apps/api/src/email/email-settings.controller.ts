@@ -1,8 +1,9 @@
-import { Body, Controller, Get, Patch, Post, ServiceUnavailableException } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Patch, Post, ServiceUnavailableException } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { EmailSettingsService } from './email-settings.service';
 import { EmailService } from './email.service';
+import { InboxSyncService } from './inbox/inbox-sync.service';
 import { SendTestEmailDto, UpdateEmailSettingsDto } from './dto/update-email-settings.dto';
 import { Roles } from '../common/decorators/roles.decorator';
 import { Audit } from '../common/decorators/audit.decorator';
@@ -21,6 +22,7 @@ export class EmailSettingsController {
   constructor(
     private readonly settings: EmailSettingsService,
     private readonly email: EmailService,
+    private readonly inbox: InboxSyncService,
   ) {}
 
   @Get()
@@ -56,6 +58,20 @@ export class EmailSettingsController {
       // The button exists to tell an admin *why* delivery failed, so the SMTP
       // server's own reason travels back. ADMIN-only route; holds no secret.
       throw new ServiceUnavailableException(`Couldn't send the test email: ${(err as Error).message}`);
+    }
+  }
+
+  /** Signs in to the saved IMAP server and opens INBOX, so a wrong password shows here, not as a silent empty inbox. */
+  @Post('test-inbox')
+  @HttpCode(200)
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @Audit({ action: 'TEST_EMAIL_INBOX', entityType: 'EmailSettings' })
+  async testInbox() {
+    try {
+      const { messages } = await this.inbox.testConnection();
+      return { id: 'default', success: true, message: `Signed in and opened the inbox (${messages} message${messages === 1 ? '' : 's'} on the server).` };
+    } catch (err) {
+      throw new ServiceUnavailableException(`Couldn't open the inbox: ${(err as Error).message}`);
     }
   }
 }

@@ -24,6 +24,13 @@ type Draft = {
   fromAddress: string;
   replyTo: string;
   requestAlertsTo: string;
+  inboxEnabled: boolean;
+  imapHost: string;
+  imapPort: number;
+  imapSecure: boolean;
+  imapUsername: string;
+  imapPassword: string;
+  clearImapPassword: boolean;
 };
 
 function toDraft(s: EmailSettings): Draft {
@@ -39,6 +46,13 @@ function toDraft(s: EmailSettings): Draft {
     fromAddress: s.fromAddress ?? '',
     replyTo: s.replyTo ?? '',
     requestAlertsTo: s.requestAlertsTo ?? '',
+    inboxEnabled: s.inboxEnabled,
+    imapHost: s.imapHost ?? '',
+    imapPort: s.imapPort,
+    imapSecure: s.imapSecure,
+    imapUsername: s.imapUsername ?? '',
+    imapPassword: '',
+    clearImapPassword: false,
   };
 }
 
@@ -54,6 +68,7 @@ export default function EmailSettingsPage() {
   const [saved, setSaved] = useState(false);
   const [testTo, setTestTo] = useState('');
   const [testResult, setTestResult] = useState<{ ok: boolean; message: string } | null>(null);
+  const [inboxTest, setInboxTest] = useState<{ ok: boolean; message: string } | null>(null);
 
   // Admin-only, same guard as the other Settings sections.
   useEffect(() => {
@@ -72,12 +87,14 @@ export default function EmailSettingsPage() {
 
   const save = useMutation({
     mutationFn: (d: Draft) => {
-      const { password, clearPassword, ...rest } = d;
+      const { password, clearPassword, imapPassword, clearImapPassword, ...rest } = d;
       return api.patch<EmailSettings>('/settings/email', {
         ...rest,
         // Write-only: only sent when the admin typed a new one or asked to remove it.
         ...(password ? { password } : {}),
         ...(clearPassword ? { clearPassword: true } : {}),
+        ...(imapPassword ? { imapPassword } : {}),
+        ...(clearImapPassword ? { clearImapPassword: true } : {}),
       });
     },
     onSuccess: (s) => {
@@ -98,6 +115,12 @@ export default function EmailSettingsPage() {
     onError: (err: unknown) => setTestResult({ ok: false, message: err instanceof ApiError ? err.message : t('emailAdmin.saveError') }),
   });
 
+  const testInbox = useMutation({
+    mutationFn: () => api.post<{ success: boolean; message: string }>('/settings/email/test-inbox'),
+    onSuccess: (r) => setInboxTest({ ok: r.success, message: r.message }),
+    onError: (err: unknown) => setInboxTest({ ok: false, message: err instanceof ApiError ? err.message : t('emailAdmin.saveError') }),
+  });
+
   if (authLoading || !user || user.role !== 'ADMIN' || isLoading || !draft || !settings) {
     return <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">{t('common.loading')}</div>;
   }
@@ -112,6 +135,11 @@ export default function EmailSettingsPage() {
     const port = secure && draft.port === 587 ? 465 : !secure && draft.port === 465 ? 587 : draft.port;
     setSaved(false);
     setDraft({ ...draft, secure, port });
+  };
+  const setImapSecurity = (imapSecure: boolean) => {
+    const imapPort = imapSecure && draft.imapPort === 143 ? 993 : !imapSecure && draft.imapPort === 993 ? 143 : draft.imapPort;
+    setSaved(false);
+    setDraft({ ...draft, imapSecure, imapPort });
   };
   const dirty = JSON.stringify(draft) !== JSON.stringify(toDraft(settings));
   const savedComplete = Boolean(settings.host && settings.fromAddress);
@@ -256,6 +284,105 @@ export default function EmailSettingsPage() {
               onChange={(e) => set('requestAlertsTo', e.target.value)}
             />
             <p className="mt-1 text-xs text-muted">{t('emailAdmin.requestAlertsHint')}</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>{t('emailAdmin.inboxTitle')}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-xs text-muted">{t('emailAdmin.inboxIntro')}</p>
+            <label htmlFor="inboxEnabled" className="flex items-start gap-3 text-sm">
+              <input
+                id="inboxEnabled"
+                type="checkbox"
+                checked={draft.inboxEnabled}
+                onChange={(e) => set('inboxEnabled', e.target.checked)}
+                className="mt-0.5 h-4 w-4 rounded border-border text-brand focus:ring-brand"
+              />
+              <span>
+                <span className="font-medium text-ink">{t('emailAdmin.inboxEnabled')}</span>
+                <span className="block text-xs text-muted">{t('emailAdmin.inboxEnabledHint')}</span>
+              </span>
+            </label>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="sm:col-span-2">
+                <Label htmlFor="imapHost">{t('emailAdmin.imapHost')}</Label>
+                <Input id="imapHost" placeholder="imap.gmail.com" autoComplete="off" value={draft.imapHost} onChange={(e) => set('imapHost', e.target.value)} />
+              </div>
+              <div>
+                <Label htmlFor="imapSecurity">{t('emailAdmin.security')}</Label>
+                <Select id="imapSecurity" value={draft.imapSecure ? 'tls' : 'starttls'} onChange={(e) => setImapSecurity(e.target.value === 'tls')}>
+                  <option value="tls">{t('emailAdmin.imapSecurityTls')}</option>
+                  <option value="starttls">{t('emailAdmin.imapSecurityStarttls')}</option>
+                </Select>
+              </div>
+              <div>
+                <Label htmlFor="imapPort">{t('emailAdmin.port')}</Label>
+                <Input
+                  id="imapPort"
+                  type="number"
+                  min={1}
+                  max={65535}
+                  value={draft.imapPort}
+                  onChange={(e) => set('imapPort', e.target.value === '' ? 0 : Number(e.target.value))}
+                />
+              </div>
+              <div>
+                <Label htmlFor="imapUsername">{t('emailAdmin.username')}</Label>
+                <Input
+                  id="imapUsername"
+                  autoComplete="off"
+                  placeholder={draft.username || ''}
+                  value={draft.imapUsername}
+                  onChange={(e) => set('imapUsername', e.target.value)}
+                />
+                <p className="mt-1 text-xs text-muted">{t('emailAdmin.imapUsernameHint')}</p>
+              </div>
+              <div>
+                <Label htmlFor="imapPassword">{t('emailAdmin.password')}</Label>
+                <Input
+                  id="imapPassword"
+                  type="password"
+                  autoComplete="new-password"
+                  placeholder={settings.imapPasswordSet && !draft.clearImapPassword ? t('emailAdmin.passwordKeep') : ''}
+                  value={draft.imapPassword}
+                  disabled={!draft.imapUsername.trim()}
+                  onChange={(e) => setDraft({ ...draft, imapPassword: e.target.value, clearImapPassword: false })}
+                />
+                <p className="mt-1 text-xs text-muted">{t('emailAdmin.imapPasswordHint')}</p>
+                {settings.imapPasswordSet && draft.imapUsername.trim() && (
+                  <label className="mt-2 flex items-center gap-2 text-xs text-muted">
+                    <input
+                      type="checkbox"
+                      checked={draft.clearImapPassword}
+                      onChange={(e) => setDraft({ ...draft, clearImapPassword: e.target.checked, imapPassword: '' })}
+                      className="h-3.5 w-3.5 rounded border-border text-brand focus:ring-brand"
+                    />
+                    {t('emailAdmin.passwordRemove')}
+                  </label>
+                )}
+              </div>
+            </div>
+            <p className="text-xs text-muted">{t('emailAdmin.gmailHint')}</p>
+            {settings.inboxUsable && settings.inboxLastError && (
+              <p className="text-sm text-danger">{t('emailAdmin.inboxFailing', { error: settings.inboxLastError })}</p>
+            )}
+            <div className="flex flex-wrap items-center gap-3">
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setInboxTest(null);
+                  testInbox.mutate();
+                }}
+                disabled={testInbox.isPending || dirty || !settings.imapHost}
+              >
+                {testInbox.isPending ? t('emailAdmin.testSending') : t('emailAdmin.inboxTest')}
+              </Button>
+              {dirty && <span className="text-xs text-muted">{t('emailAdmin.testSaveFirst')}</span>}
+            </div>
+            {inboxTest && <p className={`text-sm ${inboxTest.ok ? 'text-brand-dark' : 'text-danger'}`}>{inboxTest.message}</p>}
           </CardContent>
         </Card>
 
