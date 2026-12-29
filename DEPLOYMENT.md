@@ -481,6 +481,28 @@ Any SMTP provider works: Amazon SES (its SMTP interface), SendGrid, Mailgun, Gma
 Google Workspace, or your own relay. Use a sender address on a domain the provider has
 verified, or mail lands in spam.
 
+#### Brevo
+
+1. **Authenticate the domain.** In Brevo, add your domain (e.g. `pickcare.lk`) on the
+   Domains page and copy the records it shows into your DNS: a `brevo-code:` TXT record,
+   the DKIM record(s) (`brevo1._domainkey` / `brevo2._domainkey` CNAMEs, or one TXT) and a
+   `_dmarc` TXT record. Gmail and Yahoo expect this. **Settings > Server** in the app shows
+   which of these records the server can see.
+2. **Add the sender** (e.g. `office@pickcare.lk`) as a sender in Brevo.
+3. **Get the SMTP login and key:** Brevo > Settings > SMTP & API > SMTP. The login looks like
+   `xxxxxx@smtp-brevo.com` (older accounts: your Brevo email). Generate an **SMTP key** -
+   not an API key - and copy it; it is shown once.
+4. **Settings > Email:** host `smtp-relay.brevo.com`, port **587** with STARTTLS (or **465**
+   with SSL/TLS; **2525** if your host blocks 587), username = the SMTP login, password = the
+   SMTP key, sender = the address from step 2. Save and **Send test email**.
+5. **If Brevo blocks unknown IP addresses** (Settings > Security > Authorized IPs, error
+   `525 5.7.1 Unauthorized IP address`), authorize the server's public address shown on
+   **Settings > Server** - both IPv4 and IPv6 if it has both.
+
+Brevo only sends. To also read incoming mail in the staff Email inbox, the address needs a
+mailbox somewhere (Gmail / Google Workspace, Zoho, your host's mail): its MX records point
+there, and the Inbox section of Settings > Email signs in to it over IMAP.
+
 The `SMTP_*` lines in `.env.production` still exist for older deployments: if they are
 filled in, they **pre-fill** Settings > Email the first time the API starts, so an
 upgraded server keeps sending without anyone touching it. After that the Settings screen is

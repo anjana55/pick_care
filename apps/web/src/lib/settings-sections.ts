@@ -31,6 +31,7 @@ import {
   Palette,
   Receipt,
   ScrollText,
+  Server,
   SlidersHorizontal,
   Smartphone,
   Sparkles,
@@ -119,6 +120,8 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
       // Spreadsheet import/export: exports hold every NIC and phone number, so admins only.
       { href: '/settings/import-export', key: 'nav.dataTransfer', desc: 'settings.desc.importExport', icon: FileSpreadsheet, roles: ADMIN },
       { href: '/settings/audit-log', key: 'nav.auditLog', desc: 'settings.desc.auditLog', icon: ScrollText, roles: ADMIN },
+      // The server's public address (for Brevo's Authorized IPs and the like), software and resources.
+      { href: '/settings/server', key: 'settings.server', desc: 'settings.desc.server', icon: Server, roles: ADMIN },
     ],
   },
 ];
