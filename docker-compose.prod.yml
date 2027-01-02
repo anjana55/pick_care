@@ -63,6 +63,8 @@ services:
       DATABASE_URL: mysql://${MYSQL_USER:-care_app}:${MYSQL_PASSWORD:?}@mysql:3306/${MYSQL_DATABASE:-care_platform}
       NODE_ENV: production
       PORT: 3001
+      # The deployed commit, shown under Settings > Server.
+      APP_RELEASE: ${IMAGE_TAG:-}
       CORS_ORIGIN: ${CORS_ORIGIN:?set CORS_ORIGIN in .env.production, e.g. https://yourdomain.example,https://yourdomain.example}
       CAREGIVER_WEB_URL: ${CAREGIVER_WEB_URL:?set CAREGIVER_WEB_URL in .env.production}
       PUBLIC_WEB_URL: ${PUBLIC_WEB_URL:?set PUBLIC_WEB_URL in .env.production}

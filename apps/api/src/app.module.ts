@@ -58,6 +58,7 @@ import { TalkModule } from './talk/talk.module';
 import { CareLocationsModule } from './care-locations/care-locations.module';
 import { InternationalModule } from './international/international.module';
 import { PushModule } from './push/push.module';
+import { ServerInfoModule } from './server-info/server-info.module';
 import { MobileAppModule } from './mobile-app/mobile-app.module';
 import { AccountDeletionModule } from './account-deletion/account-deletion.module';
 import { ReviewsCoreModule, ReviewsModule } from './reviews/reviews.module';
@@ -83,6 +84,7 @@ import { CommunicationPreferencesModule } from './communication-preferences/comm
     StorageModule,
     BrandingModule,
     PushModule,
+    ServerInfoModule,
     NotificationsCoreModule,
     MobileAppModule,
     AccountDeletionModule,
